@@ -207,9 +207,11 @@ Operator screenshots: NTE `Blushing Mirage` and `Echoes on Hold` were
 recorded as `keep_original` because their Arc names were treated as
 recognizable. The policy does not retroactively invalidate registry entries:
 the v1 queue checks event fingerprints, not editorial preference changes.
-Next concrete step after merge: separately review active equipment/partner
-decisions in both applicable ledgers and selectively requeue affected
-entries; enrich missing character associations only from verified source
-evidence in a separate bounded task. Do not clear the whole registry or
-launch a paid model run automatically. No event IDs, dates, source data,
-workflow schedule, or existing decisions change in this policy PR.
+Operator clarification: apply the new naming policy prospectively only,
+through the normal queue for new events and ordinary input changes.
+Do not revisit, remove, invalidate, or deliberately requeue already recorded
+label decisions, including the currently active equipment and partner banners.
+No backfill, registry reset, or extra model run is requested. No event IDs,
+dates, source data, workflow schedule, or existing decisions change in this
+policy PR. Missing character associations may be addressed in future source
+context work only when separately authorized and supported by evidence.
