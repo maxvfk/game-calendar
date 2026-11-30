@@ -6,6 +6,7 @@ import { mergeEvents } from "../src/ingest/merge.ts";
 import { usesDocumentedSteamApi } from "../src/ingest/steam-api.ts";
 
 const raw = await Bun.file("fixtures/nte/steamnews-official-2026-09-22.json").text();
+const raw15 = await Bun.file("fixtures/nte/steamnews-official-2026-11-29-v1-5.json").text();
 const feed = JSON.parse(raw);
 const ctx = { game: "nte" as const, sourceId: "nte-steamnews-official", sourceUrl: "https://example.test/api", now: "2026-09-22T00:00:00.000Z" };
 const parse = (input = raw) => nteSteamNewsParser.parse(input, ctx);
@@ -90,5 +91,47 @@ describe("NTE date and duplicate safety", () => {
     expect(usesDocumentedSteamApi(a)).toBe(true);
     expect(usesDocumentedSteamApi({ ...a, url: a.url + "&key=anything" })).toBe(false);
     expect(usesDocumentedSteamApi({ ...a, id: "other" })).toBe(false);
+  });
+});
+
+// Version 1.5 changed the notice wording: abbreviated months ("Nov 11 – Dec 2"),
+// "Availability:" for boards and arcs, and a bulleted "● Maintenance Period:".
+// The parser returned nothing for these notes from Nov 10 to Nov 30, 2026.
+describe("NTE Version 1.5 notice format", () => {
+  const events15 = nteSteamNewsParser.parse(raw15, { ...ctx, now: "2026-11-29T00:00:00.000Z" });
+  const by = (title: string) => events15.find((e) => e.title === title)!;
+
+  test("abbreviated months parse like full ones", () => {
+    expect(parseNtePeriod("Nov 11 (after update) – Dec 2, 05:59 (UTC+8)", 2026)).toMatchObject({
+      start: { at: "2026-11-11T00:00:00.000Z", precision: "day" },
+      end: { at: "2026-12-01T21:59:00.000Z", precision: "exact" },
+    });
+    expect(parseNtePeriod("Sept 9 – Sep 30, 05:59 (UTC+8)", 2026)?.end?.at).toBe("2026-09-29T21:59:00.000Z");
+    expect(parseNtePeriod("Nov 11 – Dec 2")).toBeNull();
+  });
+  test("boards and arcs read from Availability lines", () => {
+    for (const [title, subject] of [["Android Dreams", "Elyms"], ["Before the Dawn", "Shinku"], ["Echoes on Hold", "Echoes on Hold"], ["Blushing Mirage", "Blushing Mirage"]] as const) {
+      expect(by(title)).toMatchObject({ type: "banner", startsAt: "2026-11-11T00:00:00.000Z", startPrecision: "day",
+        endsAt: "2026-12-01T21:59:00.000Z", endPrecision: "exact", provenanceStatus: "official", recognitionSubjects: [subject] });
+    }
+  });
+  test("events keep UTC+8 exact ends; server time stays day precision", () => {
+    expect(by("City Logistics")).toMatchObject({ endsAt: "2026-12-22T21:59:00.000Z", endPrecision: "exact" });
+    expect(by("Full Tank Ahead")).toMatchObject({ startsAt: "2026-11-19T02:00:00.000Z", startPrecision: "exact" });
+    expect(by("Fishing Frenzy")).toMatchObject({ startsAt: "2026-11-23T00:00:00.000Z", endsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day", endPrecision: "day" });
+    expect(by("Hunter's Crucible: Breakthrough")).toMatchObject({ type: "challenge" });
+    expect(by("Circle Bounty")).toMatchObject({ endsAt: "2026-12-22T15:59:00.000Z" });
+  });
+  test("bulleted Maintenance Period becomes the maintenance window", () => {
+    expect(events15.find((e) => e.type === "maintenance")).toMatchObject({
+      startsAt: "2026-11-10T22:00:00.000Z", endsAt: "2026-11-11T03:00:00.000Z", endPrecision: "exact" });
+  });
+  test("the yearless standalone City Logistics post adds nothing on its own", () => {
+    expect(events15.filter((e) => e.title === "City Logistics")).toHaveLength(1);
+    expect(by("City Logistics").sourceUrl).toContain("1848664643358563");
+  });
+  test("patch notes that yield no dated limited content fail loudly", () => {
+    const notes = single('[p]● New Event "Test" Limited-Time Event[/p][p]Starts: soon[/p]', 'Version 9.9 "Test" Patch Notes');
+    expect(() => parse(notes)).toThrow("NTE patch notes yielded no dated limited content");
   });
 });
