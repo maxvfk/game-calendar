@@ -29,7 +29,9 @@ function lines(raw: string): string[] {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
-const DATE = new RegExp(`^(${MONTHS.join("|")})\\s+(\\d{1,2})(?:,?\\s+(20\\d{2}))?`, "i");
+// Version 1.5 notes abbreviate the month ("Nov 11 – Dec 2"); earlier notes spell it out.
+const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sept", "Sep", "Oct", "Nov", "Dec"];
+const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})(?:,?\\s+(20\\d{2}))?`, "i");
 type Boundary = { at: string; precision: "exact" | "day"; month: number; year: number };
 
 function boundary(raw: string, year: number | undefined, utc8: boolean): Boundary | null {
@@ -37,7 +39,7 @@ function boundary(raw: string, year: number | undefined, utc8: boolean): Boundar
   if (!match) return null;
   const y = match[3] ? Number(match[3]) : year;
   if (y === undefined) return null;
-  const month = MONTHS.findIndex((m) => m.toLowerCase() === match[1]!.toLowerCase());
+  const month = MONTHS.findIndex((m) => m.slice(0, 3).toLowerCase() === match[1]!.slice(0, 3).toLowerCase());
   const day = Number(match[2]);
   const date = new Date(Date.UTC(y, month, day));
   if (date.getUTCMonth() !== month || date.getUTCDate() !== day) throw new Error(`Invalid NTE date: ${raw}`);
@@ -85,7 +87,7 @@ function entity(heading: string, section: string): Entity | null {
   if (/Limited-Time Event|Login Event|check-in|Mystery Box Event|Circle Bounty|Gameplay Guide/i.test(heading)) {
     if (!quoted) return null;
     return { title: quoted, type: /Login|check-in/i.test(heading) ? "login"
-      : /^(?:Runaway Echoes|Hunter's Crucible|Surf Breaker)$/.test(quoted) ? "challenge" : "other" };
+      : /^(?:Runaway Echoes|Hunter's Crucible(?:: .+)?|Surf Breaker)$/.test(quoted) ? "challenge" : "other" };
   }
   return null;
 }
@@ -125,7 +127,7 @@ function nteContext(
   if (details) return { summary: clipSummary(details) };
   const prose = body.find(l =>
     !/^(?:●\s*)?(?:Event\s+)?(?:Available|Duration|Period|Unlock\s+Requirement|Requirements?|Eligibility|※|\*For full details|\[img)/i.test(l) &&
-    !/^(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b/i.test(l),
+    !DATE.test(l),
   );
   return { summary: clipSummary(prose) };
 }
@@ -159,7 +161,7 @@ function candidates(post: Post, ctx: ParseContext): Candidate[] {
   let current = { heading: post.title, body: [] as string[] };
   sections.push(current);
   for (const line of text) {
-    if (/^(?:●|\d+\.|\\\[)/.test(line) && !/^●\s*(?:Duration|Available)\b/i.test(line)) {
+    if (/^(?:●|\d+\.|\\\[)/.test(line) && !/^●\s*(?:Duration|Available|Availability|Maintenance Period)\b/i.test(line)) {
       current = { heading: line.replace(/^●\s*|^\d+\.\s*/, ""), body: [] };
       sections.push(current);
     } else current.body.push(line);
@@ -171,12 +173,12 @@ function candidates(post: Post, ctx: ParseContext): Candidate[] {
       ? { title: post.title, type: "maintenance" as const }
       : entity(section.heading, section.body.join("\n"));
     if (!item || (rewardRelease && !REWARD_RELEASE_ITEMS.has(item.title))) continue;
-    if (rewardRelease && section.body.filter(s => /^(?:●\s*)?(?:Event )?(?:Available|Duration|Period)\b/i.test(s)).length !== 1) {
+    if (rewardRelease && section.body.filter(s => /^(?:●\s*)?(?:Event |Maintenance )?(?:Available|Availability|Duration|Period)\b/i.test(s)).length !== 1) {
       throw new Error(`NTE reward release period missing or duplicated: ${item.title}`);
     }
-    const i = section.body.findIndex((s) => /^(?:●\s*)?(?:Event )?(?:Available|Duration|Period)\b/i.test(s));
+    const i = section.body.findIndex((s) => /^(?:●\s*)?(?:Event |Maintenance )?(?:Available|Availability|Duration|Period)\b/i.test(s));
     if (i < 0) continue;
-    const line = section.body[i]!.replace(/^(?:●\s*)?(?:Event )?(?:Available|Duration|Period)\s*:?\s*/i, "");
+    const line = section.body[i]!.replace(/^(?:●\s*)?(?:Event |Maintenance )?(?:Available|Availability|Duration|Period)\s*:?\s*/i, "");
     const period = parseNtePeriod(line || section.body[i + 1] || "", year);
     if (rewardRelease && (!period?.end || period.end.precision !== "exact")) {
       throw new Error(`NTE reward release period missing or invalid: ${item.title}`);
@@ -199,6 +201,12 @@ function candidates(post: Post, ctx: ParseContext): Candidate[] {
     result.push({ event, date: post.date, standalone: !rewardRelease && !/patch notes|maintenance|update/i.test(post.title),
       bountyVersion: item.title === "Circle Bounty"
         ? /^Version (\d+\.\d+) "Circle Bounty" Guide$/.exec(section.heading)?.[1] ?? null : null });
+  }
+  // Version 1.5 changed the wording and the parser silently returned nothing for
+  // three weeks. Patch notes always carry dated limited content, so an empty
+  // result is a format change to fix, not a quiet notice.
+  if (/patch notes/i.test(post.title) && !result.some(c => c.event.type !== "maintenance")) {
+    throw new Error(`NTE patch notes yielded no dated limited content; check the notice format: ${post.url}`);
   }
   if (rewardRelease && new Set(result.map(c => c.event.title)).size !== REWARD_RELEASE_ITEMS.size) {
     throw new Error("NTE reward release expected gameplay reward sections missing");
