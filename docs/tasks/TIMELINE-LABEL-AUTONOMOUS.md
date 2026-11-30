@@ -182,3 +182,34 @@ RE-Factor Headhunting #1). Criterion 3 is met.
   hand. Each commit links its run.
 - **Review:** guarded proposals are `needs_research` records whose reason starts with
   `auto-guard:`; the operator can turn one into a label by hand.
+
+## Operator naming clarification — 2026-12-01
+
+Weapon and equivalent item banners (including Arcs, Light Cones, W-Engines
+and Arsenal Issues) must be recognizable by category and, where the event's
+own evidence supports the relationship, the associated character. An item
+name by itself is insufficient: use `Weapon: <character> — <item>` or the
+verified game-specific category, with the item secondary. Preserve existing
+subject/qualifier guards, distinguish multiple featured items and never
+infer a character association from concurrent banner dates or model memory.
+When no association is supported, use category + item; CZN partners instead
+use category + the partner's own name. Russian labels follow the same policy
+without weakening glossary/anchor requirements.
+
+This is an editorial policy change, not a parser/metadata change. The
+existing English and Russian preference files are the runtime instructions;
+only the generic English words `weapon` and `partner` are newly allowed in
+the reviewed vocabulary. No new names or date claims are whitelisted.
+The guard remains unchanged; a supported association must actually be
+present in the event context, not merely in another banner's input.
+
+Operator screenshots: NTE `Blushing Mirage` and `Echoes on Hold` were
+recorded as `keep_original` because their Arc names were treated as
+recognizable. The policy does not retroactively invalidate registry entries:
+the v1 queue checks event fingerprints, not editorial preference changes.
+Next concrete step after merge: separately review active equipment/partner
+decisions in both applicable ledgers and selectively requeue affected
+entries; enrich missing character associations only from verified source
+evidence in a separate bounded task. Do not clear the whole registry or
+launch a paid model run automatically. No event IDs, dates, source data,
+workflow schedule, or existing decisions change in this policy PR.

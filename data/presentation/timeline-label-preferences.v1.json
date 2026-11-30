@@ -13,7 +13,11 @@
     "Prioritize what a player recognizes or needs to do. A slightly longer explanatory label can be preferable to a compact but opaque official or marketing event name.",
     "When input clearly describes a distinctive reward or selectable character invitation, a descriptive label may be more useful than the decorative event title; distinguish separate invitations and rewards.",
     "Preserve genuine featured character or item names, co-headliners, and game-specific distinctions. Never invent missing subjects.",
-    "For a banner whose title is a featured name plus a generic banner suffix (for example 'Sig Rate-Up Rescue' or 'Rossweisse Rate-Up Rescue'), label it with the featured name alone, as in the approved Alcea example; apply this consistently to every such banner in the batch.",
+    "For a CHARACTER banner whose title is a featured character name plus a generic banner suffix (for example 'Sig Rate-Up Rescue' or 'Rossweisse Rate-Up Rescue'), label it with the featured name alone, as in the approved Alcea example. Do not apply this character-only rule to equipment or partner banners.",
+    "For equipment-like banners (weapons, Light Cones, W-Engines, Arcs, Arsenal Issues, and equivalent items), always identify the item-banner category, preferably with a compact 'Weapon:' prefix or a verified game-specific category. A generic Banner badge is not sufficient. An item name alone is not a recognizable label and is not a reason to choose keep_original.",
+    "Prioritize the featured character(s) the item is associated with over its item name: prefer 'Weapon: <character> — <item>' when that relationship is supported by this event's input. Preserve any required recognitionSubjects and meaningful co-headliners or phases; keep the item name secondary when needed to satisfy those constraints or distinguish banners. For multiple items, name their verified associated characters without merging or inventing associations.",
+    "Only state character-to-item associations explicitly supported by this event's input. Do not infer a signature item from a simultaneous banner, item name, model memory, or game knowledge; do not imply exclusivity or ownership. If the character association is missing, use the known category plus the actual item name (e.g. 'Weapon: <item>') and never guess a character. If even the category is uncertain, use needs_research.",
+    "For Chaos Zero Nightmare (CZN) partner banners, the featured partner's own name is the recognition cue. Prefer 'Partner: <partner name>'; an associated character is optional, only if explicitly supported and useful. Do not relabel a partner as a weapon or infer a character association.",
     "Preserve meaningful season, cycle, phase, version, or rotation identities. An explicit mode prefix can improve recognition even when it makes the title longer.",
     "Remove duplicate game names, generic marketing padding, and redundant event-type/deadline wording when context is still clear.",
     "Prefer compact labels (often under 50 characters), but do not impose a strict target or sacrifice clarity; 200 characters is the L1 hard maximum.",
@@ -53,5 +57,10 @@
     "No extra events, no code, pull requests, external research, or modifications to canonical facts. If input cannot be read, report the access error instead of fabricating events.",
     "If the events array is empty, output {\"schemaVersion\":1,\"decisions\":[]}. Return raw JSON only, without Markdown or commentary."
   ],
-  "labelVocabulary": ["invitation", "login"]
+  "labelVocabulary": [
+    "invitation",
+    "login",
+    "weapon",
+    "partner"
+  ]
 }
