@@ -82,6 +82,20 @@ describe("label guard", () => {
     expect(labelGuard(phased, "Alpha + Beta · Phase II", [])).toBeNull();
   });
 
+  test("equipment labels may use a generic category without inventing a character", () => {
+    const arc = event({ game: "nte", type: "banner", title: "Sample Arc",
+      recognitionSubjects: ["Sample Arc"], summary: "Obtain the limited S-Class Arc Sample Arc." });
+    expect(labelGuard(arc, "Weapon: Sample Arc", [])).toMatch(/not in the event: Weapon/);
+    expect(labelGuard(arc, "Weapon: Sample Arc", vocabulary)).toBeNull();
+    expect(labelGuard(arc, "Weapon: Unknown Character — Sample Arc", vocabulary)).toMatch(/not in the event: Unknown, Character/);
+    const associated = { ...arc, summary: "Sample Arc is the featured weapon associated with Example Character." };
+    expect(labelGuard(associated, "Weapon: Example Character — Sample Arc", vocabulary)).toBeNull();
+    expect(labelGuard(associated, "Weapon: Example Character", vocabulary)).toMatch(/lost featured subject Sample Arc/);
+    const partner = event({ game: "czn", type: "banner", title: "Sample Companion",
+      summary: "Rate-up rescue for Sample Companion." });
+    expect(labelGuard(partner, "Partner: Sample Companion", vocabulary)).toBeNull();
+  });
+
   // Guarded in scheduled run 40484407063: the summaries say "Log in", the labels "Login".
   test("the reviewed vocabulary lets a Login label through, but not an invented reward", () => {
     const login = event({ title: "\"En-Nah\" Into Your Lap", summary: "Log in for seven days to earn Boopon ×10." });
