@@ -1424,6 +1424,90 @@
       "decision": "label",
       "timelineTitle": "Login: Roaming Wilderpaw",
       "reason": "Adds the supported sign-in event type while preserving the distinctive event name; no reward is invented."
+    },
+    {
+      "eventId": "nte:android-dreams:2026-11-11",
+      "fingerprint": "sha256:c8ba316d6d9c3f9952ac2715666932a9117abf603e2ae77b094fb27003194a22",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Identity is already the featured S-class name (Elyms), matching the approved featured-name-alone convention; the badge conveys banner type."
+    },
+    {
+      "eventId": "nte:before-the-dawn:2026-11-11",
+      "fingerprint": "sha256:fb303780bde8d42f298875068ce30f555a77ee3d29c502b43f9be513955fe0ef",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Identity is already the featured S-class name (Shinku); no alternative is clearly easier to recognize."
+    },
+    {
+      "eventId": "nte:blushing-mirage:2026-11-11",
+      "fingerprint": "sha256:bb7cbf7c35f18f006a615c2a84595dbcdef3c8a26115fad32c8d7f269282fae8",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is the exact limited S-Class Arc name; alternatives would add little and risk unsupported wording."
+    },
+    {
+      "eventId": "nte:echoes-on-hold:2026-11-11",
+      "fingerprint": "sha256:b08f9548cfd41ca2509048a227cb3c0d270abc61056a550625a167639ed7102f",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is the exact limited S-Class Arc name and is already distinctive and informative."
+    },
+    {
+      "eventId": "nte:gold-clash:2026-11-23",
+      "fingerprint": "sha256:107290b54c6d1e6a55ace952c37c65797da581d6acab49580965ad7cc039a542",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive official event name; the identity is already recognizable without added qualifiers."
+    },
+    {
+      "eventId": "nte:circle-bounty:2026-11-11",
+      "fingerprint": "sha256:bbff1e148ac5f9bbff39ba2e62f35ea78f2396cfe365258b12f0d04cbf20aaf2",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Official event name is unique and informative; no clearer truthful alternative is supported."
+    },
+    {
+      "eventId": "nte:circle-gifts:2026-11-11",
+      "fingerprint": "sha256:0615c98f91eae809e247ae7e6e586077270a3fd123d90a6a08071f83aa73ea47",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Identity is already a distinct, recognizable event name; adding login/day wording would be redundant with the badge."
+    },
+    {
+      "eventId": "nte:city-logistics:2026-11-11",
+      "fingerprint": "sha256:4e3591e4288dc2ce01f2b2cc010a33de3e7ef3868cf3cf2ce98fe4699d382927",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive official event name already identifies the event at a glance."
+    },
+    {
+      "eventId": "nte:full-tank-ahead:2026-11-19",
+      "fingerprint": "sha256:c67447b06a037b5fd7713d31a349d5eae839e2555643e9e5b549c1eff08f98bf",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Recognizable official launch-event name; a reward-based alternative would not be clearly easier to identify."
+    },
+    {
+      "eventId": "nte:hunters-crucible-breakthrough:2026-11-11",
+      "fingerprint": "sha256:b232125f6a54c793c79c3fb61eed3c20a26e2d583c34f1c564d164db684e5eb2",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Official challenge name with its own identity; keeping it preserves the mode/challenge distinction."
+    },
+    {
+      "eventId": "nte:open-roads-ahead:2026-11-11",
+      "fingerprint": "sha256:2af686d71bf95cefd504d8f1bdfc46bb67d228abed8fb1a4a7cdf32c6a436bea",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is the official Mystery Box event name and is already distinctive."
+    },
+    {
+      "eventId": "nte:fishing-frenzy:2026-11-23",
+      "fingerprint": "sha256:06a6c8a914151504d5124256e93d7daaf6525dac1a488c8340447d6bcd917813",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive official event name; clearer than a descriptive paraphrase built from the summary."
     }
   ]
 }
