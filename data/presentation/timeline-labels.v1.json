@@ -1508,6 +1508,62 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Distinctive official event name; clearer than a descriptive paraphrase built from the summary."
+    },
+    {
+      "eventId": "nte:server-maintenance-notice-december-2:2026-12-01",
+      "fingerprint": "sha256:f2e5e0d563a8cbdace8d46373b183d72b6e2df3fd1d9fa6976e82e1325e4e42c",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Official maintenance notice; date and purpose are already clear."
+    },
+    {
+      "eventId": "nte:dotted-horizon:2026-12-02",
+      "fingerprint": "sha256:2324227325a609cf2da39f56da05419b7200a24996d79326b03cafd03ef5c6bf",
+      "rulesVersion": "v1",
+      "decision": "needs_research",
+      "reason": "Banner title and subjects do not identify the featured character or item, and no summary is supplied."
+    },
+    {
+      "eventId": "nte:forsaken-path:2026-12-02",
+      "fingerprint": "sha256:9b9195608f4ae8b3b05f86a433e415eb2ffd8f4a96b9c1b4449424dadefb38e3",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is the featured S-class character from the Limited Board, the strongest recognition cue."
+    },
+    {
+      "eventId": "nte:offline-equations:2026-12-02",
+      "fingerprint": "sha256:18e4f9ed275e531c135a39561c1ee4327516881d92ea45812842d05b0a4291f4",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is the featured S-class character from the Limited Board, the strongest recognition cue."
+    },
+    {
+      "eventId": "nte:tycoons-deck:2026-12-02",
+      "fingerprint": "sha256:59ba704b659a4f7a56981332060cc869cffb15889bb464ac0d63710fd218e9f9",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive event name; the summary lists many varied rewards, none of which better identifies the event."
+    },
+    {
+      "eventId": "nte:whats-desired:2026-12-02",
+      "fingerprint": "sha256:dd094d64840905665224f843db9f529c152f3ad658ac7559d07c80218f53d546",
+      "rulesVersion": "v1",
+      "decision": "needs_research",
+      "reason": "Banner title and subjects do not identify the featured character or item, and no summary is supplied."
+    },
+    {
+      "eventId": "nte:fons-rush:2026-12-06",
+      "fingerprint": "sha256:dade918dcba0645e5370175bd00e8a11fd8f7f46ebd78d1d1e0c139c48ef424a",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive official name for a Fons boost event; already recognizable."
+    },
+    {
+      "eventId": "nte:magic-lucky-flip:2026-12-09",
+      "fingerprint": "sha256:54474c502ffc0d2f42dba7147b77078c652566b36a3bd0ab4121eee5f1e96b9b",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive official event name tied to its card-flip activity; already recognizable."
     }
   ]
 }
