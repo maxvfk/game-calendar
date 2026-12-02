@@ -786,6 +786,198 @@
       "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/166963",
       "provenanceStatus": "estimated",
       "confidence": 0.75
+    },
+    {
+      "id": "zzz:burning-night-into-day:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Burning Night Into Day",
+      "titleRu": "Ночь догорит и небо озарится",
+      "type": "banner",
+      "recognitionSubjects": [
+        "Sunbringer"
+      ],
+      "summary": "Exclusive Channel featuring S-Rank Agent Sunbringer (Genesis Flare - Armorer).",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:dragonfire-mirage:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Dragonfire Mirage",
+      "titleRu": "Огнедышащий мираж",
+      "type": "banner",
+      "recognitionSubjects": [
+        "Dragonfire Mirage"
+      ],
+      "summary": "W-Engine Channel featuring S-Rank W-Engine Dragonfire Mirage (Armorer).",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:radiant-timbre:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Radiant Timbre",
+      "titleRu": "Хрустальные трели",
+      "type": "banner",
+      "recognitionSubjects": [
+        "Robin"
+      ],
+      "summary": "Exclusive Channel featuring S-Rank Agent Robin (Ether - Defense).",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:iridescent-starsong:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Iridescent Starsong",
+      "titleRu": "Звёздные переливы",
+      "type": "banner",
+      "recognitionSubjects": [
+        "Iridescent Starsong"
+      ],
+      "summary": "W-Engine Channel featuring S-Rank W-Engine Iridescent Starsong (Defense).",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:the-final-callback-audition-stage:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "The Final Callback - Audition Stage",
+      "titleRu": "Последняя проба",
+      "type": "challenge",
+      "recognitionSubjects": [
+        "Sunbringer",
+        "Robin"
+      ],
+      "summary": "Trial stages for Sunbringer and Robin; first clear awards stage rewards.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:deadly-assault-dec-2:2026-12-02",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Deadly Assault (Dec 2)",
+      "titleRu": "Опасный штурм",
+      "type": "challenge",
+      "summary": "Version 3.4 Phase I opened 2026/12/02 04:00 (UTC+8) per the update notes. The notes list three phases in a 42-day version and announce no later dates; the end assumes the usual 14-day phase, so Phase II at Dec 16 04:00 (UTC+8).",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-15T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-15T19:59:00.000Z",
+        "europe": "2026-12-15T19:59:00.000Z",
+        "america": "2026-12-15T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167559",
+      "provenanceStatus": "estimated",
+      "confidence": 0.85
+    },
+    {
+      "id": "zzz:deadly-assault-dec-16:2026-12-16",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Deadly Assault (Dec 16)",
+      "titleRu": "Опасный штурм",
+      "type": "challenge",
+      "summary": "Version 3.4 Phase II per the update notes. Its dates are not announced: assumed 14 days after Phase I, from Dec 16 to Dec 30 04:00 (UTC+8).",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-29T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-29T19:59:00.000Z",
+        "europe": "2026-12-29T19:59:00.000Z",
+        "america": "2026-12-29T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167559",
+      "provenanceStatus": "estimated",
+      "confidence": 0.8
+    },
+    {
+      "id": "zzz:deadly-assault-dec-30:2026-12-30",
+      "reviewedAt": "2026-12-02T15:30:00.000Z",
+      "firstSeenAt": "2026-12-02T15:30:00.000Z",
+      "title": "Deadly Assault (Dec 30)",
+      "titleRu": "Опасный штурм",
+      "type": "challenge",
+      "summary": "Version 3.4 Phase III per the update notes. Its dates are not announced: assumed 14 days after Phase II, ending Jan 13 04:00 (UTC+8), before the Version 3.5 update at 06:00.",
+      "startsAt": "2026-12-30T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T19:59:00.000Z",
+        "europe": "2027-01-12T19:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167559",
+      "provenanceStatus": "estimated",
+      "confidence": 0.8
     }
   ]
 }

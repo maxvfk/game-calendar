@@ -1,0 +1,73 @@
+{
+  "channels": {
+    "articleUrl": "https://zenless.hoyoverse.com/en-us/news/167503",
+    "subject": "V3.4 Limited-Time Channels",
+    "published": "2026-11-30 12:10:00 (UTC+8)",
+    "lines": [
+      "The Agent and W-Engine Signal Search Event period is as follows: After the Version 3.4 Update – 2027/01/12 14:59 (server time). The Signal Search Event includes the following content:",
+      "\"Burning Night Into Day\" Signal Search Details",
+      "During the event, the reception rate for the limited S-Rank Agent Sunbringer (Genesis Flare - Armorer) is significantly boosted!",
+      "\"Dragonfire Mirage\" Signal Search Details",
+      "During the event, the reception rate for the limited S-Rank W-Engine Dragonfire Mirage (Armorer) is significantly boosted!",
+      "\"Radiant Timbre\" Signal Search Details",
+      "During the event, the reception rate for the limited S-Rank Agent Robin (Ether - Defense) is significantly boosted!",
+      "\"Iridescent Starsong\" Signal Search Details",
+      "During the event, the reception rate for the limited S-Rank W-Engine Iridescent Starsong (Defense) is significantly boosted!",
+      "The Final Callback - Audition Stage Details",
+      "• Event Duration: After the Version 3.4 update – 2027/01/12 14:59 (server time)",
+      "• Event Details: Proxies can try out Agents Sunbringer (Genesis Flare - Armorer) and Robin (Ether - Defense) in audition stages. Upon clearing the stage for the first time, Proxies can claim rewards on the results screen."
+    ],
+    "ru": {
+      "subject": "Временные каналы версии 3.4",
+      "lines": [
+        "События поиска сигнала агентов и амплификаторов этого периода будут активны с момента выхода версии 3.4 до 12.01.2027 14:59 (время сервера). Они включают в себя:",
+        "Событие поиска сигнала «Ночь догорит и небо озарится»",
+        "При поиске сигнала во время события значительно повышена вероятность получить эксклюзивного агента ранга S Рассвет (первоискра, Оружейник)!",
+        "Событие поиска сигнала «Огнедышащий мираж»",
+        "При поиске сигнала во время события значительно повышена вероятность получить эксклюзивный амплификатор ранга S «Огнедышащий мираж» (Оружейник)!",
+        "Событие поиска сигнала «Хрустальные трели»",
+        "При поиске сигнала во время события значительно повышена вероятность получить эксклюзивного агента ранга S Зарянку (эфир, Оборона)!",
+        "Событие поиска сигнала «Звёздные переливы»",
+        "При поиске сигнала во время события значительно повышена вероятность получить эксклюзивный амплификатор ранга S «Звёздные переливы» (Оборона)!",
+        "Событие пробных уровней «Последняя проба»",
+        "• Время события: после выхода версии 3.4 и до 12.01.2027 14:59 (время сервера)"
+      ]
+    }
+  },
+  "updateNotes": {
+    "articleUrl": "https://zenless.hoyoverse.com/en-us/news/167559",
+    "subject": "Version 3.4 \"The Finality of the Day\" Update Announcement",
+    "lines": [
+      "※ Can be claimed until the end of Version 3.4. Please note that Version 3.4 will run for 42 days, ending on 2027/01/13 06:00 (UTC+8).",
+      "• S-Rank Agent Sunbringer (Genesis Flare - Armorer)",
+      "• S-Rank Agent Robin (Ether - Defense)",
+      "• S-Rank Agent Kafka (Electric - Anomaly)",
+      "• S-Rank W-Engine Dragonfire Mirage (Armorer)",
+      "• S-Rank W-Engine Iridescent Starsong (Defense)",
+      "• S-Rank W-Engine Requiem Araneae (Anomaly)",
+      "• S-Rank Bangboo Sleepwalkerboo",
+      "Log in to obtain the limited S-Rank Agent Robin, upgrade supplies that will level up your Agent to Lv. 40, two-piece set Drive Disc Yunkui Tales, and four-piece set Drive Disc Bunny in Wonderland!",
+      "Reach cumulative top-up milestones to earn rewards including an S-Rank Agent & W-Engine (including Kafka's signature W-Engine), a dynamic wallpaper, a dynamic namecard, a menu decoration set, and more!",
+      "▶ Deadly Assault",
+      "Phase I (Trial): Newborn Chain - ???, Phaethon of the Scorched Horizon, Etheric Other - Truvia",
+      "Phase I (Adversity): Integrated - Kusarikku",
+      "※ Phase I of Version 3.4's Deadly Assault will be updated on 2026/12/02 04:00 (UTC+8)",
+      "Phase II (Trial): Newborn Chain - ???, Ye Shiyuan the Thrall, Girtablullu",
+      "Phase II (Adversity): Integrated - Girtablullu - Stagnant Aberrant",
+      "Phase III (Trial): Kusarikku, Autonomous Assault Unit - Typhon Destroyer, Etheric Other - Truvia",
+      "Phase III (Adversity): Integrated - Girtablullu - Stagnant Aberrant"
+    ],
+    "ru": {
+      "lines": [
+        "• Агент ранга S Рассвет (первоискра, Оружейник)",
+        "• Агент ранга S Зарянка (эфир, Оборона)",
+        "• Агент ранга S Кафка (электро, Аномалия)",
+        "• Амплификатор ранга S «Огнедышащий мираж» (Оружейник)",
+        "• Амплификатор ранга S «Звёздные переливы» (Оборона)",
+        "• Амплификатор ранга S «Реквием прядильщика» (Аномалия)",
+        "• Банбу ранга S Сомнамбу",
+        "※ Обновление режима «Опасный штурм» выйдет 02.12.2026 в 04:00 (UTC+8)"
+      ]
+    }
+  }
+}
