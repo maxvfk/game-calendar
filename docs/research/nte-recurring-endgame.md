@@ -282,6 +282,36 @@ Priority:
 5. Do not add 999 Nights, High-Risk Commissions, Anomaly Pilgrimage, Pink Paws Heist or racing seasons to this fixed-endgame generator.
 6. Run the standard four validation commands from `AGENTS.md` and verify the live Timeline around the Sep 24 boundary.
 
+## 11. Update 2026-12-02: NTEBuild stops listing cycles, projection added
+
+NTEBuild kept its page layout, but its "NTE Live & Upcoming Events" list stopped carrying
+Beyond the Rails after Glinting Circle (Nov 5 to Nov 19). The list still holds the current and
+upcoming banners. The parser read this as a redesign, so the source failed three cycles in a row
+and reached the `broken` tier (issue #205), while the calendar showed no current cycle.
+
+What changed:
+
+- **Parser.** The list named "NTE Live & Upcoming Events" with only well-formed dated events
+  and no BtR cycle now counts as the page stating it lists none (`statesNoEvents`). Another list
+  name, an undated entry, a list with no dated events, or no list at all does not.
+- **IDs.** Event IDs are localStorage keys, so every row for a cycle from Nov 19 on carries the
+  projection's ID (`nteBtrCycleId`): projected, parsed from NTEBuild under a route name, or
+  reviewed. A reviewed row for such a cycle must set `id` explicitly; a test checks it, and the
+  build warns when a replacing row has another ID.
+- **Projection.** `nteBeyondTheRailsCycles` in `src/ingest/recurring-endgame.ts` publishes the
+  cycles from Nov 19 onward on the same grid: 05:00 UTC+8 (21:00 UTC the day before), every
+  14 days, one global clock, a 70-day horizon. Rows are `estimated` with confidence 0.6 and
+  unnamed, for example "Beyond the Rails (Dec 3)".
+- **Precedence (section 8).**
+  - A sourced cycle starting the same UTC+8 day, exact or date-only, replaces its projection.
+  - A sourced cycle off the grid, by start or by length, stops all projection until the rule is
+    reviewed again.
+  - Cycles NTEBuild already listed (through Nov 5) are never projected.
+- **Known limit.** If NTEBuild lists a cycle off the grid, its parser rejects the page, so that
+  cycle never reaches the freeze check. The refresh keeps the previous snapshot and counts a
+  failure; after three cycles the source is `broken` and the workflow fails. Until someone
+  reviews it, the projection keeps the old grid.
+
 ## Sources
 
 Primary / canonical:

@@ -207,7 +207,8 @@ test("existing M4 still queues/accepts v1 only; v2 rollback leaves presentation 
   // Preserve the historical inventory and pin the files changed by the RU pilot
   // separately. Timeline label tests also check the default English CLI and feed.
   const pilotHashes: Record<string, string> = {
-    "scripts/build-feed.ts": "7f55f6b7d0fe7015b4b5383a1a665c4311da05f656851ced317909875e9fd42e",
+    // build-feed.ts: the BtR projection (nteBeyondTheRailsCycles) joined the recurring rows.
+    "scripts/build-feed.ts": "827a293cb78bcd94a628109c8cffe9c06ef10520d1ae1555a1b2cc67e8fa8806",
     "scripts/timeline-labels.ts": "9215763393c5edc954e81a5d6b5335edb8c68a2913f1d0d297ffdd1ea47bd3a5",
     "src/presentation/timeline-labels.ts": "ac23dd10c013b1090fb07168074605c6e6ee71cb418ed7588109892d9a8a98b2",
     "src/presentation/timeline-label-accept.ts": "80691f09a811bb81f633cb0673c8b0acafb2502c971f34f1b0b4c83fd5f6f248",
