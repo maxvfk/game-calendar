@@ -18,7 +18,8 @@ const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json
 const ntebuild = nteBuildBtrParser.parse(await Bun.file("test/fixtures/nte/snapshots-418d518/nte-ntebuild-btr.html").text(), {
   game: "nte", sourceId: "nte-ntebuild-btr", sourceUrl: "https://www.ntebuild.com/events", now: NOW,
 });
-const sourced = [...reviewed, ...ntebuild];
+// Replay the sources available at NOW, before the Convergence Circle confirmation.
+const sourced = [...reviewed.filter(e => e.updatedAt <= NOW), ...ntebuild];
 
 test("every sourced cycle sits on the 05:00 UTC+8 grid the projection uses", () => {
   const btr = sourced.filter(e => e.title.startsWith("Beyond the Rails") && Date.parse(e.startsAt) >= NTE_BTR_ANCHOR);
