@@ -55,7 +55,7 @@ test("explicit Circle Bounty versions preserve old source dispute while same-ver
   const ids = new Set(rewards.map(e => e.id));
   expect(all.filter(e => !ids.has(e.id))).toEqual(baseline);
   const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events;
-  expect(reviewed).toHaveLength(15);
+  expect(reviewed).toHaveLength(16);
   const oldMerge = mergeEvents([reviewed, baseline]);
   const merged = mergeEvents([reviewed, all]);
   expect(merged.conflicts).toEqual(oldMerge.conflicts);

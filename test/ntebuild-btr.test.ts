@@ -11,7 +11,7 @@ const previous = await Bun.file("test/fixtures/nte/snapshots-418d518/nte-ntebuil
 
 describe("NTEBuild Beyond the Rails parser", () => {
   test("official exact Whisper Circle replaces the same secondary cycle without duplicates", async () => {
-    const official = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events.filter((e) => e.title.startsWith("Beyond the Rails"));
+    const official = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events.filter((e) => e.title === "Beyond the Rails: Whisper Circle");
     const merged = mergeEvents([official, parse()]);
     expect(merged.events).toHaveLength(3);
     expect(merged.events.find((e) => e.title.includes("Whisper Circle"))).toEqual(official[0]!);
