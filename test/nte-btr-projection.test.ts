@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { NTE_BTR_ANCHOR, NTE_BTR_CYCLE_MS, nteBeyondTheRailsCycles } from "../src/ingest/recurring-endgame.ts";
+import { NTE_BTR_ANCHOR, NTE_BTR_CYCLE_MS, NTE_BTR_EFFECTIVE_FROM, nteBeyondTheRailsCycles, nteBtrCycleId } from "../src/ingest/recurring-endgame.ts";
 import { nteBuildBtrParser } from "../src/ingest/parsers/ntebuild-btr.ts";
 import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 import { GachaEvent } from "../src/shared/schema.ts";
@@ -63,14 +63,35 @@ test("nothing is projected over the cycles the source covered", () => {
   expect(early.every(e => e.startsAt >= "2026-11-18T21:00:00.000Z")).toBe(true);
 });
 
-test("a sourced cycle replaces its projection; an off-grid one freezes the rule", () => {
-  const named = { ...ntebuild[0]!, id: "nte:beyond-the-rails-example-circle:2026-12-03", title: "Beyond the Rails: Example Circle",
+test("a sourced cycle replaces its projection under the same ID; an off-grid one freezes the rule", () => {
+  const dec3 = "nte:beyond-the-rails-dec-3:2026-12-03";
+  expect(nteBtrCycleId("2026-12-03")).toBe(dec3);
+  const named = { ...ntebuild[0]!, id: dec3, title: "Beyond the Rails: Example Circle",
     startsAt: "2026-12-02T21:00:00.000Z", endsAt: "2026-12-16T20:59:00.000Z" };
   const replaced = nteBeyondTheRailsCycles(NOW, [...sourced, named]);
-  expect(replaced.map(e => e.id)).not.toContain("nte:beyond-the-rails-dec-3:2026-12-03");
+  expect(replaced.map(e => e.id)).not.toContain(dec3);
   expect(replaced).toHaveLength(5);
+  // The feed then has exactly one row for the cycle, under the key saved progress uses.
+  const feedIds = [...replaced, named].map(e => e.id);
+  expect(feedIds.filter(id => id === dec3)).toHaveLength(1);
+
+  // A date-only reviewed row for the same UTC+8 day also replaces it, and is checked against the grid.
+  const reviewedDay = { ...named, sourceId: "reviewed-nte", startsAt: "2026-12-03T00:00:00.000Z", startPrecision: "day" as const,
+    endsAt: null, endPrecision: "unknown" as const };
+  expect(nteBeyondTheRailsCycles(NOW, [...sourced, reviewedDay]).map(e => e.id)).not.toContain(dec3);
+  expect(nteBeyondTheRailsCycles(NOW, [...sourced, { ...reviewedDay, startsAt: "2026-12-04T00:00:00.000Z" }])).toEqual([]);
+
   const moved = { ...named, startsAt: "2026-12-03T21:00:00.000Z", endsAt: "2026-12-17T20:59:00.000Z" };
   expect(nteBeyondTheRailsCycles(NOW, [...sourced, moved])).toEqual([]);
   const shortened = { ...named, endsAt: "2026-12-09T20:59:00.000Z" };
   expect(nteBeyondTheRailsCycles(NOW, [...sourced, shortened])).toEqual([]);
+});
+
+test("reviewed rows for projected cycles use the projection's ID", () => {
+  // Event IDs are localStorage keys: a reviewed row for a cycle from Nov 19 on must
+  // carry the projected ID, or the cycle's saved progress would be lost.
+  for (const e of reviewed.filter(e => e.title.startsWith("Beyond the Rails"))) {
+    const day = e.startPrecision === "exact" ? new Date(Date.parse(e.startsAt) + 8 * 3_600_000).toISOString().slice(0, 10) : e.startsAt.slice(0, 10);
+    if (day >= NTE_BTR_EFFECTIVE_FROM) expect(e.id).toBe(nteBtrCycleId(day));
+  }
 });

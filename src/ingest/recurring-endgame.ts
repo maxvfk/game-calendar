@@ -120,25 +120,46 @@ export function recurringEndgame(now: string, rules: readonly ResetRule[] = RESE
 export const NTE_BTR_ANCHOR = Date.parse("2026-07-15T21:00:00.000Z"); // Jul 16, 05:00 UTC+8
 export const NTE_BTR_CYCLE_MS = 14 * DAY;
 /** The first cycle NTEBuild no longer lists. Earlier cycles stay sourced only. */
-const NTE_BTR_EFFECTIVE_FROM = "2026-11-19";
+export const NTE_BTR_EFFECTIVE_FROM = "2026-11-19";
 const NTE_BTR_SOURCE_URL = "https://x.com/NTE_GL/status/2097565675191468435";
 const UTC8 = 8 * 3_600_000;
+const NTE_BTR_ANCHOR_DAY = Date.parse("2026-07-16T00:00:00.000Z");
 
 /**
- * Projected Beyond the Rails cycles. A sourced cycle with the same start replaces
- * its projection. A sourced cycle off the grid means the clock moved, so nothing
- * is projected until the rule is reviewed again.
+ * The stable ID of the cycle that starts on this UTC+8 day. Event IDs are
+ * localStorage keys, so every row for a projected cycle, projected or sourced,
+ * carries this one ID whatever the route is called.
+ */
+export function nteBtrCycleId(day: string): string {
+  return eventId("nte", `Beyond the Rails (${cycleDay(day)})`, `${day}T00:00:00.000Z`);
+}
+
+/** The UTC+8 day a sourced BtR row starts on: an exact 05:00 instant or a day label. */
+function sourcedCycleDay(e: GachaEvent): string {
+  return e.startPrecision === "exact"
+    ? new Date(Date.parse(e.startsAt) + UTC8).toISOString().slice(0, 10)
+    : e.startsAt.slice(0, 10);
+}
+
+/**
+ * Projected Beyond the Rails cycles. A sourced cycle starting the same UTC+8 day,
+ * exact or date-only, replaces its projection; it should carry `nteBtrCycleId`,
+ * and a warning names it when it does not. A sourced cycle off the grid means
+ * the clock moved, so nothing is projected until the rule is reviewed again.
  */
 export function nteBeyondTheRailsCycles(now: string, sourced: readonly GachaEvent[] = []): GachaEvent[] {
-  const btr = sourced.filter(e => e.game === "nte" && e.type === "challenge" &&
-    /^Beyond the Rails\b/.test(e.title) && e.startPrecision === "exact" && Date.parse(e.startsAt) >= NTE_BTR_ANCHOR);
-  const offGrid = btr.find(e => (Date.parse(e.startsAt) - NTE_BTR_ANCHOR) % NTE_BTR_CYCLE_MS !== 0 ||
-    (e.endPrecision === "exact" && e.endsAt !== null && Date.parse(e.endsAt) - Date.parse(e.startsAt) !== NTE_BTR_CYCLE_MS - 60_000));
+  const btr = sourced.filter(e => e.game === "nte" && e.type === "challenge" && /^Beyond the Rails\b/.test(e.title) &&
+    (e.startPrecision === "exact" || e.startPrecision === "day") && sourcedCycleDay(e) >= NTE_BTR_EFFECTIVE_FROM);
+  const offGrid = btr.find(e => (e.startPrecision === "exact"
+    ? (Date.parse(e.startsAt) - NTE_BTR_ANCHOR) % NTE_BTR_CYCLE_MS !== 0
+    : (Date.parse(`${sourcedCycleDay(e)}T00:00:00.000Z`) - NTE_BTR_ANCHOR_DAY) % NTE_BTR_CYCLE_MS !== 0) ||
+    (e.startPrecision === "exact" && e.endPrecision === "exact" && e.endsAt !== null &&
+      Date.parse(e.endsAt) - Date.parse(e.startsAt) !== NTE_BTR_CYCLE_MS - 60_000));
   if (offGrid !== undefined) {
     console.warn(`  ! recurring rule recurring-nte-beyond-the-rails conflicts with sourced ${offGrid.id}; projections frozen`);
     return [];
   }
-  const covered = new Set(btr.map(e => Date.parse(e.startsAt)));
+  const covered = new Map(btr.map(e => [sourcedCycleDay(e), e]));
   const windowStart = Date.parse(now) - LOOKBACK;
   const windowEnd = Date.parse(now) + HORIZON;
   const out: GachaEvent[] = [];
@@ -146,10 +167,17 @@ export function nteBeyondTheRailsCycles(now: string, sourced: readonly GachaEven
     const end = start + NTE_BTR_CYCLE_MS - 60_000;
     // The cycle's name is its UTC+8 calendar day, like the NTEBuild rows.
     const day = new Date(start + UTC8).toISOString().slice(0, 10);
-    if (day < NTE_BTR_EFFECTIVE_FROM || end < windowStart || covered.has(start)) continue;
+    if (day < NTE_BTR_EFFECTIVE_FROM || end < windowStart) continue;
+    const replacing = covered.get(day);
+    if (replacing !== undefined) {
+      if (replacing.id !== nteBtrCycleId(day)) {
+        console.warn(`  ! ${replacing.id} replaces projected ${nteBtrCycleId(day)} under a different ID; saved progress does not carry over`);
+      }
+      continue;
+    }
     const title = `Beyond the Rails (${cycleDay(day)})`;
     out.push(GachaEvent.parse({
-      id: eventId("nte", title, `${day}T00:00:00.000Z`), game: "nte", title, type: "challenge",
+      id: nteBtrCycleId(day), game: "nte", title, type: "challenge",
       summary: "Projected 14-day Special Route cycle from the 05:00 (UTC+8) reset; not an individually announced period.",
       startsAt: new Date(start).toISOString(), startPrecision: "exact",
       endsAt: new Date(end).toISOString(), endPrecision: "exact", regionScoped: false, regionEnds: null,

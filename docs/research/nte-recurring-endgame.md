@@ -291,18 +291,26 @@ and reached the `broken` tier (issue #205), while the calendar showed no current
 
 What changed:
 
-- **Parser.** A well-formed list of dated events with no BtR cycle now counts as the page
-  stating it lists none (`statesNoEvents`). A list with no dated events, or no list at all, is
-  still a template mismatch.
+- **Parser.** The list named "NTE Live & Upcoming Events" with only well-formed dated events
+  and no BtR cycle now counts as the page stating it lists none (`statesNoEvents`). Another list
+  name, an undated entry, a list with no dated events, or no list at all does not.
+- **IDs.** Event IDs are localStorage keys, so every row for a cycle from Nov 19 on carries the
+  projection's ID (`nteBtrCycleId`): projected, parsed from NTEBuild under a route name, or
+  reviewed. A reviewed row for such a cycle must set `id` explicitly; a test checks it, and the
+  build warns when a replacing row has another ID.
 - **Projection.** `nteBeyondTheRailsCycles` in `src/ingest/recurring-endgame.ts` publishes the
   cycles from Nov 19 onward on the same grid: 05:00 UTC+8 (21:00 UTC the day before), every
   14 days, one global clock, a 70-day horizon. Rows are `estimated` with confidence 0.6 and
   unnamed, for example "Beyond the Rails (Dec 3)".
 - **Precedence (section 8).**
-  - A sourced cycle with the same start replaces its projection.
+  - A sourced cycle starting the same UTC+8 day, exact or date-only, replaces its projection.
   - A sourced cycle off the grid, by start or by length, stops all projection until the rule is
     reviewed again.
   - Cycles NTEBuild already listed (through Nov 5) are never projected.
+- **Known limit.** If NTEBuild lists a cycle off the grid, its parser rejects the page, so that
+  cycle never reaches the freeze check. The refresh keeps the previous snapshot and counts a
+  failure; after three cycles the source is `broken` and the workflow fails. Until someone
+  reviews it, the projection keeps the old grid.
 
 ## Sources
 

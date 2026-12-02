@@ -90,4 +90,31 @@ describe("NTEBuild list without a Beyond the Rails cycle (2026-12-02)", () => {
     expect(nteBuildBtrParser.canParse(noList)).toBe(false);
     expect(nteBuildBtrParser.statesNoEvents!(noList)).toBe(false);
   });
+
+  test("only the named live list of well-formed dated events states emptiness", () => {
+    // A redesign that leaves some other list of events behind is not the page answering.
+    const renamed = noBtr.replace('"name":"NTE Live & Upcoming Events"', '"name":"Featured Banners"');
+    expect(renamed).not.toBe(noBtr);
+    expect(nteBuildBtrParser.canParse(renamed)).toBe(true);
+    expect(nteBuildBtrParser.statesNoEvents!(renamed)).toBe(false);
+    const undated = noBtr.replace('"startDate":"2026-12-02"', '"startDate":""');
+    expect(undated).not.toBe(noBtr);
+    expect(nteBuildBtrParser.statesNoEvents!(undated)).toBe(false);
+  });
+
+  test("a listed cycle from Nov 19 on keeps the projection's ID under its route name", () => {
+    const graph = [...noBtr.matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)][1]![1]!;
+    const parsed = JSON.parse(graph);
+    parsed["@graph"].find((node: { [key: string]: unknown }) => node["@type"] === "ItemList").itemListElement.push({
+      "@type": "ListItem", position: 9,
+      item: { "@type": "Event", name: "Beyond the Rails: Example Circle", startDate: "2026-12-03", endDate: "2026-12-17" },
+    });
+    const [row] = parse(noBtr.replace(graph, JSON.stringify(parsed)));
+    expect(row).toMatchObject({
+      id: "nte:beyond-the-rails-dec-3:2026-12-03", title: "Beyond the Rails: Example Circle",
+      startsAt: "2026-12-02T21:00:00.000Z", endsAt: "2026-12-16T20:59:00.000Z",
+    });
+    // Cycles listed before the projection keep their published IDs.
+    expect(parse(previous)[0]!.id).toBe("nte:beyond-the-rails-glinting-circle:2026-11-05");
+  });
 });

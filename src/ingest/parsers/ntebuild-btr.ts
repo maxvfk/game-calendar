@@ -1,7 +1,9 @@
 import { eventId, GachaEvent } from "../../shared/schema.ts";
 import type { ParseContext } from "../adapters/types.ts";
 import type { SourceParser } from "./types.ts";
-import { NTE_BTR_ANCHOR as BTR_ANCHOR, NTE_BTR_CYCLE_MS as BTR_CYCLE_MS } from "../recurring-endgame.ts";
+import {
+  NTE_BTR_ANCHOR as BTR_ANCHOR, NTE_BTR_CYCLE_MS as BTR_CYCLE_MS, NTE_BTR_EFFECTIVE_FROM, nteBtrCycleId,
+} from "../recurring-endgame.ts";
 
 type JsonObject = Record<string, unknown>;
 type BtREvent = { name: string; startDate: string; endDate?: string; description?: string };
@@ -36,24 +38,31 @@ function graphLists(html: string): JsonObject[] {
   return lists;
 }
 
+const LIVE_LIST_NAME = "NTE Live & Upcoming Events";
+
 /**
- * Reads the "Live & Upcoming Events" list. `listed` counts every dated Event in
- * it, BtR or not: a well-formed list of other events with no BtR cycle is the
- * page saying it currently lists none, while a list with no events at all is a
- * page we no longer understand.
+ * Reads the "Live & Upcoming Events" list. `listed` counts every Event in it with
+ * a valid calendar date, BtR or not, and `undated` every Event without one. A
+ * page states that it lists no BtR cycle only when the list is the named one and
+ * every entry in it is a well-formed dated event; a list with no dated events at
+ * all is a page we no longer understand.
  */
-function read(html: string): { listed: number; btr: BtREvent[] } {
+function read(html: string): { listed: number; undated: number; named: boolean; btr: BtREvent[] } {
   const lists = graphLists(html);
   const result: BtREvent[] = [];
   let listed = 0;
+  let undated = 0;
+  let named = false;
   for (const list of lists) {
+    if (list.name === LIVE_LIST_NAME) named = true;
     if (!Array.isArray(list.itemListElement)) throw new Error("NTEBuild BTR malformed ItemList");
     for (const listItemValue of list.itemListElement) {
       const listItem = object(listItemValue, "ItemList item");
       const item = object(listItem.item, "ItemList event");
       if (item["@type"] !== "Event") continue;
       if (typeof item.name !== "string") throw new Error("NTEBuild BTR event name missing");
-      if (typeof item.startDate === "string") listed += 1;
+      if (typeof item.startDate === "string" && isDay(item.startDate)) listed += 1;
+      else undated += 1;
       if (!item.name.startsWith(TITLE_PREFIX)) continue;
       if (typeof item.startDate !== "string") throw new Error(`NTEBuild BTR startDate missing: ${item.name}`);
       if (item.endDate !== undefined && typeof item.endDate !== "string") {
@@ -69,11 +78,15 @@ function read(html: string): { listed: number; btr: BtREvent[] } {
     }
   }
   if (listed === 0) throw new Error("NTEBuild BTR event list empty");
-  return { listed, btr: result };
+  return { listed, undated, named, btr: result };
 }
 
 function items(html: string): BtREvent[] {
   return read(html).btr;
+}
+
+function isDay(raw: string): boolean {
+  try { day(raw, "date", ""); return true; } catch { return false; }
 }
 
 function day(raw: string, field: string, title: string): string {
@@ -104,8 +117,11 @@ function parseBtr(html: string, ctx: ParseContext): GachaEvent[] {
     }
     const endsAt = endDay === null ? null : new Date(Date.parse(startsAt) + BTR_CYCLE_MS - 60_000).toISOString();
     const event = GachaEvent.parse({
-      // Identity is the source's Sep 24 date, not its UTC Sep 23 instant.
-      id: eventId("nte", source.name, startDay), game: "nte", title: source.name, type: "challenge",
+      // Identity is the source's Sep 24 date, not its UTC Sep 23 instant. From the
+      // first projected cycle on, a listed cycle keeps the projection's ID, so a
+      // route name arriving later does not change the saved-progress key.
+      id: source.startDate >= NTE_BTR_EFFECTIVE_FROM ? nteBtrCycleId(source.startDate) : eventId("nte", source.name, startDay),
+      game: "nte", title: source.name, type: "challenge",
       summary: source.description ?? null, startsAt, startPrecision: "exact", endsAt,
       endPrecision: endsAt === null ? "unknown" : "exact", regionScoped: false, regionEnds: null,
       sourceUrl: ctx.sourceUrl, sourceId: ctx.sourceId, status: "published", confidence: 0.7,
@@ -137,7 +153,7 @@ export const nteBuildBtrParser: SourceParser = {
   statesNoEvents(html) {
     try {
       const page = read(html);
-      return page.listed > 0 && page.btr.length === 0;
+      return page.named && page.listed > 0 && page.undated === 0 && page.btr.length === 0;
     } catch { return false; }
   },
   parse: parseBtr,
