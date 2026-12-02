@@ -6,6 +6,8 @@ import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 const raw = await Bun.file("fixtures/nte/ntebuild-btr-2026-09-22.html").text();
 const ctx = { game: "nte" as const, sourceId: "nte-ntebuild-btr", sourceUrl: "https://www.ntebuild.com/events", now: "2026-09-22T00:00:00.000Z" };
 const parse = (html = raw) => nteBuildBtrParser.parse(html, ctx);
+const noBtr = await Bun.file("test/fixtures/nte/ntebuild-btr-2026-12-02.html").text();
+const previous = await Bun.file("test/fixtures/nte/snapshots-418d518/nte-ntebuild-btr.html").text();
 
 describe("NTEBuild Beyond the Rails parser", () => {
   test("official exact Whisper Circle replaces the same secondary cycle without duplicates", async () => {
@@ -57,5 +59,35 @@ describe("NTEBuild Beyond the Rails parser", () => {
     expect(parse(duplicate)).toHaveLength(3);
     first.item.endDate = "2026-09-25";
     expect(() => parse(raw.replace(graph, JSON.stringify(parsed)))).toThrow("conflicts with recurrence");
+  });
+});
+
+describe("NTEBuild list without a Beyond the Rails cycle (2026-12-02)", () => {
+  // The page kept its layout; its Live & Upcoming list simply stopped carrying BtR.
+
+  test("reads as the page listing none, not as a redesign", () => {
+    expect(noBtr).toContain('"name":"Offline Equations: Exe Banner"');
+    expect(noBtr).not.toContain("Beyond the Rails");
+    expect(nteBuildBtrParser.canParse(noBtr)).toBe(true);
+    expect(parse(noBtr)).toEqual([]);
+    expect(nteBuildBtrParser.statesNoEvents!(noBtr)).toBe(true);
+  });
+
+  test("a page that still lists a cycle does not state emptiness", () => {
+    expect(parse(previous).map((event) => event.id)).toEqual(["nte:beyond-the-rails-glinting-circle:2026-11-05"]);
+    expect(nteBuildBtrParser.statesNoEvents!(previous)).toBe(false);
+    expect(nteBuildBtrParser.statesNoEvents!(raw)).toBe(false);
+  });
+
+  test("a list with no dated events, or no list at all, is still a template mismatch", () => {
+    const graph = [...noBtr.matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)][1]![1]!;
+    const parsed = JSON.parse(graph);
+    parsed["@graph"].find((node: { [key: string]: unknown }) => node["@type"] === "ItemList").itemListElement = [];
+    const emptied = noBtr.replace(graph, JSON.stringify(parsed));
+    expect(nteBuildBtrParser.canParse(emptied)).toBe(false);
+    expect(nteBuildBtrParser.statesNoEvents!(emptied)).toBe(false);
+    const noList = noBtr.replace('"@type":"ItemList"', '"@type":"Thing"');
+    expect(nteBuildBtrParser.canParse(noList)).toBe(false);
+    expect(nteBuildBtrParser.statesNoEvents!(noList)).toBe(false);
   });
 });

@@ -28,4 +28,14 @@ red. Test-only; never a production fallback.
   Complete body.
   Metadata SHA-256 `da261497e78bb22f662e5282c2a6f58882450edc66194ee34baa85db1d5d922d`.
 
+## NTEBuild list without Beyond the Rails (2026-12-02)
+
+`ntebuild-btr-2026-12-02.html` is from https://www.ntebuild.com/events, fetched 2026-12-02.
+Full-body SHA-256 `4e640ef971ceccb832a7588ad2002495d881179436a1875ebc6af1aec724e95d`.
+Both complete `application/ld+json` script elements, in source order. Only intervening or surrounding bytes were omitted. Extract SHA-256 `193b2db39aa1e5f376608eae91ec6bff5765d5ad949cf0fcaed4f404aab8d8c4`.
+
+The page kept its layout. Its "NTE Live & Upcoming Events" list now holds eight banners and no
+Beyond the Rails cycle; the last cycle NTEBuild listed was Glinting Circle (Nov 5 to Nov 19).
+`test/ntebuild-btr.test.ts` pins that this reads as "the page lists none", not as a redesign.
+
 Attribution: NTEBuild for the Beyond the Rails calendar and the publisher for the Steam announcements. The Steam access basis is documented in `docs/NTE-STEAM.md`. Source material remains subject to its original terms as stated in `NOTICE`.

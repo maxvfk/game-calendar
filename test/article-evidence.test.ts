@@ -232,8 +232,9 @@ test("offline builder retains baseline-main public bytes with all four article s
     const bytes = await Promise.all(paths.map(p => Bun.file(join(dir, "public/data", p)).text()));
     // PR #1 parser-context baseline: retains exact IDs/dates/review outputs while enriching summary/recognitionSubjects.
     // RU pilot: the recurring ZZZ rows also carry their official Russian mode name (titleRu).
+    // BtR projection: the 14-day Beyond the Rails cycles join the events, label queue and agent input.
     expect(bytes.map(b => new Bun.CryptoHasher("sha256").update(b).digest("hex"))).toEqual([
-      "5706b302a4318dfa1fc94d2da40ac881072a2640662bb76e5df97a7a9ef236c9", "9d7d588ad5e5e7aba4ea6c4f88dd488047c9da9841db1e056cb66790e2b9fbf7", "f106c2661b5dea7281f1cda2d9f596655fb2167b24d69de0c43b265fb1928dbf", "5e84c84da10e827ccf0f8002fb1b8960277208bab0c3cbcda1c0bf75baa6b247",
+      "79f800cb08d167a56cbd1ada40f6d8bc7c6ba20a192c09fd437046b6e49a1596", "9d7d588ad5e5e7aba4ea6c4f88dd488047c9da9841db1e056cb66790e2b9fbf7", "a57678ff4fbeb99e7ec3e6be9ce8ac95bd7bb8b49a3a8169dd94eb9cb4df4905", "5b36e5f2f76e0cabf27773dc4b914d4ba7b390928c884da01fc4510a7f08bfd7",
     ]);
     const side = EvidenceSidecar.parse(await Bun.file(join(dir, "tmp/editorial/event-evidence.v1.json")).json());
     expect(new Set(side.notices.map(n => n.sourceId)).size).toBe(4);

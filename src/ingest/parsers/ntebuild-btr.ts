@@ -1,6 +1,7 @@
 import { eventId, GachaEvent } from "../../shared/schema.ts";
 import type { ParseContext } from "../adapters/types.ts";
 import type { SourceParser } from "./types.ts";
+import { NTE_BTR_ANCHOR as BTR_ANCHOR, NTE_BTR_CYCLE_MS as BTR_CYCLE_MS } from "../recurring-endgame.ts";
 
 type JsonObject = Record<string, unknown>;
 type BtREvent = { name: string; startDate: string; endDate?: string; description?: string };
@@ -8,8 +9,6 @@ type BtREvent = { name: string; startDate: string; endDate?: string; description
 const SCRIPT = /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TITLE_PREFIX = "Beyond the Rails";
-const BTR_ANCHOR = Date.parse("2026-07-15T21:00:00.000Z"); // Jul 16, 05:00 UTC+8
-const BTR_CYCLE_MS = 14 * 24 * 60 * 60 * 1000;
 
 function object(value: unknown, label: string): JsonObject {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -37,9 +36,16 @@ function graphLists(html: string): JsonObject[] {
   return lists;
 }
 
-function items(html: string): BtREvent[] {
+/**
+ * Reads the "Live & Upcoming Events" list. `listed` counts every dated Event in
+ * it, BtR or not: a well-formed list of other events with no BtR cycle is the
+ * page saying it currently lists none, while a list with no events at all is a
+ * page we no longer understand.
+ */
+function read(html: string): { listed: number; btr: BtREvent[] } {
   const lists = graphLists(html);
   const result: BtREvent[] = [];
+  let listed = 0;
   for (const list of lists) {
     if (!Array.isArray(list.itemListElement)) throw new Error("NTEBuild BTR malformed ItemList");
     for (const listItemValue of list.itemListElement) {
@@ -47,6 +53,7 @@ function items(html: string): BtREvent[] {
       const item = object(listItem.item, "ItemList event");
       if (item["@type"] !== "Event") continue;
       if (typeof item.name !== "string") throw new Error("NTEBuild BTR event name missing");
+      if (typeof item.startDate === "string") listed += 1;
       if (!item.name.startsWith(TITLE_PREFIX)) continue;
       if (typeof item.startDate !== "string") throw new Error(`NTEBuild BTR startDate missing: ${item.name}`);
       if (item.endDate !== undefined && typeof item.endDate !== "string") {
@@ -61,8 +68,12 @@ function items(html: string): BtREvent[] {
       result.push(event);
     }
   }
-  if (result.length === 0) throw new Error("NTEBuild BTR event missing");
-  return result;
+  if (listed === 0) throw new Error("NTEBuild BTR event list empty");
+  return { listed, btr: result };
+}
+
+function items(html: string): BtREvent[] {
+  return read(html).btr;
 }
 
 function day(raw: string, field: string, title: string): string {
@@ -117,7 +128,17 @@ export const nteBuildBtrParser: SourceParser = {
   id: "ntebuild-btr",
   label: "NTEBuild Beyond the Rails",
   canParse(html) {
-    try { return items(html).length > 0; } catch { return false; }
+    try { return read(html).listed > 0; } catch { return false; }
+  },
+  // NTEBuild stopped listing BtR cycles after Glinting Circle (Nov 5-19, 2026)
+  // while its list of live and upcoming banners carried on. That is the page
+  // answering "no BtR listed", not a redesign; the checked-in 14-day projection
+  // in recurring-endgame.ts covers the cycles it leaves out.
+  statesNoEvents(html) {
+    try {
+      const page = read(html);
+      return page.listed > 0 && page.btr.length === 0;
+    } catch { return false; }
   },
   parse: parseBtr,
 };

@@ -19,7 +19,7 @@ import {
 } from "../src/ingest/reviewed.ts";
 import { SnapshotStore, freshnessAt } from "../src/ingest/snapshots.ts";
 import { fixtureCaptureAt } from "../src/ingest/fixtures.ts";
-import { greatRiftWeeklyRewards, recurringEndgame } from "../src/ingest/recurring-endgame.ts";
+import { greatRiftWeeklyRewards, nteBeyondTheRailsCycles, recurringEndgame } from "../src/ingest/recurring-endgame.ts";
 import { missingLightwardPhase } from "../src/ingest/lightward-monitor.ts";
 import { ECHOES_EVENT_SOURCE_ID, ECHOES_SOURCE_ID, echoesSeasonUrl, selectEchoesSeason } from "../src/ingest/echoes-season.ts";
 import { EventFeed, SCHEMA_VERSION, type SourceHealth } from "../src/shared/feed.ts";
@@ -255,7 +255,11 @@ const sourcedEvents = [...byGame.values()].flatMap(groups => groups.flatMap(grou
 const expectedHsr = missingLightwardPhase(now, sourcedEvents);
 if (expectedHsr !== null) console.warn(`  ! review reminder: ${expectedHsr}`);
 const greatRiftPhases = sourcedEvents.filter(event => event.sourceId === "reviewed-czn" && event.title.startsWith("The Great Rift:"));
-for (const event of [...recurringEndgame(now, undefined, sourcedEvents), ...greatRiftPhases.flatMap(phase => greatRiftWeeklyRewards(phase, now))]) {
+for (const event of [
+  ...recurringEndgame(now, undefined, sourcedEvents),
+  ...nteBeyondTheRailsCycles(now, sourcedEvents),
+  ...greatRiftPhases.flatMap(phase => greatRiftWeeklyRewards(phase, now)),
+]) {
   const groups = byGame.get(event.game) ?? [];
   groups.push({ priority: 10, events: [event] });
   byGame.set(event.game, groups);

@@ -238,12 +238,13 @@ test("offline builder uses same fixture/snapshot, creates only internal sidecar;
     // PR #1 parser-context baseline: enriches summary/recognitionSubjects while keeping IDs/dates/E1 isolation identical.
     // RU pilot: only the ZZZ rows change (recurring Shiyu Defense / Deadly Assault carry titleRu).
     // Equipment-banner policy (#204): the agent input embeds the English preferences, so its hash changes.
+    // BtR projection: the 14-day Beyond the Rails cycles from Nov 19 join the NTE rows and the label queue.
     const withoutZzz = JSON.parse(before[0]!);
     withoutZzz.events = withoutZzz.events.filter((e: { game: string }) => e.game !== "zzz");
     withoutZzz.sources = withoutZzz.sources.filter((s: { sourceId: string }) => s.sourceId !== "zzz-steam-events-official" && s.sourceId !== "zzz-zenlessgg-banners");
     expect(new Bun.CryptoHasher("sha256").update(JSON.stringify(withoutZzz, null, 2) + "\n").digest("hex"))
-      .toBe("adda751596ea808da076b01a1882f0f61e542af130f3473344d3df08d24cea8c");
-    const baselineHashes = ["9e851e3e81f591bb865e0178d155758001f869a05c7859dbdac4fca2b8d26c28", "4f140ef04b80795afcaf1eed4fbc6c52ab8345635389dd7496c9b1d0e6441fbb", "9cb9cfb0d1852d2463fea8ba481b17119097584c325338a7b276dfdffd01afde"];
+      .toBe("b7550f8fd46b7e7a0deb03404b63cbfd2692c87d3ce65b7839955f2501d6d3f8");
+    const baselineHashes = ["1949e7ae97d580e527e463de1f374d32d5b7cc7149cd96fee23b46b56d84acf5", "52d325f713852f6536f666745e2ae968d3dd1d821fc333958541532303504918", "030691a517e13c208cd889ad5243a22aa4ed061afab1c2baaafabb50e750affd"];
     expect(before.map(bytes => new Bun.CryptoHasher("sha256").update(bytes).digest("hex"))).toEqual(baselineHashes);
     let side = EvidenceSidecar.parse(await Bun.file(join(dir, "tmp/editorial/event-evidence.v1.json")).json());
     expect(side.notices.map(n => n.noticeId)).toEqual(["5668", "5571"]);

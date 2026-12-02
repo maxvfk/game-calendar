@@ -110,6 +110,57 @@ export function recurringEndgame(now: string, rules: readonly ResetRule[] = RESE
     .map(({ event }) => event);
 }
 
+/**
+ * NTE Beyond the Rails Special Routes: one global clock, a new route every 14 days
+ * at 05:00 UTC+8 (21:00 UTC the day before). No server offsets, unlike ZZZ.
+ * Gate and provenance: docs/research/nte-recurring-endgame.md. The anchor is the
+ * official Whisper Circle notice (Sep 10 05:00 to Sep 24 04:59 UTC+8), and every
+ * NTEBuild cycle through Glinting Circle (Nov 5 to Nov 19) sits on the same grid.
+ */
+export const NTE_BTR_ANCHOR = Date.parse("2026-07-15T21:00:00.000Z"); // Jul 16, 05:00 UTC+8
+export const NTE_BTR_CYCLE_MS = 14 * DAY;
+/** The first cycle NTEBuild no longer lists. Earlier cycles stay sourced only. */
+const NTE_BTR_EFFECTIVE_FROM = "2026-11-19";
+const NTE_BTR_SOURCE_URL = "https://x.com/NTE_GL/status/2097565675191468435";
+const UTC8 = 8 * 3_600_000;
+
+/**
+ * Projected Beyond the Rails cycles. A sourced cycle with the same start replaces
+ * its projection. A sourced cycle off the grid means the clock moved, so nothing
+ * is projected until the rule is reviewed again.
+ */
+export function nteBeyondTheRailsCycles(now: string, sourced: readonly GachaEvent[] = []): GachaEvent[] {
+  const btr = sourced.filter(e => e.game === "nte" && e.type === "challenge" &&
+    /^Beyond the Rails\b/.test(e.title) && e.startPrecision === "exact" && Date.parse(e.startsAt) >= NTE_BTR_ANCHOR);
+  const offGrid = btr.find(e => (Date.parse(e.startsAt) - NTE_BTR_ANCHOR) % NTE_BTR_CYCLE_MS !== 0 ||
+    (e.endPrecision === "exact" && e.endsAt !== null && Date.parse(e.endsAt) - Date.parse(e.startsAt) !== NTE_BTR_CYCLE_MS - 60_000));
+  if (offGrid !== undefined) {
+    console.warn(`  ! recurring rule recurring-nte-beyond-the-rails conflicts with sourced ${offGrid.id}; projections frozen`);
+    return [];
+  }
+  const covered = new Set(btr.map(e => Date.parse(e.startsAt)));
+  const windowStart = Date.parse(now) - LOOKBACK;
+  const windowEnd = Date.parse(now) + HORIZON;
+  const out: GachaEvent[] = [];
+  for (let start = NTE_BTR_ANCHOR; start <= windowEnd; start += NTE_BTR_CYCLE_MS) {
+    const end = start + NTE_BTR_CYCLE_MS - 60_000;
+    // The cycle's name is its UTC+8 calendar day, like the NTEBuild rows.
+    const day = new Date(start + UTC8).toISOString().slice(0, 10);
+    if (day < NTE_BTR_EFFECTIVE_FROM || end < windowStart || covered.has(start)) continue;
+    const title = `Beyond the Rails (${cycleDay(day)})`;
+    out.push(GachaEvent.parse({
+      id: eventId("nte", title, `${day}T00:00:00.000Z`), game: "nte", title, type: "challenge",
+      summary: "Projected 14-day Special Route cycle from the 05:00 (UTC+8) reset; not an individually announced period.",
+      startsAt: new Date(start).toISOString(), startPrecision: "exact",
+      endsAt: new Date(end).toISOString(), endPrecision: "exact", regionScoped: false, regionEnds: null,
+      sourceUrl: NTE_BTR_SOURCE_URL, sourceId: "recurring-nte-beyond-the-rails",
+      status: "published", confidence: 0.6, provenanceStatus: "estimated", extractionMethod: "manual", version: 1,
+      firstSeenAt: now, updatedAt: now,
+    }));
+  }
+  return out;
+}
+
 /** The regular maintenance clock is an effective-dated rule, never a blanket historical conversion. */
 export function cznMaintenanceBoundary(day: string, specific?: string): string | null {
   if (specific !== undefined) return specific;
