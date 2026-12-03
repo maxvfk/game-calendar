@@ -1532,10 +1532,10 @@
     },
     {
       "eventId": "nte:offline-equations:2026-12-02",
-      "fingerprint": "sha256:18e4f9ed275e531c135a39561c1ee4327516881d92ea45812842d05b0a4291f4",
+      "fingerprint": "sha256:271635d0f944ded1f8c047467b36383c52c735516342b887a820c69c5c341224",
       "rulesVersion": "v1",
-      "decision": "keep_original",
-      "reason": "Current identity is the featured S-class character from the Limited Board, the strongest recognition cue."
+      "decision": "needs_research",
+      "reason": "Banner title gives no featured character or item, no subjects or summary are supplied, so no truthful identifying label can be built."
     },
     {
       "eventId": "nte:tycoons-deck:2026-12-02",
@@ -1564,6 +1564,184 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Distinctive official event name tied to its card-flip activity; already recognizable."
+    },
+    {
+      "eventId": "zzz:deadly-assault-dec-2:2026-12-02",
+      "fingerprint": "sha256:4e448137ee403d8e032fd471ec3cdeda073387e569810cfab50e6c6ce18ee0d0",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Date-qualified Deadly Assault cycle is already recognizable and distinguishes the phase."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-dec-3:2026-12-03",
+      "fingerprint": "sha256:5e539a59b8078640989fc148fdba2a4228c65e2b7e453d03b4449b0ea8223372",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive Special Route name is already clear; no supported alternative improves recognition."
+    },
+    {
+      "eventId": "wuwa:azure-oath:2026-12-03",
+      "fingerprint": "sha256:9c50e7bf774adca79623a61b4ebd1bc578f1171c315fbacf3bd03ab27a7141e5",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Azure Oath",
+      "reason": "Weapon banner; the item name alone does not show the banner category, and no character association is stated."
+    },
+    {
+      "eventId": "wuwa:blessings-from-dewy-winds:2026-12-03",
+      "fingerprint": "sha256:f7608563a1d266c413791a69e07bf4fbc7063f7b3d8487ea6db2f7df5963a479",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Featured 5-Star Resonator name Suisui is the clearest recognition cue for a character banner."
+    },
+    {
+      "eventId": "wuwa:firstlights-herald:2026-12-03",
+      "fingerprint": "sha256:a4bb7671ba0edee9a1c85c34fa6ed5e18a462e57e3357b525f43ae0b2cf46376",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Firstlight's Herald",
+      "reason": "Weapon banner; adding the category makes the item banner identifiable at a glance."
+    },
+    {
+      "eventId": "wuwa:frostburn:2026-12-03",
+      "fingerprint": "sha256:b564f6da46428404d86074f792f271e8fefa57f457011b0d0eb2f08c207f82d4",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Frostburn",
+      "reason": "Weapon banner; the bare item name is not a recognizable label without its category."
+    },
+    {
+      "eventId": "wuwa:voices-on-azure-feathers:2026-12-03",
+      "fingerprint": "sha256:4804aa8cc94f99eaef9e1e454f472b42b4d0994cb3508bcb81e34516f48943ab",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Featured Resonator name Yangyang: Xuanling is the strongest recognition cue for this character banner."
+    },
+    {
+      "eventId": "zzz:all-new-program:2026-12-02",
+      "fingerprint": "sha256:fb3a3310b48e81b10741c608cc492e2ef0e014ed9961bbdc0d580dc72965c92e",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Login: Encrypted Master Tape ×10",
+      "reason": "Decorative event name replaced by the concrete login reward stated in the summary."
+    },
+    {
+      "eventId": "zzz:lost-in-a-theatrical-dream:2026-12-02",
+      "fingerprint": "sha256:5b69f25fe94293f3df25390a50e2fc66236e8cfb211876e4fcb763fbd48fbc90",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive collab event name is recognizable; a reward-based rewrite would not clearly help."
+    },
+    {
+      "eventId": "zzz:burning-night-into-day:2026-12-02",
+      "fingerprint": "sha256:2e576b29487a99308616dde22e0e6c6258368dbf679bd8f8e171153aa6b095ab",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Featured S-Rank Agent Sunbringer is the clearest recognition cue for this Exclusive Channel."
+    },
+    {
+      "eventId": "zzz:dragonfire-mirage:2026-12-02",
+      "fingerprint": "sha256:8091fd3fd633a2fde53d3ef1932e7f29d2435bf2a90ffda14bf6dc357327a4dd",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Dragonfire Mirage",
+      "reason": "W-Engine banner; category prefix added. No character association is stated in the input, so none is added."
+    },
+    {
+      "eventId": "zzz:iridescent-starsong:2026-12-02",
+      "fingerprint": "sha256:a546858c1ff960401ffc7ea765c630c9fc8eeac1be76cb9eb4cf518b7cc5f55b",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Iridescent Starsong",
+      "reason": "W-Engine banner; the item name alone does not convey the banner category."
+    },
+    {
+      "eventId": "zzz:radiant-timbre:2026-12-02",
+      "fingerprint": "sha256:fbe738a51f8438d130d3fcdc5fb66c91e3b31f6fbdcef477f53efce363062497",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Featured S-Rank Agent Robin is already the clearest recognition cue for this banner."
+    },
+    {
+      "eventId": "zzz:the-final-callback-audition-stage:2026-12-02",
+      "fingerprint": "sha256:71e66f06527c4ef1837e0cbda29e2fdcb7015230223ef6bc45703c37713a73fe",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "The Final Callback: Sunbringer & Robin",
+      "reason": "Keeps the official stage name while naming both trial characters, which the current identity alone does not explain."
+    },
+    {
+      "eventId": "zzz:filmgoer-thank-you-gift:2026-12-02",
+      "fingerprint": "sha256:52c244f3dbe29ceed68f2a8a3d6fe739b6e0b1889f8d458583682bb977652f6a",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Gift name is distinctive and recognizable; no supported alternative identifies it more clearly."
+    },
+    {
+      "eventId": "zzz:potential-hypothesis-thundering-feather:2026-12-02",
+      "fingerprint": "sha256:765f7fa6f80b837d4a4fe417c294d665a0b6c8bde4f85b897725274a9031dfb0",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Specific stage name is already identifiable; summary adds no distinguishing name or reward."
+    },
+    {
+      "eventId": "zzz:special-visitor:2026-12-02",
+      "fingerprint": "sha256:0c0a98d4b2044ea344e24b135023fef33c03afee0fae3fc781432745c1a41bd6",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Special Visitor: Robin",
+      "reason": "Summary states logging in grants the limited S-Rank Agent Robin; naming her makes the opaque gift title identifiable."
+    },
+    {
+      "eventId": "zzz:speak-your-mind-tea-party:2026-12-09",
+      "fingerprint": "sha256:ce7b0f28ddd689ce84c6d6f19bbf5b64beec38efa5ecb4a679b3b57b219ac501",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive event name is already recognizable; only its namecard reward is named in the summary."
+    },
+    {
+      "eventId": "zzz:advanced-bounty-area-patrol:2026-12-14",
+      "fingerprint": "sha256:c10d5367ed06f24a46dd693761efb8a9826ea5d5ee0fd84cf7dd272bc01d1681",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Area Patrol: Doubled Rewards",
+      "reason": "Leads with the mode and its doubled-reward benefit, which the bounty-series title does not convey."
+    },
+    {
+      "eventId": "zzz:deadly-assault-dec-16:2026-12-16",
+      "fingerprint": "sha256:89dd61b3876a5037fc49f8aa8601c1e230ea07f63cc8f3e02c78544a42a4045f",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Date qualifier keeps this Phase II Deadly Assault cycle distinct from the earlier one."
+    },
+    {
+      "eventId": "zzz:unbelievable-heart:2026-12-16",
+      "fingerprint": "sha256:a2554097f7a0d1ec3b5e033bb098ca29d46d42db951d858a5fca8085edbdceca",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive event name is recognizable; summary offers no unique subject worth substituting."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-dec-17:2026-12-17",
+      "fingerprint": "sha256:25030b30aa2ad70a856b4b4fa3e390fcaad8f90622b2617ee8526e716798862e",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Date qualifier keeps this projected Special Route cycle distinct from the previous one."
+    },
+    {
+      "eventId": "zzz:en-nah-into-your-lap:2026-12-23",
+      "fingerprint": "sha256:f57568ca33f7ea99d1d20c5661e662caf1a6b95ba6d18151560ef75bf9d76853",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Login: Boopon ×10",
+      "reason": "Decorative event name replaced by the concrete 7-day login reward stated in the summary."
+    },
+    {
+      "eventId": "zzz:operation-maximum-decibels:2026-12-23",
+      "fingerprint": "sha256:c2134208dcafe09c0fc1cfa7db0a6cad3a8f41af3baffe99b33eee1707cc2e04",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive operation name is already recognizable; summary adds no distinguishing name."
     }
   ]
 }
