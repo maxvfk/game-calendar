@@ -228,42 +228,6 @@ Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapo
 
 -----
 
-# ["Genius Invokation TCG" Heated Battle Mode: Sprinting Stratagems](archive/20663.md)
-## Genius Invokation TCG - Heated Battle Mode
-![Banner](https://sdk.hoyoverse.com/upload/ann/2024/08/15/84e7290fb24b81ac89b7e1809c4b26ed_1559196153906586455.jpg)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2024/07/26/77bc8ce33030bc36a950e3ef25faf437_2595749569127770563.png)
-
-〓Special Rules〓
-
-During the Roll Phase: Receive 4 Omni Dice and 4 different random Elemental Dice.
-
-The first Action Card played each Round will cost 2 fewer Elemental Dice.
-
-Switching Character Cards is always a Fast Action.
-
-〓Event Duration〓
-
-<t class="t_lc" contenteditable="false">2026/11/21 10:00</t> - <t class="t_lc" contenteditable="false">2026/12/07 03:59</t>
-
-〓Eligibility〓
-
-Adventure Rank 32 or above
-
-Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-And complete the World Quest "Battlefield of Dice, Cats, and Cards"
-
-〓Event Details〓
-
-● After the event starts, Travelers can go to the Invitation Board of The Cat's Tail to participate in "Genius Invokation TCG" duels under the special rules of "Heated Battle Mode."
-
-● Travelers can invite teammates or participate in duels via match-making after reaching Player Level 4.
-
------
-
 # ["Hour of Ruin" Version 7.2 Update Details](archive/22014.md)
 ## Version 7.2 Update Details
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/02/b143065e5a3273202f4796ab5943eb99_7972061260441773084_transformed.jpg)
@@ -1078,6 +1042,10 @@ The development team will continue to monitor this issue. Should there be any fu
 
 - After the Version 7.2 update, the collision volume of the character "Sandrone" would be abnormal when entering high-speed hover mode after using her Elemental Skill. Additionally, Fagio would clip through the environment when performing a Charged Attack under certain circumstances. These issues will be fixed in a future update.
 
+〓<t class="t_gl" contenteditable="false">2026/12/03 16:10</t> Update Details〓
+
+Fixes an issue where Moonglow Fireflies would not spawn correctly at certain locations on Kipumaki Cliff in Nod-Krai.
+
 〓<t class="t_gl" contenteditable="false">2026/11/26 16:10</t> Update Details〓
 
 Fixes an issue whereby, under certain circumstances, the Chronal Nexus product list was not displaying correctly on the "Obtain Nexus" page when accessing the Miliastra Shop via the Miliastra Pass > Purchase Level page.
@@ -1149,6 +1117,42 @@ You will receive 100 Primogems and 10,000 Mora for your first check-in!
 〓Event Duration〓
 
 Permanent
+
+-----
+
+# ["Genius Invokation TCG" Heated Battle Mode: Sprinting Stratagems](archive/20663.md)
+## Genius Invokation TCG - Heated Battle Mode
+![Banner](https://sdk.hoyoverse.com/upload/ann/2024/08/15/84e7290fb24b81ac89b7e1809c4b26ed_1559196153906586455.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2024/07/26/77bc8ce33030bc36a950e3ef25faf437_2595749569127770563.png)
+
+〓Special Rules〓
+
+During the Roll Phase: Receive 4 Omni Dice and 4 different random Elemental Dice.
+
+The first Action Card played each Round will cost 2 fewer Elemental Dice.
+
+Switching Character Cards is always a Fast Action.
+
+〓Event Duration〓
+
+<t class="t_lc" contenteditable="false">2026/11/21 10:00</t> - <t class="t_lc" contenteditable="false">2026/12/07 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 32 or above
+
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+And complete the World Quest "Battlefield of Dice, Cats, and Cards"
+
+〓Event Details〓
+
+● After the event starts, Travelers can go to the Invitation Board of The Cat's Tail to participate in "Genius Invokation TCG" duels under the special rules of "Heated Battle Mode."
+
+● Travelers can invite teammates or participate in duels via match-making after reaching Player Level 4.
 
 -----
 
@@ -1304,6 +1308,30 @@ After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/12
 
 -----
 
+# [Beware of Phishing Websites: Keep Your Account Secure](archive/22008.md)
+## Beware of Phishing Websites: Keep Your Account Secure
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/29/a05b77dc19895db836ffa20ada9cc006_4235804805962751199_transformed.png)
+
+Dear Traveler,
+
+We have recently identified cases of Travelers' accounts being stolen through phishing websites in certain regions.
+
+To keep Travelers' accounts secure, we will continue to strengthen our security measures and take further legal action as appropriate. We would also like to remind all Travelers of the following:
+
+Always use official channels to log in and manage your account.
+
+• Please use only the official Genshin Impact client and website to log in, view, or update your account information.
+
+• Do not click links from unknown sources or enter your login details, password, or verification codes on unofficial pages. Phishing websites often lure visitors with promises of free rewards, prize draws and cashback offers, or warnings of unusual account activity. Please stay alert.
+
+• Regularly check that you still have control of the email address and phone number linked to your account. Reduce the risk of account theft by changing your password regularly, using a strong password, and strengthening your email account's security.
+
+• If you discover that the email address linked to your account has been changed to an unfamiliar one, or receive notifications of logins or changes to linked account information that you did not initiate, change your password through official channels or contact official Customer Service immediately for assistance.
+
+We are committed to keeping Travelers' accounts secure. We sincerely hope to work together with all Travelers to build and maintain a fair and welcoming gaming environment.
+
+-----
+
 # ["Sacred Spirit Chronicle" Event Details](archive/21974.md)
 ## Sacred Spirit Chronicle
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/f386a39d6c016a8e9713fefde65263e0_7946567089703729544_transformed.png)
@@ -1329,62 +1357,6 @@ Adventure Rank 20 or above
 ● After unlocking Gnostic Hymn or Gnostic Chorus, you will unlock the Chronicle Boon effect, granting a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. Likewise, unlocking Chronicles of the Realms or Epic of the Realms will grant the Battle Pass Boon effect, offering a discount when purchasing the corresponding Battle Pass in Teyvat. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
-
------
-
-# [Beware of Phishing Websites: Keep Your Account Secure](archive/22008.md)
-## Beware of Phishing Websites: Keep Your Account Secure
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/29/a05b77dc19895db836ffa20ada9cc006_4235804805962751199_transformed.png)
-
-Dear Traveler,
-
-We have recently identified cases of Travelers' accounts being stolen through phishing websites in certain regions.
-
-To keep Travelers' accounts secure, we will continue to strengthen our security measures and take further legal action as appropriate. We would also like to remind all Travelers of the following:
-
-Always use official channels to log in and manage your account.
-
-• Please use only the official Genshin Impact client and website to log in, view, or update your account information.
-
-• Do not click links from unknown sources or enter your login details, password, or verification codes on unofficial pages. Phishing websites often lure visitors with promises of free rewards, prize draws and cashback offers, or warnings of unusual account activity. Please stay alert.
-
-• Regularly check that you still have control of the email address and phone number linked to your account. Reduce the risk of account theft by changing your password regularly, using a strong password, and strengthening your email account's security.
-
-• If you discover that the email address linked to your account has been changed to an unfamiliar one, or receive notifications of logins or changes to linked account information that you did not initiate, change your password through official channels or contact official Customer Service immediately for assistance.
-
-We are committed to keeping Travelers' accounts secure. We sincerely hope to work together with all Travelers to build and maintain a fair and welcoming gaming environment.
-
------
-
-# ["Genius Invokation TCG" The Forge Realm's Temper: Endless Swarm](archive/20834.md)
-## Genius Invokation TCG - The Forge Realm's Temper
-![Banner](https://sdk.hoyoverse.com/upload/ann/2024/11/05/cf324597e5d687e26d86f297e59c9ebd_2179973999643752178.jpg)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2024/10/17/77bc8ce33030bc36a950e3ef25faf437_4187973441338794750.png)
-
-〓Event Duration〓
-
-Available throughout the entirety of Version 7.2
-
-〓Eligibility〓
-
-Adventure Rank 32 or above
-
-Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-And complete the World Quest "Battlefield of Dice, Cats, and Cards"
-
-〓Event Details〓
-
-● After the event starts, Travelers can go to Prince at The Cat's Tail to select stages to challenge.
-
-● This event includes 4 stages and each stage has its distinctive challenge rules.
-
-● Defeat opponents within these stages to accrue score. Defeat as many opponents as possible within the Round limit to score more points.
-
-● After completing the challenge, points will be obtained based on the number of opponents defeated. Achieving the required scores will allow Travelers to claim the corresponding rewards.
 
 -----
 
@@ -1424,27 +1396,35 @@ Please refer to the official event page for the detailed event rules.
 
 -----
 
-# ["Across the Frozen Wilds, Honing One's Edge" Event: New Travelers Can Invite a 5-Star Character of Your Choice From the "Wanderlust Invocation" Standard Wish](archive/21968.md)
-## Across the Frozen Wilds, Honing One's Edge
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/509f11ffc89b5f675693d10478d563f1_8275206890847569474_transformed.png)
+# ["Genius Invokation TCG" The Forge Realm's Temper: Endless Swarm](archive/20834.md)
+## Genius Invokation TCG - The Forge Realm's Temper
+![Banner](https://sdk.hoyoverse.com/upload/ann/2024/11/05/cf324597e5d687e26d86f297e59c9ebd_2179973999643752178.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2024/10/17/77bc8ce33030bc36a950e3ef25faf437_4187973441338794750.png)
 
 〓Event Duration〓
 
-After the Version 7.2 update and until the end of the Version 7.x
+Available throughout the entirety of Version 7.2
 
 〓Eligibility〓
 
-Travelers who have completed registration and unlocked the Wish feature after the Version 7.2 update
+Adventure Rank 32 or above
+
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+And complete the World Quest "Battlefield of Dice, Cats, and Cards"
 
 〓Event Details〓
 
-● New Travelers who register after the Version 7.2 update are eligible to participate in the "Across the Frozen Wilds, Honing One's Edge" event. The event will be available within 42 days after registration.
+● After the event starts, Travelers can go to Prince at The Cat's Tail to select stages to challenge.
 
-● After unlocking the Wish feature, new Travelers can invite a 5-star character of your choice from the Standard Wish "Wanderlust Invocation" to join your party via the event interface. When you invite a character, you also receive Ascension Level-Up Materials for the same character.
+● This event includes 4 stages and each stage has its distinctive challenge rules.
 
-※ For Travelers who register near the end of Version 7.x, the event duration may run shorter than 42 days. Please refer to the remaining time displayed on the event page for the exact duration.
+● Defeat opponents within these stages to accrue score. Defeat as many opponents as possible within the Round limit to score more points.
 
-※ Travelers can invite a character only once during the event. Once the event is over, you will be unable to invite characters. Please make sure you invite them in time.
+● After completing the challenge, points will be obtained based on the number of opponents defeated. Achieving the required scores will allow Travelers to claim the corresponding rewards.
 
 -----
 
@@ -1469,6 +1449,30 @@ Travelers can also open the link via Paimon Menu > Mail > Game Survey > Survey L
 Survey answers cannot be changed after submission, so please fill it out carefully.
 
 We thank all Travelers for your invaluable feedback!
+
+-----
+
+# ["Across the Frozen Wilds, Honing One's Edge" Event: New Travelers Can Invite a 5-Star Character of Your Choice From the "Wanderlust Invocation" Standard Wish](archive/21968.md)
+## Across the Frozen Wilds, Honing One's Edge
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/509f11ffc89b5f675693d10478d563f1_8275206890847569474_transformed.png)
+
+〓Event Duration〓
+
+After the Version 7.2 update and until the end of the Version 7.x
+
+〓Eligibility〓
+
+Travelers who have completed registration and unlocked the Wish feature after the Version 7.2 update
+
+〓Event Details〓
+
+● New Travelers who register after the Version 7.2 update are eligible to participate in the "Across the Frozen Wilds, Honing One's Edge" event. The event will be available within 42 days after registration.
+
+● After unlocking the Wish feature, new Travelers can invite a 5-star character of your choice from the Standard Wish "Wanderlust Invocation" to join your party via the event interface. When you invite a character, you also receive Ascension Level-Up Materials for the same character.
+
+※ For Travelers who register near the end of Version 7.x, the event duration may run shorter than 42 days. Please refer to the remaining time displayed on the event page for the exact duration.
+
+※ Travelers can invite a character only once during the event. Once the event is over, you will be unable to invite characters. Please make sure you invite them in time.
 
 -----
 
