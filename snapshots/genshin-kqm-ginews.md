@@ -10,224 +10,6 @@
 
 -----
 
-# [Participate in "Starlight Voyage: Spontaneous Composition" to Obtain Prismatic Crystals, the Token for the Colorful Surprise Box](archive/21992.md)
-## Starlight Voyage: Spontaneous Composition
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/9d1cd8acd4db7535f308d8009ef8d9b4_6283565022499899306_transformed.jpg)
-
-〓Event Duration〓
-
-Event Duration:<t class="t_lc" contenteditable="false">2026/11/30 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/14 03:59</t>
-
-Quest Completion Period:<t class="t_lc" contenteditable="false">2026/11/30 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/10 04:00</t>
-
-〓Event Rewards〓
-
-Prismatic Crystals
-
-〓Eligibility〓
-
-After awakening your Miliastra Wonderland Manekin
-
-〓Event Details〓
-
-● During the quest completion period, Travelers can obtain "Sightseeing Experiences" by completing Starlight Voyage event stages.
-
-● After the event begins, the available stages in Starlight Voyage and the maximum obtainable Sightseeing Experiences will gradually increase over time. On Day 1, the cap is 800, and it will increase by 400 every two days thereafter, up to a maximum of 1,600.
-
-● During the event, Travelers can obtain the corresponding event reward, "Prismatic Crystals," by completing quests and accumulating Sightseeing Experiences.
-
-※ Prismatic Crystals obtained from event rewards can only be used for a limited time. Don't forget to spend them before they expire.
-
------
-
-# [The "Miliastra Wonderland: Moments to Treasure" Web Event Now Live: Take Part and Claim Limited-Time Rewards!](archive/22032.md)
-## "Miliastra Wonderland: Moments to Treasure" — Genshin Impact Web Event Now Available!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/26/09f8bbc31a68840a209ce8d30e838cd0_7082059181795738566_transformed.png)
-
-The "Miliastra Wonderland: Moments to Treasure" web event is now live for a limited time!
-
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261127ugc-hf6f6k/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261127scenery&authkey_ver=1&utm_source=ingame&utm_medium=notice)
-
-〓Event Duration〓
-
-2026/11/27 – <t class="t_gl" contenteditable="false">2026/12/08 03:59</t>
-
-*Rewards cannot be claimed after the event ends. Please claim them in time.
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Description〓
-
-During the event, Travelers can complete web tasks to claim rewards such as Geodes of Replication, "Miliastra Wonderland" items, and more. For quest details, please refer to the event page.
-
-※ There may be a delay of 1 to 2 hours in the data collection process. If the mission progress is not updated, please refresh the page or wait patiently.
-
-〓Event Notes〓
-
-1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
-
-2. After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
-
-3. The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
-
-4. This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
-
------
-
-# ["Frames of Fierce Splendor" Event: Photography Challenge](archive/21979.md)
-## Frames of Fierce Splendor
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/bd067e18ac1d6203eba38a07fc477863_6235007342202945544_transformed.png)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/09/24/de23a1d44769781e7885c83c851e9ea7_2234088525640460293_transformed.png)
-
-〓Event Duration〓
-
-<t class="t_lc" contenteditable="false">2026/11/27 10:00</t>**–**<t class="t_lc" contenteditable="false">2026/12/07 03:59</t>
-
-〓Eligibility〓
-
-Adventure Rank 20 or above
-
-Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-Complete the "Gunfire in the Silent Lands" quest of the Archon Quest Chapter VII: Act I "Everwinter Without Mercy."
-
-※Complete the World Quests in the Snezhnaya Adventure Journal first to get the best experience from this event.
-
-〓Event Details〓
-
-● Visit the designated photo-taking spots and use the "Power-Framing" Kamera to capture various scenes according to specific requirements.
-
-● After the event begins, 2 new photo-taking spots will be unlocked every day for the first 5 days. Some photo spots can only be unlocked by completing prerequisite tasks.
-
-● During the event, you can claim rewards on the event menu the first time you complete the photo-taking at each photo-taking spot.
-
------
-
-# [Event Wish "Harmonious Abundance" - Boosted Drop Rate for "White Horse's Fleeting Spring" Zibai (Geo)!](archive/21980.md)
-## Event Wish "Harmonious Abundance"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/e2c619b94dd87549d0d47868b71b60ef_6572500111887862760_transformed.png)
-
-Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "White Horse's Fleeting Spring" Zibai (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
-^ | ^ | "Clinky-Clank Gadgets-A-Gogo"  Aino (Hydro)
-^ | ^ | "Eclipsing Star" Ningguang (Geo)
-
-● During this event wish, the event-exclusive 5-star character "White Horse's Fleeting Spring" Zibai (Geo) will receive a huge drop-rate boost!
-
-● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
-
-※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
-
-※ This is for "Character Event Wish." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Event Wish "Ya-hoho! Compendium" - Boosted Drop Rate for "Augur of Wonders" Linnea (Geo)!](archive/21981.md)
-## Event Wish "Ya-hoho! Compendium"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/265a5b94d4bb4c579478a2af5074649c_574905966576030019_transformed.png)
-
-Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Augur of Wonders" Linnea (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
-^ | ^ | "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro)
-^ | ^ | "Eclipsing Star" Ningguang (Geo)
-
-● During this Event Wish, the event-exclusive 5-star character "Augur of Wonders" Linnea (Geo) will receive a huge drop rate boost!
-
-● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
-
-※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
-
-※ This is for "Character Event Wish-2." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Event Wish "Epitome Invocation" - Boosted Drop Rate for Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow)!](archive/21982.md)
-## Event Wish "Epitome Invocation"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/15fb09b86109a9517beb9183e89e1906_4296343326285390127_transformed.png)
-
-Travelers, stock up on weapons and characters in "Epitome Invocation" to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | Lightbearing Moonshard (Sword)   Golden Frostbound Oath (Bow) | Portable Power Saw (Claymore)
-^ | ^ | Range Gauge (Bow)
-^ | ^ | Sacrificial Sword (Sword)
-^ | ^ | Favonius Lance (Polearm)
-^ | ^ | Eye of Perception (Catalyst)
-
-● During this event wish, the event-exclusive 5-star weapons Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow) will receive a huge drop-rate boost!
-
-● During the event, the event-exclusive 4-star weapons Portable Power Saw (Claymore) and Range Gauge (Bow), as well as the 4-star weapons Sacrificial Sword (Sword), Favonius Lance (Polearm), and Eye of Perception (Catalyst) will receive a huge drop rate boost!
-
-● During this event wish, use Epitomized Path to chart a course towards a promotional 5-star weapon, such as Lightbearing Moonshard (Sword) or Golden Frostbound Oath (Bow). For more information on Epitomized Path, go to the Wish screen and select Details in the bottom-left corner.
-
-※ Of the above weapons, the event-exclusive weapons will not be available in the standard wish "Wanderlust Invocation."
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Event Wish "Names Forged Beneath Blazing Skies" - Chronicled Wish Now Available!](archive/21983.md)
-## Event Wish "Names Forged Beneath Blazing Skies"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/cd78c33a1e5fc32fec8f2879ed0e582b_8764352741366149233_transformed.png)
-
-Travelers, stock up on weapons and characters in the Chronicled Wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapons
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Strength in Serenity" Varesa (Electro)  "Skyborne Arbiter" Chasca (Anemo)  "Ardent Flames Forge the Soul" Xilonen (Geo)   "Splish-Splash Wavechaser" Mualani (Hydro)  "Turnfire Hunt" Kinich (Dendro) | Vivid Notions (Catalyst)
-^ | ^ | Astral Vulture's Crimson Plumage (Bow)
-^ | ^ | Peak Patrol Song (Sword) 
-^ | ^ | Surf's Up (Catalyst)
-^ | ^ | Fang of the Mountain King (Claymore)
-
-● During this Event Wish, you can freely select and chart a course towards your chosen boosted 5-star character or weapon amongst all 5-star items in the "Names Forged Beneath Blazing Skies" Event Wish of this period!
-
-● During this event, the event-exclusive 5-star Characters "Strength in Serenity" Varesa (Electro), "Skyborne Arbiter" Chasca (Anemo), "Ardent Flames Forge the Soul" Xilonen (Geo), "Splish-Splash Wavechaser" Mualani" (Hydro), "Turnfire Hunt" Kinich (Dendro), as well as the event-exclusive 5-star Weapons Vivid Notions (Catalyst), Astral Vulture's Crimson Plumage (Bow), Peak Patrol Song (Sword), Surf's Up (Catalyst), Fang of the Mountain King (Claymore), and event-exclusive 4-star Weapons Sturdy Bone (Sword), Fruitful Hook (Claymore), Mountain-Bracing Bolt (Polearm), Waveriding Whirl (Catalyst), and Flower-Wreathed Feathers (Bow) will be available for a limited time only.
-
-● All 5-star and 4-star items in this Chronicled Wish:
-
-5-Star Characters: Varesa/Chasca/Xilonen/Mualani/Kinich
-
-5-Star Weapons: Vivid Notions/Astral Vulture's Crimson Plumage/Peak Patrol Song/Surf's Up/Fang of the Mountain King
-
-4-Star Characters: Ifa/Iansan/Ororon/Kachina
-
-4-Star Weapons: Flower-Wreathed Feathers/Waveriding Whirl/Mountain-Bracing Bolt/Fruitful Hook/Sturdy Bone/Rust/Sacrificial Bow/The Stringless/Favonius Warbow/Eye of Perception/Sacrificial Fragments/The Widsith/Favonius Codex/Favonius Lance/Dragon's Bane/Rainslasher/Sacrificial Greatsword/The Bell/Favonius Greatsword/Lion's Roar/Sacrificial Sword/The Flute/Favonius Sword
-
-※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
 # ["Hour of Ruin" Version 7.2 Update Details](archive/22014.md)
 ## Version 7.2 Update Details
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/02/b143065e5a3273202f4796ab5943eb99_7972061260441773084_transformed.jpg)
@@ -868,6 +650,338 @@ Fixes an issue whereby the Talent Card "Elk With Fanged Antlers" cannot be playe
 
 -----
 
+# [Version Details - What's New ](archive/22031.md)
+## Update Summary
+![Banner](https://sdk.hoyoverse.com/upload/announcement/2020/11/11/0c4d0c742dde8334be30352fa3f5fb5b_4067277611421326976.jpg)
+
+Dear Travelers:
+
+To ensure that all Travelers have the best-possible Genshin Impact experience, our developers continually make optimizations and bug fixes to the game based on Travelers' feedback.
+
+〓Known Issues〓
+
+- After the Version 7.2 update, the following issues exist with the character "Mitya." These issues will be fixed after the Version 7.3 update:
+
+a. When the character performs a special Charged Attack, there is a chance that it will fail to deal DMG to enemies that only move in the vertical direction.
+
+b. In Trounce Domains, after an enemy enters a new combat phase, there is a chance that Gradient Beacons carried by the character will fail to transform the nearby area into a Polestar Field.
+
+c. At certain camera angles, there is a chance that the "Detection Core: Steady State" created by Mitya's Elemental Skill will fail to clear some destructible rocks.
+
+d. The character's appearance will display incorrectly in certain scenes.
+
+Additionally, while the character performs special Charged Attacks consecutively, there is a chance that the attacks will hit enemies behind the character when adjusting the attacking direction automatically.
+
+The development team will continue to monitor this issue. Should there be any further updates, we will inform Travelers as soon as possible through official announcements.
+
+- After the Version 7.2 update, the collision volume of the character "Sandrone" would be abnormal when entering high-speed hover mode after using her Elemental Skill. Additionally, Fagio would clip through the environment when performing a Charged Attack under certain circumstances. These issues will be fixed in a future update.
+
+〓<t class="t_gl" contenteditable="false">2026/12/03 16:10</t> Update Details〓
+
+Fixes an issue where Moonglow Fireflies would not spawn correctly at certain locations on Kipumaki Cliff in Nod-Krai.
+
+〓<t class="t_gl" contenteditable="false">2026/11/26 16:10</t> Update Details〓
+
+Fixes an issue whereby, under certain circumstances, the Chronal Nexus product list was not displaying correctly on the "Obtain Nexus" page when accessing the Miliastra Shop via the Miliastra Pass > Purchase Level page.
+
+〓<t class="t_gl" contenteditable="false">2026/11/19 16:20</t> Update Details〓
+
+- Updates resources related to subsequent events.
+
+- Fixes an issue in the Open World Time Trial Challenge "Pass through 25 Ice Rings in 90 seconds" in the "Hallowed Plain" area of "Wingspan Peak" where the snowball could unexpectedly break apart.
+
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
+
+〓<t class="t_gl" contenteditable="false">2026/11/12 16:20</t> Update Details〓
+
+- Fixes an issue whereby, after the Version 7.2 update, players were occasionally unable to complete the "Meet up with the others" objective in Clorinde's Story Quest "Buried Honor," preventing further quest progress.
+
+- Fixes an issue whereby the Calamity Crystals in the quest cutscene did not fade away as intended after players completed the "Destroy the black crystal core" objective in the World Quest "Penumbral Escape."
+
+- Fixes an issue whereby the effects of Mitya's scarf would display abnormally (this issue mainly affected characters with Constellation Lv. 6 activated).
+
+- Fixes an issue whereby the acquisition descriptions were incorrect for "Construct Appearance: Snowman" for the "Prime Ice Construct: Storage Device" and "Construct Appearance: Snowflake" for the "Prime Ice Construct: Sign."
+
+- Fixes an issue whereby guidance icons would appear incorrectly when characters approached locations where certain firearm attachments had already been collected.
+
+- Adds compatibility support for iPad mini (A20 Pro) series devices.
+
+- Fixes an issue whereby enemies near a chest in the northeastern part of the Kresnik Kristall Mines in Wingspan Peak would sometimes disappear unexpectedly, preventing players from unlocking the chest.
+
+- Fixes a Japanese-language localization text error in the World Quest "Hatred, and the Throne of Those Who Hate."
+
+- Fixes an issue whereby the Japanese voice-over line "More About Vesna: IV" for Vesna under the Character > Profile > Voice-Over page was not updated to the latest version in Version 7.2, and selecting "More About Vesna: I" would play the audio of "More About Vesna: IV" instead.
+
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
+
+〓<t class="t_gl" contenteditable="false">2026/11/06 11:15</t> Update Details〓
+
+- Fixes an issue whereby, under certain circumstances, Kristallflies would disappear unexpectedly during certain puzzles involving them, preventing players from completing those puzzles.
+
+- Fixes an issue whereby, under certain circumstances, the train would disappear unexpectedly and the quest objective marker was incorrectly placed in midair during the "Go to Novokitezhgrad" objective in the World Quest "To the Kristall City" or the Archon Quest "Like Melting Snow," preventing characters from reaching the quest area.
+
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
+
+〓<t class="t_gl" contenteditable="false">2026/11/05 16:10</t> Update Details〓
+
+- Fixes an issue whereby the location of the Anecdote "Kachina: The First Step" was displayed incorrectly on the Map screen.
+
+- Fixes an issue whereby, under certain circumstances, completing a stage and navigating to the Quest menu would prevent players from exiting the current stage in "The Grand Defense: Defy the Unjust Judgment" event.
+
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
+
+〓<t class="t_gl" contenteditable="false">2026/11/04 14:40</t> Update Details〓
+
+Fixes an issue whereby, under certain circumstances, teleporting or starting challenges would be prevented in the event "The Grand Defense: Defy the Unjust Judgment."
+
+-----
+
+# [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
+## Genshin Impact · Memories of Teyvat Now Live!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
+
+Teyvat in a Nutshell is a commemorative album filled with the stories and experiences the development team has gathered along the way. We also hope to keep preserving the moments that make up Teyvat together with every Traveler.
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261204album/index.html?game_biz=hk4e_global&hyl_presentation_style=fullscreen&hyl_auth_required=true&hyl_landscape=true&hyl_hide_status_bar=true&utm_source=ingame&utm_medium=notice)
+
+● The Memory Gallery is now open with the "Traveler" and "Paimon" chapters. More chapters will be added for free over time, so stay tuned.
+
+〓Event Duration〓
+
+Starting December 4, 2026
+
+〓Eligibility〓
+
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
+
+〓Event Notes〓
+
+1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part.
+
+2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
+
+3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+
+-----
+
+# [Participate in "Starlight Voyage: Spontaneous Composition" to Obtain Prismatic Crystals, the Token for the Colorful Surprise Box](archive/21992.md)
+## Starlight Voyage: Spontaneous Composition
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/9d1cd8acd4db7535f308d8009ef8d9b4_6283565022499899306_transformed.jpg)
+
+〓Event Duration〓
+
+Event Duration:<t class="t_lc" contenteditable="false">2026/11/30 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/14 03:59</t>
+
+Quest Completion Period:<t class="t_lc" contenteditable="false">2026/11/30 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/10 04:00</t>
+
+〓Event Rewards〓
+
+Prismatic Crystals
+
+〓Eligibility〓
+
+After awakening your Miliastra Wonderland Manekin
+
+〓Event Details〓
+
+● During the quest completion period, Travelers can obtain "Sightseeing Experiences" by completing Starlight Voyage event stages.
+
+● After the event begins, the available stages in Starlight Voyage and the maximum obtainable Sightseeing Experiences will gradually increase over time. On Day 1, the cap is 800, and it will increase by 400 every two days thereafter, up to a maximum of 1,600.
+
+● During the event, Travelers can obtain the corresponding event reward, "Prismatic Crystals," by completing quests and accumulating Sightseeing Experiences.
+
+※ Prismatic Crystals obtained from event rewards can only be used for a limited time. Don't forget to spend them before they expire.
+
+-----
+
+# [The "Miliastra Wonderland: Moments to Treasure" Web Event Now Live: Take Part and Claim Limited-Time Rewards!](archive/22032.md)
+## "Miliastra Wonderland: Moments to Treasure" — Genshin Impact Web Event Now Available!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/26/09f8bbc31a68840a209ce8d30e838cd0_7082059181795738566_transformed.png)
+
+The "Miliastra Wonderland: Moments to Treasure" web event is now live for a limited time!
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261127ugc-hf6f6k/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261127scenery&authkey_ver=1&utm_source=ingame&utm_medium=notice)
+
+〓Event Duration〓
+
+2026/11/27 – <t class="t_gl" contenteditable="false">2026/12/08 03:59</t>
+
+*Rewards cannot be claimed after the event ends. Please claim them in time.
+
+〓Eligibility〓
+
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
+
+〓Event Description〓
+
+During the event, Travelers can complete web tasks to claim rewards such as Geodes of Replication, "Miliastra Wonderland" items, and more. For quest details, please refer to the event page.
+
+※ There may be a delay of 1 to 2 hours in the data collection process. If the mission progress is not updated, please refresh the page or wait patiently.
+
+〓Event Notes〓
+
+1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
+
+2. After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
+
+3. The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
+
+4. This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
+
+-----
+
+# ["Frames of Fierce Splendor" Event: Photography Challenge](archive/21979.md)
+## Frames of Fierce Splendor
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/bd067e18ac1d6203eba38a07fc477863_6235007342202945544_transformed.png)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2026/09/24/de23a1d44769781e7885c83c851e9ea7_2234088525640460293_transformed.png)
+
+〓Event Duration〓
+
+<t class="t_lc" contenteditable="false">2026/11/27 10:00</t>**–**<t class="t_lc" contenteditable="false">2026/12/07 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 20 or above
+
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+Complete the "Gunfire in the Silent Lands" quest of the Archon Quest Chapter VII: Act I "Everwinter Without Mercy."
+
+※Complete the World Quests in the Snezhnaya Adventure Journal first to get the best experience from this event.
+
+〓Event Details〓
+
+● Visit the designated photo-taking spots and use the "Power-Framing" Kamera to capture various scenes according to specific requirements.
+
+● After the event begins, 2 new photo-taking spots will be unlocked every day for the first 5 days. Some photo spots can only be unlocked by completing prerequisite tasks.
+
+● During the event, you can claim rewards on the event menu the first time you complete the photo-taking at each photo-taking spot.
+
+-----
+
+# [Event Wish "Harmonious Abundance" - Boosted Drop Rate for "White Horse's Fleeting Spring" Zibai (Geo)!](archive/21980.md)
+## Event Wish "Harmonious Abundance"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/e2c619b94dd87549d0d47868b71b60ef_6572500111887862760_transformed.png)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "White Horse's Fleeting Spring" Zibai (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
+^ | ^ | "Clinky-Clank Gadgets-A-Gogo"  Aino (Hydro)
+^ | ^ | "Eclipsing Star" Ningguang (Geo)
+
+● During this event wish, the event-exclusive 5-star character "White Horse's Fleeting Spring" Zibai (Geo) will receive a huge drop-rate boost!
+
+● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "Ya-hoho! Compendium" - Boosted Drop Rate for "Augur of Wonders" Linnea (Geo)!](archive/21981.md)
+## Event Wish "Ya-hoho! Compendium"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/265a5b94d4bb4c579478a2af5074649c_574905966576030019_transformed.png)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Augur of Wonders" Linnea (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
+^ | ^ | "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro)
+^ | ^ | "Eclipsing Star" Ningguang (Geo)
+
+● During this Event Wish, the event-exclusive 5-star character "Augur of Wonders" Linnea (Geo) will receive a huge drop rate boost!
+
+● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish-2." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "Epitome Invocation" - Boosted Drop Rate for Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow)!](archive/21982.md)
+## Event Wish "Epitome Invocation"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/15fb09b86109a9517beb9183e89e1906_4296343326285390127_transformed.png)
+
+Travelers, stock up on weapons and characters in "Epitome Invocation" to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | Lightbearing Moonshard (Sword)   Golden Frostbound Oath (Bow) | Portable Power Saw (Claymore)
+^ | ^ | Range Gauge (Bow)
+^ | ^ | Sacrificial Sword (Sword)
+^ | ^ | Favonius Lance (Polearm)
+^ | ^ | Eye of Perception (Catalyst)
+
+● During this event wish, the event-exclusive 5-star weapons Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow) will receive a huge drop-rate boost!
+
+● During the event, the event-exclusive 4-star weapons Portable Power Saw (Claymore) and Range Gauge (Bow), as well as the 4-star weapons Sacrificial Sword (Sword), Favonius Lance (Polearm), and Eye of Perception (Catalyst) will receive a huge drop rate boost!
+
+● During this event wish, use Epitomized Path to chart a course towards a promotional 5-star weapon, such as Lightbearing Moonshard (Sword) or Golden Frostbound Oath (Bow). For more information on Epitomized Path, go to the Wish screen and select Details in the bottom-left corner.
+
+※ Of the above weapons, the event-exclusive weapons will not be available in the standard wish "Wanderlust Invocation."
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "Names Forged Beneath Blazing Skies" - Chronicled Wish Now Available!](archive/21983.md)
+## Event Wish "Names Forged Beneath Blazing Skies"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/cd78c33a1e5fc32fec8f2879ed0e582b_8764352741366149233_transformed.png)
+
+Travelers, stock up on weapons and characters in the Chronicled Wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapons
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Strength in Serenity" Varesa (Electro)  "Skyborne Arbiter" Chasca (Anemo)  "Ardent Flames Forge the Soul" Xilonen (Geo)   "Splish-Splash Wavechaser" Mualani (Hydro)  "Turnfire Hunt" Kinich (Dendro) | Vivid Notions (Catalyst)
+^ | ^ | Astral Vulture's Crimson Plumage (Bow)
+^ | ^ | Peak Patrol Song (Sword) 
+^ | ^ | Surf's Up (Catalyst)
+^ | ^ | Fang of the Mountain King (Claymore)
+
+● During this Event Wish, you can freely select and chart a course towards your chosen boosted 5-star character or weapon amongst all 5-star items in the "Names Forged Beneath Blazing Skies" Event Wish of this period!
+
+● During this event, the event-exclusive 5-star Characters "Strength in Serenity" Varesa (Electro), "Skyborne Arbiter" Chasca (Anemo), "Ardent Flames Forge the Soul" Xilonen (Geo), "Splish-Splash Wavechaser" Mualani" (Hydro), "Turnfire Hunt" Kinich (Dendro), as well as the event-exclusive 5-star Weapons Vivid Notions (Catalyst), Astral Vulture's Crimson Plumage (Bow), Peak Patrol Song (Sword), Surf's Up (Catalyst), Fang of the Mountain King (Claymore), and event-exclusive 4-star Weapons Sturdy Bone (Sword), Fruitful Hook (Claymore), Mountain-Bracing Bolt (Polearm), Waveriding Whirl (Catalyst), and Flower-Wreathed Feathers (Bow) will be available for a limited time only.
+
+● All 5-star and 4-star items in this Chronicled Wish:
+
+5-Star Characters: Varesa/Chasca/Xilonen/Mualani/Kinich
+
+5-Star Weapons: Vivid Notions/Astral Vulture's Crimson Plumage/Peak Patrol Song/Surf's Up/Fang of the Mountain King
+
+4-Star Characters: Ifa/Iansan/Ororon/Kachina
+
+4-Star Weapons: Flower-Wreathed Feathers/Waveriding Whirl/Mountain-Bracing Bolt/Fruitful Hook/Sturdy Bone/Rust/Sacrificial Bow/The Stringless/Favonius Warbow/Eye of Perception/Sacrificial Fragments/The Widsith/Favonius Codex/Favonius Lance/Dragon's Bane/Rainslasher/Sacrificial Greatsword/The Bell/Favonius Greatsword/Lion's Roar/Sacrificial Sword/The Flute/Favonius Sword
+
+※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
 # ["Polyphonic Season" Season Opening Announcement](archive/21993.md)
 ## Polyphonic Season
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/fc8e12c95e7b2d400c80f04aaf7d749e_5129367042064515496_transformed.jpg)
@@ -1016,89 +1130,51 @@ After the Version 7.2 update, a new Elite (4-Star) Set Catalog "Drifting with th
 
 -----
 
-# [Version Details - What's New ](archive/22031.md)
-## Update Summary
-![Banner](https://sdk.hoyoverse.com/upload/announcement/2020/11/11/0c4d0c742dde8334be30352fa3f5fb5b_4067277611421326976.jpg)
+# [The “Long Night” Web Event Is Now Live! Pre-Register for the New Version and Collect “Silhouettes of the Long Night” From All Seven Nations to Obtain Primogems ×120!](archive/22023.md)
+## "Long Night" — Genshin Impact Web Event Now Available!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/1cfbf849463e6454c765d4a8976774d4_5731592269549850896_transformed.jpg)
 
-Dear Travelers:
+The new limited-time web event "Long Night" is now available.
 
-To ensure that all Travelers have the best-possible Genshin Impact experience, our developers continually make optimizations and bug fixes to the game based on Travelers' feedback.
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261204preview&authkey_ver=1&utm_source=ingame&utm_medium=notice)
 
-〓Known Issues〓
+〓Event Duration〓
 
-- After the Version 7.2 update, the following issues exist with the character "Mitya." These issues will be fixed after the Version 7.3 update:
+2026/12/04 – <t class="t_gl" contenteditable="false">2026/12/15 23:59</t>
 
-a. When the character performs a special Charged Attack, there is a chance that it will fail to deal DMG to enemies that only move in the vertical direction.
+*Rewards cannot be claimed after the event ends. Please claim them in time.
 
-b. In Trounce Domains, after an enemy enters a new combat phase, there is a chance that Gradient Beacons carried by the character will fail to transform the nearby area into a Polestar Field.
+〓Eligibility〓
 
-c. At certain camera angles, there is a chance that the "Detection Core: Steady State" created by Mitya's Elemental Skill will fail to clear some destructible rocks.
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
 
-d. The character's appearance will display incorrectly in certain scenes.
+〓Event Description and Rewards〓
 
-Additionally, while the character performs special Charged Attacks consecutively, there is a chance that the attacks will hit enemies behind the character when adjusting the attacking direction automatically.
+1. During the event period, complete the corresponding tasks to obtain random "Silhouettes of the Long Night." Visit the page to learn more.
 
-The development team will continue to monitor this issue. Should there be any further updates, we will inform Travelers as soon as possible through official announcements.
+2. Consume "Silhouettes of the Long Night" to light up the corresponding Silhouettes and earn Primogems. Light up all "Silhouettes of the Long Night" to earn additional Primogems.
 
-- After the Version 7.2 update, the collision volume of the character "Sandrone" would be abnormal when entering high-speed hover mode after using her Elemental Skill. Additionally, Fagio would clip through the environment when performing a Charged Attack under certain circumstances. These issues will be fixed in a future update.
+*There may be a lag in the data collection process. If the quest progress is not updated, please refresh the page or wait patiently.
 
-〓<t class="t_gl" contenteditable="false">2026/12/03 16:10</t> Update Details〓
+〓Rules for Obtaining and Sharing "Silhouettes of the Long Night"〓
 
-Fixes an issue where Moonglow Fireflies would not spawn correctly at certain locations on Kipumaki Cliff in Nod-Krai.
+※ Guarantee Mechanic for "Silhouettes of the Long Night"
 
-〓<t class="t_gl" contenteditable="false">2026/11/26 16:10</t> Update Details〓
+If you obtain duplicate "Silhouettes of the Long Night" twice in a row, your third Silhouette is guaranteed to be one you haven't obtained yet.
 
-Fixes an issue whereby, under certain circumstances, the Chronal Nexus product list was not displaying correctly on the "Obtain Nexus" page when accessing the Miliastra Shop via the Miliastra Pass > Purchase Level page.
+※ Sharing Mechanic for "Silhouettes of the Long Night"
 
-〓<t class="t_gl" contenteditable="false">2026/11/19 16:20</t> Update Details〓
+Each Traveler can claim one Silhouette shared by another Traveler per day.
 
-- Updates resources related to subsequent events.
+〓Event Notes〓
 
-- Fixes an issue in the Open World Time Trial Challenge "Pass through 25 Ice Rings in 90 seconds" in the "Hallowed Plain" area of "Wingspan Peak" where the snowball could unexpectedly break apart.
+Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
 
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
+After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
 
-〓<t class="t_gl" contenteditable="false">2026/11/12 16:20</t> Update Details〓
+The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
 
-- Fixes an issue whereby, after the Version 7.2 update, players were occasionally unable to complete the "Meet up with the others" objective in Clorinde's Story Quest "Buried Honor," preventing further quest progress.
-
-- Fixes an issue whereby the Calamity Crystals in the quest cutscene did not fade away as intended after players completed the "Destroy the black crystal core" objective in the World Quest "Penumbral Escape."
-
-- Fixes an issue whereby the effects of Mitya's scarf would display abnormally (this issue mainly affected characters with Constellation Lv. 6 activated).
-
-- Fixes an issue whereby the acquisition descriptions were incorrect for "Construct Appearance: Snowman" for the "Prime Ice Construct: Storage Device" and "Construct Appearance: Snowflake" for the "Prime Ice Construct: Sign."
-
-- Fixes an issue whereby guidance icons would appear incorrectly when characters approached locations where certain firearm attachments had already been collected.
-
-- Adds compatibility support for iPad mini (A20 Pro) series devices.
-
-- Fixes an issue whereby enemies near a chest in the northeastern part of the Kresnik Kristall Mines in Wingspan Peak would sometimes disappear unexpectedly, preventing players from unlocking the chest.
-
-- Fixes a Japanese-language localization text error in the World Quest "Hatred, and the Throne of Those Who Hate."
-
-- Fixes an issue whereby the Japanese voice-over line "More About Vesna: IV" for Vesna under the Character > Profile > Voice-Over page was not updated to the latest version in Version 7.2, and selecting "More About Vesna: I" would play the audio of "More About Vesna: IV" instead.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/06 11:15</t> Update Details〓
-
-- Fixes an issue whereby, under certain circumstances, Kristallflies would disappear unexpectedly during certain puzzles involving them, preventing players from completing those puzzles.
-
-- Fixes an issue whereby, under certain circumstances, the train would disappear unexpectedly and the quest objective marker was incorrectly placed in midair during the "Go to Novokitezhgrad" objective in the World Quest "To the Kristall City" or the Archon Quest "Like Melting Snow," preventing characters from reaching the quest area.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/05 16:10</t> Update Details〓
-
-- Fixes an issue whereby the location of the Anecdote "Kachina: The First Step" was displayed incorrectly on the Map screen.
-
-- Fixes an issue whereby, under certain circumstances, completing a stage and navigating to the Quest menu would prevent players from exiting the current stage in "The Grand Defense: Defy the Unjust Judgment" event.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/04 14:40</t> Update Details〓
-
-Fixes an issue whereby, under certain circumstances, teleporting or starting challenges would be prevented in the event "The Grand Defense: Defy the Unjust Judgment."
+This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
 
 -----
 

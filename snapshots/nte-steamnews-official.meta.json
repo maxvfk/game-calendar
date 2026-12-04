@@ -2,12 +2,12 @@
   "contentKind": "json",
   "sourceId": "nte-steamnews-official",
   "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4508340&count=50&maxlength=0&feeds=steam_community_announcements",
-  "contentHash": "2c4988b5baafac5ebab78d86f84a5c016787d812579c22071d4705472b97a14f",
-  "bytes": 155314,
+  "contentHash": "8879af08a9b20e32906c1cd0cbcd1bf752d18b2a60ae5055da7beaf4e54961c3",
+  "bytes": 157098,
   "etag": null,
   "lastModified": null,
-  "contentChangedAt": "2026-12-02T14:30:14.533Z",
-  "lastConfirmedAt": "2026-12-03T18:54:57.571Z",
+  "contentChangedAt": "2026-12-04T14:01:49.410Z",
+  "lastConfirmedAt": "2026-12-04T14:01:49.410Z",
   "eventCount": 76,
   "charset": "utf-8"
 }
