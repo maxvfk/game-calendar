@@ -1742,6 +1742,72 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Distinctive operation name is already recognizable; summary adds no distinguishing name."
+    },
+    {
+      "eventId": "zzz:starbound-rendezvous:2026-12-23",
+      "fingerprint": "sha256:8500e0e2e83b0581a895d54ea9da62e09b9daa32c9c213ee2348e9ff73db1f9f",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Login: 7 Days — Polychrome ×240 & Pom-Pom Plush",
+      "reason": "Decorative title; summary supports a 7-day log-in for Polychrome ×240 plus a Pom-Pom Plush, which tells the two version log-ins apart."
+    },
+    {
+      "eventId": "zzz:deadly-assault-dec-30:2026-12-30",
+      "fingerprint": "sha256:648c19229db285b34a6a72261493d1dcede6ed7810df1145f5bfd73f71944911",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The official challenge name and the date already identify this Deadly Assault cycle; no clearer truthful alternative is available."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-dec-31:2026-12-31",
+      "fingerprint": "sha256:17a66bf8591f754843bb0d299cfd6180e97c341e65eb5779758385ba19bc5756",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The mode name and the date suffix already distinguish this projected cycle, and the input does not support a better label."
+    },
+    {
+      "eventId": "zzz:snap-tracking-hot-topics:2027-01-01",
+      "fingerprint": "sha256:fffe638bccf8e4f5b83a3f59c9fb7f00702f36fc0fdc9db93567c66f96d38107",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Snap! Tracking Hot Topics! — Tuning Calibrator",
+      "reason": "Keeps the official name but adds the headline reward, so it is not confused with the other ZZZ events running in the same window."
+    },
+    {
+      "eventId": "zzz:surprises-are-on-the-way:2027-01-01",
+      "fingerprint": "sha256:787a48c9d74757bdb1bc52f03f9fdcabf04d86e10c13397f82ea94181f19671d",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Login: 7 Days — Polychrome ×1,600",
+      "reason": "Decorative login title; the summary supports Polychrome ×1,600 over 7 days, which makes the reward clearer and sets it apart."
+    },
+    {
+      "eventId": "zzz:data-bounty-combat-simulation:2027-01-07",
+      "fingerprint": "sha256:fd70e07c99bb556f9dfe2425d58ac47509e4daf06486a71ff14ffa55dfa53664",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The name already states the mode and the benefit (doubled Combat Simulation rewards); it is recognizable."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-jan-14:2027-01-14",
+      "fingerprint": "sha256:72941cecd4213d3fc3c251d82039bd2404351f99490921b1381e374429affcb0",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The mode name and the date suffix already distinguish this projected cycle from the other Beyond the Rails occurrences."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-jan-28:2027-01-28",
+      "fingerprint": "sha256:decc80b6a215c91fe1b529190d173e3ea6e63ef18677387d38c6c8bb2c9b150d",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The mode name and the date suffix already distinguish this projected cycle from the other Beyond the Rails occurrences."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-feb-11:2027-02-11",
+      "fingerprint": "sha256:c089a9ccc282b444c9057aa6bfd26264da5394ff6620aadd5eb927aeea0a87d7",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The mode name and the date suffix already distinguish this projected cycle from the other Beyond the Rails occurrences."
     }
   ]
 }
