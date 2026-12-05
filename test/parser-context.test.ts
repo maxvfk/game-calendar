@@ -348,8 +348,13 @@ for (const sourceId of ["endfield-wikigg-echoes", "nte-ntebuild-btr", "zzz-zenle
     const adapter = adapterById(sourceId)!;
     const snapshot = await new SnapshotStore("snapshots").read(sourceId);
     expect(snapshot).not.toBeNull();
-    const events = adapter.parse(snapshot!.html, { game: adapter.game, sourceId, sourceUrl: snapshot!.meta.url, now: NOW });
-    expect(events.length).toBeGreaterThan(0);
+    // Rolling snapshots move on daily, so read each at the time it was last
+    // confirmed rather than at the frozen NOW of the regression tests.
+    const now = snapshot!.meta.lastConfirmedAt ?? NOW;
+    const events = adapter.parse(snapshot!.html, { game: adapter.game, sourceId, sourceUrl: snapshot!.meta.url, now });
+    // The refresh stores a snapshot only if it yields rows or the page itself
+    // states it lists none (NTEBuild between Beyond the Rails listings).
+    if (events.length === 0) expect(adapter.statesNoEvents?.(snapshot!.html), `${sourceId}: empty without stating so`).toBe(true);
   });
 }
 
