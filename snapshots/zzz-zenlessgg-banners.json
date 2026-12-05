@@ -2,9 +2,9 @@
   "schemaVersion": "zzz-banner-factual-capture/v1",
   "sourceUrl": "https://zenless.gg/news/updates/feed/",
   "capture": {
-    "at": "2026-11-21T22:14:37.859Z",
-    "bytes": 197997,
-    "sha256": "3b4f992a36ca9444ccf1d3be5414e00ceccb2a367a4f6afc81d13c75189a4bb5"
+    "at": "2026-12-05T23:19:22.915Z",
+    "bytes": 231323,
+    "sha256": "be30acf1daa3263cb148f54ed6e2e3a1c9175d4b220b0e90f4b35173bbee11be"
   },
   "events": [
     {
@@ -33,66 +33,37 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
-      "id": "zzz:axiom-of-captivation:2026-09-09",
+      "id": "zzz:burning-night-into-day:2026-12-02",
       "game": "zzz",
-      "title": "Axiom of Captivation",
+      "title": "Burning Night Into Day",
       "recognitionSubjects": [
-        "Nangong Yu"
+        "Sunbringer"
       ],
       "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.2 Phase I, Agent channel. Featured: Nangong Yu. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-09-09T00:00:00.000Z",
+      "summary": "Secondary reproduction by Zenless.gg; Version 3.4 Phase unspecified, Agent channel. Featured: Sunbringer. Server-day start; no maintenance completion inferred.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
       "startPrecision": "day",
-      "endsAt": "2026-09-30T03:59:00.000Z",
+      "endsAt": "2027-01-12T06:59:00.000Z",
       "endPrecision": "exact",
       "regionScoped": true,
       "regionEnds": {
-        "asia": "2026-09-30T03:59:00.000Z",
-        "america": "2026-09-30T16:59:00.000Z",
-        "europe": "2026-09-30T10:59:00.000Z"
+        "asia": "2027-01-12T06:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z"
       },
-      "sourceUrl": "https://zenless.gg/v3-2-limited-time-channels-phase-i/",
+      "sourceUrl": "https://zenless.gg/v3-4-limited-time-channels/",
       "sourceId": "zzz-zenlessgg-banners",
       "status": "published",
       "confidence": 0.8,
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
-    },
-    {
-      "id": "zzz:bloodmoon-rising:2026-09-09",
-      "game": "zzz",
-      "title": "Bloodmoon Rising",
-      "recognitionSubjects": [
-        "Claret"
-      ],
-      "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.2 Phase I, Agent channel. Featured: Claret. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-09-09T00:00:00.000Z",
-      "startPrecision": "day",
-      "endsAt": "2026-09-30T03:59:00.000Z",
-      "endPrecision": "exact",
-      "regionScoped": true,
-      "regionEnds": {
-        "asia": "2026-09-30T03:59:00.000Z",
-        "america": "2026-09-30T16:59:00.000Z",
-        "europe": "2026-09-30T10:59:00.000Z"
-      },
-      "sourceUrl": "https://zenless.gg/v3-2-limited-time-channels-phase-i/",
-      "sourceId": "zzz-zenlessgg-banners",
-      "status": "published",
-      "confidence": 0.8,
-      "extractionMethod": "parser",
-      "provenanceStatus": "estimated",
-      "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:chief-sidekick:2026-11-11",
@@ -120,8 +91,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:cindernight-respite:2026-09-30",
@@ -149,8 +120,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:cold-rain-wanes-in-the-night:2026-09-30",
@@ -178,8 +149,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:crimson-moon-casket:2026-09-30",
@@ -207,68 +178,37 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
-      "id": "zzz:crimson-thirst:2026-09-09",
+      "id": "zzz:dragonfire-mirage:2026-12-02",
       "game": "zzz",
-      "title": "Crimson Thirst",
+      "title": "Dragonfire Mirage",
       "recognitionSubjects": [
-        "Crimson Thirst"
+        "Dragonfire Mirage"
       ],
       "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.2 Phase I, W-Engine channel. Featured: Crimson Thirst. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-09-09T00:00:00.000Z",
+      "summary": "Secondary reproduction by Zenless.gg; Version 3.4 Phase unspecified, W-Engine channel. Featured: Dragonfire Mirage. Server-day start; no maintenance completion inferred.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
       "startPrecision": "day",
-      "endsAt": "2026-09-30T03:59:00.000Z",
+      "endsAt": "2027-01-12T06:59:00.000Z",
       "endPrecision": "exact",
       "regionScoped": true,
       "regionEnds": {
-        "asia": "2026-09-30T03:59:00.000Z",
-        "america": "2026-09-30T16:59:00.000Z",
-        "europe": "2026-09-30T10:59:00.000Z"
+        "asia": "2027-01-12T06:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z"
       },
-      "sourceUrl": "https://zenless.gg/v3-2-limited-time-channels-phase-i/",
+      "sourceUrl": "https://zenless.gg/v3-4-limited-time-channels/",
       "sourceId": "zzz-zenlessgg-banners",
       "status": "published",
       "confidence": 0.8,
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
-    },
-    {
-      "id": "zzz:exclusive-rescreening:2026-08-19",
-      "game": "zzz",
-      "title": "Exclusive Rescreening",
-      "recognitionSubjects": [
-        "Dialyn",
-        "Ukinami Yuzuha",
-        "Asaba Harumasa"
-      ],
-      "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.1 Phase II, Agent channel. Featured: Dialyn, Ukinami Yuzuha, Asaba Harumasa. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-08-19T00:00:00.000Z",
-      "startPrecision": "day",
-      "endsAt": "2026-09-08T06:59:00.000Z",
-      "endPrecision": "exact",
-      "regionScoped": true,
-      "regionEnds": {
-        "asia": "2026-09-08T06:59:00.000Z",
-        "america": "2026-09-08T19:59:00.000Z",
-        "europe": "2026-09-08T13:59:00.000Z"
-      },
-      "sourceUrl": "https://zenless.gg/v3-1-limited-time-channels-phase-ii/",
-      "sourceId": "zzz-zenlessgg-banners",
-      "status": "published",
-      "confidence": 0.8,
-      "extractionMethod": "parser",
-      "provenanceStatus": "estimated",
-      "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:frostfall-sickle:2026-09-30",
@@ -296,8 +236,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:graceful-gale:2026-10-21",
@@ -325,8 +265,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:incarcerating-grip:2026-11-11",
@@ -354,8 +294,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:into-the-flames-of-life:2026-10-21",
@@ -383,8 +323,37 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
+    },
+    {
+      "id": "zzz:iridescent-starsong:2026-12-02",
+      "game": "zzz",
+      "title": "Iridescent Starsong",
+      "recognitionSubjects": [
+        "Iridescent Starsong"
+      ],
+      "type": "banner",
+      "summary": "Secondary reproduction by Zenless.gg; Version 3.4 Phase unspecified, W-Engine channel. Featured: Iridescent Starsong. Server-day start; no maintenance completion inferred.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-12T06:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z"
+      },
+      "sourceUrl": "https://zenless.gg/v3-4-limited-time-channels/",
+      "sourceId": "zzz-zenlessgg-banners",
+      "status": "published",
+      "confidence": 0.8,
+      "extractionMethod": "parser",
+      "provenanceStatus": "estimated",
+      "version": 1,
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:joyau-dore:2026-10-21",
@@ -412,66 +381,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
-    },
-    {
-      "id": "zzz:knights-extolment:2026-08-19",
-      "game": "zzz",
-      "title": "Knight's Extolment",
-      "recognitionSubjects": [
-        "Knight's Extolment"
-      ],
-      "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.1 Phase II, W-Engine channel. Featured: Knight's Extolment. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-08-19T00:00:00.000Z",
-      "startPrecision": "day",
-      "endsAt": "2026-09-08T06:59:00.000Z",
-      "endPrecision": "exact",
-      "regionScoped": true,
-      "regionEnds": {
-        "asia": "2026-09-08T06:59:00.000Z",
-        "america": "2026-09-08T19:59:00.000Z",
-        "europe": "2026-09-08T13:59:00.000Z"
-      },
-      "sourceUrl": "https://zenless.gg/v3-1-limited-time-channels-phase-ii/",
-      "sourceId": "zzz-zenlessgg-banners",
-      "status": "published",
-      "confidence": 0.8,
-      "extractionMethod": "parser",
-      "provenanceStatus": "estimated",
-      "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
-    },
-    {
-      "id": "zzz:neon-fantasies:2026-09-09",
-      "game": "zzz",
-      "title": "Neon Fantasies",
-      "recognitionSubjects": [
-        "Neon Fantasies"
-      ],
-      "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.2 Phase I, W-Engine channel. Featured: Neon Fantasies. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-09-09T00:00:00.000Z",
-      "startPrecision": "day",
-      "endsAt": "2026-09-30T03:59:00.000Z",
-      "endPrecision": "exact",
-      "regionScoped": true,
-      "regionEnds": {
-        "asia": "2026-09-30T03:59:00.000Z",
-        "america": "2026-09-30T16:59:00.000Z",
-        "europe": "2026-09-30T10:59:00.000Z"
-      },
-      "sourceUrl": "https://zenless.gg/v3-2-limited-time-channels-phase-i/",
-      "sourceId": "zzz-zenlessgg-banners",
-      "status": "published",
-      "confidence": 0.8,
-      "extractionMethod": "parser",
-      "provenanceStatus": "estimated",
-      "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:outlier-of-prodigies:2026-11-11",
@@ -499,8 +410,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
       "id": "zzz:plume-of-rebirth:2026-10-21",
@@ -528,68 +439,37 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     },
     {
-      "id": "zzz:till-the-ends-of-the-sky:2026-08-19",
+      "id": "zzz:radiant-timbre:2026-12-02",
       "game": "zzz",
-      "title": "'Till the Ends of the Sky",
+      "title": "Radiant Timbre",
       "recognitionSubjects": [
-        "Sigrid"
+        "Robin"
       ],
       "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.1 Phase II, Agent channel. Featured: Sigrid. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-08-19T00:00:00.000Z",
+      "summary": "Secondary reproduction by Zenless.gg; Version 3.4 Phase unspecified, Agent channel. Featured: Robin. Server-day start; no maintenance completion inferred.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
       "startPrecision": "day",
-      "endsAt": "2026-09-08T06:59:00.000Z",
+      "endsAt": "2027-01-12T06:59:00.000Z",
       "endPrecision": "exact",
       "regionScoped": true,
       "regionEnds": {
-        "asia": "2026-09-08T06:59:00.000Z",
-        "america": "2026-09-08T19:59:00.000Z",
-        "europe": "2026-09-08T13:59:00.000Z"
+        "asia": "2027-01-12T06:59:00.000Z",
+        "america": "2027-01-12T19:59:00.000Z",
+        "europe": "2027-01-12T13:59:00.000Z"
       },
-      "sourceUrl": "https://zenless.gg/v3-1-limited-time-channels-phase-ii/",
+      "sourceUrl": "https://zenless.gg/v3-4-limited-time-channels/",
       "sourceId": "zzz-zenlessgg-banners",
       "status": "published",
       "confidence": 0.8,
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
-    },
-    {
-      "id": "zzz:w-engine-reverberation:2026-08-19",
-      "game": "zzz",
-      "title": "W-Engine Reverberation",
-      "recognitionSubjects": [
-        "Yesterday Calls",
-        "Metanukimorphosis",
-        "Zanshin Herb Case"
-      ],
-      "type": "banner",
-      "summary": "Secondary reproduction by Zenless.gg; Version 3.1 Phase II, W-Engine channel. Featured: Yesterday Calls, Metanukimorphosis, Zanshin Herb Case. Server-day start; no maintenance completion inferred.",
-      "startsAt": "2026-08-19T00:00:00.000Z",
-      "startPrecision": "day",
-      "endsAt": "2026-09-08T06:59:00.000Z",
-      "endPrecision": "exact",
-      "regionScoped": true,
-      "regionEnds": {
-        "asia": "2026-09-08T06:59:00.000Z",
-        "america": "2026-09-08T19:59:00.000Z",
-        "europe": "2026-09-08T13:59:00.000Z"
-      },
-      "sourceUrl": "https://zenless.gg/v3-1-limited-time-channels-phase-ii/",
-      "sourceId": "zzz-zenlessgg-banners",
-      "status": "published",
-      "confidence": 0.8,
-      "extractionMethod": "parser",
-      "provenanceStatus": "estimated",
-      "version": 1,
-      "firstSeenAt": "2026-11-21T22:14:37.859Z",
-      "updatedAt": "2026-11-21T22:14:37.859Z"
+      "firstSeenAt": "2026-12-05T23:19:22.915Z",
+      "updatedAt": "2026-12-05T23:19:22.915Z"
     }
   ]
 }
