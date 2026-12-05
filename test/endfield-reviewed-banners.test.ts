@@ -106,6 +106,30 @@ const sanitySupplyConflict = {
   },
 };
 
+// The wiki ends Season of Scattering on Dec 15; the official notes (0740) run it to
+// Dec 16, 11:59 server time. The reviewed row records that override in its summary.
+const seasonOfScatteringConflict = {
+  field: "endsAt", region: "asia", deltaHours: 30 - 1 / 60,
+  kept: {
+    id: "endfield:season-of-scattering:2026-11-25",
+    sourceId: "reviewed-endfield", sourceUrl: "https://endfield.gryphline.com/en-us/news/0740",
+    startsAt: "2026-11-25T00:00:00.000Z", startPrecision: "day",
+    endsAt: "2026-12-16T03:59:00.000Z", endPrecision: "exact",
+    regionEnds: { asia: "2026-12-16T03:59:00.000Z", europe: "2026-12-16T16:59:00.000Z", america: "2026-12-16T16:59:00.000Z" },
+  },
+  rejected: {
+    id: "endfield:season-of-scattering:2026-11-25",
+    sourceId: "endfield-wikigg-events", sourceUrl: "https://endfield.wiki.gg/wiki/Season_of_Scattering",
+    extractionMethod: "parser", confidence: 0.95,
+    startsAt: "2026-11-25T04:00:00.000Z", startPrecision: "exact",
+    endsAt: "2026-12-14T22:00:00.000Z", endPrecision: "exact",
+    regionEnds: { asia: "2026-12-14T22:00:00.000Z", europe: "2026-12-15T22:00:00.000Z", america: "2026-12-15T22:00:00.000Z" },
+  },
+};
+
+/** Disagreements reviewed by hand. The live page may still show any of them, or none. */
+const knownLiveConflicts = [sanitySupplyConflict, seasonOfScatteringConflict];
+
 test("captured November Sanity Supply disagreement remains visible and keeps the official ID and dates", async () => {
   const html = await Bun.file("test/fixtures/endfield/sanity-supply-2026-11-22.html").text();
   const wiki = parseWikiGgEventsPage(html, novemberWikiContext);
@@ -121,14 +145,18 @@ test("captured November Sanity Supply disagreement remains visible and keeps the
 
 liveSnapshotTest("current Endfield snapshot exposes only known conflicts and keeps stable IDs and reviewed winners", async () => {
   const html = await Bun.file("snapshots/endfield-wikigg-events.html").text();
-  const wiki = parseWikiGgEventsPage(html, novemberWikiContext);
+  // The rolling snapshot moves on daily: read it at the time it was last confirmed.
+  const meta = await Bun.file("snapshots/endfield-wikigg-events.meta.json").json();
+  const wiki = parseWikiGgEventsPage(html, { ...novemberWikiContext, now: meta.lastConfirmedAt ?? novemberWikiContext.now });
   const { events: reviewed } = materializeReviewedBatch(await Bun.file("data/reviewed/endfield.json").json());
   expect(wiki.length).toBeGreaterThan(0);
   const merged = mergeEvents([wiki, reviewed]);
-  // The live page can drop the row or reconcile its dates on a later refresh.
-  // While it disagrees, match the entire conflict list, including all regional ends.
-  if (merged.conflicts.length > 0) {
-    expect(merged.conflicts).toMatchObject([sanitySupplyConflict]);
+  // The live page can drop a row or reconcile its dates on a later refresh. Every
+  // conflict it still shows must be a known one, matched in full, regional ends included.
+  for (const conflict of merged.conflicts) {
+    const known = knownLiveConflicts.find(k => k.kept.id === conflict.kept.id);
+    expect(known, `unreviewed conflict on ${conflict.kept.id}`).toBeDefined();
+    expect(conflict).toMatchObject(known!);
   }
 
   // UTC-day aliases must resolve to the existing reviewed identity.
