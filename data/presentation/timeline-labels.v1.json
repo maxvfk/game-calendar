@@ -1808,6 +1808,13 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "The mode name and the date suffix already distinguish this projected cycle from the other Beyond the Rails occurrences."
+    },
+    {
+      "eventId": "zzz:deadly-assault-feb-12:2027-02-12",
+      "fingerprint": "sha256:ed58d9fb63bcf27b083ad2727dee4fca71c9d75d9784af486973a6b1f1e1b6a4",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The current identity already clearly names the mode and rotation date; no alternative improves recognition."
     }
   ]
 }
