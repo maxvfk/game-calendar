@@ -1,12 +1,12 @@
 {
   "sourceId": "czn-prydwen-banners",
   "url": "https://www.prydwen.gg/chaos-zero-nightmare/banners",
-  "contentHash": "740b34d71b4cae465841362cdc7ec104491a81e66e3fa85c2223e84e7abd3a1d",
-  "bytes": 117327,
+  "contentHash": "6e53607f6b11e60a4c811dbb86d962b6c3ba5cf633ea7c968def1a03cf616c7b",
+  "bytes": 117392,
   "etag": null,
   "lastModified": null,
-  "contentChangedAt": "2026-12-06T14:32:30.773Z",
-  "lastConfirmedAt": "2026-12-06T14:32:30.773Z",
+  "contentChangedAt": "2026-12-06T23:28:17.866Z",
+  "lastConfirmedAt": "2026-12-06T23:28:17.866Z",
   "eventCount": 2,
   "charset": "utf-8"
 }
