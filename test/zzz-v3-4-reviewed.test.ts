@@ -89,3 +89,14 @@ test("the frozen 14-day projection publishes no Deadly Assault row next to the r
   const projected = recurringEndgame("2026-12-02T16:00:00.000Z", undefined, reviewed);
   expect(projected.filter(e => e.title.startsWith("Deadly Assault")).map(e => e.id)).toEqual(["zzz:deadly-assault-nov-20:2026-11-20"]);
 });
+
+test("the freeze holds after the corrected Nov 20 cycle has ended everywhere", () => {
+  // The projected Nov 20 cycle ran to Dec 4 08:59 UTC (America). Once it left the window
+  // the freeze lifted and the Dec 4 / Dec 18 / ... grid came back beside the 3.4 phases.
+  for (const now of ["2026-12-04T09:00:00.000Z", "2026-12-06T12:00:00.000Z", "2027-01-20T12:00:00.000Z"]) {
+    const projected = recurringEndgame(now, undefined, reviewed);
+    expect(projected.filter(e => e.title.startsWith("Deadly Assault")), now).toEqual([]);
+    // The other ZZZ mode keeps projecting.
+    expect(projected.some(e => e.title.startsWith("Shiyu Defense")), now).toBe(true);
+  }
+});

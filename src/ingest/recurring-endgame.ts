@@ -48,9 +48,14 @@ function nextDay(day: string, cadence: ResetRule["cadence"]): string {
   return start.toISOString().slice(0, 10);
 }
 
-/** Dates are server-calendar labels; the same row ends at different UTC instants by region. */
-export function fixedResetCycles(rule: ResetRule, now: string, rules: readonly ResetRule[] = [rule]): GachaEvent[] {
-  const windowStart = Date.parse(now) - LOOKBACK;
+/**
+ * Dates are server-calendar labels; the same row ends at different UTC instants by region.
+ * With `history`, every cycle from the rule's effective day up to the horizon is returned,
+ * ended ones included: the freeze check must still see a correction once its cycle is over.
+ */
+export function fixedResetCycles(rule: ResetRule, now: string, rules: readonly ResetRule[] = [rule],
+  { history = false }: { history?: boolean } = {}): GachaEvent[] {
+  const windowStart = history ? -Infinity : Date.parse(now) - LOOKBACK;
   const windowEnd = Date.parse(now) + HORIZON;
   const supersededAt = rules.filter(r => r.game === rule.game && r.mode === rule.mode && r.effectiveFrom > rule.effectiveFrom)
     .map(r => r.effectiveFrom).sort()[0];
@@ -66,7 +71,7 @@ export function fixedResetCycles(rule: ResetRule, now: string, rules: readonly R
       ])) as Record<typeof Region.options[number], string>;
       // ZZZ recovery publishes ongoing + upcoming cycles, retaining the current
       // one until its last regional deadline. Other schedules keep their lookback.
-      if (rule.game === "zzz" && Math.max(...Object.values(regionEnds).map(Date.parse)) < Date.parse(now)) {
+      if (!history && rule.game === "zzz" && Math.max(...Object.values(regionEnds).map(Date.parse)) < Date.parse(now)) {
         day = next;
         continue;
       }
@@ -91,13 +96,19 @@ export function fixedResetCycles(rule: ResetRule, now: string, rules: readonly R
   return out;
 }
 
-/** A sourced correction freezes this mode until a newly reviewed effective rule is checked in. */
+/**
+ * A sourced correction freezes this mode until a newly reviewed effective rule is
+ * checked in. The freeze is checked against every cycle since the rule took effect,
+ * not only those still in the window: otherwise it would lift by itself once the
+ * corrected cycle ended, and the old grid would return beside the reviewed rows.
+ */
 export function recurringEndgame(now: string, rules: readonly ResetRule[] = RESET_RULES, sourced: readonly GachaEvent[] = []): GachaEvent[] {
   const candidates = rules.flatMap(rule => fixedResetCycles(rule, now, rules).map(event => ({ event, rule })));
+  const checked = rules.flatMap(rule => fixedResetCycles(rule, now, rules, { history: true }).map(event => ({ event, rule })));
   const key = (event: GachaEvent, rule: ResetRule) => event.game === "zzz"
     ? `${event.sourceId}:${rule.effectiveFrom}` : event.sourceId;
   const frozen = new Set<string>();
-  for (const { event: candidate, rule } of candidates) {
+  for (const { event: candidate, rule } of checked) {
     const observed = sourced.find(e => e.id === candidate.id && e.game === candidate.game && e.type === "challenge" && e.endPrecision === "exact");
     if (observed && (observed.endsAt !== candidate.endsAt ||
       (candidate.game === "zzz" && observed.startPrecision === "day" && observed.startsAt !== candidate.startsAt) ||
