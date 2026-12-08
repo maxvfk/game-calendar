@@ -794,42 +794,6 @@ After awakening your Miliastra Wonderland Manekin
 
 -----
 
-# [The "Miliastra Wonderland: Moments to Treasure" Web Event Now Live: Take Part and Claim Limited-Time Rewards!](archive/22032.md)
-## "Miliastra Wonderland: Moments to Treasure" — Genshin Impact Web Event Now Available!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/26/09f8bbc31a68840a209ce8d30e838cd0_7082059181795738566_transformed.png)
-
-The "Miliastra Wonderland: Moments to Treasure" web event is now live for a limited time!
-
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261127ugc-hf6f6k/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261127scenery&authkey_ver=1&utm_source=ingame&utm_medium=notice)
-
-〓Event Duration〓
-
-2026/11/27 – <t class="t_gl" contenteditable="false">2026/12/08 03:59</t>
-
-*Rewards cannot be claimed after the event ends. Please claim them in time.
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Description〓
-
-During the event, Travelers can complete web tasks to claim rewards such as Geodes of Replication, "Miliastra Wonderland" items, and more. For quest details, please refer to the event page.
-
-※ There may be a delay of 1 to 2 hours in the data collection process. If the mission progress is not updated, please refresh the page or wait patiently.
-
-〓Event Notes〓
-
-1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
-
-2. After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
-
-3. The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
-
-4. This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
-
------
-
 # ["Ley Line Overflow" Event - Double Drops From Blossoms of Wealth and Blossoms of Revelation!](archive/3364.md)
 ## Ley Line Overflow
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/07/d76cdab75f5f952a213e564f6b0a5a51_4833124728348338813.jpg)
@@ -1385,42 +1349,6 @@ Adventure Rank 20 or above
 ● After unlocking Gnostic Hymn or Gnostic Chorus, you will unlock the Chronicle Boon effect, granting a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. Likewise, unlocking Chronicles of the Realms or Epic of the Realms will grant the Battle Pass Boon effect, offering a discount when purchasing the corresponding Battle Pass in Teyvat. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
-
------
-
-# ["Miliastra Wonderland Creator Contest: Moments to Treasure" Is Now Open!](archive/21999.md)
-## "Miliastra Wonderland Creator Contest: Moments to Treasure" Is Now Open!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/04/722efda8ef88fd79bed369a3392a9650_5116782945879204125_transformed.png)
-
-The "Miliastra Wonderland Creator Contest: Moments to Treasure" is now open! Set your creativity in motion in the Miliastra Sandbox, then publish a Wonderland that meets the contest requirements for a chance to compete for a host of rewards, including "Creation Ticket No.1," Primogems, and more!
-
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261104creator-qpl4xt/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261104contribution&authkey_ver=1)
-
-〓Event Duration〓
-
-Creation & Submission Period: After Version 7.2 Update – December 8, 2026, 11:59:59 (UTC+8).
-
-Judging Period: December 8, 2026, 12:00:00 to January 14, 2027, 15:59:59 (UTC+8).
-
-Results Announcement Period: Starts after the Judging Period ends and lasts for 7 calendar days.
-
-Please note that the judging announcement period may be adjusted depending on the number of entries received. Any changes will be announced in advance.
-
-〓Eligibility〓
-
-(1) Be at least 18 years old and possess full civil capacity.
-
-(2) Have a Genshin Impact account with real-name verification completed, and have reached Craftsperson Level 2 or above in Miliastra Wonderland.
-
-(3) Have completed all required onboarding steps in the Craftspeople Center, including registration, real-name verification, and signing the relevant agreements, and have enabled the monetization feature.
-
-Please refer to the official event page for the full eligibility requirements.
-
-〓Event Description〓
-
-Requirements: Wonderland entries must feature both "Art" and "Gameplay" as core elements. There are no restrictions on gameplay type (e.g. racing and parkour, social party games, puzzle minigames, management sims, text adventures, etc.).
-
-Please refer to the official event page for the detailed event rules.
 
 -----
 
