@@ -1822,6 +1822,13 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Current identity already names the mode and cycle clearly; no truthful alternative is meaningfully easier to recognize."
+    },
+    {
+      "eventId": "genshin:spiral-abyss-february-2027-season:2027-02-16",
+      "fingerprint": "sha256:e1fe6d797f0e26e09c5336a327509b1ac67039a3e5663ced8697346b5c83128f",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current title already clearly identifies the Spiral Abyss mode and February 2027 season."
     }
   ]
 }
