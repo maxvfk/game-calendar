@@ -898,42 +898,6 @@ Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
 
 -----
 
-# [Event Wish "Names Forged Beneath Blazing Skies" - Chronicled Wish Now Available!](archive/21983.md)
-## Event Wish "Names Forged Beneath Blazing Skies"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/cd78c33a1e5fc32fec8f2879ed0e582b_8764352741366149233_transformed.png)
-
-Travelers, stock up on weapons and characters in the Chronicled Wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapons
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Strength in Serenity" Varesa (Electro)  "Skyborne Arbiter" Chasca (Anemo)  "Ardent Flames Forge the Soul" Xilonen (Geo)   "Splish-Splash Wavechaser" Mualani (Hydro)  "Turnfire Hunt" Kinich (Dendro) | Vivid Notions (Catalyst)
-^ | ^ | Astral Vulture's Crimson Plumage (Bow)
-^ | ^ | Peak Patrol Song (Sword) 
-^ | ^ | Surf's Up (Catalyst)
-^ | ^ | Fang of the Mountain King (Claymore)
-
-● During this Event Wish, you can freely select and chart a course towards your chosen boosted 5-star character or weapon amongst all 5-star items in the "Names Forged Beneath Blazing Skies" Event Wish of this period!
-
-● During this event, the event-exclusive 5-star Characters "Strength in Serenity" Varesa (Electro), "Skyborne Arbiter" Chasca (Anemo), "Ardent Flames Forge the Soul" Xilonen (Geo), "Splish-Splash Wavechaser" Mualani" (Hydro), "Turnfire Hunt" Kinich (Dendro), as well as the event-exclusive 5-star Weapons Vivid Notions (Catalyst), Astral Vulture's Crimson Plumage (Bow), Peak Patrol Song (Sword), Surf's Up (Catalyst), Fang of the Mountain King (Claymore), and event-exclusive 4-star Weapons Sturdy Bone (Sword), Fruitful Hook (Claymore), Mountain-Bracing Bolt (Polearm), Waveriding Whirl (Catalyst), and Flower-Wreathed Feathers (Bow) will be available for a limited time only.
-
-● All 5-star and 4-star items in this Chronicled Wish:
-
-5-Star Characters: Varesa/Chasca/Xilonen/Mualani/Kinich
-
-5-Star Weapons: Vivid Notions/Astral Vulture's Crimson Plumage/Peak Patrol Song/Surf's Up/Fang of the Mountain King
-
-4-Star Characters: Ifa/Iansan/Ororon/Kachina
-
-4-Star Weapons: Flower-Wreathed Feathers/Waveriding Whirl/Mountain-Bracing Bolt/Fruitful Hook/Sturdy Bone/Rust/Sacrificial Bow/The Stringless/Favonius Warbow/Eye of Perception/Sacrificial Fragments/The Widsith/Favonius Codex/Favonius Lance/Dragon's Bane/Rainslasher/Sacrificial Greatsword/The Bell/Favonius Greatsword/Lion's Roar/Sacrificial Sword/The Flute/Favonius Sword
-
-※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
 # ["Polyphonic Season" Season Opening Announcement](archive/21993.md)
 ## Polyphonic Season
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/fc8e12c95e7b2d400c80f04aaf7d749e_5129367042064515496_transformed.jpg)
@@ -1148,6 +1112,42 @@ Permanent
 
 -----
 
+# [Event Wish "Names Forged Beneath Blazing Skies" - Chronicled Wish Now Available!](archive/21983.md)
+## Event Wish "Names Forged Beneath Blazing Skies"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/cd78c33a1e5fc32fec8f2879ed0e582b_8764352741366149233_transformed.png)
+
+Travelers, stock up on weapons and characters in the Chronicled Wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapons
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Strength in Serenity" Varesa (Electro)  "Skyborne Arbiter" Chasca (Anemo)  "Ardent Flames Forge the Soul" Xilonen (Geo)   "Splish-Splash Wavechaser" Mualani (Hydro)  "Turnfire Hunt" Kinich (Dendro) | Vivid Notions (Catalyst)
+^ | ^ | Astral Vulture's Crimson Plumage (Bow)
+^ | ^ | Peak Patrol Song (Sword) 
+^ | ^ | Surf's Up (Catalyst)
+^ | ^ | Fang of the Mountain King (Claymore)
+
+● During this Event Wish, you can freely select and chart a course towards your chosen boosted 5-star character or weapon amongst all 5-star items in the "Names Forged Beneath Blazing Skies" Event Wish of this period!
+
+● During this event, the event-exclusive 5-star Characters "Strength in Serenity" Varesa (Electro), "Skyborne Arbiter" Chasca (Anemo), "Ardent Flames Forge the Soul" Xilonen (Geo), "Splish-Splash Wavechaser" Mualani" (Hydro), "Turnfire Hunt" Kinich (Dendro), as well as the event-exclusive 5-star Weapons Vivid Notions (Catalyst), Astral Vulture's Crimson Plumage (Bow), Peak Patrol Song (Sword), Surf's Up (Catalyst), Fang of the Mountain King (Claymore), and event-exclusive 4-star Weapons Sturdy Bone (Sword), Fruitful Hook (Claymore), Mountain-Bracing Bolt (Polearm), Waveriding Whirl (Catalyst), and Flower-Wreathed Feathers (Bow) will be available for a limited time only.
+
+● All 5-star and 4-star items in this Chronicled Wish:
+
+5-Star Characters: Varesa/Chasca/Xilonen/Mualani/Kinich
+
+5-Star Weapons: Vivid Notions/Astral Vulture's Crimson Plumage/Peak Patrol Song/Surf's Up/Fang of the Mountain King
+
+4-Star Characters: Ifa/Iansan/Ororon/Kachina
+
+4-Star Weapons: Flower-Wreathed Feathers/Waveriding Whirl/Mountain-Bracing Bolt/Fruitful Hook/Sturdy Bone/Rust/Sacrificial Bow/The Stringless/Favonius Warbow/Eye of Perception/Sacrificial Fragments/The Widsith/Favonius Codex/Favonius Lance/Dragon's Bane/Rainslasher/Sacrificial Greatsword/The Bell/Favonius Greatsword/Lion's Roar/Sacrificial Sword/The Flute/Favonius Sword
+
+※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
 # [Stygian Onslaught Event: Disturbance-affected Ley Line challenges](archive/21168.md)
 ## Stygian Onslaught
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2025/10/23/40da7ab1ce17afd008e7a10c6ee6e67b_3372052251159312794_transformed.jpg)
@@ -1286,20 +1286,6 @@ After the Version 7.2 update – <t class="t_lc" contenteditable="false">2027/01
 
 -----
 
-# [Repertoire of Myriad Melodies Update - Encounter: Interlude of the Long Journey](archive/21972.md)
-## Encounter: Interlude of the Long Journey
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/537714f9a2caf9483166a9145e1998fe_2394825375141082324_transformed.png)
-
-After the Version 7.2 update, the new album "Encounter: Interlude of the Long Journey" will be added to Repertoire of Myriad Melodies.
-
-Complete the corresponding performance missions within the specified duration to obtain an additional reward of Primogems ×60.
-
-〓Specified Duration〓
-
-After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/12/15 14:59</t>
-
------
-
 # [Beware of Phishing Websites: Keep Your Account Secure](archive/22008.md)
 ## Beware of Phishing Websites: Keep Your Account Secure
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/29/a05b77dc19895db836ffa20ada9cc006_4235804805962751199_transformed.png)
@@ -1321,6 +1307,20 @@ Always use official channels to log in and manage your account.
 • If you discover that the email address linked to your account has been changed to an unfamiliar one, or receive notifications of logins or changes to linked account information that you did not initiate, change your password through official channels or contact official Customer Service immediately for assistance.
 
 We are committed to keeping Travelers' accounts secure. We sincerely hope to work together with all Travelers to build and maintain a fair and welcoming gaming environment.
+
+-----
+
+# [Repertoire of Myriad Melodies Update - Encounter: Interlude of the Long Journey](archive/21972.md)
+## Encounter: Interlude of the Long Journey
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/537714f9a2caf9483166a9145e1998fe_2394825375141082324_transformed.png)
+
+After the Version 7.2 update, the new album "Encounter: Interlude of the Long Journey" will be added to Repertoire of Myriad Melodies.
+
+Complete the corresponding performance missions within the specified duration to obtain an additional reward of Primogems ×60.
+
+〓Specified Duration〓
+
+After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/12/15 14:59</t>
 
 -----
 
@@ -1349,6 +1349,30 @@ Adventure Rank 20 or above
 ● After unlocking Gnostic Hymn or Gnostic Chorus, you will unlock the Chronicle Boon effect, granting a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. Likewise, unlocking Chronicles of the Realms or Epic of the Realms will grant the Battle Pass Boon effect, offering a discount when purchasing the corresponding Battle Pass in Teyvat. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
+
+-----
+
+# [Game Survey](archive/21848.md)
+## Complete the Survey and Get Primogems
+![Banner](https://sdk.hoyoverse.com/upload/announcement/2022/08/17/f8c479b1eaf9c19328c56264ca38affe_8815493962934825777.jpg)
+
+Dear Travelers,
+
+A new adventure has begun! In order to better understand the gaming habits of Travelers and to bring them the best-possible Genshin Impact experience, Paimon has prepared a survey. Travelers who complete the survey will receive Primogems ×50~
+
+〓Survey Period〓
+
+Long-term
+
+〓Survey Link〓
+
+[Click here to fill out the survey.](https://webstatic.hoyoverse.com/common/event/survey-user-v2/index.html?auth_appid=survey_CNn_k-BFsx-seXZlJUP2c9jilDCgAXAuxCjVT72gll6OFBK&game_biz=hk4e_global&surveyId=39582&format=1&sign_type=2&authkey_ver=1)
+
+Travelers can also open the link via Paimon Menu > Mail > Game Survey > Survey Link to access the survey or via Paimon Menu > Survey > Select "Game Survey" to fill out the survey. After completing filling out the survey through any of the steps, you will get a prize, and you don't need to fill it in again~
+
+Survey answers cannot be changed after submission, so please fill it out carefully.
+
+We thank all Travelers for your invaluable feedback!
 
 -----
 
@@ -1381,30 +1405,6 @@ And complete the World Quest "Battlefield of Dice, Cats, and Cards"
 ● Defeat opponents within these stages to accrue score. Defeat as many opponents as possible within the Round limit to score more points.
 
 ● After completing the challenge, points will be obtained based on the number of opponents defeated. Achieving the required scores will allow Travelers to claim the corresponding rewards.
-
------
-
-# [Game Survey](archive/21848.md)
-## Complete the Survey and Get Primogems
-![Banner](https://sdk.hoyoverse.com/upload/announcement/2022/08/17/f8c479b1eaf9c19328c56264ca38affe_8815493962934825777.jpg)
-
-Dear Travelers,
-
-A new adventure has begun! In order to better understand the gaming habits of Travelers and to bring them the best-possible Genshin Impact experience, Paimon has prepared a survey. Travelers who complete the survey will receive Primogems ×50~
-
-〓Survey Period〓
-
-Long-term
-
-〓Survey Link〓
-
-[Click here to fill out the survey.](https://webstatic.hoyoverse.com/common/event/survey-user-v2/index.html?auth_appid=survey_CNn_k-BFsx-seXZlJUP2c9jilDCgAXAuxCjVT72gll6OFBK&game_biz=hk4e_global&surveyId=39582&format=1&sign_type=2&authkey_ver=1)
-
-Travelers can also open the link via Paimon Menu > Mail > Game Survey > Survey Link to access the survey or via Paimon Menu > Survey > Select "Game Survey" to fill out the survey. After completing filling out the survey through any of the steps, you will get a prize, and you don't need to fill it in again~
-
-Survey answers cannot be changed after submission, so please fill it out carefully.
-
-We thank all Travelers for your invaluable feedback!
 
 -----
 
