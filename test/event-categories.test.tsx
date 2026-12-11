@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { TypeFilters } from "../src/client/components/TypeFilters.tsx";
+import { FinishedToggle, TypeFilters } from "../src/client/components/TypeFilters.tsx";
+import { filtersActive, resetFilters } from "../src/client/state/filters.ts";
 import { TypeBadge } from "../src/client/components/TypeBadge.tsx";
 import {
   allCategories,
@@ -43,6 +44,38 @@ test("filters expose six pressed choices and badges convey type in text", () => 
   for (const category of EVENT_CATEGORIES) expect(filters).toContain(category.label);
   expect(renderToStaticMarkup(<TypeBadge type="challenge" />)).toContain("Challenge");
   expect(renderToStaticMarkup(<TypeBadge type="shop" compact />)).toContain('aria-label="Type: Shop"');
+});
+
+test("the finished toggle shares the filter row but stays outside the type group", () => {
+  for (const wrapped of [false, true]) {
+    const html = renderToStaticMarkup(
+      <TypeFilters wrapped={wrapped} selected={allCategories()} onChange={() => {}}>
+        <FinishedToggle shown={false} onChange={() => {}} />
+      </TypeFilters>,
+    );
+    // The type group holds only buttons, so its first closing div ends it.
+    const start = html.indexOf('aria-label="Event types"');
+    const end = html.indexOf("</div>", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(html.indexOf("Show finished")).toBeGreaterThan(end);
+    // "All types" and the six categories pressed inside the group; the toggle unpressed after it.
+    expect([...html.slice(start, end).matchAll(/aria-pressed="true"/g)]).toHaveLength(EVENT_CATEGORIES.length + 1);
+    expect(html.slice(end)).toMatch(/aria-pressed="false"[^>]*>.*Show finished/);
+  }
+  expect(renderToStaticMarkup(<FinishedToggle shown onChange={() => {}} />)).toContain('aria-pressed="true"');
+});
+
+test("hiding finished events counts as an active filter, and reset shows them again", () => {
+  const fresh = { visibleCategories: allCategories(), showCompleted: true };
+  expect(filtersActive(fresh, null)).toBe(false);
+  expect(filtersActive({ ...fresh, showCompleted: false }, null)).toBe(true);
+  expect(filtersActive({ ...fresh, visibleCategories: ["banner"] }, null)).toBe(true);
+  expect(filtersActive(fresh, "genshin")).toBe(true);
+  const reset = resetFilters();
+  expect(reset).toEqual({ visibleCategories: allCategories(), showCompleted: true, focusGame: null });
+  expect(filtersActive(reset, reset.focusGame)).toBe(false);
+  // Reset matches what a fresh reader gets.
+  expect(defaults().showCompleted).toBe(reset.showCompleted);
 });
 
 test("stable category colours are independent of game, urgency and aliased event type", () => {

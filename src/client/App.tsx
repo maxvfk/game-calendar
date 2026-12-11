@@ -19,7 +19,7 @@ import { EventDetail } from "./components/EventDetail.tsx";
 import { EventRow, type DailyBadge, type RowEvent } from "./components/EventRow.tsx";
 import { NextUp } from "./components/NextUp.tsx";
 import { Timeline } from "./components/Timeline.tsx";
-import { TypeFilters } from "./components/TypeFilters.tsx";
+import { FinishedToggle, TypeFilters } from "./components/TypeFilters.tsx";
 import { Welcome } from "./components/Welcome.tsx";
 import { Colophon } from "./components/Colophon.tsx";
 import { StaleFeedNotice } from "./components/StaleFeedNotice.tsx";
@@ -34,7 +34,8 @@ import { useDailyLog, type DailyLogMap } from "./state/useDailyLog.ts";
 import { adoptNewLanes, usePrefs, type Prefs } from "./state/usePrefs.ts";
 import { buildExportData, parseImportData, triggerDownload } from "./state/export.ts";
 import { snapDayWidth } from "./state/zoom.ts";
-import { allCategories, categoryFor, EVENT_CATEGORIES } from "./state/eventCategories.ts";
+import { categoryFor } from "./state/eventCategories.ts";
+import { filtersActive, resetFilters } from "./state/filters.ts";
 import { useCustom, type EventDraft } from "./state/useCustom.ts";
 import { compareRows, SORT_MODES, type Activity, type SortMode } from "./state/sort.ts";
 import {
@@ -511,6 +512,11 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
     />
   );
 
+  const filtering = filtersActive(prefs, focus);
+  const finishedToggle = (
+    <FinishedToggle shown={prefs.showCompleted} onChange={(showCompleted) => update({ showCompleted })} />
+  );
+
   return (
     <GameMetaProvider value={gameMeta}>
     <Shell>
@@ -531,14 +537,14 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
         </div>
 
         <button type="button" ref={filtersButton} className="mobile-filters-trigger header-icon"
-          aria-label={`Filters${prefs.visibleCategories.length !== EVENT_CATEGORIES.length || focus !== null ? " — active" : ""}`}
+          aria-label={`Filters${filtering ? " — active" : ""}`}
           aria-expanded={filtersOpen} aria-controls="mobile-filters"
           onClick={() => setFiltersOpen(!filtersOpen)}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M3 4h18l-7 8v7l-4 2v-9z" />
           </svg>
           <span className="filters-button-label">Filters</span>
-          {(prefs.visibleCategories.length !== EVENT_CATEGORIES.length || focus !== null) && <span aria-hidden="true" className="active-filter-dot" />}
+          {filtering && <span aria-hidden="true" className="active-filter-dot" />}
         </button>
         <div
           role="tablist"
@@ -586,17 +592,19 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
         <div className="filter-panel-heading mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="eyebrow">Filters</h2>
           <button type="button" className="filter-reset text-xs underline"
-            onClick={() => update({ visibleCategories: allCategories(), focusGame: null })}>Reset filters</button>
+            onClick={() => update(resetFilters())}>Reset filters</button>
           <button type="button" className="header-icon" aria-label="Collapse filters" onClick={closeFilters}>⌃</button>
         </div>
         <h3 className="eyebrow mb-1.5">Types</h3>
-        <TypeFilters wrapped selected={prefs.visibleCategories} onChange={(visibleCategories) => update({ visibleCategories })} />
+        <TypeFilters wrapped selected={prefs.visibleCategories} onChange={(visibleCategories) => update({ visibleCategories })}>
+          {finishedToggle}
+        </TypeFilters>
         <div className="mt-3">{focusBar(true)}</div>
       </section>
       <div className="desktop-types"><TypeFilters
         selected={prefs.visibleCategories}
         onChange={(visibleCategories) => update({ visibleCategories })}
-      /></div>
+      >{finishedToggle}</TypeFilters></div>
 
       {view === "soon" ? (
         /*
@@ -707,7 +715,9 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
                   ? "No event types selected. Open Filters and choose a type, or reset filters."
                 : focus !== null
                   ? `Nothing running in ${gameMeta(focus).name}. Try another game, or show all of them.`
-                  : "Nothing to show. Every game is switched off, or you've finished everything and hidden completed events."}
+                  : prefs.showCompleted
+                    ? "Nothing to show. Every game is switched off, or nothing is running."
+                    : "Nothing to show. Every game is switched off, or you've finished everything — press “Show finished” in Filters to see it again."}
             </p>
           )}
           </div>
