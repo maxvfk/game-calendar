@@ -185,6 +185,7 @@ export function Controls({
               checked={prefs.showCompleted}
               onChange={(showCompleted) => onUpdate({ showCompleted })}
               label="Show events I've finished"
+              hint="The same switch as “Show finished” in Filters."
             />
 
             {/* One of the three "what am I allowed to look at" rows, and it

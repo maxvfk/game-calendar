@@ -450,6 +450,9 @@ body {
   outline-offset: 2px;
   border-radius: 3px;
 }
+/* The finished switch ends the desktop filter scroller, which would clip an
+   outer ring on its top and end; draw it inside the button instead. */
+.finished-switch:focus-visible { outline-offset: -2px; }
 
 /* ---- Settings: collapsible groups -------------------------------------- */
 /*

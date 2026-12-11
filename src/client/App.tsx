@@ -19,7 +19,7 @@ import { EventDetail } from "./components/EventDetail.tsx";
 import { EventRow, type DailyBadge, type RowEvent } from "./components/EventRow.tsx";
 import { NextUp } from "./components/NextUp.tsx";
 import { Timeline } from "./components/Timeline.tsx";
-import { TypeFilters } from "./components/TypeFilters.tsx";
+import { FinishedToggle, TypeFilters } from "./components/TypeFilters.tsx";
 import { Welcome } from "./components/Welcome.tsx";
 import { Colophon } from "./components/Colophon.tsx";
 import { StaleFeedNotice } from "./components/StaleFeedNotice.tsx";
@@ -34,7 +34,8 @@ import { useDailyLog, type DailyLogMap } from "./state/useDailyLog.ts";
 import { adoptNewLanes, usePrefs, type Prefs } from "./state/usePrefs.ts";
 import { buildExportData, parseImportData, triggerDownload } from "./state/export.ts";
 import { snapDayWidth } from "./state/zoom.ts";
-import { allCategories, categoryFor, EVENT_CATEGORIES } from "./state/eventCategories.ts";
+import { categoryFor } from "./state/eventCategories.ts";
+import { filtersActive, resetFilters } from "./state/filters.ts";
 import { useCustom, type EventDraft } from "./state/useCustom.ts";
 import { compareRows, SORT_MODES, type Activity, type SortMode } from "./state/sort.ts";
 import {
@@ -325,7 +326,9 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
    * appearing on the board.
    */
   const inScopeOf = useCallback(
-    (rows: RowEvent[]) =>
+    // `showCompleted` is a parameter only so the empty checklist can ask what
+    // "Show finished" would bring back, through these same filters.
+    (rows: RowEvent[], showCompleted = prefs.showCompleted) =>
       rows
         .filter((r) => !prefs.hiddenGames.includes(r.event.game))
         .filter((r) => prefs.visibleCategories.includes(categoryFor(r.event.type)))
@@ -333,7 +336,7 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
         // Ignored events are gone from both views unless deliberately revealed
         // — that is the whole point of ignoring one.
         .filter((r) => prefs.showIgnored || !isIgnored(r.event.id))
-        .filter((r) => prefs.showCompleted || !isDone(r.event.id)),
+        .filter((r) => showCompleted || !isDone(r.event.id)),
     [prefs.hiddenGames, prefs.visibleCategories, prefs.showCompleted, prefs.showIgnored, prog.progress, ignored.marks],
   );
 
@@ -386,6 +389,21 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
    * showing them.
    */
   const listedUpcoming = prefs.showUpcoming ? upcoming : [];
+
+  /**
+   * How many rows "Show finished" would put back on the checklist right now,
+   * under the same game, type, focus and upcoming choices. Zero while it is on.
+   * The empty checklist names the switch only when this is more than zero, so
+   * it never sends the reader to a control that would change nothing.
+   */
+  const finishedHidden = prefs.showCompleted
+    ? 0
+    : inScopeOf(allRows, true).filter(
+        (r) =>
+          isDone(r.event.id) &&
+          (focus === null || r.event.game === focus) &&
+          (r.clock.live || (prefs.showUpcoming && r.clock.upcoming)),
+      ).length;
 
   /**
    * What the page is telling the reader to *do*, as opposed to what it is
@@ -511,6 +529,11 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
     />
   );
 
+  const filtering = filtersActive(prefs, focus);
+  const finishedToggle = (
+    <FinishedToggle shown={prefs.showCompleted} onChange={(showCompleted) => update({ showCompleted })} />
+  );
+
   return (
     <GameMetaProvider value={gameMeta}>
     <Shell>
@@ -531,14 +554,14 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
         </div>
 
         <button type="button" ref={filtersButton} className="mobile-filters-trigger header-icon"
-          aria-label={`Filters${prefs.visibleCategories.length !== EVENT_CATEGORIES.length || focus !== null ? " — active" : ""}`}
+          aria-label={`Filters${filtering ? " — active" : ""}`}
           aria-expanded={filtersOpen} aria-controls="mobile-filters"
           onClick={() => setFiltersOpen(!filtersOpen)}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M3 4h18l-7 8v7l-4 2v-9z" />
           </svg>
           <span className="filters-button-label">Filters</span>
-          {(prefs.visibleCategories.length !== EVENT_CATEGORIES.length || focus !== null) && <span aria-hidden="true" className="active-filter-dot" />}
+          {filtering && <span aria-hidden="true" className="active-filter-dot" />}
         </button>
         <div
           role="tablist"
@@ -586,17 +609,19 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
         <div className="filter-panel-heading mb-2 flex flex-wrap items-center justify-between gap-2">
           <h2 className="eyebrow">Filters</h2>
           <button type="button" className="filter-reset text-xs underline"
-            onClick={() => update({ visibleCategories: allCategories(), focusGame: null })}>Reset filters</button>
+            onClick={() => update(resetFilters())}>Reset filters</button>
           <button type="button" className="header-icon" aria-label="Collapse filters" onClick={closeFilters}>⌃</button>
         </div>
         <h3 className="eyebrow mb-1.5">Types</h3>
-        <TypeFilters wrapped selected={prefs.visibleCategories} onChange={(visibleCategories) => update({ visibleCategories })} />
+        <TypeFilters wrapped selected={prefs.visibleCategories} onChange={(visibleCategories) => update({ visibleCategories })}>
+          {finishedToggle}
+        </TypeFilters>
         <div className="mt-3">{focusBar(true)}</div>
       </section>
       <div className="desktop-types"><TypeFilters
         selected={prefs.visibleCategories}
         onChange={(visibleCategories) => update({ visibleCategories })}
-      /></div>
+      >{finishedToggle}</TypeFilters></div>
 
       {view === "soon" ? (
         /*
@@ -693,11 +718,18 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
           )}
 
           {/* Nothing listed is three different situations, and the reader can
-              only act on the one they are actually in. Held-back events come
-              first because that one has a switch behind it. */}
+              only act on the one they are actually in. Hidden finished events
+              and held-back events come first because each has a switch behind
+              it; finished first, as it is the filter the reader just set. */}
           {live.length === 0 && listedUpcoming.length === 0 && (
             <p className="px-4 py-12 text-sm leading-relaxed text-muted">
-              {upcoming.length > 0
+              {finishedHidden > 0
+                ? `You've finished everything here. ${
+                    finishedHidden === 1
+                      ? "1 finished event is hidden"
+                      : `${finishedHidden} finished events are hidden`
+                  } — switch on “Show finished” in the filters to see ${finishedHidden === 1 ? "it" : "them"}.`
+                : upcoming.length > 0
                 ? `Nothing running right now. ${
                     upcoming.length === 1
                       ? "One event has"
@@ -707,7 +739,7 @@ export function App({ storageKeys, accountControl, passSessionCurrent = () => tr
                   ? "No event types selected. Open Filters and choose a type, or reset filters."
                 : focus !== null
                   ? `Nothing running in ${gameMeta(focus).name}. Try another game, or show all of them.`
-                  : "Nothing to show. Every game is switched off, or you've finished everything and hidden completed events."}
+                  : "Nothing to show. Every game is switched off, or nothing is running."}
             </p>
           )}
           </div>
