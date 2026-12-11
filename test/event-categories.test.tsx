@@ -76,7 +76,10 @@ test("the finished switch shares the filter row but stays outside the type group
 });
 
 test("mounted app: both switches and Settings share one state, Reset restores it, the empty list names the switch", async () => {
-  const child = Bun.spawn([process.execPath, "run", "test/helpers/finished-filter-dom.tsx"], { stdout: "pipe", stderr: "pipe" });
+  // Its own limit, so a timer left running fails here with output rather than
+  // only as this test's timeout.
+  const child = Bun.spawn([process.execPath, "run", "test/helpers/finished-filter-dom.tsx"],
+    { stdout: "pipe", stderr: "pipe", timeout: 15000 });
   const [out, err, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
   expect({ code, err }).toEqual({ code: 0, err: "" });
   expect(out).toContain("Finished filter mounted checks passed");

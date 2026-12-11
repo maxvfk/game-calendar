@@ -112,12 +112,14 @@ export function FinishedToggle({
       <span
         aria-hidden
         className={`relative inline-block h-4 w-7 shrink-0 rounded-full border transition-colors ${
-          shown ? "border-near bg-near/30" : "border-hairline bg-raised"
+          // Off is drawn in `muted`, not `hairline`: the track and knob must stay
+          // visible against the page when they are the only sign of the state.
+          shown ? "border-near bg-near/30" : "border-muted bg-transparent"
         }`}
       >
         <span
           className={`absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full transition-all ${
-            shown ? "left-[0.875rem] bg-near" : "left-[0.1875rem] bg-faint"
+            shown ? "left-[0.875rem] bg-near" : "left-[0.1875rem] bg-muted"
           }`}
         />
       </span>

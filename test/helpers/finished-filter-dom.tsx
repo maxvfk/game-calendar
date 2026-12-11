@@ -26,9 +26,15 @@ const live = (id: string, title: string, game: "genshin" | "zzz" = "genshin") =>
 const feed = {
   schemaVersion: 1, generatedAt: new Date(now).toISOString(), dateConflicts: [],
   sources: [], events: [live("genshin:finished-one:test", "Finished One"), live("genshin:open-one:test", "Open One"),
-    live("zzz:other-game:test", "Other Game", "zzz")],
+    live("zzz:other-game:test", "Other Game", "zzz"),
+    // Starts in two days: on the checklist only with "Show events that haven't started".
+    { ...live("genshin:later-one:test", "Later One"), startsAt: new Date(now + 2 * day).toISOString() }],
 };
 mock.module("../../src/client/api.ts", () => ({ fetchFeed: async () => feed }));
+// No real auth client: its refresh timer would keep this process alive.
+mock.module("@supabase/supabase-js", () => ({ createClient: () => ({
+  auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+}) }));
 
 const keys = profileKeys("local:finished-filter");
 localStorage.setItem(keys.prefs, JSON.stringify({ ...defaults(), onboarded: true, regionConfirmed: true,
@@ -72,7 +78,15 @@ assert(host.textContent!.includes("Open One"), "unfinished events stay");
 await click(settingsBox() as unknown as HappyElement);
 assert.deepEqual(state(), shown);
 
-// The phone-panel chip, then "Reset filters" brings finished events back.
+// Open the phone Filters panel through its trigger, use its switch, then
+// "Reset filters" brings finished events back.
+const trigger = host.querySelector(".mobile-filters-trigger")!;
+const panel = host.querySelector("#mobile-filters")!;
+assert.equal(panel.hasAttribute("hidden"), true);
+await click(trigger);
+assert.equal(trigger.getAttribute("aria-expanded"), "true");
+assert.equal(panel.hasAttribute("hidden"), false);
+assert(panel.contains(chips()[0]!), "the first switch is the panel's");
 await click(chips()[0]!);
 assert.deepEqual(state(), hidden);
 await click([...host.querySelectorAll("button")].find(b => b.textContent === "Reset filters")!);
@@ -81,8 +95,8 @@ assert.deepEqual(state(), shown);
 // Finish every Genshin event, hide finished ones and focus Genshin: the empty
 // checklist names the switch, not "try another game".
 await act(async () => { root.unmount(); });
-localStorage.setItem(keys.progress, JSON.stringify({
-  "genshin:finished-one:test": { status: "done" }, "genshin:open-one:test": { status: "done" } }));
+localStorage.setItem(keys.progress, JSON.stringify({ "genshin:finished-one:test": { status: "done" },
+  "genshin:open-one:test": { status: "done" }, "genshin:later-one:test": { status: "done" } }));
 const again = createRoot(host as unknown as HTMLElement);
 await act(async () => { again.render(<App storageKeys={keys} accountControl={null} />); });
 for (let i = 0; i < 20 && !host.textContent!.includes("Other Game"); i++) {
@@ -94,8 +108,16 @@ const genshinFocus = [...host.querySelectorAll("button")]
   .find(b => b.getAttribute("aria-pressed") !== null && b.textContent!.startsWith("Genshin"));
 assert(genshinFocus, "a Genshin focus chip");
 await click(genshinFocus);
+// The finished upcoming event is not counted: switching on would not list it.
 assert.match(host.textContent!, /2 finished events are hidden/);
 assert.doesNotMatch(host.textContent!, /Try another game/);
+// With unstarted events on the checklist, it is.
+const upcomingBox = [...host.querySelectorAll("label")]
+  .find(l => l.textContent!.includes("Show events that haven't started"))!.querySelector("input")!;
+await click(upcomingBox);
+assert.match(host.textContent!, /3 finished events are hidden/);
+await click(upcomingBox);
+assert.match(host.textContent!, /2 finished events are hidden/);
 
 // With finished events shown again, nothing is empty and the hint goes.
 await click(chips()[1]!);
@@ -112,6 +134,3 @@ assert.doesNotMatch(host.textContent!, /finished events? (is|are) hidden/);
 await act(async () => again.unmount());
 await win.happyDOM.close();
 console.log("Finished filter mounted checks passed");
-// The mounted App leaves timers behind (feed polling, clocks) that would keep
-// this child process alive after every check has passed.
-process.exit(0);
