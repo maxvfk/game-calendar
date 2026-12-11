@@ -2,9 +2,9 @@
   "schemaVersion": "zzz-banner-factual-capture/v1",
   "sourceUrl": "https://zenless.gg/news/updates/feed/",
   "capture": {
-    "at": "2026-12-05T23:19:22.915Z",
-    "bytes": 231323,
-    "sha256": "be30acf1daa3263cb148f54ed6e2e3a1c9175d4b220b0e90f4b35173bbee11be"
+    "at": "2026-12-11T22:08:39.107Z",
+    "bytes": 231257,
+    "sha256": "27d0b3020c168d7945a503fb7e0609b934f006c34b18df063665615cb0bb815f"
   },
   "events": [
     {
@@ -33,8 +33,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:burning-night-into-day:2026-12-02",
@@ -62,8 +62,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:chief-sidekick:2026-11-11",
@@ -91,8 +91,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:cindernight-respite:2026-09-30",
@@ -120,8 +120,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:cold-rain-wanes-in-the-night:2026-09-30",
@@ -149,8 +149,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:crimson-moon-casket:2026-09-30",
@@ -178,8 +178,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:dragonfire-mirage:2026-12-02",
@@ -207,8 +207,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:frostfall-sickle:2026-09-30",
@@ -236,8 +236,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:graceful-gale:2026-10-21",
@@ -265,8 +265,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:incarcerating-grip:2026-11-11",
@@ -294,8 +294,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:into-the-flames-of-life:2026-10-21",
@@ -323,8 +323,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:iridescent-starsong:2026-12-02",
@@ -352,8 +352,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:joyau-dore:2026-10-21",
@@ -381,8 +381,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:outlier-of-prodigies:2026-11-11",
@@ -410,8 +410,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:plume-of-rebirth:2026-10-21",
@@ -439,8 +439,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     },
     {
       "id": "zzz:radiant-timbre:2026-12-02",
@@ -468,8 +468,8 @@
       "extractionMethod": "parser",
       "provenanceStatus": "estimated",
       "version": 1,
-      "firstSeenAt": "2026-12-05T23:19:22.915Z",
-      "updatedAt": "2026-12-05T23:19:22.915Z"
+      "firstSeenAt": "2026-12-11T22:08:39.107Z",
+      "updatedAt": "2026-12-11T22:08:39.107Z"
     }
   ]
 }
