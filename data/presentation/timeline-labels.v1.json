@@ -1829,6 +1829,21 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Current title already clearly identifies the Spiral Abyss mode and February 2027 season."
+    },
+    {
+      "eventId": "hsr:realm-of-the-strange:2026-12-11",
+      "fingerprint": "sha256:7019e5e58b56d7e3a7cfe0175507fe9ebd211cb27cdf8d5c3556dbe2f02f8cc1",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Cavern of Corrosion: Double Rewards",
+      "reason": "Decorative event name replaced with the supported activity and reward: double Cavern of Corrosion drops."
+    },
+    {
+      "eventId": "zzz:shiyu-defense-critical-node-feb-19:2027-02-19",
+      "fingerprint": "sha256:499cac93409eb8f145ffac15a4aa745c5dffb6dfc59b8130ba9d93d0bcb7ff93",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Mode prefix, node name and date qualifier already identify this rotation clearly."
     }
   ]
 }
