@@ -46,7 +46,7 @@ test("filters expose six pressed choices and badges convey type in text", () => 
   expect(renderToStaticMarkup(<TypeBadge type="shop" compact />)).toContain('aria-label="Type: Shop"');
 });
 
-test("the finished toggle shares the filter row but stays outside the type group", () => {
+test("the finished switch shares the filter row but stays outside the type group", () => {
   for (const wrapped of [false, true]) {
     const html = renderToStaticMarkup(
       <TypeFilters wrapped={wrapped} selected={allCategories()} onChange={() => {}}>
@@ -58,12 +58,29 @@ test("the finished toggle shares the filter row but stays outside the type group
     const end = html.indexOf("</div>", start);
     expect(start).toBeGreaterThan(-1);
     expect(html.indexOf("Show finished")).toBeGreaterThan(end);
-    // "All types" and the six categories pressed inside the group; the toggle unpressed after it.
+    // "All types" and the six categories pressed inside the group; the switch, off, after it.
     expect([...html.slice(start, end).matchAll(/aria-pressed="true"/g)]).toHaveLength(EVENT_CATEGORIES.length + 1);
-    expect(html.slice(end)).toMatch(/aria-pressed="false"[^>]*>.*Show finished/);
+    expect(html.slice(end)).toMatch(/role="switch" aria-checked="false"[^>]*>.*Show finished/);
+    expect(html.slice(end)).not.toContain("aria-pressed");
   }
-  expect(renderToStaticMarkup(<FinishedToggle shown onChange={() => {}} />)).toContain('aria-pressed="true"');
+  // A switch, not a seventh pressed chip.
+  const on = renderToStaticMarkup(<FinishedToggle shown onChange={() => {}} />);
+  expect(on).toContain('role="switch" aria-checked="true"');
+  expect(on).not.toContain("aria-pressed");
+  // On the phone panel it gets its own heading, apart from "Types".
+  const wrapped = renderToStaticMarkup(
+    <TypeFilters wrapped selected={allCategories()} onChange={() => {}}><FinishedToggle shown onChange={() => {}} /></TypeFilters>,
+  );
+  expect(wrapped.indexOf(">Progress</h3>")).toBeGreaterThan(wrapped.indexOf('aria-label="Event types"'));
+  expect(wrapped.indexOf(">Progress</h3>")).toBeLessThan(wrapped.indexOf("Show finished"));
 });
+
+test("mounted app: both switches and Settings share one state, Reset restores it, the empty list names the switch", async () => {
+  const child = Bun.spawn([process.execPath, "run", "test/helpers/finished-filter-dom.tsx"], { stdout: "pipe", stderr: "pipe" });
+  const [out, err, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+  expect({ code, err }).toEqual({ code: 0, err: "" });
+  expect(out).toContain("Finished filter mounted checks passed");
+}, 20000);
 
 test("hiding finished events counts as an active filter, and reset shows them again", () => {
   const fresh = { visibleCategories: allCategories(), showCompleted: true };

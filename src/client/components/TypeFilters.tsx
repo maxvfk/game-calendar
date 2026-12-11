@@ -57,7 +57,10 @@ export function TypeFilters({
           {chips}
         </div>
         {children !== undefined && (
-          <div className="filter-chips mt-3 flex flex-wrap items-center gap-1.5">{children}</div>
+          <>
+            <h3 className="eyebrow mb-1.5 mt-3">Progress</h3>
+            <div className="filter-chips flex flex-wrap items-center gap-1.5">{children}</div>
+          </>
         )}
       </div>
     );
@@ -70,10 +73,12 @@ export function TypeFilters({
           {chips}
         </div>
         {children !== undefined && (
-          <>
-            <span aria-hidden className="mx-1.5 h-4 w-px shrink-0 bg-hairline" />
+          // Pushed to the far end of the row, behind a rule, so it reads as its
+          // own control rather than the last of the type chips.
+          <div className="ml-auto flex shrink-0 items-center gap-2 pl-4">
+            <span aria-hidden className="h-4 w-px shrink-0 bg-hairline" />
             {children}
-          </>
+          </div>
         )}
       </div>
     </div>
@@ -83,10 +88,10 @@ export function TypeFilters({
 /**
  * Show or hide the events the reader has marked finished.
  *
- * One pressed-state chip rather than a checkbox, so it reads as part of the
- * filter row it sits in. Pressed means finished events are on screen, which
- * is the default: the chip is pressed for a fresh reader exactly as "All
- * types" is.
+ * A switch, not another chip: it sits next to the type chips but answers a
+ * different question (have I done it, not what kind of event is it), and a
+ * pill would read as a seventh type. The track carries the on/off state, so
+ * the label can stay readable in both states. On is the default.
  */
 export function FinishedToggle({
   shown,
@@ -98,15 +103,24 @@ export function FinishedToggle({
   return (
     <button
       type="button"
-      aria-pressed={shown}
+      role="switch"
+      aria-checked={shown}
       onClick={() => onChange(!shown)}
-      title={shown ? "Hide the events you've marked finished" : "Show the events you've marked finished"}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${shown ? "border-ink/60 bg-raised text-ink" : "border-hairline text-faint"}`}
+      className="finished-switch inline-flex shrink-0 items-center gap-2 rounded-md px-1.5 py-1 text-xs text-muted transition-colors hover:text-ink"
     >
-      <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M3 8.5l3.2 3L13 4.5" />
-      </svg>
-      Show finished
+      <span>Show finished</span>
+      <span
+        aria-hidden
+        className={`relative inline-block h-4 w-7 shrink-0 rounded-full border transition-colors ${
+          shown ? "border-near bg-near/30" : "border-hairline bg-raised"
+        }`}
+      >
+        <span
+          className={`absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full transition-all ${
+            shown ? "left-[0.875rem] bg-near" : "left-[0.1875rem] bg-faint"
+          }`}
+        />
+      </span>
     </button>
   );
 }
