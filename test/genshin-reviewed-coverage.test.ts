@@ -4,7 +4,7 @@ import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 test("Genshin 7.1 coverage uses calendar dates without inventing server instants", async () => {
   const { events } = materializeReviewedBatch(await Bun.file("data/reviewed/genshin.json").json());
   // Original coverage subset; Phase II precision and Starlight have separate merge tests.
-  expect(events.filter(e => !["genshin:void-stars-advent:2026-10-13",
+  expect(events.filter(e => e.startsAt < "2026-11-04" && !["genshin:void-stars-advent:2026-10-13",
     "genshin:la-chanson-cerise:2026-10-13",
     "genshin:starlight-voyage-heart-unbound:2026-10-19",
     "genshin:quest-completion-period-starlight-voyage-heart-unbound:2026-10-19",
@@ -29,4 +29,23 @@ test("Genshin 7.1 coverage uses calendar dates without inventing server instants
     firstSeenAt: "2026-09-21T19:31:13.000Z", updatedAt: "2026-09-23T00:08:13.000Z",
   });
   expect(events.find(e => e.title === "Resplendent Starlight")?.updatedAt).toBe("2026-09-21T19:31:13.000Z");
+});
+
+test("AM-0 keeps the pass end separate from purchase, the main challenge from Outbreak and both weapons together", async () => {
+  const { events } = materializeReviewedBatch(await Bun.file("data/reviewed/genshin.json").json());
+  const notice = (id: number) => events.filter(e => e.sourceUrl.endsWith(`/archive/${id}.md`) && e.startsAt >= "2026-11-04");
+  expect(notice(21974)).toMatchObject([{
+    id: "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+    summary: expect.stringContaining("02:59 server time"),
+    regionEnds: { asia: "2026-12-13T19:59:00.000Z", europe: "2026-12-14T02:59:00.000Z", america: "2026-12-14T08:59:00.000Z" },
+  }]);
+  expect(notice(21168)).toMatchObject([{
+    id: "genshin:stygian-onslaught-version-7-2:2026-11-11",
+    regionEnds: { asia: "2026-12-14T19:59:00.000Z", europe: "2026-12-15T02:59:00.000Z", america: "2026-12-15T08:59:00.000Z" },
+  }]);
+  expect(notice(21982)).toMatchObject([{
+    id: "genshin:epitome-invocation-lightbearing-moonshard-and-golden-frostbound-oath:2026-11-24",
+    recognitionSubjects: ["Lightbearing Moonshard", "Golden Frostbound Oath"],
+    regionEnds: { asia: "2026-12-15T06:59:00.000Z", europe: "2026-12-15T13:59:00.000Z", america: "2026-12-15T19:59:00.000Z" },
+  }]);
 });
