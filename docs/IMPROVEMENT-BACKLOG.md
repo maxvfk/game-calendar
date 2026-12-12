@@ -3,8 +3,8 @@
 Last reconciliation **2026-12-12** against `main` `ab6de4e`. Earlier decisions remain historical rationale.
 
 **Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md).
-AM-0 triages urgent HSR and Genshin omissions separately, without waiting for #214.
-AM-3A establishes the baseline and routine before selecting parser work.
+AM-0 accepted on 2026-12-13: [#215](https://github.com/maxvfk/game-calendar/pull/215) and [#216](https://github.com/maxvfk/game-calendar/pull/216) published; all seven restored records confirmed by the operator. See [implementation status](IMPLEMENTATION-STATUS.md#am-0--accepted-in-production-2026-12-13).
+Next: AM-3A establishes the baseline and routine before selecting parser work.
 Each milestone needs explicit GO.
 
 **Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
