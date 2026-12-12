@@ -436,6 +436,70 @@
       "firstSeenAt": "2026-10-28T10:59:09.977Z",
       "provenanceStatus": "official",
       "reviewedAt": "2026-10-28T11:05:59.239Z"
+    },
+    {
+      "id": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+      "title": "Sacred Spirit Chronicle — Version 7.2 Battle Pass",
+      "type": "other",
+      "summary": "Purchases of Gnostic Hymn, Gnostic Chorus and Travel Notes close December 14 at 02:59 server time. Complete missions and claim rewards until 03:59 server time.",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-13T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-13T19:59:00.000Z",
+        "europe": "2026-12-14T02:59:00.000Z",
+        "america": "2026-12-14T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-12T21:08:44.032Z"
+    },
+    {
+      "id": "genshin:stygian-onslaught-version-7-2:2026-11-11",
+      "title": "Stygian Onslaught — Version 7.2",
+      "type": "challenge",
+      "summary": "The main challenge ends December 15 at 03:59 server time. Disturbance Outbreak rewards ended November 21.",
+      "startsAt": "2026-11-11T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-14T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-14T19:59:00.000Z",
+        "europe": "2026-12-15T02:59:00.000Z",
+        "america": "2026-12-15T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21168.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-12T21:08:44.032Z"
+    },
+    {
+      "id": "genshin:epitome-invocation-lightbearing-moonshard-and-golden-frostbound-oath:2026-11-24",
+      "title": "Epitome Invocation — Lightbearing Moonshard and Golden Frostbound Oath",
+      "recognitionSubjects": [
+        "Lightbearing Moonshard",
+        "Golden Frostbound Oath"
+      ],
+      "type": "banner",
+      "summary": "One weapon Event Wish channel featuring Lightbearing Moonshard and Golden Frostbound Oath.",
+      "startsAt": "2026-11-24T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-15T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-15T06:59:00.000Z",
+        "europe": "2026-12-15T13:59:00.000Z",
+        "america": "2026-12-15T19:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21982.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-12T21:08:44.032Z"
     }
   ]
 }

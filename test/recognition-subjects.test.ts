@@ -111,6 +111,7 @@ test("current offline feed build retains representative reviewed subjects and al
         ["When Warm Winds Cavort", ["Vesna"]],
         ["Epitome Invocation — Version 7.1 Phase I", ["Beyond the Chrysalis", "Hymn of the Maelstrom"]],
         ["Epitome Invocation — Azurelight and Symphonist of Scents", ["Azurelight", "Symphonist of Scents"]],
+        ["Epitome Invocation — Lightbearing Moonshard and Golden Frostbound Oath", ["Lightbearing Moonshard", "Golden Frostbound Oath"]],
       ]);
     for (const [index, event] of after.entries()) {
       const { recognitionSubjects: subjects, ...rest } = event;
