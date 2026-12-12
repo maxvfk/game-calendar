@@ -1,18 +1,20 @@
 ## AUTONOMOUS-MAINTENANCE — direction accepted (2026-12-12)
 
-Operator approved the transition to predominantly autonomous maintenance.
-[Current program](tasks/AUTONOMOUS-MAINTENANCE.md) supersedes the older
-sequencing. Further Russian localization is deferred; the accepted ZZZ
-pilot remains intact. No implementation is authorized merely by this entry.
+The operator approved predominantly autonomous maintenance and the coordinator
+accepted the [strategic review](https://github.com/maxvfk/game-calendar/pull/214#issuecomment-7659444927).
+The [roadmap](tasks/AUTONOMOUS-MAINTENANCE.md) governs sequencing. This entry
+records a plan. It does not authorize implementation or declare readiness.
+Keep the accepted ZZZ RU pilot and defer further localization.
 
-December reconciliation against `main` `22b9c6f38e`:
+December reconciliation through `22b9c6f38e`. The [subsequent deployment](https://github.com/maxvfk/game-calendar/actions/runs/49018760405)
+at `ab6de4e` added five automatic English label decisions.
 
 - [#203](https://github.com/maxvfk/game-calendar/pull/203) NTE 1.5 format support and fail-closed empty patch-notice guard;
   not all heading families were generalized.
 - [#204](https://github.com/maxvfk/game-calendar/pull/204) equipment banner labels identify category and evidence-supported
   character; CZN partner exception; prospective only, no deliberate requeue.
 - [#206](https://github.com/maxvfk/game-calendar/pull/206) ZZZ 3.4 channels, audition, manual EN/RU term pairs and reviewed
-  Deadly Assault phases (later unannounced phases estimated).
+  Deadly Assault phases (all three ends estimated).
 - [#207](https://github.com/maxvfk/game-calendar/pull/207) / [#208](https://github.com/maxvfk/game-calendar/pull/208) NTE BtR projection on evidence-backed grid and
   sourced Convergence Circle confirmation preserving the projected ID.
 - [#210](https://github.com/maxvfk/game-calendar/pull/210) live diagnostics use snapshot confirmation time and accept
@@ -23,8 +25,18 @@ December reconciliation against `main` `22b9c6f38e`:
   [Post-merge CI](https://github.com/maxvfk/game-calendar/actions/runs/48995465321)
   succeeded. No new code/test changes are part of this coordination entry.
 
-**Next concrete step:** AM-1, bounded recurring parser templates, starting
-with current-code inventory and high-risk design review before coding.
+**AM-0 is urgent and separate from #214.** At the Dec 12 19:53 UTC feed
+check, HSR had lost a still-live 4.6 MoC row at turnover and missed three
+dated 4.7 Lightward phases despite seven parser rows. Genshin 21974, 21982
+and 21168 also had missing deadlines. Check for independent fixes and
+remaining regional time before acting. No correction is claimed here.
+
+**After triage, AM-3A** measures effort and establishes a minimal routine,
+including independent announcement checks, turnover and private [v3 recovery](ACCOUNT-BACKUP.md)
+verification. AM-1 targets demonstrated recurring costs and permits reviewed-only
+outcomes. AM-3B tests real transitions before AM-4 audit and AM-5 handoff.
+AM-2 is an optional parallel experiment with separate approval and no bearing
+on readiness.
 
 ## Daily Passes — production acceptance (2026-11-26)
 

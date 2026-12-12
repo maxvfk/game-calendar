@@ -9,9 +9,9 @@ Deadly Assault ends before the 3.4 update, and the 3.4 pre-registration check-in
 [AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md). The ZZZ 3.4 data and manually paired
 term additions shipped in #206; automated paired-notice extraction, more games and daily
 RU labels are not active milestones. Keep the pilot working. The original pilot replaced step 3 of the
-[practical plan](PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-current-order) (the label
-policy for the [#175](https://github.com/maxvfk/game-calendar/pull/175) case). Work starts only
-on an explicit operator GO, as one PR (or two: switch, then pilot), each merged on its own GO.
+[practical plan](PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-historical-order)
+for the [#175](https://github.com/maxvfk/game-calendar/pull/175) case. The
+implementation plan below records the original pilot.
 
 ## Why
 
@@ -116,13 +116,11 @@ event data is not touched.
 
 ## After the pilot
 
-Each of these is a separate decision:
+#175 closed as superseded. These follow-ups remain deferred until a separate operator decision.
 
-- **glossary and `titleRu` from paired official notices** (deferred; see below when explicitly resumed);
-- extend the glossary and Russian labels to other games;
-- add the Russian ledger to the daily `timeline-labels.yml` run (it uses DeepSeek by default;
-  its cost would roughly double);
-- #175 is already closed as superseded.
+- Extract the glossary and `titleRu` from paired official notices.
+- Extend the glossary and Russian labels to other games.
+- Add the Russian ledger to the daily `timeline-labels.yml` run.
 
 ### Glossary from paired official notices
 

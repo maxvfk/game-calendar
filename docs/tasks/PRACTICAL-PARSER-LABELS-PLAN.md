@@ -1,6 +1,6 @@
 # Practical Parser & Auto-Labels Plan
 
-**Status:** technical direction remains valid. **Sequencing superseded 2026-12-12** by [AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md). The 2026-11-24 revision and original 2026-11-21 list below are historical rationale. Further RU localization is deferred; parser stabilization is next.
+**Historical plan.** [AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md) supersedes this sequence as of 2026-12-12. Urgent AM-0 triage proceeds separately. AM-3A measures the workload before any AM-1 parser selection. Reviewed-only outcomes are valid. AM-2 remains optional and parallel. Further RU localization is deferred.
 **Supersedes / freezes:** the remaining unbuilt stages (`C1b.1`, `CTX`, `C1b.2`, `C2`, `C5.3`) of [`SOURCE-COVERAGE-SIMPLE-SCHEME.md`](SOURCE-COVERAGE-SIMPLE-SCHEME.md). Completed [`C0`](https://github.com/maxvfk/game-calendar/pull/152), [`C1a.0`](https://github.com/maxvfk/game-calendar/pull/159), and [`C1a.1`](https://github.com/maxvfk/game-calendar/pull/161) remain intact as offline diagnostic tooling and are not reopened. Does **not** require Timeline Registry v2 cutover (draft [PR #115](https://github.com/maxvfk/game-calendar/pull/115)).
 **Unchanged rules:** `AGENTS.md` data safety (never guess missing year, time, or end date; preserve `eventId` and `localStorage` keys; keep `official` / `estimated` / `datamined` / `leak` separate).
 
@@ -20,7 +20,7 @@ An independent strategic review of the Source Coverage roadmap against `main` (`
    - `C1a.1` + `CTX` + `C1b.2` builds a High-Risk reporting-only negative-proof engine (15/714 spans matched on Nov 5; 0 spans detected on `genshin 21969`) that still cannot certify multi-event patch notes without heavy manual span ignoring.
    - `C5.3` autonomous event commits to `main` carry unacceptable risk to deadline accuracy and `localStorage` `eventId` stability for ~3–5 missed notices/week.
 
-## Revision 2026-11-24 (current order)
+## Revision 2026-11-24 (historical order)
 
 Review of this plan against `main` `66b0f29`, the committed snapshot metadata, the Timeline
 label ledger and November workflow runs. The direction and the freeze stand. What changed:
