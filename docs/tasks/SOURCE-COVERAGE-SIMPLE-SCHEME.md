@@ -1,30 +1,25 @@
 # Source coverage — simple scheme (audit + fixes)
 
-**Status:** DESIGN. Direction chosen by the operator on 2026-10-28. Each step below is built
-only when the operator starts it.
+**Historical design.** The [maintenance roadmap](AUTONOMOUS-MAINTENANCE.md)
+governs current work. The original direction was chosen on 2026-10-28.
 **Replaces:** the Source Recovery R1–R3 design in
 [PR #113](https://github.com/maxvfk/game-calendar/pull/113), closed unmerged on 2026-10-29;
 its review findings are kept where they still apply.
 **Design review:** operator comments on
 [PR #147](https://github.com/maxvfk/game-calendar/pull/147) (2026-10-29), folded in below.
 **Rule that does not change:** a confidently wrong date is worse than a missing one (`AGENTS.md`).
-**Current implementation checkpoint (2026-11-01):** C0 is merged via
+**Implementation checkpoint (2026-11-01):** C0 is merged via
 [PR #152](https://github.com/maxvfk/game-calendar/pull/152). C1 starts with a
 bounded WuWa notice-inventory extension, not a reopening of C0.
 **Re-order (2026-11-05):** source date context
 (CTX) and the read-only C5 stage 1 probe move ahead of C2–C4, and C1b is split into
 two phases. See [Re-order 2026-11-05](#re-order-2026-11-05-context-first).
-**Status update (2026-11-21 — FROZEN / SUPERSEDED):** Remaining unbuilt stages
-(`C1b.1`, `CTX`, `C1b.2`, `C2`, `C5.3`) are frozen following the 2026-11-21
-strategic review. Completed `C0`, `C1a.0`, and `C1a.1` remain intact as offline
-diagnostic tooling. Active work follows the 4-step practical plan in
-[`PRACTICAL-PARSER-LABELS-PLAN.md`](PRACTICAL-PARSER-LABELS-PLAN.md)
-(PR #0 daily auto-labels & docs → PR #1 parser context for auto-labels →
-PR #2 parser template generalization & stale sources → PR #3 minimal C4 liveness →
-optional read-only `C5.1-lite` probe). The design below is retained as historical record.
-**Order revised (2026-11-24):** liveness (C4, widened) is now the next step, ahead of the
-remaining parser work; see the plan's
-[Revision 2026-11-24](PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-current-order).
+
+**Frozen since 2026-11-21.** C1b.1, CTX, C1b.2, C2 and C5.3 remain frozen.
+C0, C1a.0 and C1a.1 remain available for offline diagnosis. The design below
+and the [practical plan](PRACTICAL-PARSER-LABELS-PLAN.md) preserve historical
+rationale. AM-2 is an optional read-only experiment. The proposed Inbox,
+automatic event recording and audit schedule below are outside that program.
 
 ## Why a different scheme
 

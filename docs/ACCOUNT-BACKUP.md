@@ -1,5 +1,25 @@
 # Account Sync S6a — encrypted personal-data backup and recovery
 
+## Production handoff — v3
+
+The [Nov 16 rollout record](IMPLEMENTATION-STATUS.md#pass-1a--in-production-v3-backups-active-2026-11-16)
+documents the move to v3 with Daily Passes, validation of the first encrypted
+pair and an isolated PostgreSQL 17 restore. The recorded public revision is
+`8adad6d`. **Do not revert to the v2 pin `b5d46b5` on a v3 database.**
+
+Use the [Daily Passes recovery contract](tasks/DAILY-PASSES.md),
+[v3-aware production tool](../scripts/czn-cutover/production.ts) and
+[isolated drill](../scripts/czn-cutover/local-drill.ts). Verify the authorized
+revision and current private instructions before any privileged action. The
+older v1 CLI examples and v2 transition below are historical. The
+[exclusions](#exclusions) still matter, particularly Auth and unsent local work.
+
+The original drill does not establish current backup freshness or alert delivery.
+See [maintenance readiness](tasks/AUTONOMOUS-MAINTENANCE.md#readiness-criteria)
+for the private verification required before transition.
+
+## Historical S6a implementation (2026-10-07)
+
 Status on 2026-10-07: implementation, pinned-CA TLS and semantic schema-contract
 fixes are merged. Latest hosted run `37643339951` passes verified TLS and schema
 preflight, then encounters the automatic-RLS event-trigger ACL false positive
@@ -576,9 +596,11 @@ original Auth UUIDs still exist. Realtime, multi-profile UI, cache-removal UI,
 new providers, source ingestion and broader S6b monitoring are outside S6a.
 Failures are visible red Actions; no additional alerting/telemetry is introduced.
 
-## CZN dual-schema transition (active since GO 1, 2026-10-23)
+## Historical CZN dual-schema transition (2026-10-23)
 
-The private workflow now pins the dual v1/v2 exporter at public
+Superseded by the [v3 handoff](#production-handoff--v3). The following describes the October deployment.
+
+The private workflow then pinned the dual v1/v2 exporter at public
 `b5d46b5fa0b820f9d244302a77c34e7020cde2ee` (private `ffdd342`, guarded by
 `CZN_BACKUP_GO_REVISION`), with the same 01:23 UTC schedule and mutex. Since GO 2
 (2026-10-23) production is the exact v2 schema (CZN disabled), so the job writes
