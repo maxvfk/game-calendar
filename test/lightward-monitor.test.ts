@@ -2,7 +2,9 @@ import { expect, test } from "bun:test";
 import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 import { missingLightwardPhase } from "../src/ingest/lightward-monitor.ts";
 
-const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events;
+// Replay the pre-November reviewed set before the AM-0 Lightward rescue.
+const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events
+  .filter(e => e.startsAt < "2026-11-01");
 const shadow = reviewed.find(e => e.title.startsWith("Apocalyptic Shadow:"))!;
 const fiction = reviewed.find(e => e.title.startsWith("Pure Fiction:"))!;
 const chaos = reviewed.find(e => e.title.startsWith("Memory of Chaos:"))!;

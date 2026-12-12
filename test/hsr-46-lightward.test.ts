@@ -103,7 +103,9 @@ test("full notice mode matching stops at Gameplay/Lightward section boundaries",
 });
 
 test("legacy 4.5 reviewed winners and IDs coexist unchanged with the four 4.6 phases", async () => {
-  const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events;
+  // Replay the pre-November reviewed set before the AM-0 Lightward rescue.
+  const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events
+    .filter(e => e.startsAt < "2026-11-01");
   const oldRaw = await Bun.file("fixtures/hsr/kqm-hsrnews-2026-09-23.md").text();
   const oldAuto = adapterById(ctx.sourceId)!.parse(oldRaw, ctx);
   const previous = mergeEvents([reviewed, oldAuto]);
@@ -115,4 +117,23 @@ test("legacy 4.5 reviewed winners and IDs coexist unchanged with the four 4.6 ph
   expect(result.events.find(e => e.title === "Memory of Chaos: Stormcleanse")).toMatchObject({
     endsAt: "2026-09-27T22:00:00.000Z", regionScoped: false, regionEnds: null,
   });
+});
+
+test("AM-0 preserves the 4.6 MoC key through turnover and adds only the three sourced 4.7 phases", async () => {
+  const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events;
+  const prior = parseKqmHsrNews(raw, ctx);
+  const old = prior.find(e => e.id === "hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02")!;
+  for (const groups of [[reviewed], [prior, reviewed], [reviewed, prior]]) {
+    const { events, conflicts } = mergeEvents(groups);
+    expect(conflicts).toEqual([]);
+    expect(events.filter(e => e.id === old.id)).toMatchObject([{
+      sourceId: "reviewed-hsr", startsAt: old.startsAt, regionEnds: old.regionEnds, sourceUrl: old.sourceUrl,
+    }]);
+    const phases = events.filter(e => e.sourceUrl.endsWith("/1457.md") && e.type === "challenge");
+    expect(phases.map(e => [e.id, e.regionEnds?.asia, e.regionEnds?.europe, e.regionEnds?.america]).sort()).toEqual([
+      ["hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16", "2026-12-27T19:59:00.000Z", "2026-12-28T02:59:00.000Z", "2026-12-28T08:59:00.000Z"],
+      ["hsr:memory-of-chaos-echo-of-darkness:2026-12-14", "2027-01-24T19:59:00.000Z", "2027-01-25T02:59:00.000Z", "2027-01-25T08:59:00.000Z"],
+      ["hsr:pure-fiction-fiction-made-truth:2026-11-30", "2027-01-10T19:59:00.000Z", "2027-01-11T02:59:00.000Z", "2027-01-11T08:59:00.000Z"],
+    ]);
+  }
 });
