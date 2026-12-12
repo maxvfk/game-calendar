@@ -1844,6 +1844,43 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Mode prefix, node name and date qualifier already identify this rotation clearly."
+    },
+    {
+      "eventId": "endfield:sanity-supply:2026-12-08",
+      "fingerprint": "sha256:f8f7cbbe013cc920b1d9efdb938ba5ed95c3b0a9717ca25cad0bdbafc11b6c48",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Already a concise, recognizable event name; the summary adds only generic limited-time wording."
+    },
+    {
+      "eventId": "endfield:lucky-carrots-games-of-wonder:2026-12-16",
+      "fingerprint": "sha256:421e64bbdac4dc17aa836870d921e61c8c693939cdb0a87af28ef3c410413c30",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The distinctive title is already informative; the generic Fun & Games descriptor would not improve recognition."
+    },
+    {
+      "eventId": "endfield:rise-mega-arena:2026-12-16",
+      "fingerprint": "sha256:9b69fbfe330b33e9e1b398b7ac6615ff918a284cee065b91100810fcb5727021",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The title already clearly communicates the challenge; adding generic Challenge Event wording would be redundant."
+    },
+    {
+      "eventId": "endfield:season-of-wariness:2026-12-16",
+      "fingerprint": "sha256:da6b573a1e7bb7842e3ad01cd04b7de1177306457e73141c7334de62384d9283",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Echoes of War: Season of Wariness",
+      "reason": "Adds the explicit game-mode prefix supported by the summary and keeps the season identity distinct."
+    },
+    {
+      "eventId": "endfield:workers-guard-roll-call:2026-12-16",
+      "fingerprint": "sha256:061cff224766a1e29cef4ee8cf0175afd3d70b04d07ce794d3bef13bca10bbe7",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Giveaway: Workers' Guard: Roll Call",
+      "reason": "Adds the supported giveaway category so players can identify the event's purpose at a glance."
     }
   ]
 }
