@@ -5,8 +5,10 @@ the Russian ledger, the glossary format, the anchor check and the ZZZ data. The 
 checked it in game on the Europe server: every Russian name matched the game, and the event
 timers matched the calendar to the minute. The check also found two data gaps, fixed in #200:
 Deadly Assault ends before the 3.4 update, and the 3.4 pre-registration check-in was missing.
-Next is the first step after the pilot, the glossary from paired official notices. It was
-planned the same day. It replaces step 3 of the
+**Further RU work deferred 2026-12-12** by operator decision under
+[AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md). The ZZZ 3.4 data and manually paired
+term additions shipped in #206; automated paired-notice extraction, more games and daily
+RU labels are not active milestones. Keep the pilot working. The original pilot replaced step 3 of the
 [practical plan](PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-current-order) (the label
 policy for the [#175](https://github.com/maxvfk/game-calendar/pull/175) case). Work starts only
 on an explicit operator GO, as one PR (or two: switch, then pilot), each merged on its own GO.
@@ -116,12 +118,11 @@ event data is not touched.
 
 Each of these is a separate decision:
 
-- **glossary and `titleRu` from paired official notices** (the first step after the pilot; see
-  below);
+- **glossary and `titleRu` from paired official notices** (deferred; see below when explicitly resumed);
 - extend the glossary and Russian labels to other games;
 - add the Russian ledger to the daily `timeline-labels.yml` run (it uses DeepSeek by default;
   its cost would roughly double);
-- close #175 as superseded.
+- #175 is already closed as superseded.
 
 ### Glossary from paired official notices
 

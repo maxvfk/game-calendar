@@ -1,3 +1,31 @@
+## AUTONOMOUS-MAINTENANCE — direction accepted (2026-12-12)
+
+Operator approved the transition to predominantly autonomous maintenance.
+[Current program](tasks/AUTONOMOUS-MAINTENANCE.md) supersedes the older
+sequencing. Further Russian localization is deferred; the accepted ZZZ
+pilot remains intact. No implementation is authorized merely by this entry.
+
+December reconciliation against `main` `22b9c6f38e`:
+
+- [#203](https://github.com/maxvfk/game-calendar/pull/203) NTE 1.5 format support and fail-closed empty patch-notice guard;
+  not all heading families were generalized.
+- [#204](https://github.com/maxvfk/game-calendar/pull/204) equipment banner labels identify category and evidence-supported
+  character; CZN partner exception; prospective only, no deliberate requeue.
+- [#206](https://github.com/maxvfk/game-calendar/pull/206) ZZZ 3.4 channels, audition, manual EN/RU term pairs and reviewed
+  Deadly Assault phases (later unannounced phases estimated).
+- [#207](https://github.com/maxvfk/game-calendar/pull/207) / [#208](https://github.com/maxvfk/game-calendar/pull/208) NTE BtR projection on evidence-backed grid and
+  sourced Convergence Circle confirmation preserving the projected ID.
+- [#210](https://github.com/maxvfk/game-calendar/pull/210) live diagnostics use snapshot confirmation time and accept
+  explicitly stated empty pages; known reviewed conflicts remain checked.
+- [#211](https://github.com/maxvfk/game-calendar/pull/211) ZZZ Deadly Assault projection stays frozen after old cycle expiry.
+- [#212](https://github.com/maxvfk/game-calendar/pull/212) Show finished filter uses the existing showCompleted preference.
+- [#213](https://github.com/maxvfk/game-calendar/pull/213) apt mirror recovery; required age installation remains blocking.
+  [Post-merge CI](https://github.com/maxvfk/game-calendar/actions/runs/48995465321)
+  succeeded. No new code/test changes are part of this coordination entry.
+
+**Next concrete step:** AM-1, bounded recurring parser templates, starting
+with current-code inventory and high-risk design review before coding.
+
 ## Daily Passes — production acceptance (2026-11-26)
 
 Accepted on daily use: the operator has used Daily Passes daily since activation (#179) and has

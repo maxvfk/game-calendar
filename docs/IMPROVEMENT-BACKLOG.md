@@ -1,10 +1,10 @@
 # Improvement backlog
 
-Last backlog reconciliation: **2026-11-24**, against current `main` `66b0f29` and merged PRs. Earlier observations and the 2026-10-06 sequencing decision are retained as historical rationale, not a current implementation queue.
+Last backlog reconciliation: **2026-12-12**, against current `main` `22b9c6f38e` and merged PRs. Historical decisions below are retained as rationale.
 
-**Current next planned milestone:** **ZZZ Version 3.4 data (Dec 2) together with the glossary from paired official notices**, the first step after the accepted Russian-label pilot ([TIMELINE-LABELS-RU-PILOT.md](tasks/TIMELINE-LABELS-RU-PILOT.md), #198), after liveness step 1 ([#190](https://github.com/maxvfk/game-calendar/pull/190), [#191](https://github.com/maxvfk/game-calendar/pull/191)) and the `endfield-wikigg-echoes` retirement (2026-11-25), following the [2026-11-24 revision](tasks/PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-current-order) of the practical plan. PR #0 ([#185](https://github.com/maxvfk/game-calendar/pull/185)) and PR #1 ([#186](https://github.com/maxvfk/game-calendar/pull/186)) are merged; `C1b.1 / CTX / C1b.2 / C2 / C5.3` stay frozen; completed `C0`, `C1a.0`, and `C1a.1` remain intact offline. Do not start milestones automatically.
+**Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md), operator-approved 2026-12-12. **Next concrete step: AM-1 — recurring parser templates**, followed by C5.1-lite, regular maintenance, independent readiness audit, fixes and maintenance runbook. Do not start milestones automatically.
 
-**Deferred / non-blocking:** Account/User S6b, Google OAuth publishing before open public sign-in, event artwork, recognition-first Event Detail, independent critical audit and maintenance guide after audit. Timeline v2 cutover [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. The observed official-name/AI-label mismatch is proposed in [PR #175](https://github.com/maxvfk/game-calendar/pull/175); that PR is **open and unmerged**, so this reconciliation does not duplicate or resolve its Watchlist item.
+**Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
 
 Intake for observations from normal use on phone and desktop. Discuss and
 refine feedback in ChatGPT before moving an item into an implementation group.
@@ -230,7 +230,9 @@ Historical snapshot from 2026-10-21, reconciled 2026-11-20:
 - `All types` select-all/clear-all: completed in PR #37;
 - Daily Passes: complete and activated in PRs #171–#183 (excluding unrelated #181); original pre-client status is obsolete.
 
-## Current source-coverage & parser queue (2026-11-21, revised 2026-11-24)
+## Historical source-coverage & parser queue (2026-11-21, revised 2026-11-24)
+
+**Superseded in sequencing by [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md), 2026-12-12.**
 
 The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones and operator phone/PC acceptance were completed on 2026-10-21. The compact mobile header and small UI batch were implemented in PRs #39/#40/#44.
 
@@ -240,13 +242,15 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
   - **Done:** PR #0 ([#185](https://github.com/maxvfk/game-calendar/pull/185): freeze, daily `timeline-labels.yml`) and PR #1 ([#186](https://github.com/maxvfk/game-calendar/pull/186): `recognitionSubjects` + `summary` in the 5 article parsers, IDs/dates unchanged).
   - **1. Liveness in this repo (former PR #3, widened) — code done** in [#190](https://github.com/maxvfk/game-calendar/pull/190) and [#191](https://github.com/maxvfk/game-calendar/pull/191); the heartbeat is live since 2026-11-25 (Cronitor, `DEADMAN_PING_URL` secret): dead-man ping at the end of `ci.yml`'s `pages` job gated on `publicationStalled()` returning `null` (passed from `build`); continuous `>48h` per-source stale alert (e.g., single self-updating issue or external ping, non-blocking; a `state.json` cache miss counts as unknown, not stale); decouple `bun test` content/conflict assertions from live `snapshots/*` into immutable `test/fixtures/`.
   - **2. Resolve `endfield-wikigg-echoes` (micro-PR) — done 2026-11-25:** retired from the schedule; Echoes cycle deadlines are reviewed rows per season from the version notes (Scattering added, and the Nov 25 maintenance end set on the Fervor-era rows); the three older Endfield banners without an end got official ends, and the current version's Endfield banners were added, the same day.
-  - **3. Timeline labels in Russian (replaces the label-policy decision on the [PR #175](https://github.com/maxvfk/game-calendar/pull/175) case, 2026-11-26):** an EN/RU switch on the Timeline, a separate Russian label ledger with a glossary of in-game Russian terms and an anchor check, piloted on ZZZ ([TIMELINE-LABELS-RU-PILOT.md](tasks/TIMELINE-LABELS-RU-PILOT.md)). English labels stay as they are. **Pilot accepted 2026-11-26** in an in-game check ([#198](https://github.com/maxvfk/game-calendar/pull/198); data fixes [#200](https://github.com/maxvfk/game-calendar/pull/200)); #175 closed as superseded. Next: the glossary from paired official notices, then other games and the daily Russian run, each its own decision.
+  - **3. Timeline labels in Russian (replaces the label-policy decision on the [PR #175](https://github.com/maxvfk/game-calendar/pull/175) case, 2026-11-26):** an EN/RU switch on the Timeline, a separate Russian label ledger with a glossary of in-game Russian terms and an anchor check, piloted on ZZZ ([TIMELINE-LABELS-RU-PILOT.md](tasks/TIMELINE-LABELS-RU-PILOT.md)). English labels stay as they are. **Pilot accepted 2026-11-26** in an in-game check ([#198](https://github.com/maxvfk/game-calendar/pull/198); data fixes [#200](https://github.com/maxvfk/game-calendar/pull/200)); #175 closed as superseded. Further glossary automation, other games and daily Russian processing are deferred by the operator on 2026-12-12. The manual ZZZ 3.4 glossary update shipped in #206.
   - **4. Narrowed PR #2:** generalize only the 3–4 templates that repeat every patch (skip one-off prose notices); record a per-version check for ZZZ, CZN and Endfield (for Endfield, including the two Echoes cycle rows per season and "before the next version update" ends).
   - **5. Optional:** 1-day read-only `C5.1-lite` DeepSeek probe, also to measure real missed notices per week; no autonomous event commits to `main`.
   - **Parallel (non-blocking):** a success ping in the private encrypted-backup workflow. Daily Passes production acceptance is **done (2026-11-26, on daily use)**: the operator uses it daily with no problems seen; the [`DAILY-PASSES-SMOKE.md`](tasks/DAILY-PASSES-SMOKE.md) steps were not walked through one by one.
-- **Before the large independent Astra audit:** take an explicit decision about its timing and baseline. That audit is a proposed next quality gate, not an approved automatic run.
+- **Independent readiness audit:** planned as AM-4 after stabilization and the maintenance routine. Freeze the baseline and obtain explicit GO before running it.
 
 ## Deferred or awaiting product decision
+
+- **Further Russian-label automation:** retain the accepted ZZZ pilot and EN/RU fallback; defer paired-notice glossary extraction, expansion to other games and daily RU processing until separately prioritized.
 
 - **Event artwork:** first define asset provenance, permission, fallback, PWA cache/offline strategy, then decide whether to show it in Event Detail.
 - **Recognition-first Event Detail redesign:** separate UX/data milestone; preserve all source/date/provenance transparency.
@@ -260,7 +264,7 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 
 ## Small findings from 2026-11-25/26 (not yet scheduled)
 
-- **ZZZ Deadly Assault after Version 3.4:** the current cycle ends Dec 1 19:59 UTC, before the 3.4 update ([#200](https://github.com/maxvfk/game-calendar/pull/200)). The 14-day projection is frozen until the post-3.4 schedule is verified from the game or a notice. Enter it with the 3.4 data.
+- **ZZZ Deadly Assault after Version 3.4:** resolved for the current version by #206 and #211. Reviewed phases replace the old projected grid; later boundaries are estimated where not announced. Review the post-3.4 schedule before resuming projection (routine maintenance, not a new feature).
 - **CI dispatch after a refresh has no retry:** on 2026-11-25 one HTTP 502 from `gh workflow run ci.yml` in `refresh.yml` left fresh snapshots undeployed for about 12 hours. The dead-man threshold (30 h) tolerates one miss, so this is low priority.
 - **`serve.ts` returns 400 on Windows:** it compares the resolved path with `${ROOT}/`, but Windows paths use backslashes. This affects local preview only.
 - **Liveness review leftovers** (deferred under the merge bar of #191):
@@ -269,6 +273,8 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 
 ## Implemented / resolved
 
+- **December reconciliation:** ZZZ 3.4 data and manual glossary (#206); NTE 1.5 parsing (#203), BtR projection and sourced confirmation (#207/#208); live tests (#210); ZZZ projection freeze (#211); Show finished filter (#212); apt-mirror CI recovery (#213); prospective equipment/partner naming policy (#204). See implementation status. Automated RU glossary work is not complete and is deferred.
+
 - **Timeline M1/M2, semantic bars, viewport and label truncation:** completed and accepted 2026-10-21 (M2 [PR #34](https://github.com/maxvfk/game-calendar/pull/34); truncation [PR #46](https://github.com/maxvfk/game-calendar/pull/46)).
 - **Compact mobile header/filters:** [PR #39](https://github.com/maxvfk/game-calendar/pull/39), [PR #40](https://github.com/maxvfk/game-calendar/pull/40); `All types` [PR #37](https://github.com/maxvfk/game-calendar/pull/37).
 - **Reset-attribution, Event Detail close and weekly separators:** [PR #44](https://github.com/maxvfk/game-calendar/pull/44); browser-validated, dedicated real-device smoke not separately documented.
@@ -276,9 +282,14 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 - **Daily Passes:** PASS-1A/1B/2, production activation and UI refinements, [PR #171](https://github.com/maxvfk/game-calendar/pull/171), [#177](https://github.com/maxvfk/game-calendar/pull/177)–[#183](https://github.com/maxvfk/game-calendar/pull/183) (with #181 being unrelated Pages CI repair).
 - **Source Coverage preliminary stages:** C0/C1a.0/C1a.1, [PR #152](https://github.com/maxvfk/game-calendar/pull/152), [#159](https://github.com/maxvfk/game-calendar/pull/159), [#161](https://github.com/maxvfk/game-calendar/pull/161). Do not repeat the completed seven-game October audit/recovery wave without a new observed gap.
 
-## Sequence
+## Sequence (2026-12-12)
 
-1. Keep this backlog as an intake and priority ledger; use current `main`, `docs/IMPLEMENTATION-STATUS.md`, and `docs/tasks/PRACTICAL-PARSER-LABELS-PLAN.md` for implementation truth. Reconcile individual historical lines when new facts warrant it; don't rerun completed milestones.
-2. **Next concrete step:** ZZZ Version 3.4 data on Dec 2, together with the glossary from paired official notices (the first step after the accepted Russian-label pilot, [TIMELINE-LABELS-RU-PILOT.md](tasks/TIMELINE-LABELS-RU-PILOT.md)); the pilot replaced the label-policy decision on the [PR #175](https://github.com/maxvfk/game-calendar/pull/175) case; `endfield-wikigg-echoes` was retired on 2026-11-25, per the [2026-11-24 revision](tasks/PRACTICAL-PARSER-LABELS-PLAN.md#revision-2026-11-24-current-order).
-3. Then the narrowed **PR #2** (recurring templates, per-version check for ZZZ/CZN/Endfield) and the optional `C5.1-lite` probe. The private backup-workflow success ping runs in parallel and blocks none of these steps; Daily Passes production acceptance is done. Keep `C1b.1 / CTX / C1b.2 / C2 / C5.3` frozen unless reopened by explicit operator decision.
-4. Decide when to freeze a baseline for an independent critical Astra audit. Only after audit findings and fixes write the final `docs/MAINTENANCE.md`; keep artwork/Detail redesign and other deferred products as separate decisions.
+The canonical active queue is [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md):
+
+1. AM-1 — recurring parser template stabilization (next; explicit implementation GO and risk gates).
+2. AM-2 — C5.1-lite read-only evidence probe.
+3. AM-3 — regular maintenance workflow, with private backup monitoring as a separate parallel item.
+4. AM-4 — independent readiness audit on a frozen baseline.
+5. AM-5 — resolve findings, write and verify `docs/MAINTENANCE.md`, operator acceptance of transition.
+
+Keep deferred features and frozen coverage architecture out of the active queue. Reconcile this backlog and implementation status at milestone boundaries.
