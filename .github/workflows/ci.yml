@@ -175,7 +175,17 @@ jobs:
           bun-version: '1.3.14'
       - run: bun install --frozen-lockfile
       - name: Install age for mandatory synthetic encrypted recovery tests
-        run: sudo apt-get update && sudo apt-get install -y age
+        # `age` comes from the Ubuntu archive. A third-party repository the runner
+        # image ships with (packages.microsoft.com, 403 on 2026-12-11) can make
+        # `apt-get update` exit non-zero while the Ubuntu indexes were fetched
+        # fine, so that alone must not fail the job. If the Ubuntu indexes are
+        # missing too, `apt-get install` fails below with its own error.
+        run: |
+          if ! sudo apt-get update -o Acquire::Retries=3; then
+            echo "::warning::apt-get update reported errors; installing age from the indexes that were fetched"
+          fi
+          sudo apt-get install -y age
+          age --version
       - run: bun test test/czn-production.test.ts test/czn-cutover-db.test.ts test/czn-cutover-client.test.tsx test/czn-browser-dom.test.tsx test/daily-passes.test.ts test/daily-passes-db.test.ts test/daily-passes-backup.test.ts
       - name: Verify independent PG17 transactions and privileges
         env:
