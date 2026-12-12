@@ -100,7 +100,9 @@ test("CZN weekly rewards stop inside the sourced phase; season and Basin IDs rem
 });
 
 test("HSR expectation flags the due MoC without minting any unsourced boundary", async () => {
-  const hsr = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events;
+  // Replay the pre-November reviewed set before the AM-0 Lightward rescue.
+  const hsr = materializeReviewedBatch(await Bun.file("data/reviewed/hsr.json").json()).events
+    .filter(e => e.startsAt < "2026-11-01");
   expect(missingLightwardPhase(now, hsr)).toContain("Memory of Chaos expected");
   expect(missingLightwardPhase(now, [...hsr, { ...hsr.find(e => e.title.startsWith("Memory of Chaos:"))!, startsAt: "2026-09-28T00:00:00.000Z" }])).toBeNull();
   expect(hsr.find(e => e.title === "Anomaly Arbitration: Return of the Legion")?.endsAt).toBeNull();

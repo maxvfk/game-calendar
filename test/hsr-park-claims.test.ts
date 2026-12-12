@@ -48,7 +48,9 @@ test("prior eight candidates and seventeen reviewed winners survive with distinc
     .replace('**■ Astral Imagea Park: Park Souvenir**', '**■ Unclassified temporary claim**'));
   expect(baseline).toHaveLength(8);
   expect(events.filter(e => !names.includes(e.title))).toEqual(baseline);
-  const reviewed = materializeReviewedBatch(await Bun.file('data/reviewed/hsr.json').json()).events;
+  // Replay the pre-November reviewed set before the AM-0 Lightward rescue.
+  const reviewed = materializeReviewedBatch(await Bun.file('data/reviewed/hsr.json').json()).events
+    .filter(e => e.startsAt < "2026-11-01");
   expect(reviewed).toHaveLength(17);
   const before = mergeEvents([reviewed, baseline]);
   for (const groups of [[reviewed, events], [reviewed, events, rewards]]) {
