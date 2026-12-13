@@ -1,3 +1,52 @@
+## AM-2A — offline DeepSeek Flash feasibility: Series 1 (`v2`, `FAIL`) & Series 2 (`v3`, `FAIL`, 2026-12-13)
+
+Both AM-2A series ended in **`FAIL`** and **AM-2B remains strictly locked**.
+No production code, parsers, workflows, or secrets were changed.
+
+- **Series 1 (`am-2a-v2-2026-12-13`, preserved unchanged):** **`FAIL`**
+  ([am-2a-results.md](evidence/am-2a-results.md), raw log
+  [am-2a-v2-responses.json](evidence/am-2a-v2-responses.json)). `deepseek-flash`
+  (`reasoning_effort=high`, `max_tokens=16384`, 14 API calls + 4 harness cache
+  hits, \$0.05243 actual / \$0.10485 peak). Re-scored rubric totals: 2 A / 4 B
+  (3 B / 1 C strict) / 0 C / **4 D** (+ 4 out-of-scope false alerts), `6/14`
+  (`42.9%`) raw precision. Failed on NTE `(server time)` `+08:00` assumptions
+  (`PKT-13[0,3,4,5]`) and `PKT-07` HSR `1457` hitting `max_tokens=16384`
+  (`finish_reason=length`). Note: unsupervised runner executed `PKT-14` after
+  the `PKT-13` breach.
+- **Series 2 (`am-2a-v3-2026-12-13`, frozen in `29d0f6b` prior to paid calls):**
+  **`FAIL`** ([am-2a-v3-results.md](evidence/am-2a-v3-results.md), raw log
+  [am-2a-v3-responses.json](evidence/am-2a-v3-responses.json)). `deepseek-flash`
+  (`reasoning_effort=high`, `max_tokens` omitted → 64K API thinking default,
+  Domain Context authored after Series 1, 17 API calls + 4 harness cache hits,
+  \$0.04694 actual / \$0.09387 peak; **combined S1+S2 spend: \$0.09936 actual /
+  \$0.19872 peak** vs \$1.00 cap):
+  - **Repeated Series 1 set (`PKT-01..PKT-16`, post-hoc regression check):**
+    0 incomplete (`HSR 1457` completed all 3 Lightward phases as Grade A), 0 raw
+    NTE timezone errors, 0 out-of-scope false alerts, re-scored **7 A / 3 B / 1 C
+    / 0 D** (`10/11 = 90.9%` raw precision; 10 A / 3 B / 1 C / 1 D across all 15
+    distinct Series 2 findings). However, the blunt experimental
+    normalizer falsely rejected real gap `PKT-13[0]` (*Fortune's Bounty*) for
+    lacking an inline 4-digit year (`10/12` survived). Excluding `PKT-07`,
+    repeated cost fell `\$0.03114 → \$0.02303` (`−26%`) and reasoning tokens
+    `27,234 → 17,510` (`−36%`).
+  - **Independent unseen sample (`PKT-17..PKT-21`, 4 games incl. WuWa):**
+    **4/5 passed** (WuWa `5830` Hiyuki banner, HSR `1452` dual purchase cutoffs
+    — weakened as blind test by Domain Context provenance, Genshin `3364` *Ley
+    Line Overflow* — **3 A** — plus NTE `Offline Equations` `ok`), **1/5 FAILED**
+    on yearless standalone NTE `1851095567576773` (`PKT-20`, Grade **D**: failed
+    to abstain, citing `referenceClockUtc`). `nte:tycoons-deck:2026-12-02` was
+    already published in the live feed from `1850460853002067` with the same
+    date (`PKT-20` received `mergedWinners: []` vs `33` on `PKT-21`), so in
+    production this raw error would have been a duplicate alert; the blunt
+    normalizer rejected it only because the string lacked a 4-digit year
+    (`13/16` Series 2 findings survived overall).
+- **Incidental live gaps:** Resolved separately in [#220](https://github.com/maxvfk/game-calendar/pull/220)
+  (merged `2026-12-13T16:23Z`).
+- **Next decision:** **AM-2B remains strictly locked** until a new pre-frozen
+  gate passes. Proceed to **AM-1** (HSR Lightward parser before Dec 23 +
+  deterministic report-only turnover continuity check) and **AM-3B** without
+  delaying for AM-2.
+
 ## AM-3A — baseline and draft routine (2026-12-13)
 
 [Baseline, delivery history, private gaps and preliminary AM-1 ranking](evidence/am-3a-baseline.md)

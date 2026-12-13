@@ -4,7 +4,8 @@ Last reconciliation **2026-12-13** against `main` `5a5e388`. Earlier decisions r
 
 **Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md).
 AM-0 accepted on 2026-12-13: [#215](https://github.com/maxvfk/game-calendar/pull/215) and [#216](https://github.com/maxvfk/game-calendar/pull/216) published; all seven restored records confirmed by the operator. See [implementation status](IMPLEMENTATION-STATUS.md#am-0--accepted-in-production-2026-12-13).
-AM-3A recorded the [baseline](evidence/am-3a-baseline.md). Prefer optional offline AM-2A before AM-1 selection.
+AM-3A recorded the [baseline](evidence/am-3a-baseline.md).
+Optional offline AM-2A ran two series on 2026-12-13 (combined spend \$0.09936 actual / \$0.19872 peak vs \$1.00 cap): both Series 1 `v2` ([am-2a-results.md](evidence/am-2a-results.md)) and Series 2 `v3` ([am-2a-v3-results.md](evidence/am-2a-v3-results.md)) ended in **`FAIL`** (S2 re-scored **10 A / 3 B / 1 C / 1 D** over 15 distinct findings, `13/16` surviving experimental normalizer with 1 false rejection on *Fortune's Bounty* and raw abstention failure on unseen yearless `PKT-20`, which was already published from `1850460853002067`). **AM-2B remains strictly locked** until a new pre-frozen gate passes; next recommended milestone is **AM-1** (HSR Lightward + turnover continuity check) / **AM-3B**.
 Each milestone needs explicit GO.
 
 **Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
