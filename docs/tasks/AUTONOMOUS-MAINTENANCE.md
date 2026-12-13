@@ -150,6 +150,17 @@ resolution is a valid exit, including when no parser change pays off.
    already yields [one City Logistics row](../../test/nte-steamnews.test.ts)
    from dated patch notes. A yearless standalone adds no actionable gap.
    Consider a permitted alternative source only for repeated costly omissions.
+4. **AM-1b turnover continuity (report-only, implemented in `src/ingest/turnover-continuity.ts`
+   and `scripts/turnover-continuity-issue.ts`).** Runs on every accepted snapshot
+   change in `refresh.yml` (preserving existing hard-reject guards), compares
+   merged winners (`mergeEvents` + `data/reviewed`) before and after rotation,
+   classifies `unexplained`, `replaced`, and diagnostic `covered` losses,
+   records explicit `checked` / `skipped:<reason>` statuses, and maintains one
+   manually-closed bot issue labelled `turnover-continuity` on `main`. Uses
+   `latestBoundaryMs` for `day`-precision cutoffs (matching `clockFor`; late-day
+   inclusive ends are an accepted residual risk); rule projections, Echoes
+   gating, parser/reviewed edits, and adapter pre-parse filtering remain with
+   the runbook agent checks.
 
 **Exit.** For each selected family record the chosen response and residual
 check. For parser changes use one family per PR, pinned positive and negative

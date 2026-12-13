@@ -1,3 +1,10 @@
+## AM-1B — report-only turnover continuity check (2026-12-13)
+
+- **Mechanism:** `src/ingest/turnover-continuity.ts`, `src/ingest/turnover-issue.ts`, `scripts/refresh-sources.ts`, `scripts/turnover-continuity-issue.ts`, and `.github/workflows/refresh.yml` (PR #221).
+- **Behavior:** Runs on every accepted snapshot change regardless of total row-count direction, without rejecting legitimate rotations or weakening existing hard-reject guards (`DROP_WARNING_RATIO`, parser zero, ZZZ banner guard). Compares merged winners per game (`mergeEvents` over `data/reviewed` priority 100 + previous/next source parses + unchanged sibling snapshots), classifies winner losses as `unexplained` or `replaced → <new id>`, demotes source drops still covered by a winner to diagnostic `covered` rows (no handoff), and records explicit `checked` / `skipped:<reason>` statuses (`first_capture`, `url_changed`, `previous_unreadable`, `previous_unparseable`).
+- **Durable handoff:** Actionable winner losses (`unexplained`, `replaced`) and baseline read/parse skips (`previous_unreadable`, `previous_unparseable`) are written to a single bot-authored GitHub issue labelled `turnover-continuity` on `main` (reusing the `stale-source-issue.ts` pattern: comments only on new keys, suppresses identical repeats, `continue-on-error: true`, never auto-closed). Close manually after verifying a correction, expiry across all regions, or sourced withdrawal.
+- **Accepted limits:** `day`-precision rows use `latestBoundaryMs` (matching `clockFor` — `09:00Z` default / `10:00Z` for `r1999`, leaving late-day inclusive ends as an accepted residual risk); rule projections, Echoes gating, parser/reviewed edits, and rows dropped inside adapters before parsing stay with the [AM-3A runbook](tasks/AM-3A-RUNBOOK.md).
+
 ## AM-2A — offline DeepSeek Flash feasibility: Series 1 (`v2`, `FAIL`) & Series 2 (`v3`, `FAIL`, 2026-12-13)
 
 Both AM-2A series ended in **`FAIL`** and **AM-2B remains strictly locked**.

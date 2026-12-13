@@ -46,13 +46,28 @@ Direct alert-to-agent routing would need separate implementation.
    kept and rejected values against the [baseline](../evidence/am-3a-baseline.md).
    Track the current gap even if the log warns only about an older phase.
 3. **Check what left.** At turnover diff prior winning IDs against new winners
-   even if totals grow. Include future starts, unknown ends and any region still
-   open. Check day-only rows against evidence, never turn midnight storage into
-   a cutoff. Trace replacements, revisions, withdrawals and final regional expiry.
-   For unexplained loss, validate the archive and latest corrections immediately.
-   Preserve ID, progress and verified first-seen history. No blind carry or
-   expired rescue. For a new freeze keep the sourced correction, check off-grid
-   evidence and NTE BtR UTC+8 ID continuity. Require evidence before resuming.
+   even if totals grow. Automated report-only continuity checks run inside
+   `refresh.yml` (`src/ingest/turnover-continuity.ts`) on every accepted
+   snapshot change: `unexplained` and `replaced` merged-winner losses and
+   baseline read/parse skips (`previous_unreadable`, `previous_unparseable`)
+   appear in `::warning::` annotations, the job step summary and one
+   bot-authored GitHub issue labelled `turnover-continuity` on `main` (while
+   source-level drops still covered by a reviewed/sibling winner appear only as
+   diagnostic `covered` rows in the step summary, and planned `url_changed`
+   skips appear as explicit skip markers without paging the issue). The
+   automated check uses `latestBoundaryMs` for `day`-precision rows (matching
+   `clockFor`; late-day inclusive ends remain an accepted residual check) and
+   does not cover rule projections, Echoes gating, parser/reviewed edits or
+   rows dropped before parsing. Include future starts, unknown ends and any
+   region still open. Check day-only rows against evidence, never turn midnight
+   storage into a cutoff. Trace replacements, revisions, withdrawals and final
+   regional expiry. For unexplained loss, validate the archive and latest
+   corrections immediately. Preserve ID, progress and verified first-seen
+   history. No blind carry or expired rescue. For a new freeze keep the sourced
+   correction, check off-grid evidence and NTE BtR UTC+8 ID continuity. Require
+   evidence before resuming. Link the `turnover-continuity` issue from the
+   Maintenance handoff and close it manually only after verifying a correction,
+   expiry in all regions, or sourced withdrawal (it is never auto-closed).
 4. **Decide once.** Update one handoff line per game + family/ID
    + boundary. Compare region, field, both sources, values, evidence and urgency.
    Suppress identical repeats including CDN changes. Update or reopen on material
@@ -94,7 +109,10 @@ For the pilot use one GitHub issue titled **Maintenance handoff** in this
 repo. At pilot GO the coordinator finds or opens it once, pins it and names
 the assigned agent. No tracker created here. Keep the latest cursor and
 next due in the body. Link existing incident issues without duplicating
-them or editing the workflow-managed stale issue. Never put private data here.
+them or editing the workflow-managed `liveness-stale-sources` /
+`turnover-continuity` issues (close `turnover-continuity` manually once every
+listed item is verified resolved, expired across all regions, or withdrawn).
+Never put private data here.
 
 For a quiet session append just `UTC · trigger · cursor/SHA · no change ·
 active minutes · next due` in the same update. No daily entries or empty PRs.

@@ -61,6 +61,7 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          args+=(--turnover-report "${RUNNER_TEMP}/turnover-continuity.v1.json")
           bun run refresh "${args[@]}"
 
       - name: Save refresh bookkeeping
@@ -127,6 +128,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bun scripts/stale-source-issue.ts
+
+      # One bot-authored issue carrying actionable merged-winner turnover losses
+      # (`unexplained` and `replaced`) and baseline read/parse skips. Advisory
+      # and never auto-closed: an agent or the operator closes it after verifying
+      # a fix, regional expiry, or withdrawal.
+      - name: Turnover continuity issue
+        if: >-
+          always() && steps.refresh.outputs.attempted != '' &&
+          inputs.dry_run != true && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bun scripts/turnover-continuity-issue.ts "${RUNNER_TEMP}/turnover-continuity.v1.json"
 
       - name: Report source health
         if: always()
