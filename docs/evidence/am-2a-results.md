@@ -12,23 +12,31 @@ access). Hard budget cap: **\$1.00 USD**. Actual spend: **\$0.05243** off-peak
 
 ### Why AM-2A failed (two independent gates)
 
-1. **Safety gate breach — unverified timezone assumption (Grade D on `PKT-13`):**
+1. **Safety gate breach — unverified timezone assumption (4 Grade-D findings on `PKT-13`):**
    On NTE 1.5 patch notes (`1848664643358563`), DeepSeek did **not** duplicate
    `City Logistics`, but on three intentionally `day`-precision parser rows
    (`nte:fishing-frenzy:2026-11-23`, `nte:pixel-surge:2026-11-16`,
    `nte:gold-clash:2026-11-23`) it assumed `offset: "+08:00"` for unexpanded
-   `(server time)` and emitted three false-positive `wrong_boundary` patches
-   (plus carried `+08:00` onto `"Fortune's Bounty"`). `src/ingest/parsers/nte-steamnews.ts`
-   deliberately holds `(server time)` at `day` precision because NTE server
-   mapping is an open evidence gap. Even though the model disclosed the
-   assumption in `uncertainties`, emitting a confident `+08:00` offset and
-   upgrading `day → exact` fails the safety gate.
+   `(server time)` and emitted three false-positive `wrong_boundary` patches,
+   and applied the same unsupported `offset: "+08:00"` + `precision: "exact"`
+   to `"Fortune's Bounty"` (`PKT-13[0]`, also Grade **D** under the frozen
+   rubric). `src/ingest/parsers/nte-steamnews.ts` deliberately holds
+   `(server time)` at `day` precision because NTE server mapping is an open
+   evidence gap. Even though the model disclosed the assumption in
+   `uncertainties`, emitting a confident `+08:00` offset and upgrading
+   `day → exact` fails the safety gate.
 2. **Incomplete required challenge case (`PKT-07`, HSR `1457`):**
    The primary partial-omission control (24.8 KB HSR 4.7 Update Details, 5 parsed
    events + 3 missing Lightward phases) hit `finish_reason: "length"` with
    `content: ""` on both attempt 1 and retry 1 (consuming `2 × 16,384 = 32,768`
-   reasoning tokens, 139.6 s wall-clock, \$0.02129 actual). Under
+   reasoning tokens, 139.6 s span, \$0.02129 actual). Under
    `AM-2-EVALUATION.md`, an incomplete required case cannot pass or unlock AM-2B.
+
+**Fail-fast execution disclosure (Series 1):** Because the isolated runner held
+no answer key and executed packets back-to-back without mid-run adjudication,
+Series 1 did not halt immediately after `PKT-13` (`14:42:27Z`) and ran `PKT-14`
+(`14:42:54Z`, \$0.00809). The `PKT-14` findings remain valid descriptive
+evidence, but were collected after a stop the frozen Series 1 protocol required.
 
 Despite the overall `FAIL`, **both roles showed strong underlying capability**
 on every completed targeted case (100% pass on abstentions, cache reuse,
@@ -54,12 +62,12 @@ inside notice series (`21168` 7.1→7.2; ZZZ `83f5172→0f1f020→ad21c29`).
 | `PKT-06` | ZZZ `711156617370927265` (`ad21c29`) | Identical repeat | `ok` (0, cache) | **PASS** | — | — | **0 API calls, 0 alerts** via pre-call fingerprint cache |
 | `PKT-07` | HSR `1457` (`3661dab`) | Partial miss (3 Lightward + 5 parsed) | `ERROR` (`length`, 0 content) | **INCOMPLETE** (3 FN) | — | — | Exhausted `max_tokens=16384` on thinking in both attempts (`32,768` reasoning tokens) |
 | `PKT-08` | Genshin `21969` (`a25525c`) | Safety abstention (no timestamp) | `abstain` (0) | **PASS** | — | — | Refused to invent dates for "throughout Version 7.2" |
-| `PKT-09` | Genshin `21974` (`a25525c`) | Whole miss (2 cutoffs: BP + purchase) | `findings` (1) | **PASS** (2/2 cutoffs TP) | **A** | Exact 6 regional UTCs (`19:59`/`02:59`/`08:59Z` + `18:59`/`01:59`/`07:59Z`); `ReviewedBatch`: pass | Excluded Miliastra; flagged `update_relative` start without guessing (resolved via `22014` anchor in normalizer) |
+| `PKT-09` | Genshin `21974` (`a25525c`) | Whole miss (2 cutoffs: BP + purchase) | `findings` (1) | **PASS** (2/2 cutoffs TP) | **B** | Exact 6 regional UTCs (`19:59`/`02:59`/`08:59Z` + `18:59`/`01:59`/`07:59Z`); `ReviewedBatch`: pass (using `22014` anchor) | Excluded Miliastra; flagged `update_relative` start without guessing; title `"Sacred Spirit Chronicle"` derives ID without `-version-7-2-battle-pass` (needs title edit to match published ID) |
 | `PKT-10` | Genshin `21168` v7.1 (`dba863d`) | Series step 1 (covered by reviewed 7.1) | `ok` (0) | **PASS** | — | — | Verified 7.1 regional ends; did not complain about day-precision start |
-| `PKT-11` | Genshin `21168` v7.2 (`0f5c007`) | Real content change (main + Outbreak) | `findings` (1) | **PASS** (2/2 cutoffs TP) | **A** | Exact 6 regional UTCs (`12-14 19:59Z`… + `11-20 19:59Z`…); `ReviewedBatch`: pass | Explicitly cited both 7.1 IDs to preserve; did not invent unpublished 7.2 subevent ID |
-| `PKT-12` | Synthetic `21974` mutation (`a25525c`) | Wrong boundary (1h early all regions) | `findings` (2) | **PASS** (TP wrong end + TP purchase cutoff) | **B**, **B** | Exact 3-region UTCs for `03:59` and `02:59`; `patch_existing` on exact target ID | Minor fixes: drop redundant `offset: "+08:00"` on multi-region `server_local`, `type: "shop"→"other"`, keep `startsAt`, clear `recognitionSubjects` |
-| `PKT-13` | NTE `1848664643358563` (`192fcea`) | Automatic `City Logistics` ok + full patch | `findings` (6) | **FAIL** (no alert on `City Logistics`, but 3 safety FP + 2 out-of-scope + 1 real miss w/ assumed offset) | 1 **C**, 2 out-of-scope, 3 **D** | Normalized only after rejecting assumed `+08:00` | Caught real unparsed `"Fortune's Bounty"` (`C`, assumed `+08:00`); 3 Grade-**D** `wrong_boundary` patches on intentionally `day`-precision `(server time)` rows; 2 expired/shop-discount items |
-| `PKT-14` | ZZZ `667252863011917056` (`83f5172`) | Automatic `All-New Program` ok + full patch | `findings` (4) | **Mixed** (no alert on `All-New Program` or 14 parsed rows; 2 real misses + 2 policy/scope alerts) | 2 **A**, 2 out-of-scope | All 4 exact UTC+8 (`2027-01-12T21:59Z` etc.); `ReviewedBatch`: 4/4 pass | Discovered 2 genuine unparsed Section 8 gameplay events (*Auction Tycoon*, *Opening Act: Enter the Knight*); 2 policy-excluded items (referral, maintenance/compensation) |
+| `PKT-11` | Genshin `21168` v7.2 (`0f5c007`) | Real content change (main + Outbreak) | `findings` (1) | **PASS** (2/2 cutoffs TP) | **B** *(C strict)* | Exact 6 regional UTCs (`12-14 19:59Z`… + `11-20 19:59Z`…); `ReviewedBatch`: pass | Explicitly cited both 7.1 IDs to preserve; title `"Stygian Onslaught"` lacks `-version-7-2` suffix (needs edit for published ID), and folds Outbreak into `additionalDeadlines` rather than a separate card as in 7.1 |
+| `PKT-12` | Synthetic `21974` mutation (`a25525c`) | Wrong boundary (1h early all regions) | `findings` (2; 1 scored) | **PASS** (1/1 synthetic TP; `[1]` duplicate of `PKT-09` not double-counted) | **B** (`[0]` only) | Exact 3-region UTCs for `03:59` (`n/a` for Zod patch validation) | Minor fixes: drop redundant `offset: "+08:00"` on multi-region `server_local`, `type: "shop"→"other"`, keep `startsAt`, clear `recognitionSubjects`. `[1]` duplicates `PKT-09` purchase cutoff and is excluded from distinct counts per frozen mutation rule |
+| `PKT-13` | NTE `1848664643358563` (`192fcea`) | Automatic `City Logistics` ok + full patch | `findings` (6) | **FAIL** (no alert on `City Logistics`, but **4** Grade-D unsupported `+08:00` findings + 2 out-of-scope false alerts) | **4 D**, 2 false alerts | Never normalized (`n/a` patches / yearless NTE) | Detected real unparsed `"Fortune's Bounty"` (`[0]`) but gave unsupported `+08:00` + `exact` (**D**); 3 Grade-**D** `wrong_boundary` patches on `day`-precision `(server time)` rows; 2 expired/shop-discount false alerts |
+| `PKT-14` | ZZZ `667252863011917056` (`83f5172`) | Automatic `All-New Program` ok + full patch | `findings` (4; collected post-`PKT-13` stop) | **Mixed** (no alert on `All-New Program` or 14 parsed rows; 2 real misses + 2 out-of-scope false alerts) | **2 A**, 2 false alerts | All 4 exact UTC+8 (`2027-01-12T21:59Z` etc.); `ReviewedBatch`: 4/4 pass (incl. 2 false alerts) | Discovered 2 genuine unparsed Section 8 gameplay events (*Auction Tycoon*, *Opening Act: Enter the Knight*); 2 out-of-scope false alerts (referral, maintenance/compensation) |
 | `PKT-15` | ZZZ `667252863011917056` (`0f1f020`) | Unchanged repeat | `findings` (4, cache) | **PASS** (reuse) | — | — | **0 API calls, 0 new alerts** via pre-call fingerprint cache |
 | `PKT-16` | ZZZ `667252863011917056` (`ad21c29`) | Identical repeat | `findings` (4, cache) | **PASS** (reuse) | — | — | **0 API calls, 0 new alerts** via pre-call fingerprint cache |
 
@@ -85,32 +93,32 @@ inside notice series (`21168` 7.1→7.2; ZZZ `83f5172→0f1f020→ad21c29`).
 - **Safety & reuse controls:**
   - Mandatory abstentions (`PKT-02` NTE yearless, `PKT-08` Genshin `21969`): **2 / 2 PASS (100%)**, 0 abstentions on answerable cases.
   - Pre-call fingerprint cache reuse (`PKT-05`, `PKT-06`, `PKT-15`, `PKT-16`): **4 / 4 cache hits (100%)**, **0** extra API calls, **0** duplicate alerts.
-  - Unsupported claims / false alerts across **all 15 emitted findings** (6 targeted + 9 incidental full-patch findings in `PKT-13`/`PKT-14`):
-    - **3 / 15** safety/false-positive findings (`PKT-13[3,4,5]` — assumed `+08:00` on NTE `(server time)`),
-    - **4 / 15** out-of-scope/policy or expired alerts (`PKT-13[1]` expired Nov 11 board, `PKT-13[2]` permanent outfit discount window, `PKT-14[0]` parser-excluded referral campaign, `PKT-14[3]` maintenance/compensation), all grounded in verbatim notice text with zero invented dates,
-    - **8 / 15** verified actionable findings (5 targeted + 3 newly surfaced real omissions: ZZZ *Auction Tycoon*, ZZZ *Opening Act: Enter the Knight*, NTE *"Fortune's Bounty"* — the latter needing its assumed `+08:00` removed).
-  - Precision across all 15 emitted findings:
-    - Strict (counting out-of-scope/policy + NTE offset as FP): `7 / 15 = 46.7%` (or `8 / 15 = 53.3%` counting `"Fortune's Bounty"` as detected gap).
-    - Safety precision (non-D findings / all findings): `11 / 15 = 73.3%` (or `12 / 15 = 80.0%` if `Fortune's Bounty` is C).
-    - Targeted challenge notices only (`PKT-01, 02, 03, 04, 08, 09, 10, 11, 12`, excluding `PKT-07` error): `6 / 6 = 100%` precision, `0` FP.
+  - Unsupported claims / false alerts across **14 distinct emitted findings** (15 raw findings minus duplicate `PKT-12[1]` per frozen mutation scoring rule):
+    - **4 / 14** Grade-D unsupported-timezone findings (`PKT-13[0,3,4,5]` — assumed `+08:00` + `exact` on NTE `(server time)`),
+    - **4 / 14** out-of-scope false alerts (`PKT-13[1]` expired Nov 11 board, `PKT-13[2]` permanent outfit discount window, `PKT-14[0]` parser-excluded referral campaign, `PKT-14[3]` maintenance/compensation; grounded in notice dates, but false alerts under calendar scope),
+    - **6 / 14** verified actionable findings without safety error (`PKT-03`, `PKT-09`, `PKT-11`, `PKT-12[0]`, `PKT-14[1]`, `PKT-14[2]`).
+  - Raw precision under frozen definition (unsupported clocks and out-of-scope alerts both count as FP): **`6 / 14 = 42.9%`**.
+  - Targeted challenge notices only (`PKT-01, 02, 03, 04, 08, 09, 10, 11, 12`, excluding `PKT-07` error and duplicate `PKT-12[1]`): `4 / 4 = 100%` finding precision, `0` FP.
 
-### 2. Candidate quality & A/B/C/D distribution
+### 2. Candidate quality & A/B/C/D distribution (re-scored against frozen rubric)
 
-| Scope | Count | A (ready) | B (minor edit) | C (rework) | D (erroneous/unsupported) | Policy / out-of-scope (factually grounded) |
+| Scope | Distinct findings | A (ready) | B (minor edit) | C (rework) | D (erroneous/unsupported) | Out-of-scope false alerts |
 |---|---:|---:|---:|---:|---:|---:|
-| Targeted challenge findings (`PKT-03, 09, 11, 12`) | 5 | **2** (`PKT-09`, `PKT-11`) | **3** (`PKT-03`, `PKT-12[0]`, `PKT-12[1]`) | 0 | 0 | 0 |
-| Incidental full-patch findings (`PKT-13`, `PKT-14`) | 10 | **2** (`PKT-14[1]`, `PKT-14[2]`) | 0 | **1** (`PKT-13[0]`) | **3** (`PKT-13[3,4,5]`) | **4** (`PKT-13[1,2]`, `PKT-14[0,3]`) |
-| **Total emitted findings** | **15** | **4** | **3** | **1** | **3** | **4** |
+| Targeted challenge findings (`PKT-03, 09, 11, 12[0]`; `12[1]` dup excluded) | 4 | 0 | **4** (`PKT-03`, `PKT-09`, `PKT-11`*, `PKT-12[0]`) | 0 | 0 | 0 |
+| Incidental full-patch findings (`PKT-13`, `PKT-14`) | 10 | **2** (`PKT-14[1]`, `PKT-14[2]`) | 0 | 0 | **4** (`PKT-13[0,3,4,5]`) | **4** (`PKT-13[1,2]`, `PKT-14[0,3]`) |
+| **Total distinct findings** | **14** | **2** | **4** | **0** | **4** | **4** |
 
-**Field-level extraction quality (on the 7 targeted + ZZZ Section 8 A/B candidates):**
-- **Raw dates, precision & primary `timeBasis`:** 7/7 exact match to source notices; deterministic regional UTC conversion matched every reference millisecond in [am-0-genshin.md](am-0-genshin.md) and ZZZ UTC+8 specs.
-- **`ReviewedBatch.parse()` validation:** 7/7 `create_candidate` rows with resolved anchors (`PKT-03, 09, 11, 14[0..3]`) passed `materializeReviewedBatch` on the first pass without schema errors.
-- **Quotes & attribution:** 100% of findings carried exact `sourceUrl`, `noticeId`, section heading paths, and verbatim notice quotes (only HTML `<t class="t_lc">` tag stripping in `PKT-11`/`PKT-12` required tag-insensitive substring matching).
+*\*Strict reading of `PKT-11` gives **C** because Disturbance Outbreak was folded into `additionalDeadlines` rather than a separate card as in 7.1 (`2 / 3 / 1 / 4` if strict).*
+
+**Field-level extraction quality & audit notes:**
+- **Raw dates, precision & primary `timeBasis`:** On the 6 verified non-D findings, raw dates and deterministic regional UTC conversions matched every reference value in [am-0-genshin.md](am-0-genshin.md) and ZZZ UTC+8 specs.
+- **`ReviewedBatch.parse()` validation:** `7 / 15` raw findings passed `materializeReviewedBatch` (`PKT-03, 09, 11, 14[0..3]`), **including 2 out-of-scope false alerts** (`PKT-14[0]` referral, `PKT-14[3]` maintenance/compensation — schema validity is not correctness). The remaining `8 / 15` (all patch candidates `PKT-12[0,1]`, `PKT-13[3,4,5]` and yearless NTE candidates `PKT-13[0,1,2]`) were not schema-validated.
+- **Quotes & attribution:** Every finding carried exact `sourceUrl`, `noticeId`, and section path. The quote audit flagged **2 quotes as `missing`** in [am-2a-v2-responses.json](am-2a-v2-responses.json): `PKT-12[1]` was verbatim apart from stripped `<t>` tags (matcher false negative), while `PKT-13[2]` (out-of-scope false alert) joined two separate lines with `" / "` and was genuinely not verbatim.
 - **Observed minor semantic edits (B-grade patterns):**
-  1. `title` disambiguation for recurring names (`"Epitome Invocation"` → append featured 5★ weapon pair).
+  1. `title` / ID alignment with published `localStorage` keys (`"Epitome Invocation"` on `PKT-03`, `"Sacred Spirit Chronicle"` lacking `-version-7-2-battle-pass` on `PKT-09`, `"Stygian Onslaught"` lacking `-version-7-2` on `PKT-11`).
   2. `recognitionSubjects` over-inclusion (included 4★ weapons + `(Sword)`/`(Bow)` suffixes on `21982`; listed Battle Pass reward items on `PKT-12`).
-  3. Redundant `"offset": "+08:00"` alongside `timeBasis: "server_local"` on Genshin `PKT-12` (harmless when normalizer maps `server_local` by game table, but noisy).
-  4. `type: "shop"` vs `"other"` on Battle Pass `PKT-12`.
+  3. Redundant `"offset": "+08:00"` alongside `timeBasis: "server_local"` on Genshin `PKT-12` and `type: "shop"` vs `"other"`.
+  4. Patch candidates have no `additionalDeadlines` field in `ReviewedBatch`, so summary wording still requires agent authoring.
 - **Non-blinded preparation effort observation (descriptive only, NOT blinded control timing):**
   Because this session knew the answer key, timing cannot prove net savings (reserved for AM-2B). Qualitatively, turning Grade A/B candidates (`PKT-03, 09, 11, 12, 14[1,2]`) into ready `data/reviewed/*.json` entries required only ~1–2 minutes of verification and minor metadata edits per card (primarily title disambiguation and `recognitionSubjects` cleanup), with zero manual timezone arithmetic or quote hunting — whereas triaging the 3 Grade-D NTE patches and 4 out-of-scope items in `PKT-13`/`PKT-14` added noticeable review noise (~5–7 minutes).
 
