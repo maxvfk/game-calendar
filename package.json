@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "parse": "bun run scripts/parse-fixture.ts",
     "coverage:report": "bun scripts/notice-coverage-report.ts",
+    "am2p:shadow": "bun scripts/am2p-shadow.ts",
     "build:feed": "bun run scripts/build-feed.ts",
     "refresh": "bun run scripts/refresh-sources.ts",
     "build:css": "bunx @tailwindcss/cli -i src/client/styles.css -o public/styles.css --minify",
