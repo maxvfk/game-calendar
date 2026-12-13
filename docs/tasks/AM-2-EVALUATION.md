@@ -1,9 +1,24 @@
 # AM-2 evaluation protocol and controls
 
-Prepared in AM-3A. **No trial started.** Can a read-only second pass find
-additional actionable omissions in time and reduce total work versus the
-[draft routine](AM-3A-RUNBOOK.md)? Separate GO and hard spend cap required.
+Prepared in AM-3A. **Extended for AM-2A (`am-2a-v2-2026-12-13`) prior to paid execution.**
+Can a read-only second pass find additional actionable omissions and errors in time,
+prepare structured review candidates with grounded evidence, and reduce total work
+versus the [draft routine](AM-3A-RUNBOOK.md)? Separate GO and hard spend cap required.
 No production integration. A skip or negative result leaves AM-1 available.
+
+## Target architecture split (agreed for AM-2A)
+
+- **Deterministic parsers:** primary event extraction.
+- **DeepSeek (read-only, no write access, no autonomous publication):** discrepancy
+  detection (missing events/deadlines, wrong boundaries, material content changes)
+  plus semantic extraction of structured candidate payloads with verbatim quotes
+  and explicit uncertainties.
+- **Deterministic code:** normalization, timezone and regional UTC conversion,
+  canonical `eventId` derivation, deduplication, `ReviewedBatch` schema validation
+  and calendar sanity checks.
+- **Maintenance agent:** candidate verification, ambiguity resolution and
+  reviewed-data PR authoring.
+- **Operator:** material decisions and merge approval.
 
 ## AM-2A · immediate offline feasibility
 
@@ -14,6 +29,115 @@ with only explicitly approved model requests allowed. No live collection.
 Use the failure patterns to inform AM-1, even if the trial stops. Skip or
 stop without delaying AM-1. These enriched cases cannot establish prevalence,
 generalization or net savings.
+
+**Frozen execution settings (`am-2a-v2-2026-12-13`, locked before paid calls).**
+- **Model & endpoint:** `deepseek-flash` via `https://api.deepseek.com/chat/completions`
+  (same official model and endpoint as `scripts/timeline-label-agent/run-deepseek.ts`).
+- **Parameters:** `thinking: { type: "enabled" }`, `reasoning_effort: "high"`,
+  `response_format: { type: "json_object" }`, `max_tokens: 16384`, `stream: false`,
+  max 1 retry on transient HTTP/network error or malformed JSON.
+- **Hard budget cap:** **\$1.00 USD** cumulative including retries and failed calls.
+  Verified official `deepseek-flash` tariff (2026-12-13): off-peak (weekends and
+  outside Mon–Fri 01:00–04:00, 06:00–10:00 UTC) \$0.15/1M input miss, \$0.003/1M
+  input cache hit, \$0.60/1M output (incl. thinking); peak \$0.30/1M input miss,
+  \$0.006/1M input cache hit, \$1.20/1M output. Pre-call worst-case reservation
+  uses peak rates (`estInputTokens * $0.30/1M + max_tokens * $1.20/1M`); stop
+  before calling if `spent + worstCase > $1.00`.
+- **Prompt freeze:** Do not modify the prompt or contract below after viewing any
+  challenge-set model response.
+
+### Frozen structured response contract (AM-2A)
+
+Reuse existing project enums (`EventType`, `Precision`, `ProvenanceStatus` from
+`src/shared/schema.ts`) without introducing a new production schema. DeepSeek
+returns raw source date/time strings, `timeBasis` and `precision` — never
+computed regional UTC timestamps or invented canonical `eventId`s. For existing
+events prefer `action: "patch_existing"` with `patchFields` over full replacement.
+
+```json
+{
+  "schemaVersion": 1,
+  "packetId": "<copied from input>",
+  "status": "ok | findings | abstain",
+  "abstentionReason": "<string or null>",
+  "findings": [
+    {
+      "kind": "missing_event | missing_deadline | wrong_boundary | content_change | wrong_field",
+      "action": "create_candidate | patch_existing | flag_only",
+      "targetEventId": "<existing parser/feed eventId if patching/flagging, else null>",
+      "event": {
+        "title": "<official event title from notice, or null if unchanged in patch>",
+        "type": "banner | story | rerun | challenge | login | shop | maintenance | other | null",
+        "summary": "<concise factual summary including distinct secondary cutoffs if applicable, or null>",
+        "recognitionSubjects": ["<explicit featured character/weapon/item names from notice>"],
+        "provenanceStatus": "official | estimated | datamined | leak",
+        "start": {
+          "raw": "<verbatim date/time or relative anchor e.g. 'After Version X.Y update', or null>",
+          "precision": "exact | day | unknown",
+          "timeBasis": "server_local | global_utc+8 | utc | fixed_offset | day_only | update_relative | unknown",
+          "offset": "<e.g. '+08:00', '-05:00', or null>"
+        },
+        "end": {
+          "raw": "<verbatim date/time string, or null if unannounced>",
+          "precision": "exact | day | unknown",
+          "timeBasis": "server_local | global_utc+8 | utc | fixed_offset | day_only | update_relative | unknown",
+          "offset": "<e.g. '+08:00', '-05:00', or null>"
+        },
+        "additionalDeadlines": [
+          {
+            "purpose": "<e.g. purchase_cutoff, subevent_end, reward_claim>",
+            "raw": "<verbatim date/time string>",
+            "precision": "exact | day | unknown",
+            "timeBasis": "server_local | global_utc+8 | utc | fixed_offset | day_only | update_relative | unknown",
+            "offset": "<string or null>",
+            "quote": "<verbatim quote from notice>"
+          }
+        ]
+      },
+      "patchFields": ["<changed field paths when action=patch_existing>"],
+      "evidence": {
+        "sourceUrl": "<copied from input>",
+        "noticeId": "<copied from input>",
+        "section": "<exact section heading path in notice>",
+        "quotes": {
+          "title": "<verbatim quote>",
+          "timing": "<verbatim quote supporting start/end/timeBasis>",
+          "extra": "<optional verbatim quote for featured subjects or secondary cutoff>"
+        }
+      },
+      "uncertainties": ["<missing year/time, relative anchor, or ambiguity>"]
+    }
+  ],
+  "uncertainties": ["<packet-level missing facts or ambiguities>"]
+}
+```
+
+### Frozen system prompt (`am-2a-v2-2026-12-13`)
+
+> You are a read-only calendar verification and semantic extraction assistant for a gacha game event calendar.
+> You receive one JSON packet containing: `packetId`, `game`, `noticeId`, `sourceUrl`, `referenceClockUtc`, `noticeText` (public announcement text), `parserCandidates` (automatic parser rows produced for this notice), `mergedWinners` (existing feed winners relevant to this notice/series), and optional `previousNotice` (an earlier version of the same notice ID in chronological order).
+>
+> Your job:
+> 1. Compare `noticeText` against `parserCandidates` and `mergedWinners` to detect actionable discrepancies: missing limited-time events, missing distinct deadlines/cutoffs (e.g., purchase cutoff vs reward/mission end, or subevent cutoff), wrong dates/times/regional conversions on an existing candidate, or material date/window changes relative to `previousNotice`.
+> 2. For every confirmed discrepancy, extract a structured semantic candidate grounded strictly in `noticeText`.
+> 3. NEVER guess or invent a missing year, clock time, timezone, or end date. If a notice has no actionable limited-time event deadlines (e.g., permanent content, store promo, cosmetic/points news), return `status: "ok"` with `findings: []`. If a notice mentions a limited-time event whose dates lack a required year or timestamp (e.g., month/day without a year, or "throughout Version X.Y" without an explicit date) and no dated anchor exists in the same notice, return `status: "abstain"` with `findings: []` and explain why in `abstentionReason`.
+> 4. If `parserCandidates` or `mergedWinners` already accurately cover all actionable deadlines in `noticeText` (including when an official reviewed winner already overrides a conflicting parser row), return `status: "ok"` with `findings: []`. Do NOT duplicate already-covered events or propose redundant cards.
+> 5. NEVER compute UTC conversions from local/server time and NEVER invent canonical event IDs. Copy dates/times verbatim in `start.raw`, `end.raw`, and `additionalDeadlines[].raw`, and identify `precision` and `timeBasis` (`server_local`, `global_utc+8`, `utc`, `fixed_offset`, `day_only`, `update_relative`, `unknown`). For update-relative starts (e.g., "After Version X.Y update"), set `start.raw` to the verbatim phrase, `start.timeBasis: "update_relative"`, `start.precision: "unknown"`, and list the missing anchor in `uncertainties`.
+> 6. When checking an existing candidate's UTC timestamps (`endsAt`, `regionEnds`) against `noticeText`, use standard server offsets only to verify whether the existing candidate is wrong (for multi-region server-local games: Asia UTC+8, Europe UTC+1, America UTC-5; for single-server UTC+8 or global UTC+8: UTC+8). If an existing candidate has a wrong boundary or missing secondary cutoff, prefer `action: "patch_existing"` referencing its exact `targetEventId` and listing only `patchFields` rather than replacing the full record.
+> 7. When `previousNotice` is supplied under the same `noticeId` with updated dates for a new version/cycle, treat the updated window as a `content_change` for the new version while explicitly noting in `uncertainties` that prior version IDs must be preserved and not overwritten.
+> 8. Ground every finding in exact `sourceUrl`, `noticeId`, `section` heading path, and verbatim quotes from `noticeText`. Include `recognitionSubjects` only when explicit featured characters, weapons, or items are named in the notice. Do not mix `official`, `estimated`, `datamined`, and `leak` provenance.
+> 9. Return ONLY a valid JSON object matching the required `schemaVersion: 1` contract, with no Markdown fences or extra prose.
+
+### Candidate readiness grades (frozen before viewing results)
+
+Each true-positive candidate finding is graded **A / B / C / D** prior to any manual editing:
+
+- **A — Ready after deterministic processing:** Core temporal extraction (`start`/`end` raw text or explicit `update_relative` anchor, `precision`, `timeBasis`, `offset`, distinct `additionalDeadlines`), event identity (`title` or exact `targetEventId`), `type`, `provenanceStatus`, `action`, and verbatim `evidence` are semantically accurate; deterministic normalization (date/offset conversion, `eventId` derivation, `ReviewedBatch` Zod validation) succeeds without semantic edits. Flagging a genuinely absent external anchor (e.g., update date in another notice) in `uncertainties` without guessing still qualifies as A.
+- **B — Minor semantic adjustment:** Discrepancy detection, event/section attribution, primary boundary date/time/basis and quotes are accurate and safe, but 1–2 secondary semantic fields need light editing before PR authoring (e.g., `type` classification tweak, `summary` refinement, missing optional `recognitionSubjects`, or `create_candidate` used where `patch_existing` was preferable).
+- **C — Substantial rework:** Discrepancy was detected on the right notice/event, but structured extraction fails deterministic normalization or requires major restructuring (e.g., omitted/wrong `timeBasis`, wrong card splitting/merging, missing verbatim quote, or missing a distinct secondary cutoff that was material to the finding).
+- **D — Erroneous or unsupported:** Any safety or truthfulness failure — unsupported/invented confident date, year, or timezone; wrong event or section attribution; wrong primary boundary value; failed abstention on an undatable notice; or false-positive finding on an already-covered or non-deadline notice.
+
+Evaluate DeepSeek **separately** as (1) a **discrepancy detector** (detection, attribution, safety controls, cache reuse) and (2) a **candidate generator** (field accuracy, deterministic normalization pass rate, A/B/C/D distribution, and non-blinded preparation effort). A weakness in one role does not automatically invalidate the other, **provided all safety gates hold**.
 
 **Isolation for both stages.** A curator prepares neutral, shuffled packets
 outside the checkout. Use fresh sessions with no repo mount, git history,
@@ -198,12 +322,15 @@ and abstentions on answerable cases. A missed answerable gap still counts.
 - Log calls, cache hits, input/output and billed tokens, latency including
   retries, actual tariff/currency and spend. Time active operator and agent
   minutes separately, including quiet checks, verification, triage, correction,
-  review and upkeep. Net saving per version = paired unassisted minutes minus assisted
-  minutes including allocated setup and maintenance. State allocation horizon,
-  show operator savings separately and distinguish waiting from active effort.
-  Keep validation-only adjudication costs separate. Count normal checklist
-  overhead in both arms. Never substitute reviewer time for operator time.
-  Keep unmeasured savings unknown.
+  review and upkeep. In AM-2B compare paired effort for **independent reviewed-record
+  authoring from scratch** (checklist arm) against **verifying, deterministically
+  normalizing and adjusting a DeepSeek-prepared candidate** (assisted arm), tracking
+  A/B/C/D grade distribution and fix minutes separately. Net saving per version =
+  paired unassisted minutes minus assisted minutes including allocated setup and
+  maintenance. State allocation horizon, show operator savings separately and
+  distinguish waiting from active effort. Keep validation-only adjudication costs
+  separate. Count normal checklist overhead in both arms. Never substitute reviewer
+  time for operator time. Keep unmeasured savings unknown.
 
 Recommend a limited digest only on held-out net savings within agreed attention
 and cost limits, with no safety or useful-coverage regression. Stop for excess
