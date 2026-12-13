@@ -42,6 +42,10 @@ No production code, parsers, workflows, or secrets were changed.
     (`13/16` Series 2 findings survived overall).
 - **Incidental live gaps:** Resolved separately in [#220](https://github.com/maxvfk/game-calendar/pull/220)
   (merged `2026-12-13T16:23Z`).
+- **AM-2P (report-only shadow validator, PR #222, in review):** High-risk
+  offline/manual validation boundary and harness (`bun run am2p:shadow`, default
+  `--dry-run`) implementing the deterministic safety gates identified in AM-2A
+  without production writes; see [AM-2P-SHADOW-VALIDATOR.md](tasks/AM-2P-SHADOW-VALIDATOR.md).
 - **Next decision:** **AM-2B remains strictly locked** until a new pre-frozen
   gate passes. Proceed to **AM-1** (HSR Lightward parser before Dec 23 +
   deterministic report-only turnover continuity check) and **AM-3B** without
