@@ -1,3 +1,24 @@
+## AM-1a — HSR Treasures Lightward in full Update Details (2026-12-14)
+
+`kqm-hsrnews` now reads Lightward from full notices per the accepted
+[design contract](tasks/AM-1A-HSR-LIGHTWARD-DESIGN.md). Notice 1457 (4.7)
+yields Navigator's Netherveil, Fiction Made Truth and Echo of Darkness with
+the reviewed IDs and regional ends; it yielded 0 of 3 before.
+
+- **Structure decides the mode.** The section is any numbered `N. Others`, the
+  intro may be quoted or not, and the block closes on any heading. A full
+  notice can no longer fall back to the legacy excerpt path, which drops MoC.
+- **Fail closed (R1 = A).** Orphan or malformed schedule lines, repeated phases
+  or periods, an unrecognized block, a second Others or intro, reversed dates
+  and a misread year (365 days, R2) reject the whole snapshot.
+- **Unchanged.** All other parser output on every pinned HSR input and on all
+  36 historical snapshot bodies. Reviewed rows, the monitor, merge, schema and
+  refresh were not touched; AM-0 rows stay until their regional expiry.
+- **Evidence.** [Fixed-clock replay](evidence/am-1a-hsr-lightward-feed-replay-2026-12-13.json):
+  with reviewed data every public output is byte-identical (+3 parsed HSR rows);
+  without the AM-0 rows the parser alone publishes all three phases. 14 of 14
+  rule mutants are caught by `test/hsr-47-lightward*.test.ts`.
+
 ## AM-2A — offline DeepSeek Flash feasibility: Series 1 (`v2`, `FAIL`) & Series 2 (`v3`, `FAIL`, 2026-12-13)
 
 Both AM-2A series ended in **`FAIL`** and **AM-2B remains strictly locked**.

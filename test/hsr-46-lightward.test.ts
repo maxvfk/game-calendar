@@ -98,7 +98,7 @@ test("full notice mode matching stops at Gameplay/Lightward section boundaries",
     .replace("■ Stage", `■ Stage\n${decoy}\n${shadow}`);
   expect(parseKqmHsrNews(changed, ctx)).toEqual(parseKqmHsrNews(raw, ctx));
   for (const changed of [raw.replace("7. Others", "8. Changes"), raw.replace("■ Gameplay", "■ System")]) {
-    expect(() => parseKqmHsrNews(changed, ctx)).toThrow("no dated calendar notices");
+    expect(() => parseKqmHsrNews(changed, ctx)).toThrow("Lightward block not recognized");
   }
 });
 

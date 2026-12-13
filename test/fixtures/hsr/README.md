@@ -28,4 +28,12 @@ that this new announcement adds one event without changing historical winners.
   Complete body.
   Metadata SHA-256 `d6a48a90fafd5ff994caeca2a5512b574b3126ed851e6b8376acee742358685f`.
 
+## AM-1a golden parser output
+
+`am-1a-golden-main-fffebbd.json` is `parseKqmHsrNews` output on `main` at `fffebbd`
+(parser unchanged since `0decc7e`), captured before the AM-1a Lightward change, for
+the six pinned inputs it lists. `test/hsr-47-lightward.test.ts` requires the new
+parser to reproduce it byte for byte, except the three 4.7 Lightward phases it adds
+to notice 1457. It is derived output, not source material.
+
 Attribution: HoYoverse in-game notices via the KQM HSRNews archive. The mirror declares no licence. See `docs/research/coverage-hsr.md`. Source material remains subject to its original terms as stated in `NOTICE`.
