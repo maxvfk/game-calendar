@@ -22,8 +22,9 @@ No production code, parsers, workflows, or secrets were changed.
   \$0.19872 peak** vs \$1.00 cap):
   - **Repeated Series 1 set (`PKT-01..PKT-16`, post-hoc regression check):**
     0 incomplete (`HSR 1457` completed all 3 Lightward phases as Grade A), 0 raw
-    NTE timezone errors, 0 out-of-scope false alerts, re-scored **8 A / 3 B / 1 C
-    / 0 D** (`10/11 = 90.9%` raw precision). However, the blunt experimental
+    NTE timezone errors, 0 out-of-scope false alerts, re-scored **7 A / 3 B / 1 C
+    / 0 D** (`10/11 = 90.9%` raw precision; 10 A / 3 B / 1 C / 1 D across all 15
+    distinct Series 2 findings). However, the blunt experimental
     normalizer falsely rejected real gap `PKT-13[0]` (*Fortune's Bounty*) for
     lacking an inline 4-digit year (`10/12` survived). Excluding `PKT-07`,
     repeated cost fell `\$0.03114 → \$0.02303` (`−26%`) and reasoning tokens

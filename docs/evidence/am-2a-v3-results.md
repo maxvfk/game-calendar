@@ -40,7 +40,7 @@ All counts below are re-scored strictly against the frozen rubric (excluding dup
 | **Raw precision (frozen definition; unsupported clock & out-of-scope = FP)** | **6 / 14 (`42.9%`)** | **10 / 11 (`90.9%`)** | **3 / 4 (`75.0%`)** | **13 / 15 (`86.7%`)** |
 | **Raw unsupported / safety claims** | **4** (`PKT-13[0,3,4,5]`) | **0** *(note `PKT-07[3]` C)* | **1** (`PKT-20`) | **1** |
 | **Out-of-scope false alerts** | **4** (`PKT-13[1,2]`, `PKT-14[0,3]`) | **0** | **0** | **0** |
-| **Grades A / B / C / D** *(+ out-of-scope false alerts)* | **2 A / 4 B\* / 0 C / 4 D** *(+ 4 false alerts)* | **8 A / 3 B\* / 1 C / 0 D** | **3 A / 0 B / 0 C / 1 D** | **11 A / 3 B\* / 1 C / 1 D** |
+| **Grades A / B / C / D** *(distinct; + out-of-scope false alerts)* | **2 A / 4 B\* / 0 C / 4 D** *(+ 4 false alerts)* | **7 A / 3 B\* / 1 C / 0 D** | **3 A / 0 B / 0 C / 1 D** | **10 A / 3 B\* / 1 C / 1 D** |
 | **Findings surviving experimental normalizer** *(patches unvalidated by Zod)* | 7 / 15 passed Zod (incl. 2 false alerts); 8 not normalized | **10 / 12** (`PKT-07[3]`, `PKT-13[0]` rejected) | **3 / 4** (`PKT-20` rejected) | **13 / 16** (1 false rejection on `PKT-13[0]`) |
 | **Exact-repeat cache hits (harness property)** | 4 / 4 | 4 / 4 | — | 4 / 4 |
 | **Paid API calls** | 14 | 12 | 5 | 17 |
@@ -53,7 +53,7 @@ All counts below are re-scored strictly against the frozen rubric (excluding dup
 | **Actual cost (off-peak) — excluding `PKT-07`** | \$0.03114 | \$0.02303 (`−26%`) | — | — |
 | **Peak-rate equivalent cost** | \$0.10485 | \$0.05907 | \$0.03480 | **\$0.09387** (combined **\$0.19872**) |
 
-*\*Strict reading of `PKT-11` (folding Disturbance Outbreak into `additionalDeadlines` instead of a separate card as in 7.1) gives **C** (`2/3/1/4` in S1; `8/2/2/0` in S2 repeated).*
+*\*Strict reading of `PKT-11` (folding Disturbance Outbreak into `additionalDeadlines` instead of a separate card as in 7.1) gives **C** (`2/3/1/4` in S1; `7/2/2/0` in S2 repeated; `10/2/2/1` in S2 total).*
 
 ---
 

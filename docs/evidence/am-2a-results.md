@@ -152,7 +152,7 @@ peak \$0.30 / \$0.006 / \$1.20. Budget cap: **\$1.00 USD**.
   1. Large patch notes no longer starve JSON output at `max_tokens: 16384` (raise to `32768` as in `run-deepseek.ts`, lower `reasoning_effort` to `low`, or chunk multi-section Update Details by top-level section), and
   2. Prompt + deterministic post-filter explicitly **forbid** inferring an offset for `(server time)` on games without verified server-clock mapping, forbid upgrading `day → exact` without an explicit inline timezone, and filter expired/permanent-shop/maintenance/referral items per game policy.
 - **As a structured candidate generator — strong:**
-  Whenever detection was in scope and completed (`PKT-03, 09, 11, 12, 14[1,2]`), 100% of candidates were Grade **A** or **B**, passed deterministic regional UTC conversion with zero arithmetic errors, passed `ReviewedBatch` Zod validation, and supplied exact verbatim quotes and explicit uncertainties. Separating semantic extraction (LLM) from UTC/ID/Zod normalization (code) worked cleanly.
+  Whenever detection was in scope and completed (`PKT-03, 09, 11, 12[0], 14[1,2]`), 100% of distinct candidates were Grade **A** or **B**, passed deterministic regional UTC conversion with zero arithmetic errors, and supplied verbatim quotes and explicit uncertainties; the `create_candidate` rows passed `ReviewedBatch` Zod validation while the `PKT-12` patch was not schema-validated. Separating semantic extraction (LLM) from UTC/ID/Zod normalization (code) worked cleanly.
 
 ### 2. Impact on AM-1 scope selection
 
