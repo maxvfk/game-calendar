@@ -1,10 +1,10 @@
 # Improvement backlog
 
-Last reconciliation **2026-12-12** against `main` `ab6de4e`. Earlier decisions remain historical rationale.
+Last reconciliation **2026-12-13** against `main` `5a5e388`. Earlier decisions remain historical rationale.
 
 **Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md).
 AM-0 accepted on 2026-12-13: [#215](https://github.com/maxvfk/game-calendar/pull/215) and [#216](https://github.com/maxvfk/game-calendar/pull/216) published; all seven restored records confirmed by the operator. See [implementation status](IMPLEMENTATION-STATUS.md#am-0--accepted-in-production-2026-12-13).
-Next: AM-3A establishes the baseline and routine before selecting parser work.
+AM-3A recorded the [baseline](evidence/am-3a-baseline.md). Prefer optional offline AM-2A before AM-1 selection.
 Each milestone needs explicit GO.
 
 **Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
@@ -257,7 +257,7 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 - **Timeline event-type grouping:** deferred pending a demonstrated remaining usability issue after M2.
 - **Daily Passes on Timeline:** discussed as a personal expiry bar or marker; **not approved or scoped for implementation**. Keep separate from completed Daily Passes.
 - **Featured-subject recognition in Next Up/checklist:** M1/M2 do not automatically cover these surfaces.
-- **Account/User S6b:** broader monitoring and cache cleanup remain deferred. The narrow private [v3 backup](ACCOUNT-BACKUP.md) success, missed-run alert and recovery checks start in parallel with AM-3A and are required for transition. Private changes need separate approval.
+- **Account/User S6b:** broader monitoring and cache cleanup remain deferred. The narrow [private v3 gate](evidence/am-3a-baseline.md#private-v3-gate-remains-open) remains required for transition. Private changes need separate approval.
 - **Google OAuth publish-app gate:** only before open sign-in by arbitrary users; preserve existing user identities.
 - **Timeline v2 editorial registry cutover [PR #115](https://github.com/maxvfk/game-calendar/pull/115):** remains draft/NO GO, not part of automatic coverage or summary rollout.
 - **Official-name vs AI Timeline label:** resolved by the Russian-label track (step 3 above, accepted 2026-11-26). [PR #175](https://github.com/maxvfk/game-calendar/pull/175) is closed as superseded.
@@ -265,7 +265,7 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 ## Small findings from 2026-11-25/26 (not yet scheduled)
 
 - **ZZZ Deadly Assault:** #206 and #211 cover 3.4 with reviewed phases and a persistent freeze. Even the first end is estimated. Recheck before the last covered end (Jan 12, 2027 at 19:59 UTC) and require evidence before resuming projections.
-- **CI dispatch after refresh:** a Nov 25 HTTP 502 left fresh snapshots undeployed for about 12 hours. Check for an existing run before retrying. Measure actual delays in AM-3A before adding retries or adjusting alerts.
+- **CI dispatch after refresh:** following the Nov 25 HTTP 502, a descendant published the snapshots 4h 25m after commit. [Delivery evidence](evidence/am-3a-baseline.md#delivery-and-recovery). Check for an existing run before retrying.
 - **`serve.ts` returns 400 on Windows:** it compares the resolved path with `${ROOT}/`, but Windows paths use backslashes. This affects local preview only.
 - **Liveness review leftovers** (deferred under the merge bar of #191):
   - one test needs `.git`, which the Docker image build lacks; only the inactive Gitea workflow builds that image;
@@ -282,17 +282,16 @@ The earlier pre-Astra Timeline M1/M2 candidate list is closed: both milestones a
 - **Daily Passes:** PASS-1A/1B/2, production activation and UI refinements, [PR #171](https://github.com/maxvfk/game-calendar/pull/171), [#177](https://github.com/maxvfk/game-calendar/pull/177)–[#183](https://github.com/maxvfk/game-calendar/pull/183) (with #181 being unrelated Pages CI repair).
 - **Source Coverage preliminary stages:** C0/C1a.0/C1a.1, [PR #152](https://github.com/maxvfk/game-calendar/pull/152), [#159](https://github.com/maxvfk/game-calendar/pull/159), [#161](https://github.com/maxvfk/game-calendar/pull/161). Do not repeat the completed seven-game October audit/recovery wave without a new observed gap.
 
-## Sequence (2026-12-12)
+## Preferred sequence (2026-12-13)
 
 Follow the [current roadmap](tasks/AUTONOMOUS-MAINTENANCE.md) and its exit criteria.
 
-1. **AM-0** — check HSR 4.6 turnover, 4.7 Lightward and Genshin 21974/21982/21168 against live data and remaining time. Coordinate separate corrections immediately.
-2. **AM-3A** — measure workload and detection latency, check final winners and independent announcements, draft the routine and start private recovery verification.
-3. **AM-1** — rank recurring fixes by observed benefit. HSR Lightward and the Genshin weapon table are candidates. Reviewed-only outcomes are valid. #203 already supplies City Logistics.
-4. **AM-3B** — validate the routine on actual release and phase transitions, measure effort and demonstrate exception closure.
-5. **AM-4** — independently audit a recorded baseline and the draft procedures.
-6. **AM-5** — resolve blockers, verify the final runbook and obtain operator transition GO.
-
-**Optional parallel AM-2:** a separately approved read-only DeepSeek feasibility trial. Skipping it or stopping without a positive result changes no readiness gate.
+1. **AM-0** — accepted, seven restored winners.
+2. **AM-3A** — [draft routine](tasks/AM-3A-RUNBOOK.md) and baseline prepared. Agree attention, cost and residual risk.
+3. **AM-2A (optional)** — [offline feasibility](tasks/AM-2-EVALUATION.md) on frozen cases only. Separate GO and cap.
+4. **AM-1** — select from [ranked candidates](evidence/am-3a-baseline.md#preliminary-am-1-ranking) and AM-2A findings if available. Reviewed-only outcomes are valid.
+5. **AM-3B** — validate the routine on real transitions. Optional AM-2B after AM-2A passes needs fresh GO and cap to test residual value alongside this work. Neither trial gates readiness.
+6. **AM-4** — independently audit a recorded baseline and the draft procedures.
+7. **AM-5** — resolve blockers, verify the final runbook and obtain operator transition GO.
 
 Keep deferred features and frozen coverage work out of this queue. Reconcile this backlog and implementation status at milestone boundaries.
