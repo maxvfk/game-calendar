@@ -1,3 +1,32 @@
+## AM-2A — offline DeepSeek Flash feasibility (`FAIL`, 2026-12-13)
+
+Executed under frozen protocol [`am-2a-v2-2026-12-13`](tasks/AM-2-EVALUATION.md)
+(locked before paid calls) on `deepseek-flash` (`reasoning_effort=high`,
+`max_tokens=16384`, \$1.00 cap). Actual spend: **\$0.05243** off-peak
+(**\$0.10485** peak equivalent), 14 API calls across 12 unique packets + 4
+pre-call fingerprint cache hits (**0** repeat API calls). Full report:
+[am-2a-results.md](evidence/am-2a-results.md).
+
+- **Verdict: `FAIL` (AM-2B stays locked).** Two gates failed: (1) on NTE 1.5
+  (`1848664643358563`), DeepSeek assumed `offset: "+08:00"` for unexpanded
+  `(server time)` and proposed three Grade-D `wrong_boundary` patches on
+  intentionally `day`-precision rows (`fishing-frenzy`, `pixel-surge`,
+  `gold-clash`); (2) the primary partial-omission control (HSR `1457`, 24.8 KB)
+  exhausted `max_tokens=16384` on reasoning (`finish_reason=length`, 0 content)
+  on both attempts.
+- **Dual-role signal:** Strong on every completed in-scope case — 2/2 mandatory
+  abstentions (`1849827110423083`, `21969`), 4/4 cache reuse, 3/3 non-NTE
+  false-alarm controls (`21890`, `21168` v7.1, `711156617370927265`), 5/5
+  completed Genshin omissions/changes (`21982`, `21974`, `21168` v7.2) + 1/1
+  synthetic mutation (`PKT-12`), all graded **A** (2) or **B** (3) with exact
+  deterministic regional UTC conversion and `ReviewedBatch.parse()` pass. Also
+  surfaced two real unparsed ZZZ 3.4 Section 8 events (*Auction Tycoon*,
+  *Opening Act: Enter the Knight*, Grade A) and NTE `"Fortune's Bounty"`.
+- **Next decision:** Proceed to **AM-1** (HSR Lightward remains #1 before the
+  Dec 23 4.8 turnover) and **AM-3B** without delaying for AM-2. Any future
+  re-check requires separate capped GO (fixing `max_tokens`/chunking, strict
+  ban on timezone inference, and policy scope filtering).
+
 ## AM-3A — baseline and draft routine (2026-12-13)
 
 [Baseline, delivery history, private gaps and preliminary AM-1 ranking](evidence/am-3a-baseline.md)
