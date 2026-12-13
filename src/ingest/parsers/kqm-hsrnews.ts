@@ -1,4 +1,4 @@
-import { eventId, GachaEvent, type EventType } from "../../shared/schema.ts";
+import { eventId, GachaEvent, slugify, type EventType } from "../../shared/schema.ts";
 import type { ParseContext } from "../adapters/types.ts";
 import { clipSummary } from "../sanitize.ts";
 import type { SourceParser } from "./types.ts";
@@ -8,6 +8,22 @@ const CLOCK = /(20\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})\s*\((server
 const AFTER_UPDATE = /After the Version (\d+\.\d+) update/i;
 const LIGHTWARD_MODE = /^- (Memory of Chaos: [^\n]+|Apocalyptic Shadow: [^\n]+|Pure Fiction: [^\n]+)$/;
 const LIGHTWARD_PERIOD = new RegExp(`^(?:${AFTER_UPDATE.source}|${CLOCK.source})\\s*[-–—]\\s*${CLOCK.source}$`, "i");
+// Full Update Details structure (AM-1a contract, docs/tasks/AM-1A-HSR-LIGHTWARD-DESIGN.md).
+const OTHERS = /^\d+\. Others$/;
+const SECTION = /^\d+\. /;
+const HEADING = /^#{2,6}\s+/;
+const LIGHTWARD_INTRO = /^(?:"Treasures Lightward"|Treasures Lightward):/;
+// Any intro attempt, balanced or not: an unbalanced one must refuse, never vanish.
+const LIGHTWARD_INTRO_LIKE = /^"?Treasures Lightward"?:/;
+const MODE_LIKE = /^- (?:Forgotten Hall:\s*)?(?:Memory of Chaos|Apocalyptic Shadow|Pure Fiction):/;
+// A malformed range, not prose: a hyphen inside a word ("follow-up", "20-30%") is not
+// a separator; a spaced one, a dash/tilde, or a hyphen before another date is.
+const PERIOD_LIKE = /^(?:After the Version \d+\.\d+ update\s*[-–—~]|20\d{2}\/\d{2}\/\d{2}.*(?:\s[-–—~]\s|[–—~]|-\s*\d{2,4}\/\d{2}))/i;
+// Any subsection marker closes Gameplay, spaced or not ("■Stages", like 1488's "■2026/11/12").
+const SUBSECTION = /^(?:\*\*)?■/;
+const FULL_NOTICE_HEADING = /^### (?:Version Update Details|Adjustments and Optimizations|Bug Fixes)\b/;
+// The repository's misread-year ceiling (docs/INGESTION.md § Stage 4), not a game cadence.
+const MISREAD_YEAR_MS = 365 * 86_400_000;
 const PARK_REWARDS: Record<string, { field: string; type: EventType; summary: string }> = {
   "Astral Imagea Park: Astral Trendible": {
     field: "Availability", type: "other",
@@ -117,6 +133,105 @@ function standaloneSummary(rows: readonly string[]): string | null {
   return detailsIdx >= 0 ? proseSummary(rows.slice(detailsIdx + 1), /^###\s/) : null;
 }
 
+/** Rows `[from, to)` of the article's single `N. Others` section, or null without one. */
+function othersRange(rows: readonly string[]): [number, number] | null {
+  const starts = rows.flatMap((row, i) => OTHERS.test(row) ? [i] : []);
+  if (starts.length > 1) throw new Error("KQM HSRNews Lightward: more than one Others section");
+  if (!starts.length) return null;
+  let to = starts[0]! + 1;
+  while (to < rows.length && !SECTION.test(rows[to]!) && !HEADING.test(rows[to]!)) to++;
+  return [starts[0]! + 1, to];
+}
+
+/**
+ * Older factual excerpts list AS/PF bare under Others. A full notice must never
+ * fall back here, whatever its subheading style, or MoC and integrity checks vanish.
+ */
+function isLegacyExcerpt(rows: readonly string[], others: [number, number] | null): boolean {
+  if (!others || rows.slice(...others).some(row => SUBSECTION.test(row))) return false;
+  return !rows.some(row => LIGHTWARD_INTRO_LIKE.test(row) || FULL_NOTICE_HEADING.test(row) ||
+    /^- (?:Forgotten Hall:\s*)?Memory of Chaos:/.test(row));
+}
+
+function schedulePeriod(line: string | undefined): boolean {
+  return !!line && (LIGHTWARD_PERIOD.test(line) || PERIOD_LIKE.test(line));
+}
+
+/**
+ * Treasures Lightward phases of a full Update Details notice. The block opens at the
+ * intro inside `N. Others` → `■ Gameplay` and closes with Gameplay; every phase takes
+ * its own first nonempty line as the period, and anything schedule-like left over
+ * refuses the whole notice rather than shrinking the phase count.
+ */
+function lightwardPhases(article: Article, rows: readonly string[], others: [number, number] | null,
+  updates: Map<string, string>, ctx: ParseContext): GachaEvent[] {
+  let block: readonly string[] | null = null;
+  if (others) {
+    const [from, to] = others;
+    if (rows.slice(from, to).filter(row => LIGHTWARD_INTRO_LIKE.test(row)).length > 1) {
+      throw new Error(`KQM HSRNews Lightward intro repeated in Others: archive/${article.id}`);
+    }
+    let gameplay = false;
+    for (let i = from; i < to && !block; i++) {
+      if (SUBSECTION.test(rows[i]!)) gameplay = rows[i] === "■ Gameplay";
+      else if (gameplay && LIGHTWARD_INTRO.test(rows[i]!)) {
+        let end = i + 1;
+        while (end < to && !SUBSECTION.test(rows[end]!)) end++;
+        block = rows.slice(i + 1, end);
+      }
+    }
+  }
+  if (!block) {
+    const scheduled = rows.some((row, i) => MODE_LIKE.test(row) && schedulePeriod(rows.slice(i + 1).find(Boolean)));
+    if (scheduled || rows.some(row => LIGHTWARD_INTRO_LIKE.test(row))) {
+      throw new Error(`KQM HSRNews Lightward block not recognized: archive/${article.id}`);
+    }
+    return [];
+  }
+  const version = /Version (\d+\.\d+)/i.exec(article.heading)?.[1];
+  const anchor = version ? updates.get(version) : undefined;
+  const consumed = new Set<number>();
+  const titles = new Set<string>();
+  const spans = new Set<string>();
+  const phases: GachaEvent[] = [];
+  for (let i = 0; i < block.length; i++) {
+    const mode = LIGHTWARD_MODE.exec(block[i]!);
+    if (!mode) continue;
+    const title = mode[1]!;
+    let j = i + 1;
+    while (j < block.length && !block[j]) j++;
+    const line = block[j] ?? "";
+    consumed.add(i).add(j);
+    const relative = AFTER_UPDATE.exec(line)?.[1];
+    let dates: ReturnType<typeof period> = null;
+    try {
+      if (LIGHTWARD_PERIOD.test(line) && (!relative || relative === version)) dates = period(line, updates);
+    } catch (error) {
+      throw new Error(`KQM HSRNews Lightward period missing or invalid: ${title}: ${String(error)}`);
+    }
+    if (!dates) throw new Error(`KQM HSRNews Lightward period missing or invalid: ${title}`);
+    // Before GachaEvent.parse, so a reversed year names Lightward instead of a ZodError.
+    const start = Date.parse(dates.start);
+    const end = Date.parse(dates.end);
+    if (end <= start) throw new Error(`KQM HSRNews Lightward period ends before it starts: ${title}`);
+    if (end - start >= MISREAD_YEAR_MS || (anchor && Math.abs(start - Date.parse(anchor)) >= MISREAD_YEAR_MS)) {
+      throw new Error(`KQM HSRNews Lightward period is a year or more off (misread year?): ${title}`);
+    }
+    if (titles.has(slugify(title))) throw new Error(`KQM HSRNews Lightward phase repeated: ${title}`);
+    if (spans.has(`${dates.start}/${dates.end}`)) throw new Error(`KQM HSRNews Lightward period repeated: ${title}`);
+    titles.add(slugify(title));
+    spans.add(`${dates.start}/${dates.end}`);
+    phases.push(item(article, title, "challenge", line, updates, ctx)!);
+  }
+  block.forEach((row, i) => {
+    if (row && !consumed.has(i) && (schedulePeriod(row) || (MODE_LIKE.test(row) && !LIGHTWARD_MODE.test(row)))) {
+      throw new Error(`KQM HSRNews Lightward block has an unmatched schedule line: ${row}`);
+    }
+  });
+  if (!phases.length) throw new Error(`KQM HSRNews Lightward block has no phases: archive/${article.id}`);
+  return phases;
+}
+
 export function parseKqmHsrNews(raw: string, ctx: ParseContext): GachaEvent[] {
   const archive = discoverKqmHsrArticles(raw);
   if (!archive.length) throw new Error("KQM HSRNews archive headings missing");
@@ -141,30 +256,17 @@ export function parseKqmHsrNews(raw: string, ctx: ParseContext): GachaEvent[] {
         standaloneSummary(rows)));
     }
     if (/Version \d+\.\d+ .*Update Details/i.test(article.heading)) {
+      // The mode is decided by structure, not by whether an intro happened to match.
+      const others = othersRange(rows);
+      const legacy = isLegacyExcerpt(rows, others);
+      if (!legacy) for (const phase of lightwardPhases(article, rows, others, updates, ctx)) add(phase);
       let inEvents = false;
-      let inOthers = false;
-      let inGameplay = false;
-      let inLightward = false;
-      // Older factual excerpts omit the Gameplay/Lightward introduction.
-      // Full notices must keep mode matches inside the announced block.
-      const hasLightward = rows.some(row => /^"Treasures Lightward":/.test(row));
       for (let i = 0; i < rows.length; i++) {
         if (/^6\. New Events$/.test(rows[i]!)) { inEvents = true; continue; }
-        if (/^\d+\. /.test(rows[i]!)) {
-          inEvents = false;
-          inOthers = rows[i] === "7. Others";
-          inGameplay = false;
-          inLightward = false;
-        }
-        if (/^■ /.test(rows[i]!)) {
-          inGameplay = inOthers && rows[i] === "■ Gameplay";
-          inLightward = false;
-        }
-        if (inGameplay && /^"Treasures Lightward":/.test(rows[i]!)) inLightward = true;
+        if (/^\d+\. /.test(rows[i]!)) inEvents = false;
         const event = inEvents ? /^\*\*■ ([^*]+)\*\*$/.exec(rows[i]!) : null;
-        const mode = hasLightward
-          ? inLightward ? LIGHTWARD_MODE.exec(rows[i]!) : null
-          : inOthers ? /^- (Apocalyptic Shadow: [^\n]+|Pure Fiction: [^\n]+)$/.exec(rows[i]!) : null;
+        const mode = legacy && others && i >= others[0] && i < others[1]
+          ? /^- (Apocalyptic Shadow: [^\n]+|Pure Fiction: [^\n]+)$/.exec(rows[i]!) : null;
         if (!event && !mode) continue;
         const reward = event ? PARK_REWARDS[event[1]!] : undefined;
         if (reward && event) {
@@ -181,24 +283,6 @@ export function parseKqmHsrNews(raw: string, ctx: ParseContext): GachaEvent[] {
             ? item(article, event[1]!, reward.type, line, updates, ctx) : null;
           if (!value) throw new Error(`KQM HSRNews Park reward period missing or invalid: ${event[1]}`);
           add({ ...value, summary: reward.summary });
-          continue;
-        }
-        if (mode && hasLightward) {
-          // The first nonempty line is the period, never a clock in buff prose
-          // or in the next phase. Reject incomplete/changed/extra boundaries.
-          const following = rows.slice(i + 1);
-          const boundary = following.findIndex(row => /^(?:■ |\d+\. |\*\*■ |- (?:Memory of Chaos:|Apocalyptic Shadow:|Pure Fiction:))/.test(row));
-          const block = boundary < 0 ? following : following.slice(0, boundary);
-          const line = block.find(Boolean) ?? "";
-          const relative = AFTER_UPDATE.exec(line)?.[1];
-          const version = /Version (\d+\.\d+)/.exec(article.heading)?.[1];
-          const value = LIGHTWARD_PERIOD.test(line) && (!relative || relative === version)
-            ? item(article, mode[1]!, "challenge", line, updates, ctx) : null;
-          if (!value || block.filter(row => LIGHTWARD_PERIOD.test(row)).length !== 1 ||
-            Date.parse(value.endsAt!) <= Date.parse(value.startsAt)) {
-            throw new Error(`KQM HSRNews Lightward period missing or invalid: ${mode[1]}`);
-          }
-          add(value);
           continue;
         }
         const near: string[] = [];

@@ -326,11 +326,12 @@ describe("turnover continuity — pinned historical replay fixtures", () => {
     const next = adapter.parse(nextRaw, ctx);
 
     expect(prev).toHaveLength(9);
-    expect(next).toHaveLength(6);
+    // 6 before AM-1a; the full 4.7 notice 1457 now adds its 3 Lightward phases.
+    expect(next).toHaveLength(9);
 
     const report = findLostActiveEvents(prev, next, now);
     expect(report.previousCount).toBe(9);
-    expect(report.nextCount).toBe(6);
+    expect(report.nextCount).toBe(9);
     expect(report.previousActiveCount).toBe(3);
     expect(report.lost.map((e) => e.id)).toEqual([
       "hsr:apocalyptic-shadow-dominance-of-oblivion:2026-10-05",
@@ -494,7 +495,7 @@ describe("turnover continuity — refresh-sources integration", () => {
 
     // Report-only: rotation is accepted, stored, and feed rebuilt.
     expect(summary.outcomes[0]?.result).toBe("fetched");
-    expect(summary.outcomes[0]?.eventCount).toBe(6);
+    expect(summary.outcomes[0]?.eventCount).toBe(9); // incl. the 3 AM-1a 1457 phases
     expect(summary.outcomes[0]?.note).toContain("3 still-active winner(s) disappeared (report-only)");
     expect(summary.changed).toBe(1);
     expect(summary.hardFailure).toBeNull();

@@ -1,0 +1,203 @@
+{
+  "contract": "docs/tasks/AM-1A-HSR-LIGHTWARD-DESIGN.md (accepted 2026-12-14, PR #223)",
+  "method": "Actual scripts/build-feed.ts runs on the pinned corpus (stageSnapshotFixtures, snapshots-418d518) with a fixed clock; \"before\" uses main's kqm-hsrnews.ts, \"after\" the AM-1a parser; nothing else differs. E1/E2 are also asserted in test/hsr-47-lightward-feed.test.ts.",
+  "baselineMain": "fffebbd918aae7d985dbe3cccf39cae613526f07",
+  "snapshot": "test/fixtures/hsr/snapshots-418d518/hsr-kqm-hsrnews.md",
+  "snapshotSha256": "57448bf3563ab0a12eba2c35ecf216f0cacb13d4eeaa1fda9fe3916ed7b0aa6e",
+  "reviewedHsrSha256": "f509e477e3a9dc017849085fb9b5e77fb9b571290ccda00668e4ba864b43de93",
+  "replays": [
+    {
+      "scenario": "E1: current reviewed data",
+      "now": "2026-12-13T12:00:00.000Z",
+      "totalBefore": 343,
+      "totalAfter": 343,
+      "hsrBefore": 28,
+      "hsrAfter": 28,
+      "newIds": [],
+      "allExistingWinnersByteEquivalent": true,
+      "dateConflictsUnchanged": true,
+      "reviewJsonByteEqual": true,
+      "timelineQueueByteEqual": true,
+      "otherSourceHealthUnchanged": true,
+      "hsrSourceCounts": {
+        "before": {
+          "eventCount": 7,
+          "parsedCount": 7
+        },
+        "after": {
+          "eventCount": 10,
+          "parsedCount": 10
+        }
+      },
+      "lightward": [
+        {
+          "id": "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+          "sourceId": "reviewed-hsr",
+          "startsAt": "2026-11-16T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2026-12-27T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-27T19:59:00.000Z",
+            "europe": "2026-12-28T02:59:00.000Z",
+            "america": "2026-12-28T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        },
+        {
+          "id": "hsr:pure-fiction-fiction-made-truth:2026-11-30",
+          "sourceId": "reviewed-hsr",
+          "startsAt": "2026-11-30T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2027-01-10T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2027-01-10T19:59:00.000Z",
+            "europe": "2027-01-11T02:59:00.000Z",
+            "america": "2027-01-11T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        },
+        {
+          "id": "hsr:memory-of-chaos-echo-of-darkness:2026-12-14",
+          "sourceId": "reviewed-hsr",
+          "startsAt": "2026-12-14T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2027-01-24T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2027-01-24T19:59:00.000Z",
+            "europe": "2027-01-25T02:59:00.000Z",
+            "america": "2027-01-25T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        }
+      ],
+      "eventEvidenceSidecar": {
+        "linesRemoved": 0,
+        "addedParserCandidatesFor": [
+          "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+          "hsr:memory-of-chaos-echo-of-darkness:2026-12-14",
+          "hsr:pure-fiction-fiction-made-truth:2026-11-30"
+        ],
+        "note": "tmp/editorial/event-evidence.v1.json (service-only, untracked) gains one parser-candidate record per new 1457 Lightward ID; nothing else changes."
+      }
+    },
+    {
+      "scenario": "E2: AM-0 reviewed rows removed in the replay only",
+      "now": "2026-12-13T12:00:00.000Z",
+      "totalBefore": 339,
+      "totalAfter": 342,
+      "hsrBefore": 24,
+      "hsrAfter": 27,
+      "newIds": [
+        "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+        "hsr:pure-fiction-fiction-made-truth:2026-11-30",
+        "hsr:memory-of-chaos-echo-of-darkness:2026-12-14"
+      ],
+      "allExistingWinnersByteEquivalent": true,
+      "dateConflictsUnchanged": true,
+      "reviewJsonByteEqual": true,
+      "timelineQueueByteEqual": false,
+      "otherSourceHealthUnchanged": true,
+      "hsrSourceCounts": {
+        "before": {
+          "eventCount": 7,
+          "parsedCount": 7
+        },
+        "after": {
+          "eventCount": 10,
+          "parsedCount": 10
+        }
+      },
+      "lightward": [
+        {
+          "id": "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+          "sourceId": "hsr-kqm-hsrnews",
+          "startsAt": "2026-11-16T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2026-12-27T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-27T19:59:00.000Z",
+            "europe": "2026-12-28T02:59:00.000Z",
+            "america": "2026-12-28T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        },
+        {
+          "id": "hsr:pure-fiction-fiction-made-truth:2026-11-30",
+          "sourceId": "hsr-kqm-hsrnews",
+          "startsAt": "2026-11-30T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2027-01-10T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2027-01-10T19:59:00.000Z",
+            "europe": "2027-01-11T02:59:00.000Z",
+            "america": "2027-01-11T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        },
+        {
+          "id": "hsr:memory-of-chaos-echo-of-darkness:2026-12-14",
+          "sourceId": "hsr-kqm-hsrnews",
+          "startsAt": "2026-12-14T00:00:00.000Z",
+          "startPrecision": "day",
+          "endsAt": "2027-01-24T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2027-01-24T19:59:00.000Z",
+            "europe": "2027-01-25T02:59:00.000Z",
+            "america": "2027-01-25T08:59:00.000Z"
+          },
+          "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md"
+        }
+      ],
+      "eventEvidenceSidecar": {
+        "linesRemoved": 0,
+        "addedParserCandidatesFor": [
+          "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+          "hsr:memory-of-chaos-echo-of-darkness:2026-12-14",
+          "hsr:pure-fiction-fiction-made-truth:2026-11-30"
+        ],
+        "note": "tmp/editorial/event-evidence.v1.json (service-only, untracked) gains one parser-candidate record per new 1457 Lightward ID; nothing else changes."
+      },
+      "timelineQueueNote": "Expected: without the AM-0 reviewed rows the three phases are new feed events, so they enter the timeline-label queue."
+    }
+  ],
+  "e3Rotation": {
+    "before": "test/fixtures/editorial/c0/hsr-1437-complete.md (notice 1437, pre-rotation)",
+    "after": "pinned snapshot above (no 1437 article)",
+    "parserRowsOf1437InAfter": 0,
+    "survivalOfTheFittestWinner": "reviewed-hsr",
+    "note": "AM-1a does not resurrect rows lost on snapshot rotation (AM-1b boundary); asserted in test/hsr-47-lightward-feed.test.ts."
+  },
+  "historicalSnapshotSweep": {
+    "inputs": "all 36 distinct bodies of snapshots/hsr-kqm-hsrnews.md in main history",
+    "unchanged": 22,
+    "onlyThe3Phases1457Added": 14,
+    "eventsChangedOrRemoved": 0,
+    "newRefusals": 0,
+    "recheckedAfterReviewFixes": "b91006c plus F1/F2/F4 fixes: same 22 unchanged / 14 only-3-phases-added, 0 changed, 0 new refusals"
+  },
+  "mutationSweep": {
+    "mutants": [
+      "Others not closed by headings",
+      "no block completeness",
+      "no phase-title dedupe",
+      "no period dedupe",
+      "old legacy predicate",
+      "no Begins-at anchor",
+      "no duration ceiling",
+      "no pre-Zod order check",
+      "unbalanced intro accepted",
+      "Others fixed at 7",
+      "repeated intro allowed",
+      "unrecognized block silent",
+      "second Others allowed",
+      "empty block allowed",
+      "review F1: any hyphen counts as a range",
+      "review F2: only spaced subsection markers close Gameplay",
+      "review F4: case-sensitive version in the heading",
+      "rule б (period-like lines) off"
+    ],
+    "killedByTests": 18,
+    "survived": 0,
+    "mainParserAgainstNewTests": "Against main's parser most new parser tests and E1/E2 fail; the merge tests pass on main by design"
+  }
+}
