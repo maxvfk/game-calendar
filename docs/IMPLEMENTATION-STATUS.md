@@ -1,3 +1,21 @@
+## AM-3A — baseline and draft routine (2026-12-13)
+
+[Baseline, delivery history, private gaps and preliminary AM-1 ranking](evidence/am-3a-baseline.md)
+at `5a5e388`. Over 56 refresh commits starting Nov 11, replay found five
+still-actionable losses in HSR and Genshin. Four expired before AM-0.
+Direct Pages JSON at Dec 12 23:04:15 UTC confirms all seven AM-0 winners
+and 21 regional ends. The selected 11 cutoffs went from 3 to 11 covered.
+Historical active minutes and cost remain unknown.
+
+The [draft routine](tasks/AM-3A-RUNBOOK.md) needs live validation.
+Private v3 pair metadata checked. Independent missed-success notification,
+current key access and recovery remain open for transition.
+
+**Next decision.** Agree the attention and risk budget. Prefer a separately
+authorized, capped [AM-2](tasks/AM-2-EVALUATION.md) before fixing AM-1 scope.
+If skipped, use AM-3A directly. No experiment or parser work started.
+Then AM-3B → AM-4 → AM-5 under the [roadmap](tasks/AUTONOMOUS-MAINTENANCE.md).
+
 ## AM-0 — accepted in production (2026-12-13)
 
 - [#216](https://github.com/maxvfk/game-calendar/pull/216) (`5777cfa`): restored three Genshin 7.2 winners — Sacred Spirit Chronicle, Stygian Onslaught and Epitome Invocation (Lightbearing Moonshard / Golden Frostbound Oath). The purchase cutoff is stated separately from the Battle Pass card end; expired Disturbance Outbreak was not backfilled. [Evidence](evidence/am-0-genshin.md).
@@ -5,8 +23,6 @@
 - Independent [HSR review](https://github.com/maxvfk/game-calendar/pull/215#issuecomment-7660577665) and [Genshin review](https://github.com/maxvfk/game-calendar/pull/216#issuecomment-7660577758): READY TO MERGE on the merged PR heads. Combined replay: 133 focused tests passed, 336 → 343 winners, no existing-winner changes or new conflicts.
 - [Final main CI and deployment](https://github.com/maxvfk/game-calendar/actions/runs/49031944483) at `090bc74`: 1,972 tests passed, 19 skipped, 0 failed; 15 live checks, PG17 recovery, site build and Pages deploy succeeded. Build: 343 events, two existing conflicts. Pages deployment completed Dec 12 22:50 UTC and sent the heartbeat, before the earliest restored cutoff. On Dec 13 the operator confirmed all seven records appear in the live calendar. Independent direct public JSON retrieval was unavailable in the coordination session; the regional ends were verified in the reviews, not re-read from live JSON.
 - **Residual:** partial HSR Lightward recognition, rolling-snapshot loss and recurring Genshin template gaps remain for AM-3A/AM-1; no parser or architecture changes were made.
-
-**Next concrete step:** AM-3A, with separate GO: measure the baseline and establish the minimum maintenance routine as specified in [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md#am-3a--measure-the-baseline-and-establish-the-minimum-routine). Do not start parser implementation or paid experiments automatically.
 
 ## AUTONOMOUS-MAINTENANCE — direction accepted (2026-12-12)
 
@@ -38,12 +54,7 @@ at `ab6de4e` added five automatic English label decisions.
 **AM-0 was urgent and separate from #214.** The Dec 12 19:53 UTC feed
 check identified seven missing winners; see the acceptance record above.
 
-**After triage, AM-3A** measures effort and establishes a minimal routine,
-including independent announcement checks, turnover and private [v3 recovery](ACCOUNT-BACKUP.md)
-verification. AM-1 targets demonstrated recurring costs and permits reviewed-only
-outcomes. AM-3B tests real transitions before AM-4 audit and AM-5 handoff.
-AM-2 is an optional parallel experiment with separate approval and no bearing
-on readiness.
+See the Dec 13 sequence above. The optional experiment has no bearing on readiness.
 
 ## Daily Passes — production acceptance (2026-11-26)
 
