@@ -16,7 +16,11 @@ const LIGHTWARD_INTRO = /^(?:"Treasures Lightward"|Treasures Lightward):/;
 // Any intro attempt, balanced or not: an unbalanced one must refuse, never vanish.
 const LIGHTWARD_INTRO_LIKE = /^"?Treasures Lightward"?:/;
 const MODE_LIKE = /^- (?:Forgotten Hall:\s*)?(?:Memory of Chaos|Apocalyptic Shadow|Pure Fiction):/;
-const PERIOD_LIKE = /^(?:After the Version|20\d{2}\/\d{2}\/\d{2}).*[-–—~]/i;
+// A malformed range, not prose: a hyphen inside a word ("follow-up", "20-30%") is not
+// a separator; a spaced one, a dash/tilde, or a hyphen before another date is.
+const PERIOD_LIKE = /^(?:After the Version \d+\.\d+ update\s*[-–—~]|20\d{2}\/\d{2}\/\d{2}.*(?:\s[-–—~]\s|[–—~]|-\s*\d{2,4}\/\d{2}))/i;
+// Any subsection marker closes Gameplay, spaced or not ("■Stages", like 1488's "■2026/11/12").
+const SUBSECTION = /^(?:\*\*)?■/;
 const FULL_NOTICE_HEADING = /^### (?:Version Update Details|Adjustments and Optimizations|Bug Fixes)\b/;
 // The repository's misread-year ceiling (docs/INGESTION.md § Stage 4), not a game cadence.
 const MISREAD_YEAR_MS = 365 * 86_400_000;
@@ -144,7 +148,7 @@ function othersRange(rows: readonly string[]): [number, number] | null {
  * fall back here, whatever its subheading style, or MoC and integrity checks vanish.
  */
 function isLegacyExcerpt(rows: readonly string[], others: [number, number] | null): boolean {
-  if (!others || rows.slice(...others).some(row => /^(?:\*\*)?■/.test(row))) return false;
+  if (!others || rows.slice(...others).some(row => SUBSECTION.test(row))) return false;
   return !rows.some(row => LIGHTWARD_INTRO_LIKE.test(row) || FULL_NOTICE_HEADING.test(row) ||
     /^- (?:Forgotten Hall:\s*)?Memory of Chaos:/.test(row));
 }
@@ -169,10 +173,10 @@ function lightwardPhases(article: Article, rows: readonly string[], others: [num
     }
     let gameplay = false;
     for (let i = from; i < to && !block; i++) {
-      if (/^(?:\*\*)?■ /.test(rows[i]!)) gameplay = rows[i] === "■ Gameplay";
+      if (SUBSECTION.test(rows[i]!)) gameplay = rows[i] === "■ Gameplay";
       else if (gameplay && LIGHTWARD_INTRO.test(rows[i]!)) {
         let end = i + 1;
-        while (end < to && !/^(?:\*\*)?■ /.test(rows[end]!)) end++;
+        while (end < to && !SUBSECTION.test(rows[end]!)) end++;
         block = rows.slice(i + 1, end);
       }
     }
@@ -184,7 +188,7 @@ function lightwardPhases(article: Article, rows: readonly string[], others: [num
     }
     return [];
   }
-  const version = /Version (\d+\.\d+)/.exec(article.heading)?.[1];
+  const version = /Version (\d+\.\d+)/i.exec(article.heading)?.[1];
   const anchor = version ? updates.get(version) : undefined;
   const consumed = new Set<number>();
   const titles = new Set<string>();

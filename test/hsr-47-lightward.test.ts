@@ -139,6 +139,13 @@ test("4. full-notice mutations refuse with a Lightward error, never fewer phases
   refuse(f3.replace(INTRO, `Treasures Lightward": Regular game modes`), "block not recognized"); // o
   refuse(f3.replace("2027/01/25 03:59:00", "2028/01/25 03:59:00"), "misread year"); // p, 407 days
   refuse(f3.replace(MOC_P, "2027/12/14 04:00:00 (server) – 2028/01/25 03:59:00 (server)"), "misread year"); // p, both shifted
+  // Orphan malformed ranges with no phase heading are still schedule lines (rule б).
+  for (const orphan of [
+    "After the Version 4.7 update ~ 2027/01/25 03:59:00 (server)",
+    "2026/12/14 04:00:00 (server) – 01/25 03:59:00 (server)",
+    "After the Version 4.7 update – TBD",
+    "2026/12/14 04:00:00 (server) - 2027/01/25 03:59",
+  ]) refuse(f3.replace(VORACITY, `${orphan}\n\n${VORACITY}`), "unmatched schedule line");
   // An open block needs at least one phase (§1.2): the intro alone must not pass as zero.
   refuse(edit1457(article => article.slice(0, article.indexOf(AS)) + article.slice(article.indexOf(VORACITY))), "block has no phases");
 });
@@ -158,9 +165,29 @@ test("6. decoys outside the recognized block are ignored", () => {
     after("### Bug Fixes", "■ Gameplay\n", `■ Gameplay\n\n"Treasures Lightward": copy\n\n${AS}\n\n2026/11/17 04:00:00 (server) – 2026/12/29 03:59:00 (server)\n`),
     f3.replace(PF, `The buff peaks before 2026/12/20 04:00:00 (server) in this phase.\n\n${PF}`),
   ]) expect(parse(changed)).toEqual(expected);
+  // Ordinary prose that starts like a schedule but has only in-word hyphens (review F1).
+  for (const prose of [
+    "After the Version 4.7 update, allies deal 20% more follow-up ATK DMG.",
+    "After the Version 4.7 update, Trailblazers can claim limited-time rewards.",
+    "2026/11/16 marks the first-half buff activation.",
+    "2026/11/16 buffs deal 20-30% more single-target DMG.",
+  ]) expect(parse(f3.replace(VORACITY, `${prose}\n\n${VORACITY}`))).toEqual(expected);
+  // An unspaced subsection marker still closes Gameplay (review F2).
+  expect(parse(after("8. Others", "■ Stages", `■Stages\n\n${DECOY}`))).toEqual(expected);
   // A period right under a heading that closes the block is outside it; an
   // implementation that lets the last phase run on fails here.
   expect(parse(headingAfterGameplay(`\n${MOC_P}\n`))).toEqual(expected);
+});
+
+test("6a. a lowercase version heading keeps the after-update anchor and R2 anchor (review F4)", () => {
+  const lower = f3.replace('[Version 4.7 "Now', '[version 4.7 "Now');
+  expect(lower).not.toBe(f3);
+  expect(phasesOf(lower)).toEqual(phasesOf(f3));
+  const relative = phasesOf(lower.replace(AS_P, "After the Version 4.7 update – 2026/12/28 03:59:00 (server)"));
+  expect(relative.find(e => e.title.startsWith("Apocalyptic"))).toMatchObject({
+    startsAt: "2026-11-11T00:00:00.000Z", startPrecision: "day", endsAt: "2026-12-27T19:59:00.000Z",
+  });
+  expect(() => parse(lower.replace(MOC_P, "2027/12/14 04:00:00 (server) – 2028/01/25 03:59:00 (server)"))).toThrow("misread year");
 });
 
 test("7. positive controls: no cadence cap, and global ends stay independent", () => {

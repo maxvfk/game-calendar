@@ -172,7 +172,8 @@
     "unchanged": 22,
     "onlyThe3Phases1457Added": 14,
     "eventsChangedOrRemoved": 0,
-    "newRefusals": 0
+    "newRefusals": 0,
+    "recheckedAfterReviewFixes": "b91006c plus F1/F2/F4 fixes: same 22 unchanged / 14 only-3-phases-added, 0 changed, 0 new refusals"
   },
   "mutationSweep": {
     "mutants": [
@@ -189,10 +190,14 @@
       "repeated intro allowed",
       "unrecognized block silent",
       "second Others allowed",
-      "empty block allowed"
+      "empty block allowed",
+      "review F1: any hyphen counts as a range",
+      "review F2: only spaced subsection markers close Gameplay",
+      "review F4: case-sensitive version in the heading",
+      "rule б (period-like lines) off"
     ],
-    "killedByTests": 14,
+    "killedByTests": 18,
     "survived": 0,
-    "mainParserAgainstNewTests": "10 of 12 parser tests and E1/E2 fail; the decoy and merge tests pass on main by design"
+    "mainParserAgainstNewTests": "Against main's parser most new parser tests and E1/E2 fail; the merge tests pass on main by design"
   }
 }

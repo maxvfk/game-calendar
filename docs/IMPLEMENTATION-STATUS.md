@@ -1,23 +1,38 @@
 ## AM-1a — HSR Treasures Lightward in full Update Details (2026-12-14)
 
 `kqm-hsrnews` now reads Lightward from full notices per the accepted
-[design contract](tasks/AM-1A-HSR-LIGHTWARD-DESIGN.md). Notice 1457 (4.7)
-yields Navigator's Netherveil, Fiction Made Truth and Echo of Darkness with
-the reviewed IDs and regional ends; it yielded 0 of 3 before.
+[design contract](tasks/AM-1A-HSR-LIGHTWARD-DESIGN.md) (PR #224). Notice 1457
+(4.7) yields Navigator's Netherveil, Fiction Made Truth and Echo of Darkness
+with the reviewed IDs and regional ends; it yielded 0 of 3 before.
 
 - **Structure decides the mode.** The section is any numbered `N. Others`, the
-  intro may be quoted or not, and the block closes on any heading. A full
-  notice can no longer fall back to the legacy excerpt path, which drops MoC.
+  intro may be quoted or not, and the block closes on any heading or any `■`
+  subsection marker. A full notice can no longer fall back to the legacy
+  excerpt path, which drops MoC.
 - **Fail closed (R1 = A).** Orphan or malformed schedule lines, repeated phases
   or periods, an unrecognized block, a second Others or intro, reversed dates
-  and a misread year (365 days, R2) reject the whole snapshot.
+  and a misread year (365 days, R2) reject the whole snapshot. Prose that only
+  starts like a schedule (in-word hyphens such as `follow-up`) does not.
 - **Unchanged.** All other parser output on every pinned HSR input and on all
   36 historical snapshot bodies. Reviewed rows, the monitor, merge, schema and
-  refresh were not touched; AM-0 rows stay until their regional expiry.
+  refresh were not touched. AM-1B's pinned 3661dab replay now counts 9 parsed
+  rows instead of 6; its 3 lost 4.6 phases are unchanged.
 - **Evidence.** [Fixed-clock replay](evidence/am-1a-hsr-lightward-feed-replay-2026-12-13.json):
   with reviewed data every public output is byte-identical (+3 parsed HSR rows);
-  without the AM-0 rows the parser alone publishes all three phases. 14 of 14
-  rule mutants are caught by `test/hsr-47-lightward*.test.ts`.
+  without the AM-0 rows the parser alone publishes all three phases. 18 of 18
+  single-rule mutants are caught by `test/hsr-47-lightward*.test.ts`.
+- **Post-merge validation (open).** Confirm on the deployed feed that
+  `hsr-kqm-hsrnews` reports 10 events, merged winners are unchanged and no new
+  date conflicts appear. Check the 4.8 notice around Dec 23 under AM-3B. Keep
+  the AM-0 reviewed rows until their regional expiry (2027-01-25 08:59Z).
+- **Accepted limits.** A simultaneous change of intro and phase format, or a
+  phase missing from the notice entirely, yields fewer phases silently; only
+  `missingLightwardPhase` (review-only, 7 days ahead) and AM-3A/3B catch it.
+  Sub-year typos (wrong month or day) pass the parser. A dated non-Lightward
+  mode added after Lightward inside `■ Gameplay` without a new `■` marker
+  rejects the snapshot. A single-source HSR rejection alerts only at cycle 3
+  (~24–36 h, red `refresh.yml`) and after 48 h (stale-source issue); the
+  Cronitor heartbeat stays green while other games refresh.
 
 ## AM-1B — report-only turnover continuity check (2026-12-13)
 
