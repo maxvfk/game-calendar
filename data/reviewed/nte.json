@@ -230,6 +230,22 @@
       "sourceUrl": "https://nte.perfectworld.com/en/article/news/gamenews/20260908/263947.html",
       "provenanceStatus": "official",
       "confidence": 1
+    },
+    {
+      "id": "nte:fortunes-bounty:2026-11-11",
+      "reviewedAt": "2026-12-13T15:37:00.000Z",
+      "title": "Fortune's Bounty",
+      "type": "other",
+      "summary": "Version 1.5 progress milestone event rewarding 'Pop-Up Divination House', 'Tiny Friend', dice, and materials. Notice lists 'Dec 23, 05:59 (server time)' without an explicit UTC offset, so end stays day precision.",
+      "startsAt": "2026-11-11T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-23T00:00:00.000Z",
+      "endPrecision": "day",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+      "provenanceStatus": "official",
+      "confidence": 1
     }
   ]
 }

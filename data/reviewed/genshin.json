@@ -500,6 +500,26 @@
       "provenanceStatus": "official",
       "confidence": 1,
       "reviewedAt": "2026-12-12T21:08:44.032Z"
+    },
+    {
+      "id": "genshin:ley-line-overflow:2026-12-07",
+      "title": "Ley Line Overflow",
+      "type": "other",
+      "summary": "Double drops from Blossoms of Wealth and Blossoms of Revelation up to 3 times per day when using Original Resin.",
+      "startsAt": "2026-12-07T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-13T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-13T19:59:00.000Z",
+        "europe": "2026-12-14T02:59:00.000Z",
+        "america": "2026-12-14T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/3364.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-13T15:37:00.000Z"
     }
   ]
 }

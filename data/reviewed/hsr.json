@@ -395,6 +395,26 @@
       "provenanceStatus": "official",
       "confidence": 1,
       "reviewedAt": "2026-12-12T21:08:44.032Z"
+    },
+    {
+      "id": "hsr:version-4-7-nameless-honor:2026-11-11",
+      "title": "Version 4.7 Nameless Honor",
+      "type": "other",
+      "summary": "Version 4.7 Battle Pass. In-game purchase of Nameless Glory, Nameless Medal, and Honor Badge closes 2026/12/21 02:59 server time; webpage top-up center purchase closes 2026/12/20 03:59 global (Dec 19 19:59 UTC). Missions and reward claims remain open until 2026/12/21 03:59 server time.",
+      "startsAt": "2026-11-11T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-20T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-20T19:59:00.000Z",
+        "europe": "2026-12-21T02:59:00.000Z",
+        "america": "2026-12-21T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1452.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-13T15:37:00.000Z"
     }
   ]
 }

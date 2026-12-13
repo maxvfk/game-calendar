@@ -217,6 +217,29 @@
       "sourceUrl": "https://wutheringwaves.kurogames.com/en/main/news/detail/5150",
       "provenanceStatus": "estimated",
       "confidence": 0.85
+    },
+    {
+      "id": "wuwa:thousand-futures-mirrored-in-snow:2026-12-03",
+      "reviewedAt": "2026-12-13T15:37:00.000Z",
+      "title": "Thousand Futures Mirrored in Snow",
+      "recognitionSubjects": [
+        "Hiyuki"
+      ],
+      "type": "banner",
+      "summary": "Version 3.8 Phase II Featured Resonator Convene for 5-Star Resonator Hiyuki; missed by automatic parser due to publisher heading typo ('Featured Resonator Conven').",
+      "startsAt": "2026-12-03T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-21T03:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-21T03:59:00.000Z",
+        "europe": "2026-12-21T10:59:00.000Z",
+        "america": "2026-12-21T16:59:00.000Z"
+      },
+      "sourceUrl": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830",
+      "provenanceStatus": "official",
+      "confidence": 1
     }
   ]
 }
