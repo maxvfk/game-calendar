@@ -11,10 +11,11 @@ The [draft routine](tasks/AM-3A-RUNBOOK.md) needs live validation.
 Private v3 pair metadata checked. Independent missed-success notification,
 current key access and recovery remain open for transition.
 
-**Next decision.** Agree the attention and risk budget. Prefer a separately
-authorized, capped [AM-2](tasks/AM-2-EVALUATION.md) before fixing AM-1 scope.
-If skipped, use AM-3A directly. No experiment or parser work started.
-Then AM-3B → AM-4 → AM-5 under the [roadmap](tasks/AUTONOMOUS-MAINTENANCE.md).
+**Next decision.** Agree the attention and risk budget. Prefer optional
+[AM-2A](tasks/AM-2-EVALUATION.md) on historical cases before AM-1 selection.
+Use AM-3A directly if skipped or stopped. Optional AM-2B measures residual
+value during AM-3B after AM-1. Each trial needs its own GO and spending cap.
+Neither blocks AM-4 or AM-5. No trial, scheduler or parser work started.
 
 ## AM-0 — accepted in production (2026-12-13)
 

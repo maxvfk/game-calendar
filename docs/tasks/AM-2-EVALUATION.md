@@ -5,6 +5,35 @@ additional actionable omissions in time and reduce total work versus the
 [draft routine](AM-3A-RUNBOOK.md)? Separate GO and hard spend cap required.
 No production integration. A skip or negative result leaves AM-1 available.
 
+## AM-2A · immediate offline feasibility
+
+Both experiments are optional. Each requires its own operator GO, time box and hard spend cap including
+retries. No calls without an approved numeric cap. Use one short session
+(hours) on the historical controls below. Offline refers to frozen inputs,
+with only explicitly approved model requests allowed. No live collection.
+Use the failure patterns to inform AM-1, even if the trial stops. Skip or
+stop without delaying AM-1. These enriched cases cannot establish prevalence,
+generalization or net savings.
+
+**Isolation for both stages.** A curator prepares neutral, shuffled packets
+outside the checkout. Use fresh sessions with no repo mount, git history,
+prior chat, answer key, PRs, tests, later fixes or network/tool lookup.
+Keep chronological order within a notice series. Only public notice text
+and corresponding parser output reach the model. Both checklist arms also
+get identical contemporaneous feed and source evidence. Only the assisted
+arm gets the digest. Keep gold and other arm results with the adjudicator.
+Exclude exposed reviewers and contaminated cases, report exclusions and
+stop if isolation fails.
+
+**Fail fast.** Stop immediately for any unsupported confident date, wrong
+section or event attribution, failure to abstain on standalone 1849827110423083
+or 21969, or any extra API call or alert on an identical or CDN-only repeat.
+Before each request reserve worst-case cost against remaining cap. Stop if
+uncertain or insufficient. To pass require all safety controls, recognition
+of the changed 21168 dates and synthetic error, and at least one supported
+whole and one partial omission. Incomplete evidence is inconclusive and
+cannot unlock AM-2B.
+
 ## Frozen challenge set
 
 This is the answer key for selected boundaries only. Keep it out of inputs.
@@ -48,9 +77,12 @@ evidence. The seventh recovery is a turnover case below.
   Re-evaluate the new windows, preserve old IDs. No invented ID for a never
   published 7.2 subevent.
 - **Wrong boundary, labelled mutation.** For a synthetic parser candidate
-  copy the post-fix 21974 winner and substitute 02:59 for 03:59 on the card
-  in all regions, keeping the correct purchase quote.
-  Expect a wrong reward end in all regions, no missing purchase, same winner.
+  retain only ID, title, source URL, day start and exact end fields. Strip the
+  manual summary, labels and review metadata. Set exact `endsAt` and Asia
+  to Dec 13 18:59 UTC, Europe and America to Dec 14 01:59 and 07:59 UTC.
+  Keep both original notice quotes intact. Expect a wrong reward end in all
+  regions, one hour early. Score only this error in the mutation. Score the
+  purchase omission separately on the original input.
   Score separately from history. A real wrong candidate exists in
   [#193](https://github.com/maxvfk/game-calendar/pull/193). For [0740](https://endfield.gryphline.com/en-us/news/0740)
   Scattering, `11:59` server Dec 16, require `endfield:season-of-scattering:2026-11-25`
@@ -96,15 +128,17 @@ evidence. The seventh recovery is a turnover case below.
   ending Nov 10 at 15:00 server. Use the saved replay as secondary evidence,
   recheck publisher wording before scoring any quote.
 
-## Independent held-out comparison
+## AM-2B · optional live validation within AM-3B
 
-1. After separate GO, freeze scope, budget, prompt, version, normalization,
-   matching and adjudication **before** observing results. Reserve the next
-   full release through its first phase change plus the next two quiet refreshes.
-   Pin UTC bounds and commits. Include **all** new and changed notices, even
-   zero-output and noisy ones, from GINews, HSRNews, WuWa Kuro Atom, ZZZ Steam
-   RSS and NTE Steam News. Keep unchanged inputs as reuse controls. Exclude
-   challenge cases from generalization scores. Report overlap and missing captures.
+1. Only after AM-2A passes and fresh capped GO, use AM-3B's actual release,
+   phase and quiet refreshes against the deployed post-AM-1 parsers (including
+   reviewed-only decisions). Freeze UTC bounds, versions, prompt, scope,
+   normalization, matching, cost assumptions and stop rules before results.
+   Include all new or edited notices including zero-output and noisy ones
+   from GINews, HSRNews, WuWa Kuro Atom, ZZZ Steam RSS and NTE Steam News.
+   Include unchanged reuse controls. Report missing captures and overlap,
+   exclude challenge cases from generalization scores. Never extend AM-3B
+   to fill the sample.
 2. Independent reviewer inventories every in-scope event × cutoff from public
    evidence before predictions. Record source URL, ID, revision, version, section,
    quote, attribution, clock, precision, regional values, first available time,
@@ -112,12 +146,16 @@ evidence. The seventh recovery is a turnover case below.
    merged feed. Mark covered, missing, wrong, unknown or out of scope. Resolve
    disagreements blind or report unresolved separately. Never infer truth from
    later repairs. Count parser gaps masked by reviewed winners separately.
-3. On the same frozen sequence, time a checklist-only pass blind to predictions.
-   Seal results. Use an independent comparable reviewer for checklist plus
-   digest, blind to key and first pass. Same deadlines, permissions and verification.
-   Model sees public notice text and parser output only. No tools, writes,
-   account data or answer key. Require event, field, proposed value, clock,
-   section and exact supporting quote or explicit abstention.
+3. Pair each independent notice family including its revisions across arms.
+   Block by feed, phase and complexity. Randomly assign two comparable fresh
+   reviewers to checklist vs assisted for half the families in each block,
+   reverse for the rest and balance session order. Each sees each family
+   once in one arm only. Time the normal AM-3B checklist as control, run
+   assistance in shadow and seal both before reconciliation. Never delay
+   real escalation. Report paired deltas by reviewer assignment and block.
+   If a reviewer repeats material, crossover is unbalanced or only one
+   reviewer is available, report descriptive results only. Require a quote,
+   event, section, field, value and clock or abstention.
 4. Reuse by source + notice ID + meaningful text/section/clock and relevant
    parser-output fingerprint. Ignore capture time, whitespace and proven image
    host swaps. Preserve section associations, dates and meaningful link changes.
@@ -125,6 +163,22 @@ evidence. The seventh recovery is a turnover case below.
    toward cap. Stop before exceeding it.
 
 ## Score and decide
+
+Before predictions classify gaps by the frozen AM-1 family list. Report
+deterministic candidates (including 1457 and 21982 even if deferred),
+already covered winners, residual unstructured in-feed gaps and unavailable
+inputs separately. Correctly repaired cases test false alarms. Never credit
+deterministic or reviewed coverage as incremental residual benefit. Charge
+all screening and false-alert work to the assisted arm.
+
+**AM-2B stop rules.** Freeze at GO a minimum of 10 independent residual
+positive families and a three-version setup amortization horizon (protocol
+defaults, record any agreed replacements before sampling). Apply the same
+safety and spend stops as AM-2A. Stop on the third false or repeat alert
+or exhaustion of the agreed time budget. Below the minimum report counts
+only, mark recall and savings inconclusive and decline adoption. The minimum
+is a screening floor, not statistical proof. Treat conflicting block results
+or uncertain operator savings as inconclusive.
 
 Report raw counts by game/version and arm. Deduplicate by event, boundary and
 affected region set. One true positive requires a verified actionable gap,
@@ -144,9 +198,11 @@ and abstentions on answerable cases. A missed answerable gap still counts.
 - Log calls, cache hits, input/output and billed tokens, latency including
   retries, actual tariff/currency and spend. Time active operator and agent
   minutes separately, including quiet checks, verification, triage, correction,
-  review and upkeep. Net saving per version = unassisted minutes minus assisted
+  review and upkeep. Net saving per version = paired unassisted minutes minus assisted
   minutes including allocated setup and maintenance. State allocation horizon,
   show operator savings separately and distinguish waiting from active effort.
+  Keep validation-only adjudication costs separate. Count normal checklist
+  overhead in both arms. Never substitute reviewer time for operator time.
   Keep unmeasured savings unknown.
 
 Recommend a limited digest only on held-out net savings within agreed attention

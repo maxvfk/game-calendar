@@ -7,14 +7,15 @@ The goal is a household calendar that answers “what ends first?” with minima
 recurring work. Keep ordinary refresh and publication automatic. Spend operator
 time on exceptions, ambiguous evidence and decisions.
 
-**Preferred order agreed Dec 13, 2026**
+**Preferred sequence · Dec 13, 2026**
 
-**AM-0 (accepted) → AM-3A → AM-2 (optional) → AM-1 → AM-3B → AM-4 → AM-5**
+**AM-0 (accepted) → AM-3A → optional AM-2A → AM-1 → AM-3B (optional AM-2B alongside) → AM-4 → AM-5**
 
-Prefer the experiment before choosing AM-1 scope so measured gains can inform
-which parser changes justify upkeep. No architectural or readiness dependency.
-If skipped, stopped or inconclusive, use AM-3A directly. Each milestone needs
-separate GO. Urgent corrections proceed independently.
+The operator approved trying AM-2 before AM-1 in coordination. Following
+[Neon's review](https://github.com/maxvfk/game-calendar/pull/218#issuecomment-7671203486),
+the coordinator split immediate feasibility from live validation. Neither
+experiment is an architectural or readiness dependency. Each stage requires
+separate GO and each experiment its own spend limit. Never delay urgent fixes.
 
 ## Operating boundaries
 
@@ -90,7 +91,7 @@ Require evidence before resuming a grid. For NTE BtR verify the UTC+8 cycle ID
 survives confirmation and investigate off-grid evidence. Cadence alone cannot
 supply an unannounced deadline.
 
-**Exceptions.** Use one existing issue or runbook entry per game, family or ID
+**Exceptions.** Use the [single handoff](AM-3A-RUNBOOK.md#handoff) per game, family or ID
 and affected boundary. Link the evidence and run. Suppress identical repeats.
 Update or reopen on changes to region, value or source, increasing urgency or
 failed recovery. Promptly alert the operator to credible wrong dates, imminent
@@ -112,39 +113,16 @@ deferred. Keep credentials, account data and private artifacts out of reports.
 still due and a ranked shortlist by impact, recurrence and effort saved. The
 routine must work without AM-2.
 
-## AM-2 — optional DeepSeek experiment (C5.1-lite)
+## AM-2A — optional offline feasibility
 
-Use the [evaluation protocol and frozen controls](AM-2-EVALUATION.md).
-The preferred slot is before AM-1 selection. The controls alone cannot measure
-routine savings.
-
-The operator remains interested in a capped, read-only trial. Use AM-3A’s
-checklist as the comparison. Require separate GO and a spending limit before
-paid calls. Public notice text and parser output only, no tools or write access.
-
-- Test whole and partial misses, competing cutoffs, correct extraction,
-  noise, a wrong boundary, a genuine edit and cosmetic repeats. Score
-  absent-source and turnover controls separately. Also sample all new or
-  changed notices across the five article feeds during a held-out release
-  and phase interval with quiet refreshes, including zero-output cases.
-- Before predictions, independently map each in-scope event and deadline to
-  its URL, section, quote, version, clock, precision and expected winner.
-  Compare contemporaneous output and final rows. Require evidence or abstention.
-  A real quote attached to the wrong event counts as an error.
-- Reuse decisions by notice and meaningful content or output changes. Replay
-  unchanged and CDN-only inputs with zero calls. Measure extra timely finds,
-  misses, precision/recall with counts, unsupported claims, abstentions, repeat
-  alerts, latency, calls, tokens, cost and verification minutes versus the
-  same sample checked without model output.
-
-**Decision if run.** Recommend a bounded digest only if held-out results save
-net effort including upkeep within budget while preserving safety and useful
-coverage. Stop on noise, excess cost or inconclusive evidence. No automatic
-adoption, production pipeline or dependency on the result.
+Use only the [frozen controls and stop rules](AM-2-EVALUATION.md) in one
+time-boxed session. Public notice text and parser output only, no tools or
+writes. Test safe attribution, abstention and reuse. Findings can inform
+AM-1 priorities. Never wait for new traffic or infer savings from these cases.
 
 ## AM-1 — target recurring gaps that justify parser work
 
-Choose from AM-3A evidence and AM-2 findings if available.
+Choose from AM-3A evidence and AM-2A findings if available.
 Compare avoided corrections and deadline risk
 with implementation, review and ongoing fixture costs. A reviewed-only
 resolution is a valid exit, including when no parser change pays off.
@@ -183,6 +161,14 @@ are unavailable. Remove noisy checks and record residual risks.
 **Exit.** Show the results against the criteria below, including failures and
 unknowns. Document what needs an operator, what an agent resolved and how
 closure was verified. No need to wait for simultaneous releases of all games.
+
+### Optional AM-2B during AM-3B
+
+Only after AM-2A passes and separate capped GO, use the same release, phase
+and quiet refreshes for [held-out comparison](AM-2-EVALUATION.md) against
+the post-AM-1 parsers and timed checklist. Measure residual value separately.
+Skipping, stopping or insufficient evidence never extends AM-3B. No automatic
+adoption, production writes or recurring model job.
 
 ## AM-4 — independent readiness audit
 

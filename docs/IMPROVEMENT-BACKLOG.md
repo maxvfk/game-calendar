@@ -4,7 +4,7 @@ Last reconciliation **2026-12-13** against `main` `5a5e388`. Earlier decisions r
 
 **Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md).
 AM-0 accepted on 2026-12-13: [#215](https://github.com/maxvfk/game-calendar/pull/215) and [#216](https://github.com/maxvfk/game-calendar/pull/216) published; all seven restored records confirmed by the operator. See [implementation status](IMPLEMENTATION-STATUS.md#am-0--accepted-in-production-2026-12-13).
-AM-3A recorded the [baseline](evidence/am-3a-baseline.md). Prefer optional AM-2 before selecting AM-1 scope.
+AM-3A recorded the [baseline](evidence/am-3a-baseline.md). Prefer optional offline AM-2A before AM-1 selection.
 Each milestone needs explicit GO.
 
 **Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
@@ -288,9 +288,9 @@ Follow the [current roadmap](tasks/AUTONOMOUS-MAINTENANCE.md) and its exit crite
 
 1. **AM-0** — accepted, seven restored winners.
 2. **AM-3A** — [draft routine](tasks/AM-3A-RUNBOOK.md) and baseline prepared. Agree attention, cost and residual risk.
-3. **AM-2 (optional)** — [read-only evaluation](tasks/AM-2-EVALUATION.md) with separate approval and cap. Prefer before AM-1 to inform scope. Skipping or stopping changes no readiness gate.
-4. **AM-1** — select from [ranked candidates](evidence/am-3a-baseline.md#preliminary-am-1-ranking) and AM-2 findings if available. Reviewed-only outcomes are valid.
-5. **AM-3B** — validate on actual release and phase transitions, measure effort and demonstrate exception closure.
+3. **AM-2A (optional)** — [offline feasibility](tasks/AM-2-EVALUATION.md) on frozen cases only. Separate GO and cap.
+4. **AM-1** — select from [ranked candidates](evidence/am-3a-baseline.md#preliminary-am-1-ranking) and AM-2A findings if available. Reviewed-only outcomes are valid.
+5. **AM-3B** — validate the routine on real transitions. Optional AM-2B after AM-2A passes needs fresh GO and cap to test residual value alongside this work. Neither trial gates readiness.
 6. **AM-4** — independently audit a recorded baseline and the draft procedures.
 7. **AM-5** — resolve blockers, verify the final runbook and obtain operator transition GO.
 

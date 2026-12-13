@@ -1,6 +1,6 @@
 # Practical Parser & Auto-Labels Plan
 
-**Historical plan.** [AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md) supersedes this sequence. AM-0 was accepted. After AM-3A, prefer optional AM-2 before AM-1 selection. Reviewed-only outcomes are valid. Further RU localization is deferred.
+**Historical plan.** [AUTONOMOUS-MAINTENANCE](AUTONOMOUS-MAINTENANCE.md) supersedes this sequence. AM-0 was accepted. After AM-3A, prefer optional offline AM-2A before AM-1 selection. Optional live AM-2B accompanies AM-3B. Reviewed-only outcomes are valid. Further RU localization is deferred.
 **Supersedes / freezes:** the remaining unbuilt stages (`C1b.1`, `CTX`, `C1b.2`, `C2`, `C5.3`) of [`SOURCE-COVERAGE-SIMPLE-SCHEME.md`](SOURCE-COVERAGE-SIMPLE-SCHEME.md). Completed [`C0`](https://github.com/maxvfk/game-calendar/pull/152), [`C1a.0`](https://github.com/maxvfk/game-calendar/pull/159), and [`C1a.1`](https://github.com/maxvfk/game-calendar/pull/161) remain intact as offline diagnostic tooling and are not reopened. Does **not** require Timeline Registry v2 cutover (draft [PR #115](https://github.com/maxvfk/game-calendar/pull/115)).
 **Unchanged rules:** `AGENTS.md` data safety (never guess missing year, time, or end date; preserve `eventId` and `localStorage` keys; keep `official` / `estimated` / `datamined` / `leak` separate).
 

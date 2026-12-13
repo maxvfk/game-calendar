@@ -62,7 +62,7 @@ These lags to the record bound time to recognition from above.
 
 | Evidence | To record, rounded | Record to [Pages step](https://github.com/maxvfk/game-calendar/actions/runs/49031944483) Dec 12 22:50:30 |
 |---|---:|---:|
-| 21974 Nov 2 13:39 `dba863d` (update anchor 22014 Nov 4 `9488ecb`) | 18d 22h 44m | 21d 10h 27m |
+| 21974 Nov 2 13:39 `dba863d` (update anchor 22014 Nov 4 `9488ecb`, 16d 23h 17m to record) | 18d 22h 44m | 21d 10h 27m |
 | 21168 changed dates Nov 9 14:03 `0f5c007` | 11d 22h 20m | same |
 | 21982 Nov 19 14:31 `db68aa2` | 1d 21h 52m | same |
 | 1437 dropped and 1457 available Nov 11 12:49 `3661dab` | 31d 7h 50m | 2h 11m |
@@ -122,7 +122,13 @@ refresh succeeded 50/55 scheduled and 1/1 manual, labels 21/23, CI 109/116
 from [Dec 1](https://github.com/maxvfk/game-calendar/actions/runs/46601299855), four over 24h.
 These measure starts, not notification latency.
 
-- Real stale issues [#205](https://github.com/maxvfk/game-calendar/issues/205)
+- Three stale-source issues. [#192](https://github.com/maxvfk/game-calendar/issues/192)
+  recorded Echoes 11d 3h stale after 22 failures. Open Nov 25 15:49:03 to
+  Nov 26 01:02:16 (9h 13m). One closure comment confirmed removal from
+  monitoring after [#193](https://github.com/maxvfk/game-calendar/pull/193)
+  retired the source. Reviewed cycle coverage replaced it. No successful
+  refetch implied.
+- [#205](https://github.com/maxvfk/game-calendar/issues/205)
   NTEBuild and [#209](https://github.com/maxvfk/game-calendar/issues/209) ZZZ
   closed after confirmed fetch, open 7h 26m and 52h 24m respectively, one
   recovery comment each. Receipt, silence detection and end-user recovery time
@@ -159,8 +165,10 @@ with the drill and repeat in isolation if changed. No production restore.
 ## Preliminary AM-1 ranking
 
 Estimates are potential avoided row work per comparable release, **not measured
-savings**. Re-rank with held-out AM-2 results if available and actual review
-minutes. Include fixture, review and ongoing costs.
+savings**. Use optional AM-2A failure examples and observed review time
+where available. Include fixture, review and ongoing costs. [HSR 4.7 ends
+Dec 23 at 06:00 global](https://github.com/maxvfk/game-calendar/blob/5a5e388/snapshots/hsr-kqm-hsrnews.md#L59).
+Prioritize Lightward before 4.8 turnover if authorized. Phase ends remain independent.
 
 | Rank | Recurrence and deadline risk | Effort and potential saving | Residual owner |
 |---|---|---|---|

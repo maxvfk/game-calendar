@@ -9,15 +9,23 @@ pending operator agreement on time, coverage and who picks up triggers.
 | Trigger | Owner and action |
 |---|---|
 | Ordinary cycle | Actions refresh at 05:27 and 17:27 UTC nominally, validate, keep last good on failure, dispatch CI and publish to Pages. Daily English labels have their own run. Leave accepted RU fallback and prior decisions alone. No manual acknowledgment. |
-| Release, phase, new or edited schedule, changed conflict or freeze | Agent checks the delta below the same day. Book the next check from the publisher schedule even when no card exists. Recheck before the last covered end, provisionally 48h ahead and at first new evidence. If already closer, check now. |
-| Between phases | Use permitted publisher notifications first. For uncovered channels try one brief batched official index scan per 24h, from the last checked notice and revisiting edits to open notices. Stop at known unchanged material. Record quiet time too. |
-| Red run, stale issue, silence alert, reported discrepancy or unsent changes | Agent triages on receipt. Escalate immediately for credible wrong dates, live losses, blocked publication, imminent expiry, data loss or missing backups. |
+| Release, phase, changed notice, conflict or freeze | Assigned agent checks at release and phase change and books one follow-up 48–72h before the last covered end, even without a banner. Combine overlapping checks. Bring forward on new evidence. |
+| Between phases | Use permitted publisher notifications and fold a brief scan of uncovered official indexes into the next booked check. Resume at the cursor and revisit edits to open notices. |
+| Red run, stale issue, silence or reported discrepancy | Operator triages GitHub notifications, Cronitor mail or reports on receipt and invokes the assigned agent for actionable exceptions. Escalate credible wrong dates, live losses, blocked publication, sync loss or missing backups immediately. |
 
-The proposed scan interval is shorter than the [longest observed gap](../evidence/am-3a-baseline.md)
-between refresh starts (30h 42m).
-It can miss shorter gifts, edits under old IDs and image-only or in-game news.
-Measure shortest observed lead and cost before changing frequency. If checks
-exceed budget, agree residual gaps or narrower notifications with the operator.
+**Invocation today.** Actions and alerts do not launch an agent. At an
+authorized session the agent checks overdue entries first, then records
+the next owner and UTC due time. Until scheduling is approved the operator
+starts a session at a booked horizon or on an exception. No daily prompts.
+Publisher notifications depend on available subscriptions. Short gifts,
+silent edits and image-only news can slip through. Adjust frequency only
+from observed lead, misses and cost in AM-3B.
+
+**Optional after separate approval.** Prefer a single reschedulable Codex
+task at the next due time to read the handoff, batch due checks and surface
+exceptions. Confirm the runtime can access the tracker and resume unattended.
+Otherwise use a calendar reminder to the operator. Neither is configured.
+Direct alert-to-agent routing would need separate implementation.
 
 ## One pass on a trigger
 
@@ -30,8 +38,9 @@ exceed budget, agree residual gaps or narrower notifications with the operator.
    Recheck open rows on maintenance dates or third-banner announcements.
 2. **Check content even on green.** Compare changed notice sections and each
    actionable cutoff with adapter rows and merged winners. Use offline
-   `bun run build:feed` and existing evidence or `bun run coverage:report` as
-   needed. Match version, scope, source, clock, precision and every region.
+   `bun run build:feed` first. It writes `tmp/editorial/event-evidence.v1.json`
+   for `bun run coverage:report`. Check the sidecar exists before running
+   the report. Match version, scope, source, clock, precision and every region.
    Check missing siblings, e.g. [1457](AM-2-EVALUATION.md), and early purchase
    vs reward ends. Compare [review](https://maxvfk.github.io/game-calendar/data/review.v1.json)
    kept and rejected values against the [baseline](../evidence/am-3a-baseline.md).
@@ -44,7 +53,7 @@ exceed budget, agree residual gaps or narrower notifications with the operator.
    Preserve ID, progress and verified first-seen history. No blind carry or
    expired rescue. For a new freeze keep the sourced correction, check off-grid
    evidence and NTE BtR UTC+8 ID continuity. Require evidence before resuming.
-4. **Decide once.** Update one existing issue or handoff line per game + family/ID
+4. **Decide once.** Update one handoff line per game + family/ID
    + boundary. Compare region, field, both sources, values, evidence and urgency.
    Suppress identical repeats including CDN changes. Update or reopen on material
    change, approaching last chance or failed recovery. Batch low-risk unknowns
@@ -59,7 +68,9 @@ exceed budget, agree residual gaps or narrower notifications with the operator.
   and live diagnostics. The [heartbeat](../INGESTION.md) can reuse the newest
   accepted confirmation within 30h. Another 30h of silence may pass before an
   alert. The >48h stale issue needs a completed refresh. Check for missing starts
-  independently on triggers. Manual batch age in the footer is a separate signal.
+  independently on triggers. For a retirement like #192 verify removal from
+  the schedule and replacement coverage separately from fetch recovery.
+  Manual batch age in the footer is a separate signal.
 - **Dispatch or deploy failure.** Find the pushed commit and any pending,
   superseding or successful descendant CI first. For [Nov 25](../evidence/am-3a-baseline.md)
   the descendant already published. If still blocked, inspect logs, preserve
@@ -77,14 +88,21 @@ exceed budget, agree residual gaps or narrower notifications with the operator.
   [v3 handoff and exclusions](../ACCOUNT-BACKUP.md#production-handoff--v3).
   Stop before credentials, decryption, writes or restore and involve the operator.
 
-**One line per check in the existing handoff**, including zero-action checks.
-Record game/version, UTC, last notice and SHA, expected/present/missed/wrong/
-unknown/lost, evidence → detection → publication and margin, exception/run link,
-alerts received/false/repeated, actions/approvals, sessions, agent and operator
-active minutes, spend, outcome, next owner and time. Mark unknowns explicitly.
-No empty PRs.
+## Handoff
 
-**Initial handoff, Dec 13 UTC.** Assigned agent at next authorized check to
+For the pilot use one GitHub issue titled **Maintenance handoff** in this
+repo. At pilot GO the coordinator finds or opens it once, pins it and names
+the assigned agent. No tracker created here. Keep the latest cursor and
+next due in the body. Link existing incident issues without duplicating
+them or editing the workflow-managed stale issue. Never put private data here.
+
+For a quiet session append just `UTC · trigger · cursor/SHA · no change ·
+active minutes · next due` in the same update. No daily entries or empty PRs.
+For exceptions add affected game/version, evidence, impact, decision, owner
+and closure proof. During AM-3B batch the [readiness measures](AUTONOMOUS-MAINTENANCE.md#readiness-criteria)
+per transition, including quiet time and separate agent/operator effort.
+
+**Proposed dates as of Dec 13 UTC, unbooked.** Assigned agent at next authorized check to
 establish independent publisher cursors (current ones unknown), starting with
 HSR/Genshin rollover and any newer notices. Check Endfield Scattering and NTE
 BtR successors by Dec 14, CZN by Dec 21 and ZZZ Deadly Assault by Jan 10, 2027
