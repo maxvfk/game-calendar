@@ -19,4 +19,7 @@ schedule lines; article prose and images are omitted.
 `turnover/` holds curated factual schedule excerpts from independently captured
 historical snapshot transitions (`HSR 94bf198 → 3661dab`, `Genshin 9515204 → 102a367`,
 and `Genshin 612f40e → f14e2b4`) used solely by offline turnover-continuity
-regression tests; publisher prose and images are omitted.
+regression tests; publisher prose and images are omitted. The excerpts preserve
+**factual-field parity** with the original snapshots (row counts, IDs, titles,
+starts/ends, precision, `regionEnds`, `sourceUrl`, and continuity outputs match;
+prose `summary` fields differ because publisher text is omitted).

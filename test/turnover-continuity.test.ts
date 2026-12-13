@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   annotations,
+  parseArgs,
   runRefresh,
   stepSummary,
   type RefreshOptions,
@@ -14,10 +15,21 @@ import type { Adapter } from "../src/ingest/adapters/types.ts";
 import { SnapshotStore } from "../src/ingest/snapshots.ts";
 import {
   evaluateEventActive,
+  evaluateGameTurnoverContinuity,
   findLostActiveEvents,
   formatTurnoverSummaryMarkdown,
   formatTurnoverWarning,
+  type TurnoverRunReport,
 } from "../src/ingest/turnover-continuity.ts";
+import {
+  applyTurnoverIssue,
+  itemsFromTurnoverReport,
+  keysFromTurnoverBody,
+  linesFromTurnoverBody,
+  planTurnoverIssue,
+  TURNOVER_ISSUE_TITLE,
+  type TurnoverIssueClient,
+} from "../src/ingest/turnover-issue.ts";
 import type { GachaEvent } from "../src/shared/schema.ts";
 
 function makeEvent(overrides: Partial<GachaEvent> = {}): GachaEvent {
@@ -431,7 +443,8 @@ describe("turnover continuity — refresh-sources integration", () => {
   function buildRefreshOptions(
     adapters: readonly Adapter[],
     now: Date,
-    responder: () => Response,
+    responder: (url: string) => Response,
+    extra: Partial<RefreshOptions> = {},
   ): { opts: RefreshOptions; logs: string[]; rebuilds: { count: number } } {
     const logs: string[] = [];
     const rebuilds = { count: 0 };
@@ -439,7 +452,7 @@ describe("turnover continuity — refresh-sources integration", () => {
       adapters,
       store,
       robots: ALLOW_ALL,
-      fetchImpl: async () => responder(),
+      fetchImpl: async (url) => responder(url),
       userAgent: "gacha-event-tracker/1.0 (+https://example.test)",
       now: () => now,
       sleep: async () => {},
@@ -451,6 +464,7 @@ describe("turnover continuity — refresh-sources integration", () => {
       rebuildFeed: async () => {
         rebuilds.count += 1;
       },
+      ...extra,
     };
     return { opts, logs, rebuilds };
   }
@@ -481,30 +495,38 @@ describe("turnover continuity — refresh-sources integration", () => {
     // Report-only: rotation is accepted, stored, and feed rebuilt.
     expect(summary.outcomes[0]?.result).toBe("fetched");
     expect(summary.outcomes[0]?.eventCount).toBe(6);
-    expect(summary.outcomes[0]?.note).toContain("3/3 still-active event(s) disappeared (report-only)");
+    expect(summary.outcomes[0]?.note).toContain("3 still-active winner(s) disappeared (report-only)");
     expect(summary.changed).toBe(1);
     expect(summary.hardFailure).toBeNull();
     expect(rebuilds.count).toBe(1);
     expect((await store.read(hsrAdapter.id))?.html).toBe(nextBody);
 
-    // Continuity report captures the exact 3 active Lightward phases.
-    expect(summary.turnoverLosses).toHaveLength(1);
-    expect(summary.turnoverLosses?.[0]?.lost.map((e) => e.id)).toEqual([
-      "hsr:apocalyptic-shadow-dominance-of-oblivion:2026-10-05",
-      "hsr:pure-fiction-imagined-words:2026-10-19",
-      "hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02",
+    // Continuity report captures the exact 3 active Lightward phases as unexplained winner losses.
+    expect(summary.turnoverChecks).toEqual([
+      expect.objectContaining({
+        sourceId: hsrAdapter.id,
+        game: "hsr",
+        status: "checked",
+        skipReason: null,
+      }),
     ]);
+    expect(summary.turnoverWinnerLosses?.map((e) => [e.id, e.classification])).toEqual([
+      ["hsr:apocalyptic-shadow-dominance-of-oblivion:2026-10-05", "unexplained"],
+      ["hsr:pure-fiction-imagined-words:2026-10-19", "unexplained"],
+      ["hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02", "unexplained"],
+    ]);
+    expect(summary.turnoverCoveredLosses).toEqual([]);
 
     // Surfaced in log, warnings, GitHub Actions annotations, and step summary.
-    expect(logs.some((l) => l.includes("3/3 still-active event(s) disappeared (report-only)"))).toBe(true);
+    expect(logs.some((l) => l.includes("hsr: turnover continuity (report-only)"))).toBe(true);
     expect(summary.warnings).toHaveLength(1);
-    expect(summary.warnings[0]).toContain("hsr-kqm-hsrnews: turnover continuity (report-only)");
+    expect(summary.warnings[0]).toContain("hsr: turnover continuity (report-only)");
     expect(summary.warnings[0]).toContain("hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02");
     expect(summary.warnings[0]).not.toContain("crossing-the-afterlife");
 
     const ann = annotations(summary);
     expect(ann).toHaveLength(1);
-    expect(ann[0]).toStartWith("::warning title=refresh::hsr-kqm-hsrnews: turnover continuity (report-only)");
+    expect(ann[0]).toStartWith("::warning title=refresh::hsr: turnover continuity (report-only)");
     expect(ann[0]).not.toInclude("\n");
 
     const md = stepSummary(summary);
@@ -757,7 +779,8 @@ describe("turnover continuity — refresh-sources integration", () => {
     expect(identical.turnoverLosses).toEqual([]);
     expect(identical.warnings).toEqual([]);
 
-    // 2. Corrupt/unparseable previous snapshot -> new valid body still accepted.
+    // 2. Corrupt/unparseable previous snapshot -> new valid body still accepted,
+    //    and an explicit `skipped:previous_unparseable` marker + warning is emitted.
     await store.save(syntheticAdapter.id, {
       contentKind: "json",
       url: syntheticAdapter.url,
@@ -775,7 +798,550 @@ describe("turnover continuity — refresh-sources integration", () => {
       ).opts,
     );
     expect(recovered.outcomes[0]?.result).toBe("fetched");
-    expect(recovered.turnoverLosses).toEqual([]);
-    expect(recovered.warnings).toEqual([]);
+    expect(recovered.outcomes[0]?.note).toContain("continuity not checked (previous_unparseable)");
+    expect(recovered.turnoverWinnerLosses).toEqual([]);
+    expect(recovered.turnoverChecks).toEqual([
+      expect.objectContaining({
+        sourceId: syntheticAdapter.id,
+        status: "skipped",
+        skipReason: "previous_unparseable",
+      }),
+    ]);
+    expect(recovered.warnings).toEqual([
+      "synthetic-edge-source: turnover continuity not checked (previous_unparseable)",
+    ]);
+    expect(stepSummary(recovered)).toContain("continuity not checked (`previous_unparseable`)");
+  });
+
+  test("B2/C1: loss covered by a reviewed winner with the same ID is classified covered and emits no alert or handoff", async () => {
+    const now = new Date("2026-11-30T01:00:00.000Z");
+    const adapter: Adapter = {
+      id: "hsr-kqm-hsrnews",
+      game: "hsr",
+      url: "https://example.test/hsr",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 0,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+
+    const namelessHonor = makeEvent({
+      id: "hsr:version-4-7-nameless-honor:2026-11-11",
+      game: "hsr",
+      title: "Version 4.7 Nameless Honor",
+      startsAt: "2026-11-11T00:00:00.000Z",
+      endsAt: "2026-12-20T19:59:00.000Z",
+      endPrecision: "exact",
+      regionScoped: true,
+      regionEnds: {
+        asia: "2026-12-20T19:59:00.000Z",
+        europe: "2026-12-21T02:59:00.000Z",
+        america: "2026-12-21T08:59:00.000Z",
+      },
+      sourceId: adapter.id,
+    });
+    const otherEvent = makeEvent({
+      id: "hsr:relic-recon:2026-11-11",
+      game: "hsr",
+      title: "Relic Recon",
+      startsAt: "2026-11-11T00:00:00.000Z",
+      endsAt: "2026-12-22T19:59:00.000Z",
+      sourceId: adapter.id,
+    });
+    const reviewedWinner = {
+      ...namelessHonor,
+      sourceId: "reviewed-hsr",
+      confidence: 1,
+      extractionMethod: "manual" as const,
+    };
+
+    await store.save(adapter.id, {
+      contentKind: "json",
+      url: adapter.url,
+      body: JSON.stringify([namelessHonor, otherEvent]),
+      etag: null,
+      lastModified: null,
+      at: "2026-11-29T00:00:00.000Z",
+      eventCount: 2,
+    });
+
+    const { opts } = buildRefreshOptions(
+      [adapter],
+      now,
+      () => new Response(JSON.stringify([otherEvent]), { headers: { "Content-Type": "application/json" } }),
+      { reviewedEvents: [reviewedWinner] },
+    );
+    const summary = await runRefresh(opts);
+
+    expect(summary.outcomes[0]?.result).toBe("fetched");
+    expect(summary.outcomes[0]?.note).toContain("covered by winner");
+    expect(summary.turnoverWinnerLosses).toEqual([]);
+    expect(summary.warnings).toEqual([]);
+    expect(summary.turnoverCoveredLosses).toEqual([
+      expect.objectContaining({
+        game: "hsr",
+        sourceId: adapter.id,
+        coveredBySourceId: "reviewed-hsr",
+        event: expect.objectContaining({ id: namelessHonor.id }),
+      }),
+    ]);
+    expect(stepSummary(summary)).toContain("covered (diagnostic) by `reviewed-hsr`");
+
+    const report: TurnoverRunReport = {
+      schemaVersion: 1,
+      generatedAt: now.toISOString(),
+      winnerLosses: summary.turnoverWinnerLosses ?? [],
+      coveredLosses: summary.turnoverCoveredLosses ?? [],
+      checks: summary.turnoverChecks ?? [],
+    };
+    expect(itemsFromTurnoverReport(report)).toEqual([]);
+    expect(planTurnoverIssue(null, report)).toEqual({ kind: "none" });
+  });
+
+  test("B2/C2: winner-ID replacement with zero source-level losses is reported as replaced", async () => {
+    const now = new Date("2026-12-02T01:00:00.000Z");
+    const sourceA: Adapter = {
+      id: "hsr-source-a",
+      game: "hsr",
+      url: "https://example.test/a",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 10,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+    const sourceB: Adapter = {
+      id: "hsr-source-b",
+      game: "hsr",
+      url: "https://example.test/b",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 5,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+
+    const rowX = makeEvent({
+      id: "hsr:golden-gift-festival:2026-12-01",
+      game: "hsr",
+      title: "Golden Gift Festival",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      confidence: 0.6,
+      sourceId: sourceA.id,
+    });
+    const fillerB = makeEvent({
+      id: "hsr:unrelated-b:2026-12-01",
+      game: "hsr",
+      title: "Unrelated Event",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      confidence: 0.9,
+      sourceId: sourceB.id,
+    });
+    const rowY = makeEvent({
+      id: "hsr:golden-gift-festival-event:2026-12-01",
+      game: "hsr",
+      title: "Golden Gift Festival Event",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      confidence: 0.9,
+      sourceId: sourceB.id,
+    });
+
+    await store.save(sourceA.id, {
+      contentKind: "json",
+      url: sourceA.url,
+      body: JSON.stringify([rowX]),
+      etag: null,
+      lastModified: null,
+      at: "2026-12-01T00:00:00.000Z",
+      eventCount: 1,
+    });
+    await store.save(sourceB.id, {
+      contentKind: "json",
+      url: sourceB.url,
+      body: JSON.stringify([fillerB]),
+      etag: null,
+      lastModified: null,
+      at: "2026-12-01T00:00:00.000Z",
+      eventCount: 1,
+    });
+
+    const { opts } = buildRefreshOptions([sourceA, sourceB], now, (url) =>
+      url === sourceA.url
+        ? new Response(JSON.stringify([rowX]), { headers: { "Content-Type": "application/json" } })
+        : new Response(JSON.stringify([fillerB, rowY]), { headers: { "Content-Type": "application/json" } }),
+    );
+    const summary = await runRefresh(opts);
+
+    // Zero source-level losses, yet winner ID moved from X -> Y.
+    expect(summary.turnoverLosses).toEqual([]);
+    expect(summary.turnoverWinnerLosses).toEqual([
+      expect.objectContaining({
+        id: rowX.id,
+        game: "hsr",
+        sourceId: sourceA.id,
+        classification: "replaced",
+        replacedById: rowY.id,
+        replacedBySourceId: sourceB.id,
+      }),
+    ]);
+    expect(summary.warnings[0]).toContain(`replaced → ${rowY.id}`);
+    expect(stepSummary(summary)).toContain(`replaced → \`${rowY.id}\``);
+  });
+
+  test("B2: pairwise replacement keeps candidate.id even when lost event had higher confidence", () => {
+    const prevHigherConf = makeEvent({
+      id: "hsr:golden-gift-festival:2026-12-01",
+      game: "hsr",
+      title: "Golden Gift Festival",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      confidence: 0.95,
+      sourceId: "source-a",
+    });
+    const nextLowerConf = makeEvent({
+      id: "hsr:golden-gift-festival-event:2026-12-01",
+      game: "hsr",
+      title: "Golden Gift Festival Event",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      confidence: 0.6,
+      sourceId: "source-b",
+    });
+
+    const result = evaluateGameTurnoverContinuity({
+      game: "hsr",
+      now: "2026-12-02T00:00:00.000Z",
+      prevWinners: [prevHigherConf],
+      nextWinners: [nextLowerConf],
+      sourceChecks: [],
+    });
+    expect(result.winnerLosses).toEqual([
+      expect.objectContaining({
+        id: prevHigherConf.id,
+        classification: "replaced",
+        replacedById: nextLowerConf.id,
+      }),
+    ]);
+  });
+
+  test("B2: two sources of the same game rotating in one cycle produce one winner-level finding", async () => {
+    const now = new Date("2026-12-02T01:00:00.000Z");
+    const sourceA: Adapter = {
+      id: "zzz-source-a",
+      game: "zzz",
+      url: "https://example.test/zzz-a",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 10,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+    const sourceB: Adapter = {
+      id: "zzz-source-b",
+      game: "zzz",
+      url: "https://example.test/zzz-b",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 5,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+
+    const sharedLost = makeEvent({
+      id: "zzz:shared-channel:2026-12-01",
+      game: "zzz",
+      title: "Shared Channel",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      sourceId: sourceA.id,
+    });
+    const keptA = makeEvent({
+      id: "zzz:kept-a:2026-12-01",
+      game: "zzz",
+      title: "Kept A",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      sourceId: sourceA.id,
+    });
+    const keptB = makeEvent({
+      id: "zzz:kept-b:2026-12-01",
+      game: "zzz",
+      title: "Kept B",
+      startsAt: "2026-12-01T00:00:00.000Z",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      sourceId: sourceB.id,
+    });
+
+    await store.save(sourceA.id, {
+      contentKind: "json",
+      url: sourceA.url,
+      body: JSON.stringify([sharedLost, keptA]),
+      etag: null,
+      lastModified: null,
+      at: "2026-12-01T00:00:00.000Z",
+      eventCount: 2,
+    });
+    await store.save(sourceB.id, {
+      contentKind: "json",
+      url: sourceB.url,
+      body: JSON.stringify([{ ...sharedLost, sourceId: sourceB.id }, keptB]),
+      etag: null,
+      lastModified: null,
+      at: "2026-12-01T00:00:00.000Z",
+      eventCount: 2,
+    });
+
+    const { opts } = buildRefreshOptions([sourceA, sourceB], now, (url) =>
+      url === sourceA.url
+        ? new Response(JSON.stringify([keptA]), { headers: { "Content-Type": "application/json" } })
+        : new Response(JSON.stringify([keptB]), { headers: { "Content-Type": "application/json" } }),
+    );
+    const summary = await runRefresh(opts);
+
+    // Both sources dropped it, yet winner-level emits exactly ONE finding.
+    expect(summary.turnoverLosses).toHaveLength(2);
+    expect(summary.turnoverWinnerLosses).toHaveLength(1);
+    expect(summary.turnoverWinnerLosses?.[0]?.id).toBe(sharedLost.id);
+    expect(summary.warnings).toHaveLength(1);
+  });
+
+  test("B3: URL change and missing previous body record explicit skipped markers", async () => {
+    const now = new Date("2026-12-02T01:00:00.000Z");
+    const live = makeEvent({
+      id: "endfield:season-cycle:2026-12-01",
+      game: "endfield",
+      title: "Season Cycle",
+      endsAt: "2026-12-20T00:00:00.000Z",
+      sourceId: "endfield-season",
+    });
+    const urlAdapter: Adapter = {
+      id: "endfield-season",
+      game: "endfield",
+      url: "https://example.test/season-2",
+      parserId: "synthetic",
+      minIntervalMs: 6 * 3_600_000,
+      priority: 0,
+      contentKind: "json",
+      parse: (raw) => JSON.parse(raw) as GachaEvent[],
+    };
+
+    // 1. Seed snapshot at season-1 URL, refresh at season-2 URL with new season bytes -> skipped:url_changed
+    const season2 = makeEvent({
+      id: "endfield:season-2-cycle:2026-12-02",
+      game: "endfield",
+      title: "Season 2 Cycle",
+      startsAt: "2026-12-02T00:00:00.000Z",
+      endsAt: "2026-12-28T00:00:00.000Z",
+      sourceId: "endfield-season",
+    });
+    await store.save(urlAdapter.id, {
+      contentKind: "json",
+      url: "https://example.test/season-1",
+      body: JSON.stringify([live]),
+      etag: null,
+      lastModified: null,
+      at: "2026-12-01T00:00:00.000Z",
+      eventCount: 1,
+    });
+    const urlRotated = await runRefresh(
+      buildRefreshOptions([urlAdapter], now, () =>
+        new Response(JSON.stringify([season2]), { headers: { "Content-Type": "application/json" } }),
+      ).opts,
+    );
+    expect(urlRotated.outcomes[0]?.result).toBe("fetched");
+    expect(urlRotated.outcomes[0]?.note).toContain("continuity not checked (url_changed)");
+    expect(urlRotated.turnoverChecks).toEqual([
+      expect.objectContaining({
+        sourceId: urlAdapter.id,
+        status: "skipped",
+        skipReason: "url_changed",
+      }),
+    ]);
+    // Planned URL change is visible in stepSummary, without paging the B1 issue.
+    expect(stepSummary(urlRotated)).toContain("continuity not checked (`url_changed`)");
+    expect(urlRotated.warnings).toEqual([]);
+
+    // 2. Orphaned metadata (body deleted while meta remains at same URL) -> skipped:previous_unreadable
+    await rm(store.bodyPath(urlAdapter.id, "json"));
+    const unreadable = await runRefresh(
+      buildRefreshOptions(
+        [urlAdapter],
+        new Date(now.getTime() + 7 * 3_600_000),
+        () => new Response(JSON.stringify([live]), { headers: { "Content-Type": "application/json" } }),
+      ).opts,
+    );
+    expect(unreadable.outcomes[0]?.result).toBe("fetched");
+    expect(unreadable.outcomes[0]?.note).toContain("continuity not checked (previous_unreadable)");
+    expect(unreadable.turnoverChecks).toEqual([
+      expect.objectContaining({
+        sourceId: urlAdapter.id,
+        status: "skipped",
+        skipReason: "previous_unreadable",
+      }),
+    ]);
+    expect(unreadable.warnings).toEqual([
+      "endfield-season: turnover continuity not checked (previous_unreadable)",
+    ]);
+    expect(stepSummary(unreadable)).toContain("continuity not checked (`previous_unreadable`)");
+  });
+});
+
+describe("B1 — durable turnover continuity issue planner and workflow wiring", () => {
+  const sampleReport = (overrides: Partial<TurnoverRunReport> = {}): TurnoverRunReport => ({
+    schemaVersion: 1,
+    generatedAt: "2026-11-11T12:49:16.754Z",
+    winnerLosses: [
+      {
+        game: "hsr",
+        sourceId: "hsr-kqm-hsrnews",
+        id: "hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02",
+        title: "Memory of Chaos: Survival of the Fittest",
+        sourceUrl: "https://github.com/KQM-git/HSRNews/blob/master/archive/1437.md",
+        endsAt: "2026-12-13T19:59:00.000Z",
+        endPrecision: "exact",
+        regionEnds: {
+          asia: "2026-12-13T19:59:00.000Z",
+          europe: "2026-12-14T02:59:00.000Z",
+          america: "2026-12-14T08:59:00.000Z",
+        },
+        latestEndUtc: "2026-12-14T08:59:00.000Z",
+        reason: "region_active",
+        classification: "unexplained",
+        replacedById: null,
+        replacedByTitle: null,
+        replacedBySourceId: null,
+      },
+    ],
+    coveredLosses: [],
+    checks: [],
+    ...overrides,
+  });
+
+  test("opens on first loss, suppresses identical repeats, comments on new keys, and never auto-closes", () => {
+    const clean: TurnoverRunReport = {
+      schemaVersion: 1,
+      generatedAt: "2026-11-11T12:49:16.754Z",
+      winnerLosses: [],
+      coveredLosses: [],
+      checks: [],
+    };
+    expect(planTurnoverIssue(null, clean)).toEqual({ kind: "none" });
+
+    // 1. Open on first actionable loss
+    const first = planTurnoverIssue(null, sampleReport(), {
+      runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/1",
+    });
+    expect(first.kind).toBe("open");
+    if (first.kind !== "open") throw new Error("expected open");
+    expect(keysFromTurnoverBody(first.body)).toHaveLength(1);
+    expect(linesFromTurnoverBody(first.body)).toHaveLength(1);
+    expect(first.body).toContain("`hsr` · `hsr-kqm-hsrnews` · `hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02` · 2026-12-14T08:59:00.000Z");
+    expect(first.body).toContain("never closed automatically");
+
+    const openIssue = { number: 42, body: first.body };
+
+    // 2. Clean cycle while open -> NEVER auto-closes
+    expect(planTurnoverIssue(openIssue, clean)).toEqual({ kind: "none" });
+
+    // 3. Identical repeat -> suppressed (no edit, no comment)
+    expect(planTurnoverIssue(openIssue, sampleReport())).toEqual({ kind: "none" });
+
+    // 4. New key arrives -> update preserves existing line + comments ONLY the new item
+    const secondReport = sampleReport({
+      generatedAt: "2026-11-29T23:12:37.419Z",
+      winnerLosses: [
+        ...sampleReport().winnerLosses,
+        {
+          game: "genshin",
+          sourceId: "genshin-kqm-ginews",
+          id: "genshin:stress-block-smashing-project:2026-11-20",
+          title: "Stress Block Smashing Project",
+          sourceUrl: "https://github.com/KQM-git/GINews/blob/master/archive/21978.md",
+          endsAt: "2026-11-30T00:00:00.000Z",
+          endPrecision: "day",
+          regionEnds: null,
+          latestEndUtc: "2026-11-30T09:00:00.000Z",
+          reason: "day_window_open",
+          classification: "unexplained",
+          replacedById: null,
+          replacedByTitle: null,
+          replacedBySourceId: null,
+        },
+      ],
+    });
+    const updated = planTurnoverIssue(openIssue, secondReport, {
+      runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/2",
+    });
+    expect(updated.kind).toBe("update");
+    if (updated.kind !== "update") throw new Error("expected update");
+    expect(updated.number).toBe(42);
+    expect(keysFromTurnoverBody(updated.body)).toHaveLength(2);
+    expect(linesFromTurnoverBody(updated.body)).toHaveLength(2);
+    expect(updated.comment).toContain("genshin:stress-block-smashing-project:2026-11-20");
+    expect(updated.comment).not.toContain("survival-of-the-fittest");
+
+    // 5. applyTurnoverIssue posts comment BEFORE editing the body marker
+    const calls: string[] = [];
+    const client: TurnoverIssueClient = {
+      create(title) {
+        calls.push(`create:${title}`);
+        return "https://github.com/maxvfk/game-calendar/issues/42";
+      },
+      comment(num) {
+        calls.push(`comment:${num}`);
+      },
+      edit(num) {
+        calls.push(`edit:${num}`);
+      },
+    };
+    expect(applyTurnoverIssue(first, client)).toContain("opened");
+    expect(applyTurnoverIssue(updated, client)).toBe("updated #42 with a comment");
+    expect(calls).toEqual([`create:${TURNOVER_ISSUE_TITLE}`, "comment:42", "edit:42"]);
+  });
+
+  test("escalates baseline read/parse skips to issue, while excluding first_capture and url_changed", () => {
+    const report: TurnoverRunReport = {
+      schemaVersion: 1,
+      generatedAt: "2026-12-02T01:00:00.000Z",
+      winnerLosses: [],
+      coveredLosses: [],
+      checks: [
+        { sourceId: "s-first", game: "hsr", status: "skipped", skipReason: "first_capture", previousCount: null, nextCount: 3, previousActiveCount: null, lost: [] },
+        { sourceId: "s-url", game: "endfield", status: "skipped", skipReason: "url_changed", previousCount: null, nextCount: 3, previousActiveCount: null, lost: [] },
+        { sourceId: "s-unreadable", game: "genshin", status: "skipped", skipReason: "previous_unreadable", previousCount: null, nextCount: 3, previousActiveCount: null, lost: [] },
+        { sourceId: "s-unparseable", game: "zzz", status: "skipped", skipReason: "previous_unparseable", previousCount: null, nextCount: 3, previousActiveCount: null, lost: [] },
+      ],
+    };
+    const items = itemsFromTurnoverReport(report);
+    expect(items.map((i) => i.key)).toEqual([
+      "skip|genshin|s-unreadable|previous_unreadable",
+      "skip|zzz|s-unparseable|previous_unparseable",
+    ]);
+    expect(items.every((i) => i.line.startsWith("- [low-priority skip]"))).toBe(true);
+  });
+
+  test("parseArgs accepts --turnover-report and rejects missing value", () => {
+    expect(parseArgs(["--turnover-report", "/tmp/report.json"]).turnoverReport).toBe("/tmp/report.json");
+    expect(() => parseArgs(["--turnover-report"])).toThrow("--turnover-report requires a value");
+  });
+
+  test(".github/workflows/refresh.yml wires turnover continuity issue on main only, advisory, before health gate", async () => {
+    const workflow = await Bun.file(
+      new URL("../.github/workflows/refresh.yml", import.meta.url),
+    ).text();
+    expect(workflow).toContain("--turnover-report");
+    const step = workflow.indexOf("Turnover continuity issue");
+    const health = workflow.indexOf("Report source health");
+    expect(step).toBeGreaterThan(0);
+    expect(step).toBeLessThan(health);
+    const block = workflow.slice(step, health);
+    expect(block).toContain("github.ref == 'refs/heads/main'");
+    expect(block).toContain("inputs.dry_run != true");
+    expect(block).toContain("continue-on-error: true");
+    expect(block).toContain("bun scripts/turnover-continuity-issue.ts");
   });
 });
