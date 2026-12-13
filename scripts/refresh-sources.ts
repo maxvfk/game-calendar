@@ -1350,6 +1350,7 @@ async function main(): Promise<number> {
   console.log(`  interval:   ${SIX_HOURS_MS / 3_600_000}h minimum per source\n`);
 
   let reviewedEvents: GachaEvent[] = [];
+  let reviewedLoadWarning: string | null = null;
   if (!args.dryRun) {
     try {
       const batches = await loadReviewedBatches("data/reviewed", {
@@ -1357,7 +1358,7 @@ async function main(): Promise<number> {
       });
       reviewedEvents = batches.flatMap((batch) => batch.events);
     } catch (error) {
-      console.warn(`  ! could not load data/reviewed for turnover continuity: ${String(error)}`);
+      reviewedLoadWarning = `could not load data/reviewed for turnover continuity (running without reviewed coverage): ${String(error)}`;
     }
   }
 
@@ -1378,6 +1379,10 @@ async function main(): Promise<number> {
     rebuildFeed: args.dryRun || !args.rebuild ? null : rebuildFeedViaScript,
     reviewedEvents,
   });
+
+  if (reviewedLoadWarning !== null) {
+    summary.warnings.push(reviewedLoadWarning);
+  }
 
   if (!args.dryRun && args.turnoverReport !== null && args.turnoverReport !== "") {
     const report: TurnoverRunReport = {

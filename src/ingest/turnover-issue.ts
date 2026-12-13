@@ -12,6 +12,7 @@
  *   after verifying a fix, expiry across all regions, or sourced withdrawal.
  */
 import type { OpenIssue } from "./liveness.ts";
+import { sanitizeUrl } from "./sanitize.ts";
 import {
   tidyReportText,
   type ContinuitySkipReason,
@@ -73,8 +74,11 @@ function lossLine(item: WinnerTurnoverLoss, observedAt: string): string {
     item.classification === "replaced" && item.replacedById !== null
       ? `replaced → \`${cleanToken(item.replacedById, 100)}\``
       : "unexplained";
-  const url = item.sourceUrl ? ` · ${cleanToken(item.sourceUrl, 200)}` : "";
-  return `- \`${game}\` · \`${source}\` · \`${id}\` · ${latest} · **${cls}** · "${title}" (${item.endPrecision}/${item.reason})${url} · observed ${observedAt}`;
+  const safeUrl = sanitizeUrl(item.sourceUrl);
+  const url = safeUrl ? ` · ${safeUrl}` : "";
+  // Wrap untrusted title in an inline code span (`cleanToken` strips backticks)
+  // so GitHub cannot interpret `@mentions`, `#N` issue refs, links, or images.
+  return `- \`${game}\` · \`${source}\` · \`${id}\` · ${latest} · **${cls}** · \`${title}\` (${item.endPrecision}/${item.reason})${url} · observed ${observedAt}`;
 }
 
 function skipKey(check: SourceContinuityCheck): string {

@@ -1303,6 +1303,55 @@ describe("B1 — durable turnover continuity issue planner and workflow wiring",
     expect(calls).toEqual([`create:${TURNOVER_ISSUE_TITLE}`, "comment:42", "edit:42"]);
   });
 
+  test("S1: neutralises @mentions, #issue refs, links, images, and backticks inside inline code spans in body and comment", () => {
+    const hostileTitle =
+      "Event @octocat [click](https://evil.example) ![i](https://evil.example/p.png) `break` <b>x</b> #1";
+    const firstReport = sampleReport({
+      winnerLosses: [
+        {
+          ...sampleReport().winnerLosses[0]!,
+          id: "hsr:hostile-open:2026-12-01",
+          title: hostileTitle,
+          sourceUrl: "https://example.test/notice/1",
+        },
+      ],
+    });
+    const opened = planTurnoverIssue(null, firstReport);
+    expect(opened.kind).toBe("open");
+    if (opened.kind !== "open") throw new Error("expected open");
+
+    const secondReport = sampleReport({
+      generatedAt: "2026-12-02T01:00:00.000Z",
+      winnerLosses: [
+        ...firstReport.winnerLosses,
+        {
+          ...sampleReport().winnerLosses[0]!,
+          id: "hsr:hostile-comment:2026-12-02",
+          title: hostileTitle,
+          sourceUrl: "javascript:alert(1) @octocat #99",
+        },
+      ],
+    });
+    const updated = planTurnoverIssue({ number: 42, body: opened.body }, secondReport);
+    expect(updated.kind).toBe("update");
+    if (updated.kind !== "update") throw new Error("expected update");
+
+    const expectedSpan =
+      "`Event @octocat [click](https://evil.example) ![i](https://evil.example/p.png) 'break' x #1`";
+    for (const text of [opened.body, updated.body, updated.comment]) {
+      expect(text).toContain(expectedSpan);
+      // Strip all inline code spans and verify zero bare mentions, issue refs,
+      // markdown links, images, or non-http(s) URLs remain outside code spans.
+      const outsideCode = text.replace(/`[^`]*`/g, "");
+      expect(outsideCode).not.toContain("@octocat");
+      expect(outsideCode).not.toContain("#1");
+      expect(outsideCode).not.toContain("#99");
+      expect(outsideCode).not.toContain("[click]");
+      expect(outsideCode).not.toContain("![i]");
+      expect(outsideCode).not.toContain("javascript:");
+    }
+  });
+
   test("escalates baseline read/parse skips to issue, while excluding first_capture and url_changed", () => {
     const report: TurnoverRunReport = {
       schemaVersion: 1,
