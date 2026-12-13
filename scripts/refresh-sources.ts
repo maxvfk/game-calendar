@@ -43,7 +43,8 @@
  *   - Hard failures (bad arguments, every source failing, a feed that will not
  *     rebuild) exit non-zero so CI stops before committing anything.
  */
-import { appendFile } from "node:fs/promises";
+import { appendFile, mkdir } from "node:fs/promises";
+import { dirname } from "node:path";
 import { usesDocumentedSteamApi } from "../src/ingest/steam-api.ts";
 import { usesDocumentedGithubContentsApi } from "../src/ingest/github-contents-api.ts";
 import {
@@ -57,6 +58,24 @@ import { decodeBody, SnapshotStore } from "../src/ingest/snapshots.ts";
 import { ECHOES_EVENT_SOURCE_ID, ECHOES_SOURCE_ID, echoesSeasonUrl, selectEchoesSeason } from "../src/ingest/echoes-season.ts";
 import { captureZzzBannerFacts, ZZZ_BANNER_SOURCE_ID } from "../src/ingest/parsers/zzz-zenlessgg-banners.ts";
 import { parseWikiGgEventsPage } from "../src/ingest/parsers/wikigg.ts";
+import { mergeEvents } from "../src/ingest/merge.ts";
+import { loadReviewedBatches } from "../src/ingest/reviewed.ts";
+import type { GachaEvent } from "../src/shared/schema.ts";
+import {
+  evaluateGameTurnoverContinuity,
+  findLostActiveEvents,
+  formatContinuitySkipWarning,
+  formatTurnoverReportMarkdown,
+  formatTurnoverSummaryMarkdown,
+  formatWinnerTurnoverWarning,
+  isMergeableEvent,
+  type ContinuitySkipReason,
+  type CoveredSourceLoss,
+  type SourceContinuityCheck,
+  type SourceTurnoverLoss,
+  type TurnoverRunReport,
+  type WinnerTurnoverLoss,
+} from "../src/ingest/turnover-continuity.ts";
 
 const DEFAULT_CONTACT =
   "https://github.com/maxvfk/game-calendar";
@@ -121,6 +140,17 @@ export interface RefreshSummary {
    * normal run, and on every CI run — the flag is refused there.
    */
   forced: string[];
+  /**
+   * Report-only source-level continuity losses (diagnostic). Actionable
+   * handoffs are decided at the merged-winner level (`turnoverWinnerLosses`).
+   */
+  turnoverLosses?: SourceTurnoverLoss[];
+  /** Actionable merged-winner losses (`unexplained` and `replaced`) per game. */
+  turnoverWinnerLosses?: WinnerTurnoverLoss[];
+  /** Source-level active losses whose ID survived in merged winners (diagnostic only). */
+  turnoverCoveredLosses?: CoveredSourceLoss[];
+  /** Explicit `checked` / `skipped:<reason>` status for every changed source. */
+  turnoverChecks?: SourceContinuityCheck[];
 }
 
 export interface RobotsGate {
@@ -159,6 +189,12 @@ export interface RefreshOptions {
   log: (line: string) => void;
   /** Called once when something changed. Null skips the rebuild (tests). */
   rebuildFeed: (() => Promise<void>) | null;
+  /**
+   * Optional reviewed events (priority 100) for winner-level turnover
+   * continuity comparison. CLI `main()` loads `data/reviewed`; tests inject
+   * their own fixture rows (default `[]` keeps unit tests isolated from repo data).
+   */
+  reviewedEvents?: readonly GachaEvent[];
 }
 
 /** A drop this steep means the page changed shape, not that events ended. */
@@ -179,6 +215,14 @@ export const BROKEN_AFTER_FAILURES = 3;
  */
 export const DEFAULT_HOST_GAP_MS = 2_000;
 
+/** Per-source parsed snapshots captured for winner-level continuity comparison. */
+interface ChangedSourceDelta {
+  adapter: Adapter;
+  check: SourceContinuityCheck;
+  previousParsed: GachaEvent[] | null;
+  nextParsed: GachaEvent[];
+}
+
 /** Per-cycle state shared across sources: which hosts we have already asked. */
 interface Cycle {
   requestedHosts: Set<string>;
@@ -186,6 +230,10 @@ interface Cycle {
   assumedRobots: Set<string>;
   /** Sources asked before their interval was up, under `--force`. */
   forced: Set<string>;
+  /** Report-only active-event losses observed on accepted snapshot changes. */
+  turnoverLosses: SourceTurnoverLoss[];
+  /** Explicit continuity status + parsed deltas for every changed source. */
+  changedDeltas: ChangedSourceDelta[];
 }
 
 export async function runRefresh(
@@ -202,12 +250,18 @@ export async function runRefresh(
     hardFailure: null,
     assumedRobots: [],
     forced: [],
+    turnoverLosses: [],
+    turnoverWinnerLosses: [],
+    turnoverCoveredLosses: [],
+    turnoverChecks: [],
   };
 
   const cycle: Cycle = {
     requestedHosts: new Set(),
     assumedRobots: new Set(),
     forced: new Set(),
+    turnoverLosses: [],
+    changedDeltas: [],
   };
 
   const selected =
@@ -325,6 +379,136 @@ export async function runRefresh(
         `this run. Re-read it in a browser and confirm AGENTS.md § Scraping ` +
         `conduct still describes it.`,
     );
+  }
+
+  summary.turnoverLosses = [...cycle.turnoverLosses];
+  summary.turnoverChecks = cycle.changedDeltas.map((d) => d.check);
+
+  // Winner-level turnover continuity (AM-1b B2): evaluate merged winners per
+  // game whenever at least one source for that game changed and had a usable
+  // baseline (or is a first capture alongside existing sources/reviewed rows).
+  const deltasBySource = new Map(
+    cycle.changedDeltas.map((d) => [d.adapter.id, d]),
+  );
+  const changedGames = [...new Set(
+    cycle.changedDeltas
+      .filter((d) => d.check.status === "checked" || d.check.skipReason === "first_capture")
+      .map((d) => d.adapter.game),
+  )].sort();
+
+  const evalNow = options.now();
+  const evalNowIso = evalNow.toISOString();
+  const reviewedAll = (options.reviewedEvents ?? []).filter(isMergeableEvent);
+  const winnerLosses: WinnerTurnoverLoss[] = [];
+  const coveredLosses: CoveredSourceLoss[] = [];
+
+  for (const game of changedGames) {
+    const gameAdapters = [...options.adapters]
+      .filter((a) => a.game === game)
+      .sort((a, b) => b.priority - a.priority);
+    const reviewedForGame = reviewedAll.filter((e) => e.game === game);
+    const prevGroups: GachaEvent[][] = reviewedForGame.length > 0 ? [reviewedForGame] : [];
+    const nextGroups: GachaEvent[][] = reviewedForGame.length > 0 ? [reviewedForGame] : [];
+
+    for (const adapter of gameAdapters) {
+      const delta = deltasBySource.get(adapter.id);
+      if (delta !== undefined) {
+        const nextClean = delta.nextParsed.filter(isMergeableEvent);
+        if (delta.check.status === "checked") {
+          const prevClean = (delta.previousParsed ?? []).filter(isMergeableEvent);
+          prevGroups.push(prevClean);
+          nextGroups.push(nextClean);
+        } else if (delta.check.skipReason === "first_capture") {
+          prevGroups.push([]);
+          nextGroups.push(nextClean);
+        } else {
+          // Baseline unreadable/unparseable or URL changed: keep this source
+          // symmetric so it cannot fabricate winner diffs; its explicit skip
+          // marker is still recorded in `summary.turnoverChecks`.
+          prevGroups.push(nextClean);
+          nextGroups.push(nextClean);
+        }
+        continue;
+      }
+
+      // Unchanged/unselected sibling adapter for the same game: include its
+      // current snapshot symmetrically on both sides so coverage transfers and
+      // winner-ID replacements across sources are evaluated faithfully.
+      const snap = await options.store.read(adapter.id).catch(() => null);
+      if (snap !== null) {
+        try {
+          const parsed = adapter
+            .parse(snap.html, {
+              now: evalNowIso,
+              sourceUrl: snap.meta.url,
+              sourceId: adapter.id,
+              game: adapter.game,
+            })
+            .filter(isMergeableEvent);
+          prevGroups.push(parsed);
+          nextGroups.push(parsed);
+        } catch {
+          // Unparseable sibling stays empty on both sides.
+        }
+      }
+    }
+
+    const prevWinners = mergeEvents(prevGroups).events;
+    const nextWinners = mergeEvents(nextGroups).events;
+    const gameChecks = cycle.changedDeltas
+      .filter((d) => d.adapter.game === game)
+      .map((d) => d.check);
+
+    const gameResult = evaluateGameTurnoverContinuity({
+      game,
+      now: evalNow,
+      prevWinners,
+      nextWinners,
+      sourceChecks: gameChecks,
+    });
+
+    winnerLosses.push(...gameResult.winnerLosses);
+    coveredLosses.push(...gameResult.coveredLosses);
+
+    if (gameResult.winnerLosses.length > 0) {
+      const warning = formatWinnerTurnoverWarning(game, gameResult.winnerLosses);
+      summary.warnings.push(warning);
+      options.log(`  ! ${warning}`);
+    }
+
+    // Refine outcome notes for changed sources of this game so stepSummary's
+    // main table distinguishes winner losses from covered diagnostic drops.
+    for (const check of gameChecks) {
+      if (check.status !== "checked" && check.skipReason !== "first_capture") continue;
+      const outcome = summary.outcomes.find((o) => o.sourceId === check.sourceId);
+      if (outcome === undefined) continue;
+      const lostForSource = gameResult.winnerLosses.filter(
+        (w) => w.sourceId === check.sourceId || w.replacedBySourceId === check.sourceId,
+      );
+      const coveredForSource = gameResult.coveredLosses.filter(
+        (c) => c.sourceId === check.sourceId,
+      );
+      if (lostForSource.length > 0) {
+        outcome.note += `; ${lostForSource.length} still-active winner(s) disappeared (report-only)`;
+      } else if (coveredForSource.length > 0) {
+        outcome.note += `; ${coveredForSource.length} source-level dropped (covered by winner)`;
+      }
+    }
+  }
+
+  summary.turnoverWinnerLosses = winnerLosses;
+  summary.turnoverCoveredLosses = coveredLosses;
+
+  // Escalate baseline read/parse skips (`previous_unreadable` / `previous_unparseable`)
+  // as warnings so an unchecked rotation never looks identical to a clean check.
+  for (const check of summary.turnoverChecks) {
+    if (
+      check.status === "skipped" &&
+      (check.skipReason === "previous_unreadable" ||
+        check.skipReason === "previous_unparseable")
+    ) {
+      summary.warnings.push(formatContinuitySkipWarning(check));
+    }
   }
 
   // Every source failing is not "a wiki is down", it is us: no network, a bad
@@ -628,10 +812,19 @@ async function refreshOne(
     };
   }
 
+  // Read the previous snapshot before `store.save` overwrites it, so accepted
+  // rotations can run the report-only turnover continuity check below.
+  const previousSnapshot = hasBody
+    ? await store.read(adapter.id).catch(() => null)
+    : null;
+
+  // Existing hard-reject guard contract is intentionally preserved unchanged
+  // (AM-1b is report-only and must neither weaken rejections nor block normal
+  // version turnover).
   const dropped = !statesNoEvents && previousCount !== null &&
     previousCount > 0 && events < previousCount * DROP_WARNING_RATIO;
   if (dropped || adapter.id === ZZZ_BANNER_SOURCE_ID) {
-    const old = await store.read(adapter.id);
+    const old = previousSnapshot ?? await store.read(adapter.id);
     if (old !== null) {
       // A page normally drops entries that have finished. Reject a steep drop
       // only when most of its still-live identities have disappeared; otherwise
@@ -662,7 +855,7 @@ async function refreshOne(
 
   // This secondary RSS is archived as factual records + the original HTTP hash,
   // not as a public mirror of article prose/assets. Validators remain upstream.
-  const bannerFacts = adapter.id === ZZZ_BANNER_SOURCE_ID ? captureZzzBannerFacts(bytes, parsed, nowIso, (await store.read(adapter.id))?.html) : null;
+  const bannerFacts = adapter.id === ZZZ_BANNER_SOURCE_ID ? captureZzzBannerFacts(bytes, parsed, nowIso, (previousSnapshot ?? await store.read(adapter.id))?.html) : null;
   const saved = await store.save(adapter.id, {
     contentKind: bannerFacts === null ? adapter.contentKind ?? "html" : "json",
     url: adapter.url,
@@ -689,17 +882,75 @@ async function refreshOne(
     };
   }
 
+  let skipReason: ContinuitySkipReason | null = null;
+  let previousParsed: GachaEvent[] | null = null;
+  let sourceLost: SourceContinuityCheck["lost"] = [];
+  let previousActiveCount: number | null = null;
+
+  if (meta === null) {
+    skipReason = "first_capture";
+  } else if (!sameUrl) {
+    skipReason = "url_changed";
+  } else if (!hasBody || previousSnapshot === null) {
+    skipReason = "previous_unreadable";
+  } else {
+    try {
+      previousParsed = adapter.parse(previousSnapshot.html, {
+        now: nowIso,
+        sourceUrl: adapter.url,
+        sourceId: adapter.id,
+        game: adapter.game,
+      });
+      const continuity = findLostActiveEvents(previousParsed, parsed, now);
+      sourceLost = continuity.lost;
+      previousActiveCount = continuity.previousActiveCount;
+      if (continuity.lost.length > 0) {
+        cycle.turnoverLosses.push({
+          sourceId: adapter.id,
+          ...continuity,
+        });
+      }
+    } catch {
+      // Previous snapshot bytes could not be parsed cleanly; record an explicit
+      // skip marker without rejecting the accepted snapshot.
+      skipReason = "previous_unparseable";
+    }
+  }
+
+  const check: SourceContinuityCheck = {
+    sourceId: adapter.id,
+    game: adapter.game,
+    status: skipReason === null ? "checked" : "skipped",
+    skipReason,
+    previousCount: previousParsed === null ? null : previousParsed.length,
+    nextCount: parsed.length,
+    previousActiveCount,
+    lost: sourceLost,
+  };
+  cycle.changedDeltas.push({
+    adapter,
+    check,
+    previousParsed,
+    nextParsed: parsed,
+  });
+
+  // Say which of the two empties this is. "0 events — down from 6" reads as
+  // the shape change it is not, and this note is what a reader checking on a
+  // quiet lane actually sees.
+  const baseNote = statesNoEvents
+    ? "0 events — the page states it currently lists none"
+    : dropped
+      ? `${events} events — down from ${previousCount}, check the page shape`
+      : `${events} events`;
+  const note =
+    skipReason !== null && skipReason !== "first_capture"
+      ? `${baseNote}; continuity not checked (${skipReason})`
+      : baseNote;
+
   return {
     sourceId: adapter.id,
     result: "fetched",
-    // Say which of the two empties this is. "0 events — down from 6" reads as
-    // the shape change it is not, and this note is what a reader checking on a
-    // quiet lane actually sees.
-    note: statesNoEvents
-      ? "0 events — the page states it currently lists none"
-      : dropped
-        ? `${events} events — down from ${previousCount}, check the page shape`
-        : `${events} events`,
+    note,
     status: response.status,
     eventCount: events,
   };
@@ -756,14 +1007,15 @@ export function annotations(summary: RefreshSummary): string[] {
     );
   }
   for (const warning of summary.warnings) {
-    lines.push(`::warning title=refresh::${warning}`);
+    lines.push(`::warning title=refresh::${warning.replace(/[\r\n]+/g, " ")}`);
   }
   return lines;
 }
 
 /** `$GITHUB_STEP_SUMMARY` markdown: one row per source, statuses included. */
 export function stepSummary(summary: RefreshSummary): string {
-  const cell = (text: string) => text.replaceAll("|", "\\|");
+  const cell = (text: string) =>
+    text.replace(/[\r\n]+/g, " ").replaceAll("|", "\\|");
   const broken = new Set(summary.broken.map((source) => source.sourceId));
   const newlyBroken = new Set(summary.newlyBroken.map((source) => source.sourceId));
   const rows = summary.outcomes.map(
@@ -781,12 +1033,23 @@ export function stepSummary(summary: RefreshSummary): string {
     `| source | result | health | status | events | note |\n` +
     `| --- | --- | --- | --- | --- | --- |\n`;
 
+  const turnover =
+    summary.turnoverWinnerLosses !== undefined ||
+    summary.turnoverCoveredLosses !== undefined ||
+    summary.turnoverChecks !== undefined
+      ? formatTurnoverReportMarkdown({
+          winnerLosses: summary.turnoverWinnerLosses ?? [],
+          coveredLosses: summary.turnoverCoveredLosses ?? [],
+          checks: summary.turnoverChecks ?? [],
+        })
+      : formatTurnoverSummaryMarkdown(summary.turnoverLosses ?? []);
+
   const tail =
     summary.hardFailure === null
       ? ""
       : `\n**Hard failure:** ${summary.hardFailure}\n`;
 
-  return `${head}${rows.join("\n")}\n${tail}`;
+  return `${head}${rows.join("\n")}\n${turnover}${tail}`;
 }
 
 /**
@@ -886,6 +1149,8 @@ interface Args {
   assumeRobotsOn403: boolean;
   /** See `--force` in USAGE, and § Scraping conduct. */
   force: boolean;
+  /** Optional path where the structured turnover continuity JSON report is written. */
+  turnoverReport: string | null;
 }
 
 export function parseArgs(argv: readonly string[]): Args {
@@ -898,6 +1163,7 @@ export function parseArgs(argv: readonly string[]): Args {
     help: false,
     assumeRobotsOn403: false,
     force: false,
+    turnoverReport: process.env["TURNOVER_REPORT_PATH"] ?? null,
   };
 
   // A flag whose value is missing is a mistake, never a default. `--only` with
@@ -938,6 +1204,10 @@ export function parseArgs(argv: readonly string[]): Args {
       case "--force":
         args.force = true;
         break;
+      case "--turnover-report":
+        i += 1;
+        args.turnoverReport = value(i, "--turnover-report");
+        break;
       case "--help":
       case "-h":
         args.help = true;
@@ -955,13 +1225,16 @@ export function parseArgs(argv: readonly string[]): Args {
 
 const USAGE = `usage: bun run refresh [--dry-run] [--only <sourceId>] [--snapshots <dir>]
                        [--user-agent <ua>] [--no-feed] [--assume-robots-on-403]
-                       [--force]
+                       [--force] [--turnover-report <path>]
 
   --dry-run       report what each source would do; no requests, no writes
   --only <id>     refresh a single source (${ADAPTERS.map((a) => a.id).join(", ")})
   --snapshots     snapshot cache directory (default: snapshots, env SNAPSHOT_DIR)
   --user-agent    override the User-Agent (env REFRESH_USER_AGENT)
   --no-feed       skip regenerating public/data/events.v1.json
+  --turnover-report <path>
+                  write the structured JSON turnover continuity report for
+                  scripts/turnover-continuity-issue.ts (env TURNOVER_REPORT_PATH)
   --assume-robots-on-403
                   temporary, interactive-only. When a host answers 403 to
                   /robots.txt itself, proceed on the permission recorded in
@@ -1076,6 +1349,20 @@ async function main(): Promise<number> {
   console.log(`  snapshots:  ${args.root}`);
   console.log(`  interval:   ${SIX_HOURS_MS / 3_600_000}h minimum per source\n`);
 
+  let reviewedEvents: GachaEvent[] = [];
+  let reviewedLoadWarning: string | null = null;
+  if (!args.dryRun) {
+    try {
+      const batches = await loadReviewedBatches("data/reviewed", {
+        includeLeaks: process.env["INCLUDE_LEAKS"] === "true",
+      });
+      reviewedEvents = batches.flatMap((batch) => batch.events);
+    } catch (error) {
+      reviewedLoadWarning = `could not load data/reviewed for turnover continuity (running without reviewed coverage): ${String(error)}`;
+    }
+  }
+
+  const runClock = new Date();
   const summary = await runRefresh({
     adapters: ADAPTERS,
     store,
@@ -1090,7 +1377,28 @@ async function main(): Promise<number> {
     timeoutMs: 20_000,
     log: (line) => console.log(line),
     rebuildFeed: args.dryRun || !args.rebuild ? null : rebuildFeedViaScript,
+    reviewedEvents,
   });
+
+  if (reviewedLoadWarning !== null) {
+    summary.warnings.push(reviewedLoadWarning);
+  }
+
+  if (!args.dryRun && args.turnoverReport !== null && args.turnoverReport !== "") {
+    const report: TurnoverRunReport = {
+      schemaVersion: 1,
+      generatedAt: runClock.toISOString(),
+      winnerLosses: summary.turnoverWinnerLosses ?? [],
+      coveredLosses: summary.turnoverCoveredLosses ?? [],
+      checks: summary.turnoverChecks ?? [],
+    };
+    try {
+      await mkdir(dirname(args.turnoverReport), { recursive: true });
+      await Bun.write(args.turnoverReport, `${JSON.stringify(report, null, 2)}\n`);
+    } catch (error) {
+      console.warn(`could not write turnover report ${args.turnoverReport}: ${String(error)}`);
+    }
+  }
 
   console.log(
     `\n${summary.changed} changed, ${summary.confirmed}/${summary.attempted} confirmed, ` +

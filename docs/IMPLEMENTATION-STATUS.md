@@ -19,6 +19,13 @@ the reviewed IDs and regional ends; it yielded 0 of 3 before.
   without the AM-0 rows the parser alone publishes all three phases. 14 of 14
   rule mutants are caught by `test/hsr-47-lightward*.test.ts`.
 
+## AM-1B — report-only turnover continuity check (2026-12-13)
+
+- **Mechanism:** `src/ingest/turnover-continuity.ts`, `src/ingest/turnover-issue.ts`, `scripts/refresh-sources.ts`, `scripts/turnover-continuity-issue.ts`, and `.github/workflows/refresh.yml` (PR #221).
+- **Behavior:** Runs on every accepted snapshot change regardless of total row-count direction, without rejecting legitimate rotations or weakening existing hard-reject guards (`DROP_WARNING_RATIO`, parser zero, ZZZ banner guard). Compares merged winners per game (`mergeEvents` over `data/reviewed` priority 100 + previous/next source parses + unchanged sibling snapshots), classifies winner losses as `unexplained` or `replaced → <new id>`, demotes source drops still covered by a winner to diagnostic `covered` rows (no handoff), and records explicit `checked` / `skipped:<reason>` statuses (`first_capture`, `url_changed`, `previous_unreadable`, `previous_unparseable`).
+- **Durable handoff:** Actionable winner losses (`unexplained`, `replaced`) and baseline read/parse skips (`previous_unreadable`, `previous_unparseable`) are written to a single bot-authored GitHub issue labelled `turnover-continuity` on `main` (reusing the `stale-source-issue.ts` pattern: comments only on new keys, suppresses identical repeats, `continue-on-error: true`, never auto-closed). Close manually after verifying a correction, expiry across all regions, or sourced withdrawal.
+- **Accepted limits:** `day`-precision rows use `latestBoundaryMs` (matching `clockFor` — `09:00Z` default / `10:00Z` for `r1999`, leaving late-day inclusive ends as an accepted residual risk); rule projections, Echoes gating, parser/reviewed edits, and rows dropped inside adapters before parsing stay with the [AM-3A runbook](tasks/AM-3A-RUNBOOK.md).
+
 ## AM-2A — offline DeepSeek Flash feasibility: Series 1 (`v2`, `FAIL`) & Series 2 (`v3`, `FAIL`, 2026-12-13)
 
 Both AM-2A series ended in **`FAIL`** and **AM-2B remains strictly locked**.
@@ -63,6 +70,10 @@ No production code, parsers, workflows, or secrets were changed.
     (`13/16` Series 2 findings survived overall).
 - **Incidental live gaps:** Resolved separately in [#220](https://github.com/maxvfk/game-calendar/pull/220)
   (merged `2026-12-13T16:23Z`).
+- **AM-2P (report-only shadow validator, PR #222, in review):** High-risk
+  offline/manual validation boundary and harness (`bun run am2p:shadow`, default
+  `--dry-run`) implementing the deterministic safety gates identified in AM-2A
+  without production writes; see [AM-2P-SHADOW-VALIDATOR.md](tasks/AM-2P-SHADOW-VALIDATOR.md).
 - **Next decision:** **AM-2B remains strictly locked** until a new pre-frozen
   gate passes. Proceed to **AM-1** (HSR Lightward parser before Dec 23 +
   deterministic report-only turnover continuity check) and **AM-3B** without

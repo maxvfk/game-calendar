@@ -123,6 +123,7 @@ AM-1 priorities. Never wait for new traffic or infer savings from these cases.
 **Completed 2026-12-13 (Series 1 `v2` `FAIL`, Series 2 `v3` `FAIL`; AM-2B remains strictly locked):**
 see [Series 1 results](../evidence/am-2a-results.md) and [Series 2 comparative report](../evidence/am-2a-v3-results.md).
 Any future path to AM-2B requires a new gate frozen in advance that passes.
+Optional offline/report-only deterministic validation tooling (**AM-2P**, High-risk, no production writes) is tracked in [AM-2P-SHADOW-VALIDATOR.md](AM-2P-SHADOW-VALIDATOR.md).
 Proceed to **AM-1** (HSR Lightward + turnover continuity check) and **AM-3B** without delaying for AM-2.
 
 ## AM-1 — target recurring gaps that justify parser work
@@ -141,6 +142,8 @@ resolution is a valid exit, including when no parser change pays off.
    Cover year rollover, server/global boundaries and regional expiry. Replay
    [the Nov 11 turnover](https://github.com/maxvfk/game-calendar/commit/3661dab314f2b8ff095faec2e1f2f7bff896a50c)
    separately. Parsing 4.7 cannot recover a vanished 4.6 row.
+   Accepted design contract (2026-12-14; implementation follows it):
+   [AM-1A-HSR-LIGHTWARD-DESIGN.md](AM-1A-HSR-LIGHTWARD-DESIGN.md).
 2. **Genshin 21890/21982** comes next if warranted. Require agreement between heading
    and the five-star table pair, one channel and one valid local-clock range.
    Preserve Phase I and the published ID. Consider Battle Pass and Stygian
@@ -149,6 +152,17 @@ resolution is a valid exit, including when no parser change pays off.
    already yields [one City Logistics row](../../test/nte-steamnews.test.ts)
    from dated patch notes. A yearless standalone adds no actionable gap.
    Consider a permitted alternative source only for repeated costly omissions.
+4. **AM-1b turnover continuity (report-only, implemented in `src/ingest/turnover-continuity.ts`
+   and `scripts/turnover-continuity-issue.ts`).** Runs on every accepted snapshot
+   change in `refresh.yml` (preserving existing hard-reject guards), compares
+   merged winners (`mergeEvents` + `data/reviewed`) before and after rotation,
+   classifies `unexplained`, `replaced`, and diagnostic `covered` losses,
+   records explicit `checked` / `skipped:<reason>` statuses, and maintains one
+   manually-closed bot issue labelled `turnover-continuity` on `main`. Uses
+   `latestBoundaryMs` for `day`-precision cutoffs (matching `clockFor`; late-day
+   inclusive ends are an accepted residual risk); rule projections, Echoes
+   gating, parser/reviewed edits, and adapter pre-parse filtering remain with
+   the runbook agent checks.
 
 **Exit.** For each selected family record the chosen response and residual
 check. For parser changes use one family per PR, pinned positive and negative
