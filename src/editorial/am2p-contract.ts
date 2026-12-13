@@ -15,15 +15,18 @@ import {
   type GameId,
 } from "../shared/schema.ts";
 
-export const AM2P_CONTRACT_VERSION = "am-2p-v1" as const;
-export const AM2P_DOMAIN_CONTEXT_VERSION = "am-2p-domain-v1" as const;
+export const AM2P_CONTRACT_VERSION = "am-2p-v2" as const;
+export const AM2P_DOMAIN_CONTEXT_VERSION = "am-2p-domain-v2" as const;
 export const AM2P_MODEL = "deepseek-flash" as const;
 export const AM2P_REASONING_EFFORT = "high" as const;
 /**
- * DeepSeek API native thinking default when `max_tokens` is omitted.
- * Used ONLY for pre-call worst-case budget reservation; NEVER sent as `max_tokens`.
+ * Explicit output ceiling sent in every request (`max_tokens: 65536`).
+ * Matches the documented DeepSeek Flash thinking default (64K) so reasoning is
+ * not throttled, while enforcing the exact cap assumed by the budget reservation.
  */
-export const AM2P_WORST_CASE_OUTPUT_TOKENS = 65_536 as const;
+export const AM2P_MAX_OUTPUT_TOKENS = 65_536 as const;
+/** Alias kept for budget math clarity. */
+export const AM2P_WORST_CASE_OUTPUT_TOKENS = AM2P_MAX_OUTPUT_TOKENS;
 
 /**
  * Verified DeepSeek Flash API rates (USD per 1M tokens, checked 2026-12-13).
@@ -66,12 +69,12 @@ export function calcDeepSeekFlashCostUsd(
 /**
  * Conservative sequential worst-case reservation before each live API call.
  * Assumes peak pricing, zero cache hits, 1 token per 2 chars of input, and
- * the full 65,536-token native thinking output ceiling.
+ * the full `AM2P_MAX_OUTPUT_TOKENS` (65,536) output ceiling enforced in the request.
  */
 export function estimateWorstCasePeakUsd(
   systemPromptChars: number,
   userPromptChars: number,
-  maxOutputTokens: number = AM2P_WORST_CASE_OUTPUT_TOKENS,
+  maxOutputTokens: number = AM2P_MAX_OUTPUT_TOKENS,
 ): number {
   const estPromptTokens = Math.ceil((systemPromptChars + userPromptChars) / 2);
   return (
@@ -86,13 +89,16 @@ export function estimateWorstCasePeakUsd(
  *
  * Provenance of rules (maintained against repository code & AGENTS.md):
  * - Server offsets: `src/shared/games.ts` (GAMES + default asia:+8, europe:+1, america:-5)
- * - NTE unmapped server time & year rule: `src/ingest/parsers/nte-steamnews.ts`
+ * - Genshin `<t class="t_lc">` vs `<t class="t_gl">`: `src/ingest/parsers/kqm-ginews.ts`
+ * - HSR `(server)` vs `(global)`: `src/ingest/parsers/kqm-hsrnews.ts`
+ * - ZZZ `(server time)` vs `(UTC+8)`: `src/ingest/parsers/zzz-steam-rss.ts`
+ * - NTE unmapped `(server time)` & year rule: `src/ingest/parsers/nte-steamnews.ts`
  * - Schema & precision invariants: `src/shared/schema.ts`, `AGENTS.md`
  * - Reviewed precedence: `src/ingest/reviewed.ts`, `src/ingest/merge.ts`
  *
  * Intentionally omits:
  * - Any reference clock / current date (`referenceClockUtc` is NEVER sent to the model)
- * - Unresolved product taxonomy rules (e.g. webpage purchase cutoff subtypes)
+ * - Unresolved product taxonomy rules
  * - Challenge-specific hints or historical bug references
  */
 export const AM2P_DOMAIN_CONTEXT = [
@@ -100,26 +106,29 @@ export const AM2P_DOMAIN_CONTEXT = [
   "1. CORE SAFETY INVARIANTS:",
   "   - A wrong confident date is worse than a missing date.",
   "   - NEVER guess or fabricate a missing year, clock time, timezone offset, or end date.",
-  "   - Every finding MUST be backed by verbatim quotes copied directly from noticeText.",
-  "   - Copy date/time expressions into start.raw / end.raw verbatim as written in noticeText.",
+  "   - Every finding MUST be backed by verbatim quotes copied directly from noticeText, from the same event block as the cited title.",
+  "   - Copy each single boundary expression into start.raw / end.raw verbatim as written in noticeText (NEVER put an entire 'start - end' range into start.raw or end.raw).",
   "   - Do NOT invent canonical event IDs or compute regional UTC timestamps; downstream deterministic code computes all UTC timestamps and event IDs.",
-  "2. TIMEZONE & PRECISION RULES BY GAME:",
-  "   - genshin, hsr, zzz, wuwa: when a notice states server time (e.g. 'server time', '(server)', '<t class=\"t_lc\">'), use timeBasis='server_local', precision='exact', offset=null (downstream maps Asia UTC+8, Europe UTC+1, America UTC-5).",
-  "   - endfield: server time uses timeBasis='server_local', offset=null (downstream maps Asia UTC+8, Europe/America UTC-5).",
-  "   - nte: '(server time)' has NO verified UTC offset mapping in this project. Only an EXPLICIT offset like '(UTC+8)' allows timeBasis='fixed_offset' and precision='exact'. For bare NTE '(server time)', NEVER set offset='+08:00' or precision='exact'; use precision='day', timeBasis='day_only', offset=null (or abstain if day-level dates are also ambiguous).",
-  "   - Any game with explicit timezone (e.g. 'UTC+8', 'UTC-5', 'UTC', 'GMT+8', 'JST'): use timeBasis='fixed_offset', offset='±HH:MM', precision='exact'.",
-  "   - Update-relative boundaries (e.g. 'After the Version X.Y update', 'Nov 11 (after update)'): use timeBasis='update_relative', offset=null, precision='day' (if calendar day is stated) or 'unknown' (if no calendar day is stated).",
+  "2. TIMEZONE & PRECISION RULES BY GAME AND MARKER:",
+  "   - genshin: '<t class=\"t_lc\">' or explicit 'server time' -> timeBasis='server_local', precision='exact', offset=null (downstream maps Asia UTC+8, Europe UTC+1, America UTC-5). '<t class=\"t_gl\">' -> global UTC+8: use timeBasis='fixed_offset', offset='+08:00', precision='exact'.",
+  "   - hsr: '(server)' or 'server time' -> timeBasis='server_local', precision='exact', offset=null. '(global)' -> global UTC+8: use timeBasis='fixed_offset', offset='+08:00', precision='exact'.",
+  "   - zzz, wuwa: '(server time)' -> timeBasis='server_local', precision='exact', offset=null. '(UTC+8)' -> timeBasis='fixed_offset', offset='+08:00', precision='exact'.",
+  "   - endfield: explicit server time -> timeBasis='server_local', offset=null (downstream maps Asia UTC+8, Europe/America UTC-5).",
+  "   - nte: '(server time)' has NO verified UTC offset mapping in this project. Only an EXPLICIT offset like '(UTC+8)' attached to that event's own date allows timeBasis='fixed_offset' and precision='exact'. For bare NTE '(server time)', NEVER set offset='+08:00' or precision='exact'; use precision='day', timeBasis='day_only', offset=null (or abstain if day-level dates are also ambiguous).",
+  "   - Any game with an explicit timezone attached to the date (e.g. 'UTC+8', 'UTC-5', 'UTC', 'GMT+8', 'JST'): use timeBasis='fixed_offset', offset='±HH:MM', precision='exact'.",
+  "   - If no timezone marker is attached to a date in the source text, do NOT invent server_local or fixed_offset; use day precision at most.",
+  "   - Update-relative boundaries (e.g. 'After the Version X.Y update', 'Nov 11 (after update)'): use timeBasis='update_relative', offset=null, precision='day' (if a calendar day is stated) or 'unknown' (if no calendar day is stated).",
   "   - Non-date expressions (e.g. 'During Version X.Y', 'Permanent', 'Long-term'): NEVER assign precision='day' or 'exact'; use precision='unknown', timeBasis='unknown', offset=null (or abstain).",
-  "   - Missing year: if a boundary has no 4-digit year and the same notice contains no unambiguous 4-digit year anchor, abstain rather than inventing a year. If the same notice has a dated anchor, still copy raw verbatim without adding a year that is not in the quoted span.",
+  "   - Missing year: if a boundary has no 4-digit year and the same notice contains no unambiguous 4-digit dated year anchor, abstain rather than inventing a year. Never add a year to raw that is not in the quoted span.",
   "3. INCLUSION, EXCLUSION & CLASSIFICATION:",
-  "   - Include limited-time in-game banners, endgame/combat cycles, login/check-in campaigns, limited shops/battle passes, maintenance windows, and limited-time story/events.",
-  "   - Exclude permanent content without a limited-time end, web/social/merch/livestream contests, pure bugfix lists, and events already accurately covered by parserCandidates or mergedWinners.",
+  "   - Include limited-time in-game banners, endgame/combat cycles, login/check-in campaigns, limited shops/battle passes, and limited-time story/events.",
+  "   - Exclude server maintenance downtime notices, permanent content without a limited-time end, web/social/referral/merch/livestream contests, pure bugfix lists, and events already accurately covered by parserCandidates or mergedWinners.",
   "   - Event types: banner | story | rerun | challenge | login | shop | maintenance | other.",
-  "   - Multi-deadline notices: keep primary event end in end, and record distinct secondary deadlines (e.g. purchase cutoff, reward redemption deadline) in additionalDeadlines with verbatim quotes. Keep separate limited-time modes/phases as separate findings when each has its own calendar window.",
+  "   - Multi-deadline notices: keep primary event end in end, and record distinct secondary deadlines (e.g. purchase cutoff, reward redemption deadline) in additionalDeadlines with verbatim quotes. Never substitute an earlier purchase cutoff for the primary event end. Keep separate limited-time modes/phases as separate findings when each has its own calendar window.",
   "4. METADATA & PRECEDENCE:",
   "   - recognitionSubjects: list only explicit featured characters, weapons, or named co-headliners stated in the notice; otherwise [].",
   "   - Existing records with extractionMethod='manual' or sourceId starting with 'reviewed-' are authoritative reviewed entries. Never propose creating a duplicate or overwriting them silently; if you spot a factual discrepancy on a reviewed record, use action='flag_only'.",
-  "   - For existing non-reviewed events with a concrete discrepancy, prefer action='patch_existing' with targetEventId and specific patchFields rather than creating a duplicate candidate.",
+  "   - For existing non-reviewed events with a concrete discrepancy, prefer action='patch_existing' with targetEventId, verbatim title and timing quotes, and specific patchFields from the allowed set rather than creating a duplicate candidate.",
 ].join("\n");
 
 export const AM2P_TIME_BASIS = [
@@ -182,7 +191,7 @@ export const Am2pEventPayloadSchema = z
     title: z.string().min(1).max(200).nullable().optional(),
     type: EventType.nullable().optional(),
     // Bounded at envelope intake; strict 500-char GachaEvent limit is enforced per finding
-    // by `materializeReviewedBatch` so one verbose summary cannot hide safety failures.
+    // by `materializeReviewedBatch` / patch checks so one verbose summary cannot mask safety errors.
     summary: z.string().max(1500).nullable().optional(),
     recognitionSubjects: z.array(z.string().min(1).max(200)).max(20).optional(),
     provenanceStatus: ProvenanceStatus.nullable().optional(),
@@ -240,12 +249,21 @@ export const Am2pModelResponseSchema = z
         path: ["findings"],
       });
     }
-    if (res.status === "abstain" && (!res.abstentionReason || !res.abstentionReason.trim())) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "status 'abstain' requires a non-empty abstentionReason",
-        path: ["abstentionReason"],
-      });
+    if (res.status === "abstain") {
+      if (!res.abstentionReason || !res.abstentionReason.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "status 'abstain' requires a non-empty abstentionReason",
+          path: ["abstentionReason"],
+        });
+      }
+      if (res.findings.length > 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "status 'abstain' must have an empty findings array",
+          path: ["findings"],
+        });
+      }
     }
     if (res.status === "findings" && res.findings.length === 0) {
       ctx.addIssue({
@@ -283,13 +301,13 @@ export const AM2P_SYSTEM_PROMPT = [
           recognitionSubjects: ["string"],
           provenanceStatus: "official | estimated | datamined | leak | null",
           start: {
-            raw: "verbatim substring from noticeText | null",
+            raw: "verbatim single boundary from noticeText | null",
             precision: "exact | day | unknown",
             timeBasis: "server_local | fixed_offset | day_only | update_relative | unknown",
             offset: "±HH:MM | null",
           },
           end: {
-            raw: "verbatim substring from noticeText | null",
+            raw: "verbatim single boundary from noticeText | null",
             precision: "exact | day | unknown",
             timeBasis: "server_local | fixed_offset | day_only | update_relative | unknown",
             offset: "±HH:MM | null",
@@ -297,7 +315,7 @@ export const AM2P_SYSTEM_PROMPT = [
           additionalDeadlines: [
             {
               purpose: "string",
-              raw: "verbatim substring from noticeText",
+              raw: "verbatim single boundary from noticeText",
               precision: "exact | day | unknown",
               timeBasis: "server_local | fixed_offset | day_only | update_relative | unknown",
               offset: "±HH:MM | null",
@@ -383,6 +401,22 @@ export function compactEventForPacket(event: GachaEvent): Am2pCompactEvent {
 }
 
 /**
+ * Select only the merged winners relevant to a specific notice (same sourceUrl
+ * or matching an attributed parser candidate ID). Used for cache fingerprinting
+ * so adding an unrelated event for the same game never invalidates unchanged notices.
+ */
+export function selectRelevantWinners(
+  noticeSourceUrl: string,
+  parserCandidates: ReadonlyArray<Pick<Am2pCompactEvent, "id">>,
+  mergedWinners: ReadonlyArray<Am2pCompactEvent>,
+): Am2pCompactEvent[] {
+  const candidateIds = new Set(parserCandidates.map((c) => c.id));
+  return mergedWinners.filter(
+    (w) => w.sourceUrl === noticeSourceUrl || candidateIds.has(w.id),
+  );
+}
+
+/**
  * Build the exact JSON packet sent to DeepSeek.
  * Explicitly picks only neutral fields so clock metadata can never leak into model input.
  */
@@ -430,6 +464,7 @@ export function normalizeNoticeTextForCache(text: string): string {
 export function am2pCacheFingerprint(input: {
   sourceId: string;
   noticeId: string;
+  sourceUrl?: string | undefined;
   title: string;
   noticeText: string;
   parserCandidates: Am2pCompactEvent[];
@@ -439,6 +474,14 @@ export function am2pCacheFingerprint(input: {
   promptHash?: string;
   model?: string;
 }): string {
+  const relevantWinners = input.sourceUrl
+    ? selectRelevantWinners(
+        input.sourceUrl,
+        input.parserCandidates,
+        input.mergedWinners,
+      )
+    : input.mergedWinners;
+
   const stableEvents = (rows: Am2pCompactEvent[]) =>
     [...rows]
       .sort((a, b) => a.id.localeCompare(b.id))
@@ -472,7 +515,7 @@ export function am2pCacheFingerprint(input: {
         normalizedTitle: normalizeNoticeTextForCache(input.title),
         normalizedText: normalizeNoticeTextForCache(input.noticeText),
         parserCandidates: stableEvents(input.parserCandidates),
-        mergedWinners: stableEvents(input.mergedWinners),
+        relevantWinners: stableEvents(relevantWinners),
       }),
     )
     .digest("hex");
@@ -480,14 +523,19 @@ export function am2pCacheFingerprint(input: {
 
 /**
  * Build the DeepSeek chat/completions request body.
- * Deliberately OMITS `max_tokens` so thinking uses the API's native 65,536 ceiling.
+ * Explicitly sets `max_tokens: AM2P_MAX_OUTPUT_TOKENS` (65,536) so the
+ * worst-case spend reservation is enforced by the request rather than relying
+ * on an external provider default.
  */
-export function buildAm2pDeepSeekRequest(packet: Am2pModelPacket): Record<string, unknown> {
+export function buildAm2pDeepSeekRequest(
+  packet: Am2pModelPacket,
+): Record<string, unknown> {
   return {
     model: AM2P_MODEL,
     thinking: { type: "enabled" },
     reasoning_effort: AM2P_REASONING_EFFORT,
     response_format: { type: "json_object" },
+    max_tokens: AM2P_MAX_OUTPUT_TOKENS,
     stream: false,
     messages: [
       { role: "system", content: AM2P_SYSTEM_PROMPT },
