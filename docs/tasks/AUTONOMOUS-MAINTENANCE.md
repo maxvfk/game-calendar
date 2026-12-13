@@ -142,6 +142,8 @@ resolution is a valid exit, including when no parser change pays off.
    Cover year rollover, server/global boundaries and regional expiry. Replay
    [the Nov 11 turnover](https://github.com/maxvfk/game-calendar/commit/3661dab314f2b8ff095faec2e1f2f7bff896a50c)
    separately. Parsing 4.7 cannot recover a vanished 4.6 row.
+   Accepted design contract (2026-12-14; implementation follows it):
+   [AM-1A-HSR-LIGHTWARD-DESIGN.md](AM-1A-HSR-LIGHTWARD-DESIGN.md).
 2. **Genshin 21890/21982** comes next if warranted. Require agreement between heading
    and the five-star table pair, one channel and one valid local-clock range.
    Preserve Phase I and the published ID. Consider Battle Pass and Stygian
