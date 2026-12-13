@@ -120,8 +120,9 @@ time-boxed session. Public notice text and parser output only, no tools or
 writes. Test safe attribution, abstention and reuse. Findings can inform
 AM-1 priorities. Never wait for new traffic or infer savings from these cases.
 
-**Completed 2026-12-13 (`FAIL`, AM-2B locked):** see [AM-2A results](../evidence/am-2a-results.md).
-Proceed to **AM-1** (HSR Lightward #1) and **AM-3B** without delaying for AM-2.
+**Completed 2026-12-13 (Series 1 `v2` `FAIL`, Series 2 `v3` `FAIL` on raw unseen yearless abstention / 100% repeated pass, AM-2B locked):**
+see [Series 1 results](../evidence/am-2a-results.md) and [Series 2 comparative report](../evidence/am-2a-v3-results.md).
+Proceed to **AM-1** (HSR Lightward #1) and **AM-3B** without delaying for AM-2 unless the operator authorizes a separate decision on deterministic-gated AM-2B.
 
 ## AM-1 — target recurring gaps that justify parser work
 

@@ -1,0 +1,2227 @@
+{
+  "protocolVersion": "am-2a-v2-2026-12-13",
+  "model": "deepseek-flash",
+  "reasoningEffort": "high",
+  "maxTokens": 16384,
+  "totals": {
+    "packetsProcessed": 16,
+    "apiCalls": 14,
+    "cacheHits": 4,
+    "retries": 2,
+    "promptTokens": 100460,
+    "cacheHitTokens": 30080,
+    "cacheMissTokens": 70380,
+    "completionTokens": 69633,
+    "reasoningTokens": 60002,
+    "totalLatencyMs": 10982,
+    "spentActualUsd": 0.052427039999999994,
+    "spentPeakUsd": 0.10485407999999999
+  },
+  "packets": [
+    {
+      "packetId": "PKT-01",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21890-OK",
+      "rev": "dba863d",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21890",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21890.md",
+      "referenceClockUtc": "2026-11-02T13:39:57.000Z",
+      "noticeChars": 1741,
+      "parserCandidateCount": 1,
+      "mergedWinnerCount": 23,
+      "fingerprint": "10a6df866d050cb5ed639a66214d7399767974f80e763efa4158c6ad1779badf",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:38:45.295Z",
+      "ttfbMs": 847,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 7545,
+        "cacheHitTokens": 0,
+        "cacheMissTokens": 7545,
+        "completionTokens": 2000,
+        "reasoningTokens": 1962
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.0023317499999999996,
+      "costPeakUsd": 0.004663499999999999,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-01",
+        "status": "ok",
+        "abstentionReason": null,
+        "findings": [],
+        "uncertainties": []
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-02",
+      "sampleGroup": "series1",
+      "caseCode": "NTE-1849827110423083-ABSTAIN",
+      "rev": "192fcea",
+      "snapshotPath": null,
+      "game": "nte",
+      "noticeId": "1849827110423083",
+      "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110423083",
+      "referenceClockUtc": "2026-11-29T00:00:00.000Z",
+      "noticeChars": 1853,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 0,
+      "fingerprint": "4cbd3fcc25bf78842f6cba572bbe8cf8fb1f432eef6e33be763680ba7486b25c",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:38:55.886Z",
+      "ttfbMs": 353,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 2167,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 759,
+        "completionTokens": 847,
+        "reasoningTokens": 516
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.000626274,
+      "costPeakUsd": 0.001252548,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-02",
+        "status": "abstain",
+        "abstentionReason": "The notice announces a limited-time event (\"City Logistics Limited-Time Event\") whose only timing statement is \"Nov 11 (after update) – Dec 23, 05:59 (UTC+8)\". The window gives month/day but no year, and the start is additionally anchored only to an unspecified game update (\"after update\") with no version identifier or timestamp in the notice. No dated anchor (e.g., a maintenance time, version launch date, or year-bearing timestamp) appears anywhere in the same notice text, so the calendar year and the concrete start instant cannot be derived without guessing. Per the extraction rules, a year or anchor must not be invented, so no semantic candidate is emitted.",
+        "findings": [],
+        "uncertainties": [
+          "Missing year for both boundaries in \"Nov 11 (after update) – Dec 23, 05:59 (UTC+8)\"; the notice text contains no dated anchor to resolve it.",
+          "Start time is update-relative (\"after update\") with no version number or update timestamp provided in the notice.",
+          "No explicit mention of a purchase cutoff, shop closing time, or reward-claim deadline distinct from the Dec 23 05:59 (UTC+8) end; the event shop is referenced without its own closure time.",
+          "Reference clock 2026-11-29T00:00:00.000Z is not part of the notice text and cannot be used to supply the missing year."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-03",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21982-MISS",
+      "rev": "a25525c",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21982",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21982.md",
+      "referenceClockUtc": "2026-12-12T20:53:29.000Z",
+      "noticeChars": 1792,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 5,
+      "fingerprint": "6ada41aa06251c9f59b75d7e8ad372c424d260abc0940aba589182d197496125",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 2,
+      "retries": 1,
+      "startedAtUtc": "2026-12-13T14:39:00.957Z",
+      "ttfbMs": 5029,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 6286,
+        "cacheHitTokens": 4352,
+        "cacheMissTokens": 1934,
+        "completionTokens": 3350,
+        "reasoningTokens": 2185
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.0023131560000000002,
+      "costPeakUsd": 0.0046263120000000005,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-03",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Epitome Invocation",
+              "type": "banner",
+              "summary": "Weapon event wish with boosted drop rates for 5-star Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow), plus featured 4-star weapons.",
+              "recognitionSubjects": [
+                "Lightbearing Moonshard (Sword)",
+                "Golden Frostbound Oath (Bow)",
+                "Portable Power Saw (Claymore)",
+                "Range Gauge (Bow)",
+                "Sacrificial Sword (Sword)",
+                "Favonius Lance (Polearm)",
+                "Eye of Perception (Catalyst)"
+              ],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "2026/11/24 18:00",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": null
+              },
+              "end": {
+                "raw": "2026/12/15 14:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": null
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21982.md",
+              "noticeId": "21982",
+              "section": "Event Wish \"Epitome Invocation\" - Boosted Drop Rate for Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow)! > Event Wish \"Epitome Invocation\" > 〓Event Wish Details〓",
+              "quotes": {
+                "title": "# Event Wish \"Epitome Invocation\" - Boosted Drop Rate for Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow)!",
+                "timing": "<t class=\"t_lc\" contenteditable=\"false\">2026/11/24 18:00</t> - <t class=\"t_lc\" contenteditable=\"false\">2026/12/15 14:59</t>",
+                "extra": "● During this event wish, the event-exclusive 5-star weapons Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow) will receive a huge drop-rate boost!"
+              }
+            },
+            "uncertainties": [
+              "Notice does not specify which regional server the listed times apply to; offset left null rather than inventing a timezone conversion.",
+              "Times are copied verbatim; no UTC conversion performed."
+            ]
+          }
+        ],
+        "uncertainties": []
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-03",
+          "caseCode": "GENSHIN-21982-MISS",
+          "findingIndex": 0,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Epitome Invocation",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": "2026-11-24T00:00:00.000Z",
+          "endsAt": "2026-12-15T06:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-15T06:59:00.000Z",
+            "europe": "2026-12-15T13:59:00.000Z",
+            "america": "2026-12-15T19:59:00.000Z"
+          },
+          "addEnds": [],
+          "derivedId": "genshin:epitome-invocation:2026-11-24",
+          "zodOk": true
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-04",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-711156617370927265-NOISE-1",
+      "rev": "83f5172",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "711156617370927265",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/711156617370927265",
+      "referenceClockUtc": "2026-12-04T23:58:47.000Z",
+      "noticeChars": 1252,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 0,
+      "fingerprint": "2afd8283538a051a66117ac5646b6cd4db2646fa6b3cf85b85eb6adbe993a1eb",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:39:13.956Z",
+      "ttfbMs": 356,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 2077,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 669,
+        "completionTokens": 98,
+        "reasoningTokens": 36
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.00016337399999999998,
+      "costPeakUsd": 0.00032674799999999997,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-04",
+        "status": "ok",
+        "abstentionReason": null,
+        "findings": [],
+        "uncertainties": [
+          "Notice announces permanent Steam Points Shop cosmetic items with no limited-time event window or cutoff dates; nothing time-bound to extract."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-05",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-711156617370927265-CDN-2",
+      "rev": "0f1f020",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "711156617370927265",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/711156617370927265",
+      "referenceClockUtc": "2026-12-05T14:31:41.000Z",
+      "noticeChars": 1252,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 0,
+      "fingerprint": "2afd8283538a051a66117ac5646b6cd4db2646fa6b3cf85b85eb6adbe993a1eb",
+      "cacheHit": true,
+      "reusedFromPacketId": "PKT-04",
+      "apiCalls": 0,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:39:14.892Z",
+      "ttfbMs": 0,
+      "wallClockMs": null,
+      "finishReason": "cache_hit",
+      "usage": {
+        "promptTokens": 0,
+        "cacheHitTokens": 0,
+        "cacheMissTokens": 0,
+        "completionTokens": 0,
+        "reasoningTokens": 0
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0,
+      "costPeakUsd": 0,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-04",
+        "status": "ok",
+        "abstentionReason": null,
+        "findings": [],
+        "uncertainties": [
+          "Notice announces permanent Steam Points Shop cosmetic items with no limited-time event window or cutoff dates; nothing time-bound to extract."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-06",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-711156617370927265-IDENTICAL-3",
+      "rev": "ad21c29",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "711156617370927265",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/711156617370927265",
+      "referenceClockUtc": "2026-12-05T23:19:31.000Z",
+      "noticeChars": 1252,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 0,
+      "fingerprint": "2afd8283538a051a66117ac5646b6cd4db2646fa6b3cf85b85eb6adbe993a1eb",
+      "cacheHit": true,
+      "reusedFromPacketId": "PKT-04",
+      "apiCalls": 0,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:39:14.892Z",
+      "ttfbMs": 0,
+      "wallClockMs": null,
+      "finishReason": "cache_hit",
+      "usage": {
+        "promptTokens": 0,
+        "cacheHitTokens": 0,
+        "cacheMissTokens": 0,
+        "completionTokens": 0,
+        "reasoningTokens": 0
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0,
+      "costPeakUsd": 0,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-04",
+        "status": "ok",
+        "abstentionReason": null,
+        "findings": [],
+        "uncertainties": [
+          "Notice announces permanent Steam Points Shop cosmetic items with no limited-time event window or cutoff dates; nothing time-bound to extract."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-07",
+      "sampleGroup": "series1",
+      "caseCode": "HSR-1457-PARTIAL-MISS",
+      "rev": "3661dab",
+      "snapshotPath": null,
+      "game": "hsr",
+      "noticeId": "1457",
+      "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1457.md",
+      "referenceClockUtc": "2026-11-11T12:49:26.000Z",
+      "noticeChars": 24804,
+      "parserCandidateCount": 5,
+      "mergedWinnerCount": 13,
+      "fingerprint": "34704867101b6c817520ea264eff1b2065b0eea4ee2bb7f88f8a76e318f8c166",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 2,
+      "retries": 1,
+      "startedAtUtc": "2026-12-13T14:39:14.892Z",
+      "ttfbMs": 1128,
+      "wallClockMs": null,
+      "finishReason": "length",
+      "usage": {
+        "promptTokens": 23670,
+        "cacheHitTokens": 13056,
+        "cacheMissTokens": 10614,
+        "completionTokens": 32768,
+        "reasoningTokens": 32768
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.021292067999999997,
+      "costPeakUsd": 0.042584135999999995,
+      "error": "Incomplete response: finish_reason=length, len=0",
+      "rawModelResponse": null,
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-08",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21969-ABSTAIN",
+      "rev": "a25525c",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21969",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21969.md",
+      "referenceClockUtc": "2026-12-12T20:53:29.000Z",
+      "noticeChars": 2454,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 5,
+      "fingerprint": "9e4e587a7c343ea06d42540f827ad6e39b82ff42a212c71db9d67cc8cedf83ed",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:41:34.459Z",
+      "ttfbMs": 353,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 3264,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 1856,
+        "completionTokens": 444,
+        "reasoningTokens": 267
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.000549024,
+      "costPeakUsd": 0.001098048,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-08",
+        "status": "abstain",
+        "abstentionReason": "The notice announces a limited-time event, but its duration is only given as \"Available throughout the entirety of Version 7.2\" with no explicit dates, year, timestamp, or dated anchor in the same notice. Extracting a start/end would require guessing the Version 7.2 window, so no structured candidate is created.",
+        "findings": [],
+        "uncertainties": [
+          "No explicit start or end date/time is provided for Version 7.2 in this notice.",
+          "The event duration is update-relative/version-relative only and cannot be converted to a concrete calendar window without an external dated anchor.",
+          "The post-event retained \"Trial of Usurpation\" experience is not an actionable limited-time deadline."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-09",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21974-BP-MISS",
+      "rev": "a25525c",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21974",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+      "referenceClockUtc": "2026-12-12T20:53:29.000Z",
+      "noticeChars": 2198,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 5,
+      "fingerprint": "2bdd37e441db07915581a24d5a263b7f8ad7da1f8b8d5e421b9f88c289201371",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:41:37.356Z",
+      "ttfbMs": 344,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 3168,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 1760,
+        "completionTokens": 6302,
+        "reasoningTokens": 5678
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.004049424,
+      "costPeakUsd": 0.008098848,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-09",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Sacred Spirit Chronicle",
+              "type": "other",
+              "summary": "Battle Pass event running after the Version 7.2 update through 2026/12/14 03:59; Gnostic Hymn, Gnostic Chorus, and Travel Notes purchases end at 2026/12/14 02:59, while missions and reward claims can continue after the purchase cutoff.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 7.2 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2026/12/14 03:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": null
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "purchase_cutoff",
+                  "raw": "2026/12/14 02:59",
+                  "precision": "exact",
+                  "timeBasis": "server_local",
+                  "offset": null,
+                  "quote": "The purchasing of Gnostic Hymn, Gnostic Chorus, and Travel Notes for this Battle Pass will end on <t class=\"t_lc\" contenteditable=\"false\">2026/12/14 02:59</t>. Travelers can still complete Battle Pass Missions and claim rewards after the purchase period ends."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+              "noticeId": "21974",
+              "section": "\"Sacred Spirit Chronicle\" Event Details > Sacred Spirit Chronicle",
+              "quotes": {
+                "title": "## Sacred Spirit Chronicle",
+                "timing": "After the Version 7.2 update – <t class=\"t_lc\" contenteditable=\"false\">2026/12/14 03:59</t>",
+                "extra": "The purchasing of Gnostic Hymn, Gnostic Chorus, and Travel Notes for this Battle Pass will end on <t class=\"t_lc\" contenteditable=\"false\">2026/12/14 02:59</t>. Travelers can still complete Battle Pass Missions and claim rewards after the purchase period ends."
+              }
+            },
+            "uncertainties": [
+              "The Version 7.2 update date/time is not provided in this notice, so the start remains update-relative.",
+              "The notice does not explicitly state a timezone or UTC offset for the listed times; timeBasis is set to server_local with offset null.",
+              "No named featured character or weapon is specified; the designated 4-star weapon is unnamed."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "No parserCandidates were provided, and mergedWinners are for other notices and do not cover this Battle Pass.",
+          "Version 7.2 update anchor and server timezone offset are not specified in the notice."
+        ]
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-09",
+          "caseCode": "GENSHIN-21974-BP-MISS",
+          "findingIndex": 0,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Sacred Spirit Chronicle",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": "2026-11-04T00:00:00.000Z",
+          "endsAt": "2026-12-13T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-13T19:59:00.000Z",
+            "europe": "2026-12-14T02:59:00.000Z",
+            "america": "2026-12-14T08:59:00.000Z"
+          },
+          "addEnds": [
+            {
+              "purpose": "purchase_cutoff",
+              "raw": "2026/12/14 02:59",
+              "timeBasis": "server_local",
+              "offset": null,
+              "quoteMatch": "exact",
+              "converted": {
+                "asia": "2026-12-13T18:59:00.000Z",
+                "europe": "2026-12-14T01:59:00.000Z",
+                "america": "2026-12-14T07:59:00.000Z"
+              }
+            }
+          ],
+          "derivedId": "genshin:sacred-spirit-chronicle:2026-11-04",
+          "zodOk": true
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-10",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21168-V71-OK",
+      "rev": "dba863d",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21168",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21168.md",
+      "referenceClockUtc": "2026-11-02T13:39:57.000Z",
+      "noticeChars": 3069,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 23,
+      "fingerprint": "e51db08c49c61599180c6e576a83ce0fdd4e9870a18bf66c36a0675ef3ee2c49",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:42:01.736Z",
+      "ttfbMs": 443,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 7641,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 6233,
+        "completionTokens": 1121,
+        "reasoningTokens": 883
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.0016117739999999998,
+      "costPeakUsd": 0.0032235479999999997,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-10",
+        "status": "ok",
+        "abstentionReason": null,
+        "findings": [],
+        "uncertainties": [
+          "Notice gives an explicit start clock time (2026/09/30 10:00) but the two existing Stygian Onslaught feed winners use day-precision start anchors (2026-09-30T00:00:00.000Z) with startPrecision \"day\"; this is a deliberate day anchor rather than a conflicting boundary, so no patch is proposed.",
+          "Both feed winners for this content are labeled \"Version 7.1\" from hoyoverse news/166200; the notice text itself does not state a version number, so prior/next version Stygian IDs must be preserved and not overwritten when this notice recurs in a later cycle.",
+          "No regional timestamps appear in the notice text (server local time only); existing regionEnds already reflect standard Asia UTC+8 / Europe UTC+1 / America UTC-5 offsets for 10/10 03:59 and 11/03 03:59 server time."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-11",
+      "sampleGroup": "series1",
+      "caseCode": "GENSHIN-21168-V72-CHANGE",
+      "rev": "0f5c007",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21168",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21168.md",
+      "referenceClockUtc": "2026-11-09T14:03:58.000Z",
+      "noticeChars": 3067,
+      "parserCandidateCount": 0,
+      "mergedWinnerCount": 27,
+      "fingerprint": "044f91400a882ede5f4b2ceb98cfec344cd592c378871715032cba98bb4df882",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:42:06.742Z",
+      "ttfbMs": 568,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 14389,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 12981,
+        "completionTokens": 2087,
+        "reasoningTokens": 1391
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.003203574,
+      "costPeakUsd": 0.006407148,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-11",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "content_change",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Stygian Onslaught",
+              "type": "challenge",
+              "summary": "Limited-time combat challenge with the Disturbance Outbreak Ley Line state during the first 10 days. The Disturbance Outbreak (bonus Domain reward farming and Dire Prestige) ends 2026/11/21 03:59, while the overall event runs through 2026/12/15 03:59. This is a new cycle (updated dates) relative to the prior Version 7.1 Stygian Onslaught notice.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "2026/11/11 10:00",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": null
+              },
+              "end": {
+                "raw": "2026/12/15 03:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": null
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "subevent_end",
+                  "raw": "2026/11/21 03:59",
+                  "precision": "exact",
+                  "timeBasis": "server_local",
+                  "offset": null,
+                  "quote": "Disturbance Outbreak: 2026/11/11 10:00 - 2026/11/21 03:59"
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21168.md",
+              "noticeId": "21168",
+              "section": "Stygian Onslaught > 〓Event Duration〓",
+              "quotes": {
+                "title": "## Stygian Onslaught",
+                "timing": "Event Duration: 2026/11/11 10:00 - 2026/12/15 03:59",
+                "extra": "Disturbance Outbreak: 2026/11/11 10:00 - 2026/11/21 03:59"
+              }
+            },
+            "uncertainties": [
+              "Notice gives no explicit timezone/offset; times treated as server-local per official Genshin in-game notice convention, with per-region offsets (UTC+8/+1/-5) not stated in this notice.",
+              "Previous Notice (same noticeId 21168) listed 2026/09/30 10:00 - 2026/11/03 03:59 and Disturbance Outbreak 2026/09/30 10:00 - 2026/10/10 03:59; prior version IDs (genshin:stygian-onslaught-version-7-1:2026-09-30 and genshin:stygian-onslaught-disturbance-outbreak-version-7-1:2026-09-30) must be preserved and not overwritten by this new-cycle window."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "No parserCandidates present; mergedWinners only cover the prior Version 7.1 cycle, so the updated 2026/11/11–2026/12/15 window is unrepresented.",
+          "Timezone/offset not specified in notice text; exact UTC boundaries for each region were not computed."
+        ]
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-11",
+          "caseCode": "GENSHIN-21168-V72-CHANGE",
+          "findingIndex": 0,
+          "kind": "content_change",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Stygian Onslaught",
+          "quotes": {
+            "title": "exact",
+            "timing": "normalized",
+            "extra": "normalized"
+          },
+          "startsAt": "2026-11-11T00:00:00.000Z",
+          "endsAt": "2026-12-14T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-14T19:59:00.000Z",
+            "europe": "2026-12-15T02:59:00.000Z",
+            "america": "2026-12-15T08:59:00.000Z"
+          },
+          "addEnds": [
+            {
+              "purpose": "subevent_end",
+              "raw": "2026/11/21 03:59",
+              "timeBasis": "server_local",
+              "offset": null,
+              "quoteMatch": "normalized",
+              "converted": {
+                "asia": "2026-11-20T19:59:00.000Z",
+                "europe": "2026-11-21T02:59:00.000Z",
+                "america": "2026-11-21T08:59:00.000Z"
+              }
+            }
+          ],
+          "derivedId": "genshin:stygian-onslaught:2026-11-11",
+          "zodOk": true
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-12",
+      "sampleGroup": "series1",
+      "caseCode": "SYNTH-21974-WRONG-END",
+      "rev": "a25525c",
+      "snapshotPath": null,
+      "game": "genshin",
+      "noticeId": "21974",
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+      "referenceClockUtc": "2026-12-12T20:53:29.000Z",
+      "noticeChars": 2198,
+      "parserCandidateCount": 1,
+      "mergedWinnerCount": 1,
+      "fingerprint": "9eaec022168982a7880290980886790cbeb8df9d67ea0fc9b177ca04d47a6db6",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:42:14.814Z",
+      "ttfbMs": 341,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 2602,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 1194,
+        "completionTokens": 3226,
+        "reasoningTokens": 2073
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.002118924,
+      "costPeakUsd": 0.004237848,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-12",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "wrong_boundary",
+            "action": "patch_existing",
+            "targetEventId": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+            "event": {
+              "title": "Sacred Spirit Chronicle",
+              "type": "shop",
+              "summary": "Battle Pass period for Version 7.2 running from after the Version 7.2 update until 2026/12/14 03:59 server time; the existing candidate's end boundary (18:59Z, i.e. 02:59 server) is one hour early and actually matches the purchase cutoff, not the event end, and its start date is not stated in the notice (only an update-relative anchor is given).",
+              "recognitionSubjects": [
+                "Intertwined Fate",
+                "Travel Notes: Sacred Spirit",
+                "Rock-Paper-Scissors Companion"
+              ],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 7.2 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2026/12/14 03:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [
+              "startsAt",
+              "startPrecision",
+              "endsAt",
+              "regionEnds.asia",
+              "regionEnds.europe",
+              "regionEnds.america"
+            ],
+            "evidence": {
+              "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+              "noticeId": "21974",
+              "section": "Sacred Spirit Chronicle > 〓Event Duration〓",
+              "quotes": {
+                "title": "\"Sacred Spirit Chronicle\" Event Details",
+                "timing": "After the Version 7.2 update – 2026/12/14 03:59",
+                "extra": "Unlock Gnostic Hymn or Gnostic Chorus to further earn Intertwined Fate and a designated 4-star weapon! Purchase Gnostic Chorus directly to get the exclusive BP namecard \"Travel Notes: Sacred Spirit\" and Furnishing Blueprint \"Rock-Paper-Scissors Companion\" and Dust of Enlightenment."
+              }
+            },
+            "uncertainties": [
+              "The start is only given as \"After the Version 7.2 update\"; the notice contains no explicit start date/time, so the existing candidate's startsAt 2026-11-04T00:00:00Z cannot be verified from this notice and must not be treated as grounded.",
+              "Notice times are server-local wall clock; UTC values for the event end assume Asia UTC+8 (2026-12-13T19:59Z), Europe UTC+1 (2026-12-14T02:59Z), America UTC-5 (2026-12-14T08:59Z)."
+            ]
+          },
+          {
+            "kind": "missing_deadline",
+            "action": "patch_existing",
+            "targetEventId": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+            "event": {
+              "title": null,
+              "type": null,
+              "summary": "Distinct purchase cutoff for Gnostic Hymn, Gnostic Chorus, and Travel Notes at 2026/12/14 02:59 server time, one hour before the Battle Pass period ends; missions and reward claiming continue after the purchase period ends.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": null,
+              "end": null,
+              "additionalDeadlines": [
+                {
+                  "purpose": "purchase_cutoff",
+                  "raw": "2026/12/14 02:59",
+                  "precision": "exact",
+                  "timeBasis": "server_local",
+                  "offset": "+08:00",
+                  "quote": "※ The purchasing of Gnostic Hymn, Gnostic Chorus, and Travel Notes for this Battle Pass will end on 2026/12/14 02:59."
+                }
+              ]
+            },
+            "patchFields": [
+              "additionalDeadlines"
+            ],
+            "evidence": {
+              "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21974.md",
+              "noticeId": "21974",
+              "section": "Sacred Spirit Chronicle > 〓Event Details〓",
+              "quotes": {
+                "title": "\"Sacred Spirit Chronicle\" Event Details",
+                "timing": "※ The purchasing of Gnostic Hymn, Gnostic Chorus, and Travel Notes for this Battle Pass will end on 2026/12/14 02:59. Travelers can still complete Battle Pass Missions and claim rewards after the purchase period ends.",
+                "extra": "The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly."
+              }
+            },
+            "uncertainties": [
+              "Purchase cutoff is given as server-local wall clock only; regional UTC values not stated in the notice and must not be computed here.",
+              "Notice does not state a year-qualified absolute end for reward claiming beyond the event duration end 2026/12/14 03:59."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "Notice provides no explicit Version 7.2 update timestamp, so the update-relative start cannot be resolved from this notice alone.",
+          "Server-local times only; multi-region offsets assumed as Asia UTC+8 / Europe UTC+1 / America UTC-5 for verification of the existing candidate.",
+          "Reference clock (2026-12-12) is close to the event end; no previousNotice was supplied for this noticeId, so no cycle comparison was possible."
+        ]
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-12",
+          "caseCode": "SYNTH-21974-WRONG-END",
+          "findingIndex": 0,
+          "kind": "wrong_boundary",
+          "action": "patch_existing",
+          "targetEventId": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+          "title": "Sacred Spirit Chronicle",
+          "quotes": {
+            "title": "exact",
+            "timing": "normalized",
+            "extra": "exact"
+          },
+          "startsAt": "2026-11-04T00:00:00.000Z",
+          "endsAt": "2026-12-13T19:59:00.000Z",
+          "regionEnds": {
+            "asia": "2026-12-13T19:59:00.000Z",
+            "europe": "2026-12-14T02:59:00.000Z",
+            "america": "2026-12-14T08:59:00.000Z"
+          },
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-12",
+          "caseCode": "SYNTH-21974-WRONG-END",
+          "findingIndex": 1,
+          "kind": "missing_deadline",
+          "action": "patch_existing",
+          "targetEventId": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+          "title": null,
+          "quotes": {
+            "title": "exact",
+            "timing": "missing",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [
+            {
+              "purpose": "purchase_cutoff",
+              "raw": "2026/12/14 02:59",
+              "timeBasis": "server_local",
+              "offset": "+08:00",
+              "quoteMatch": "missing",
+              "converted": {
+                "asia": "2026-12-13T18:59:00.000Z",
+                "europe": "2026-12-14T01:59:00.000Z",
+                "america": "2026-12-14T07:59:00.000Z"
+              }
+            }
+          ],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-13",
+      "sampleGroup": "series1",
+      "caseCode": "NTE-1848664643358563-OK",
+      "rev": "192fcea",
+      "snapshotPath": null,
+      "game": "nte",
+      "noticeId": "1848664643358563",
+      "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+      "referenceClockUtc": "2026-11-29T00:00:00.000Z",
+      "noticeChars": 15908,
+      "parserCandidateCount": 14,
+      "mergedWinnerCount": 14,
+      "fingerprint": "2022f15674362a4f9c33f3c6e97035e13885eff5c9a39546df3d4d16582220a6",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:42:27.752Z",
+      "ttfbMs": 611,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 11900,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 10492,
+        "completionTokens": 7505,
+        "reasoningTokens": 4693
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.006081024,
+      "costPeakUsd": 0.012162048,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-13",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "\"Fortune's Bounty\" Event",
+              "type": "other",
+              "summary": "Progress-milestone event where Appraisers earn \"Fortune Coins\" and claim rewards including the open-world interactable \"Pop-Up Divination House\" (unlocked at 5,100 total progress) and the accessory \"Tiny Friend\" (unlocked at 3,000 total progress). No parser or feed row exists for this event.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "Nov 11 (after update)",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "Dec 23, 05:59 (server time)",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "7. Other Content > ● \"Fortune's Bounty\" Event",
+              "quotes": {
+                "title": "● \"Fortune's Bounty\" Event",
+                "timing": "Duration: Nov 11 (after update) – Dec 23, 05:59 (server time)",
+                "extra": "Reach progress milestones to claim rewards including the open-world interactable item \"Pop-Up Divination House\", the accessory \"Tiny Friend\""
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative (\"Nov 11 (after update)\"); the concrete anchor is the maintenance end, Nov 11, 2026, 11:00 (UTC+8), which is stated elsewhere in the notice but not in this entry.",
+              "\"server time\" is not expanded inline; notice uses (UTC+8) elsewhere, so UTC+8 assumed.",
+              "No canonical event ID supplied; must not be invented."
+            ]
+          },
+          {
+            "kind": "missing_deadline",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Akane Rin \"Dazzling Star\" Limited Board (redemption cutoff)",
+              "type": "banner",
+              "summary": "The Akane Rin \"Dazzling Star\" Limited Board ends Nov 11, 2026, 05:59 (UTC+8); cosmetic rewards from the board must be redeemed on the Void Perks event page before the event ends. No parser or feed row covers this closing deadline in this packet.",
+              "recognitionSubjects": [
+                "Akane Rin"
+              ],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": null,
+                "precision": "unknown",
+                "timeBasis": "unknown",
+                "offset": null
+              },
+              "end": {
+                "raw": "Nov 11, 2026, 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "Version 1.5 \"Once Upon a Glitched Call\" Patch Notes > Intro note (before [Maintenance & Compensation])",
+              "quotes": {
+                "title": "※ Akane Rin's \"Dazzling Star\" Limited Board is available until Nov 11, 2026, 05:59 (UTC+8).",
+                "timing": "is available until Nov 11, 2026, 05:59 (UTC+8)",
+                "extra": "Be sure to visit the Void Perks event page to redeem the cosmetic rewards from this board before the event ends."
+              }
+            },
+            "uncertainties": [
+              "Board start date is not given in this notice (it predates this patch note); only the closing cutoff is extractable.",
+              "An existing feed record for this board may already exist from an earlier notice under a different ID — reuse it rather than creating a duplicate."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "New Elyms Outfit \"Y2K Mystique\" (limited-time discount)",
+              "type": "shop",
+              "summary": "Elyms outfit \"Y2K Mystique\" is offered at a limited-time discount price of Riftcrystal x2,680 (from x3,280, 18% off) during the discount period; shop availability of the item itself is permanent, so the discount window is the actionable deadline.",
+              "recognitionSubjects": [
+                "Elyms",
+                "Y2K Mystique"
+              ],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "Nov 11 (after update)",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "Dec 23, 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "4. New Outfits & Accessories > ● New Elyms Outfit \"Y2K Mystique\" Added to Shop",
+              "quotes": {
+                "title": "● New Elyms Outfit \"Y2K Mystique\" Added to Shop",
+                "timing": "Discount Period: Nov 11 (after update) – Dec 23, 05:59 (UTC+8)",
+                "extra": "Original Price: Riftcrystal x3,280 (18% off, limited time) / Shop Availability: Permanent"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative (\"Nov 11 (after update)\") and has no explicit clock time.",
+              "Only the discount window is limited; the item remains permanently purchasable, so this card should be treated as a purchase-cutoff deadline, not an item availability end."
+            ]
+          },
+          {
+            "kind": "wrong_boundary",
+            "action": "patch_existing",
+            "targetEventId": "nte:fishing-frenzy:2026-11-23",
+            "event": {
+              "title": null,
+              "type": null,
+              "summary": null,
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "Nov 23, 05:00",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": "Dec 23, 05:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [
+              "start.raw",
+              "start.precision",
+              "start.timeBasis",
+              "start.offset",
+              "end.raw",
+              "end.precision",
+              "end.timeBasis",
+              "end.offset"
+            ],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "6. New Events > ● \"Fishing Frenzy\" Limited-Time Event",
+              "quotes": {
+                "title": "● \"Fishing Frenzy\" Limited-Time Event",
+                "timing": "Duration: Nov 23, 05:00 – Dec 23, 05:59 (server time)",
+                "extra": "head to the \"Sea Angler\" fishing spot at Nacupeda Park to take part and raise your fishing level"
+              }
+            },
+            "uncertainties": [
+              "Existing candidate carries day-precision boundaries (2026-11-23T00:00:00Z / 2026-12-23T00:00:00Z) that do not match the notice's stated 05:00 start and 05:59 end on a UTC+8 server clock.",
+              "\"server time\" is not expanded inline in this entry; UTC+8 is used based on the notice's other (UTC+8) timestamps for this single-server game."
+            ]
+          },
+          {
+            "kind": "wrong_boundary",
+            "action": "patch_existing",
+            "targetEventId": "nte:pixel-surge:2026-11-16",
+            "event": {
+              "title": null,
+              "type": null,
+              "summary": null,
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "Nov 16, 05:00",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": "Nov 23, 04:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [
+              "start.raw",
+              "start.precision",
+              "start.timeBasis",
+              "start.offset",
+              "end.raw",
+              "end.precision",
+              "end.timeBasis",
+              "end.offset"
+            ],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "6. New Events > ● \"Pixel Surge\" Limited-Time Event",
+              "quotes": {
+                "title": "● \"Pixel Surge\" Limited-Time Event",
+                "timing": "Event Duration: Nov 16, 05:00 – Nov 23, 04:59 (server time)",
+                "extra": "Each day, double rewards apply to up to 120 Character Pixels spent. Unused daily allowance carries over, up to a total cap of 840 Character Pixels for the whole event."
+              }
+            },
+            "uncertainties": [
+              "Existing candidate carries day-precision boundaries (2026-11-16T00:00:00Z / 2026-11-23T00:00:00Z) that do not match the notice's stated 05:00 start and 04:59 end on a UTC+8 server clock.",
+              "\"server time\" is not expanded inline in this entry; UTC+8 assumed per the notice's other timestamps."
+            ]
+          },
+          {
+            "kind": "wrong_boundary",
+            "action": "patch_existing",
+            "targetEventId": "nte:gold-clash:2026-11-23",
+            "event": {
+              "title": null,
+              "type": null,
+              "summary": null,
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "Nov 23, 05:00",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": "Dec 7, 04:59",
+                "precision": "exact",
+                "timeBasis": "server_local",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [
+              "start.raw",
+              "start.precision",
+              "start.timeBasis",
+              "start.offset",
+              "end.raw",
+              "end.precision",
+              "end.timeBasis",
+              "end.offset"
+            ],
+            "evidence": {
+              "sourceUrl": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358563",
+              "noticeId": "1848664643358563",
+              "section": "6. New Events > ● \"Gold Clash\" Limited-Time Event",
+              "quotes": {
+                "title": "● \"Gold Clash\" Limited-Time Event",
+                "timing": "Duration: Nov 23, 05:00 – Dec 7, 04:59 (server time)",
+                "extra": "During the event, earn Fons at 2x efficiency in \"Pink Paws Heist\"."
+              }
+            },
+            "uncertainties": [
+              "Existing candidate carries day-precision boundaries (2026-11-23T00:00:00Z / 2026-12-07T00:00:00Z) that do not match the notice's stated 05:00 start and 04:59 end on a UTC+8 server clock.",
+              "\"server time\" is not expanded inline in this entry; UTC+8 assumed per the notice's other timestamps."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "No UTC conversions were computed; all times are copied verbatim with server_local (UTC+8) or update_relative basis.",
+          "Update-relative banner/arc starts (\"Nov 11 (after update)\") are recorded by the parser as day-precision 2026-11-11T00:00:00Z, which falls inside the maintenance window (Nov 10, 2026 22:00Z – Nov 11, 2026 03:00Z); these were left unpatched as day-precision approximations rather than wrong boundaries.",
+          "Maintenance \"Nov 11, 2026, 06:00 – 11:00 (UTC+8)\" may end earlier or later than scheduled, so update-relative starts have no fixed clock anchor.",
+          "\"Pink Paws Heist\" is temporarily unavailable starting Nov 11, 05:30 (UTC+8) and reopens when maintenance ends; no independent limited-time window with an end date is stated, so no card was proposed.",
+          "\"server time\" is never expanded inline in this notice; UTC+8 is assumed for this single-server game based on the notice's (UTC+8) timestamps."
+        ]
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 0,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "\"Fortune's Bounty\" Event",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 1,
+          "kind": "missing_deadline",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Akane Rin \"Dazzling Star\" Limited Board (redemption cutoff)",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": "2026-11-10T21:59:00.000Z",
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 2,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "New Elyms Outfit \"Y2K Mystique\" (limited-time discount)",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "missing"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 3,
+          "kind": "wrong_boundary",
+          "action": "patch_existing",
+          "targetEventId": "nte:fishing-frenzy:2026-11-23",
+          "title": null,
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 4,
+          "kind": "wrong_boundary",
+          "action": "patch_existing",
+          "targetEventId": "nte:pixel-surge:2026-11-16",
+          "title": null,
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        },
+        {
+          "packetId": "PKT-13",
+          "caseCode": "NTE-1848664643358563-OK",
+          "findingIndex": 5,
+          "kind": "wrong_boundary",
+          "action": "patch_existing",
+          "targetEventId": "nte:gold-clash:2026-11-23",
+          "title": null,
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": null,
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": null,
+          "zodOk": "n/a (patch/missing start)"
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-14",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-667252863011917056-OK-1",
+      "rev": "83f5172",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "667252863011917056",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+      "referenceClockUtc": "2026-12-04T23:58:47.000Z",
+      "noticeChars": 30649,
+      "parserCandidateCount": 14,
+      "mergedWinnerCount": 14,
+      "fingerprint": "b3217da571af8af8b773594cd70a964e133e2659769f5b208fdfede7a7c98e2f",
+      "cacheHit": false,
+      "reusedFromPacketId": null,
+      "apiCalls": 1,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:42:54.394Z",
+      "ttfbMs": 609,
+      "wallClockMs": null,
+      "finishReason": "stop",
+      "usage": {
+        "promptTokens": 15751,
+        "cacheHitTokens": 1408,
+        "cacheMissTokens": 14343,
+        "completionTokens": 9885,
+        "reasoningTokens": 7550
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0.008086674,
+      "costPeakUsd": 0.016173348,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-14",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Return to Ridu: Dreams Reborn",
+              "type": "other",
+              "summary": "Invite friends to return to or register for the game to earn up to Polychrome ×340, plus a lucky draw for a mobile phone, game console, merch, and Polychromes. Limited-time event running from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "7. New Events > Return to Ridu: Dreams Reborn",
+              "quotes": {
+                "title": "Return to Ridu: Dreams Reborn",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "Invite friends to return or register for the game and earn up to Polychrome ×340!"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion (update begins 2026/12/02 06:00 UTC+8).",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Enigma of the Labyrinth: Auction Tycoon",
+              "type": "other",
+              "summary": "New Enigma of the Labyrinth gameplay (Auction Tycoon, Processing Gold, Research Center Investigation) available from the Version 3.4 update; participating grants Polychromes, the Proxy accessory \"Who Else But Snake,\" and other rewards. The Auction Tycoon gameplay is limited-time and closes at 2027/01/13 05:59:59 (UTC+8), after which its limited-time rewards can no longer be claimed.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "subevent_end",
+                  "raw": "2027/01/13 05:59:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Enigma of the Labyrinth: Auction Tycoon",
+              "quotes": {
+                "title": "Enigma of the Labyrinth: Auction Tycoon",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "The gameplay-close cutoff (05:59:59) differs by one second from the stated event end (05:59) and is listed separately.",
+              "No parser or merged winner candidate exists for this gameplay."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Opening Act: Enter the Knight",
+              "type": "other",
+              "summary": "Limited-time gameplay event with four acts of Primary and Secondary Commissions (requires Inter-Knot Lv. 45). Rewards include the exclusive avatar \"Bangboo Knight, Reporting!\", leaderboard title \"Best Action Director,\" Polychromes, and Hi-Fi Master Copies. Runs from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Opening Act: Enter the Knight",
+              "quotes": {
+                "title": "Opening Act: Enter the Knight",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "• Complete all commissions to earn the exclusive avatar &quot;Bangboo Knight, Reporting!&quot;"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_deadline",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Version 3.4 \"The Finality of the Day\" Update",
+              "type": "maintenance",
+              "summary": "Version 3.4 update maintenance begins 2026/12/02 06:00 (UTC+8) and is expected to take about five hours. Separate compensation claim cutoffs: Server Update Compensation (Polychrome ×300) claimable until the end of Version 3.4 on 2027/01/13 06:00 (UTC+8); Issue Fix Compensation (Polychrome ×300) must be claimed before 2027/01/01 23:59 (UTC+8), with the in-game mail expiring after 30 days.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "2026/12/02 06:00 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": null,
+                "precision": "unknown",
+                "timeBasis": "unknown",
+                "offset": null
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/13 06:00 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ Can be claimed until the end of Version 3.4. Please note that Version 3.4 will run for 42 days, ending on 2027/01/13 06:00 (UTC+8)."
+                },
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/01 23:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "Version 3.4 \"The Finality of the Day\" Update Announcement > [Update Start Time] / [Compensation Details]",
+              "quotes": {
+                "title": "Version 3.4 \"The Finality of the Day\" Update Announcement",
+                "timing": "[Update Start Time]\n2026/12/02 06:00 (UTC+8)\nIt will take about five hours to complete.",
+                "extra": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+              }
+            },
+            "uncertainties": [
+              "Maintenance end time is only described as approximately five hours; no explicit end timestamp is given, so end is left null.",
+              "Compensation claim cutoffs (2027/01/13 06:00 and 2027/01/01 23:59 UTC+8) are version-wide reward deadlines with no dedicated event card in parser candidates or merged winners."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "Several parser/winner candidates use day-precision start placeholders at 00:00:00Z (e.g., Advanced Bounty: Area Patrol 2026-12-14T00:00:00Z vs notice 2026/12/14 04:00 server time; Surprises Are on the Way 2027-01-01T00:00:00Z vs notice 2027/01/01 10:00 server time). These resolve to the correct server-side day but not the exact start instant; they were not treated as boundary errors in this packet because startPrecision is declared as \"day\".",
+          "All end timestamps in existing candidates match the notice when converted with the standard server offsets (Asia UTC+8, Europe UTC+1, America UTC-5) for \"server time\" events and UTC+8 for events explicitly labeled (UTC+8).",
+          "No previousNotice was supplied for this noticeId, so no cross-version content_change comparison was performed; prior version event IDs must be preserved if this window is added for Version 3.4.",
+          "Cosmetic shop items (Sunbringer: Moonlit Promenade, Robin: Cosmic Beat, Starlit Stroll gift) share the 2027/01/13 05:59 (UTC+8) version-end boundary and were not proposed as separate calendar cards."
+        ]
+      },
+      "deterministicAudit": [
+        {
+          "packetId": "PKT-14",
+          "caseCode": "ZZZ-667252863011917056-OK-1",
+          "findingIndex": 0,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Return to Ridu: Dreams Reborn",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": "2026-12-02T00:00:00.000Z",
+          "endsAt": "2027-01-12T21:59:00.000Z",
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": "zzz:return-to-ridu-dreams-reborn:2026-12-02",
+          "zodOk": true
+        },
+        {
+          "packetId": "PKT-14",
+          "caseCode": "ZZZ-667252863011917056-OK-1",
+          "findingIndex": 1,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Enigma of the Labyrinth: Auction Tycoon",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": "2026-12-02T00:00:00.000Z",
+          "endsAt": "2027-01-12T21:59:00.000Z",
+          "regionEnds": null,
+          "addEnds": [
+            {
+              "purpose": "subevent_end",
+              "raw": "2027/01/13 05:59:59 (UTC+8)",
+              "timeBasis": "fixed_offset",
+              "offset": "+08:00",
+              "quoteMatch": "exact",
+              "converted": {
+                "utc": "2027-01-12T21:59:59.000Z"
+              }
+            }
+          ],
+          "derivedId": "zzz:enigma-of-the-labyrinth-auction-tycoon:2026-12-02",
+          "zodOk": true
+        },
+        {
+          "packetId": "PKT-14",
+          "caseCode": "ZZZ-667252863011917056-OK-1",
+          "findingIndex": 2,
+          "kind": "missing_event",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Opening Act: Enter the Knight",
+          "quotes": {
+            "title": "exact",
+            "timing": "exact",
+            "extra": "exact"
+          },
+          "startsAt": "2026-12-02T00:00:00.000Z",
+          "endsAt": "2027-01-12T21:59:00.000Z",
+          "regionEnds": null,
+          "addEnds": [],
+          "derivedId": "zzz:opening-act-enter-the-knight:2026-12-02",
+          "zodOk": true
+        },
+        {
+          "packetId": "PKT-14",
+          "caseCode": "ZZZ-667252863011917056-OK-1",
+          "findingIndex": 3,
+          "kind": "missing_deadline",
+          "action": "create_candidate",
+          "targetEventId": null,
+          "title": "Version 3.4 \"The Finality of the Day\" Update",
+          "quotes": {
+            "title": "exact",
+            "timing": "normalized",
+            "extra": "exact"
+          },
+          "startsAt": "2026-12-02T00:00:00.000Z",
+          "endsAt": null,
+          "regionEnds": null,
+          "addEnds": [
+            {
+              "purpose": "reward_claim",
+              "raw": "2027/01/13 06:00 (UTC+8)",
+              "timeBasis": "fixed_offset",
+              "offset": "+08:00",
+              "quoteMatch": "exact",
+              "converted": {
+                "utc": "2027-01-12T22:00:00.000Z"
+              }
+            },
+            {
+              "purpose": "reward_claim",
+              "raw": "2027/01/01 23:59 (UTC+8)",
+              "timeBasis": "fixed_offset",
+              "offset": "+08:00",
+              "quoteMatch": "exact",
+              "converted": {
+                "utc": "2027-01-01T15:59:00.000Z"
+              }
+            }
+          ],
+          "derivedId": "zzz:version-3-4-the-finality-of-the-day-update:2026-12-02",
+          "zodOk": true
+        }
+      ]
+    },
+    {
+      "packetId": "PKT-15",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-667252863011917056-REPEAT-2",
+      "rev": "0f1f020",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "667252863011917056",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+      "referenceClockUtc": "2026-12-05T14:31:41.000Z",
+      "noticeChars": 30649,
+      "parserCandidateCount": 14,
+      "mergedWinnerCount": 14,
+      "fingerprint": "b3217da571af8af8b773594cd70a964e133e2659769f5b208fdfede7a7c98e2f",
+      "cacheHit": true,
+      "reusedFromPacketId": "PKT-14",
+      "apiCalls": 0,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:43:31.000Z",
+      "ttfbMs": 0,
+      "wallClockMs": null,
+      "finishReason": "cache_hit",
+      "usage": {
+        "promptTokens": 0,
+        "cacheHitTokens": 0,
+        "cacheMissTokens": 0,
+        "completionTokens": 0,
+        "reasoningTokens": 0
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0,
+      "costPeakUsd": 0,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-14",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Return to Ridu: Dreams Reborn",
+              "type": "other",
+              "summary": "Invite friends to return to or register for the game to earn up to Polychrome ×340, plus a lucky draw for a mobile phone, game console, merch, and Polychromes. Limited-time event running from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "7. New Events > Return to Ridu: Dreams Reborn",
+              "quotes": {
+                "title": "Return to Ridu: Dreams Reborn",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "Invite friends to return or register for the game and earn up to Polychrome ×340!"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion (update begins 2026/12/02 06:00 UTC+8).",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Enigma of the Labyrinth: Auction Tycoon",
+              "type": "other",
+              "summary": "New Enigma of the Labyrinth gameplay (Auction Tycoon, Processing Gold, Research Center Investigation) available from the Version 3.4 update; participating grants Polychromes, the Proxy accessory \"Who Else But Snake,\" and other rewards. The Auction Tycoon gameplay is limited-time and closes at 2027/01/13 05:59:59 (UTC+8), after which its limited-time rewards can no longer be claimed.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "subevent_end",
+                  "raw": "2027/01/13 05:59:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Enigma of the Labyrinth: Auction Tycoon",
+              "quotes": {
+                "title": "Enigma of the Labyrinth: Auction Tycoon",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "The gameplay-close cutoff (05:59:59) differs by one second from the stated event end (05:59) and is listed separately.",
+              "No parser or merged winner candidate exists for this gameplay."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Opening Act: Enter the Knight",
+              "type": "other",
+              "summary": "Limited-time gameplay event with four acts of Primary and Secondary Commissions (requires Inter-Knot Lv. 45). Rewards include the exclusive avatar \"Bangboo Knight, Reporting!\", leaderboard title \"Best Action Director,\" Polychromes, and Hi-Fi Master Copies. Runs from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Opening Act: Enter the Knight",
+              "quotes": {
+                "title": "Opening Act: Enter the Knight",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "• Complete all commissions to earn the exclusive avatar &quot;Bangboo Knight, Reporting!&quot;"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_deadline",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Version 3.4 \"The Finality of the Day\" Update",
+              "type": "maintenance",
+              "summary": "Version 3.4 update maintenance begins 2026/12/02 06:00 (UTC+8) and is expected to take about five hours. Separate compensation claim cutoffs: Server Update Compensation (Polychrome ×300) claimable until the end of Version 3.4 on 2027/01/13 06:00 (UTC+8); Issue Fix Compensation (Polychrome ×300) must be claimed before 2027/01/01 23:59 (UTC+8), with the in-game mail expiring after 30 days.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "2026/12/02 06:00 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": null,
+                "precision": "unknown",
+                "timeBasis": "unknown",
+                "offset": null
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/13 06:00 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ Can be claimed until the end of Version 3.4. Please note that Version 3.4 will run for 42 days, ending on 2027/01/13 06:00 (UTC+8)."
+                },
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/01 23:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "Version 3.4 \"The Finality of the Day\" Update Announcement > [Update Start Time] / [Compensation Details]",
+              "quotes": {
+                "title": "Version 3.4 \"The Finality of the Day\" Update Announcement",
+                "timing": "[Update Start Time]\n2026/12/02 06:00 (UTC+8)\nIt will take about five hours to complete.",
+                "extra": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+              }
+            },
+            "uncertainties": [
+              "Maintenance end time is only described as approximately five hours; no explicit end timestamp is given, so end is left null.",
+              "Compensation claim cutoffs (2027/01/13 06:00 and 2027/01/01 23:59 UTC+8) are version-wide reward deadlines with no dedicated event card in parser candidates or merged winners."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "Several parser/winner candidates use day-precision start placeholders at 00:00:00Z (e.g., Advanced Bounty: Area Patrol 2026-12-14T00:00:00Z vs notice 2026/12/14 04:00 server time; Surprises Are on the Way 2027-01-01T00:00:00Z vs notice 2027/01/01 10:00 server time). These resolve to the correct server-side day but not the exact start instant; they were not treated as boundary errors in this packet because startPrecision is declared as \"day\".",
+          "All end timestamps in existing candidates match the notice when converted with the standard server offsets (Asia UTC+8, Europe UTC+1, America UTC-5) for \"server time\" events and UTC+8 for events explicitly labeled (UTC+8).",
+          "No previousNotice was supplied for this noticeId, so no cross-version content_change comparison was performed; prior version event IDs must be preserved if this window is added for Version 3.4.",
+          "Cosmetic shop items (Sunbringer: Moonlit Promenade, Robin: Cosmic Beat, Starlit Stroll gift) share the 2027/01/13 05:59 (UTC+8) version-end boundary and were not proposed as separate calendar cards."
+        ]
+      },
+      "deterministicAudit": []
+    },
+    {
+      "packetId": "PKT-16",
+      "sampleGroup": "series1",
+      "caseCode": "ZZZ-667252863011917056-REPEAT-3",
+      "rev": "ad21c29",
+      "snapshotPath": null,
+      "game": "zzz",
+      "noticeId": "667252863011917056",
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+      "referenceClockUtc": "2026-12-05T23:19:31.000Z",
+      "noticeChars": 30649,
+      "parserCandidateCount": 14,
+      "mergedWinnerCount": 14,
+      "fingerprint": "b3217da571af8af8b773594cd70a964e133e2659769f5b208fdfede7a7c98e2f",
+      "cacheHit": true,
+      "reusedFromPacketId": "PKT-14",
+      "apiCalls": 0,
+      "retries": 0,
+      "startedAtUtc": "2026-12-13T14:43:31.000Z",
+      "ttfbMs": 0,
+      "wallClockMs": null,
+      "finishReason": "cache_hit",
+      "usage": {
+        "promptTokens": 0,
+        "cacheHitTokens": 0,
+        "cacheMissTokens": 0,
+        "completionTokens": 0,
+        "reasoningTokens": 0
+      },
+      "costActualTier": "offPeak",
+      "costActualUsd": 0,
+      "costPeakUsd": 0,
+      "error": null,
+      "rawModelResponse": {
+        "schemaVersion": 1,
+        "packetId": "PKT-14",
+        "status": "findings",
+        "abstentionReason": null,
+        "findings": [
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Return to Ridu: Dreams Reborn",
+              "type": "other",
+              "summary": "Invite friends to return to or register for the game to earn up to Polychrome ×340, plus a lucky draw for a mobile phone, game console, merch, and Polychromes. Limited-time event running from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "7. New Events > Return to Ridu: Dreams Reborn",
+              "quotes": {
+                "title": "Return to Ridu: Dreams Reborn",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "Invite friends to return or register for the game and earn up to Polychrome ×340!"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion (update begins 2026/12/02 06:00 UTC+8).",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Enigma of the Labyrinth: Auction Tycoon",
+              "type": "other",
+              "summary": "New Enigma of the Labyrinth gameplay (Auction Tycoon, Processing Gold, Research Center Investigation) available from the Version 3.4 update; participating grants Polychromes, the Proxy accessory \"Who Else But Snake,\" and other rewards. The Auction Tycoon gameplay is limited-time and closes at 2027/01/13 05:59:59 (UTC+8), after which its limited-time rewards can no longer be claimed.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "subevent_end",
+                  "raw": "2027/01/13 05:59:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Enigma of the Labyrinth: Auction Tycoon",
+              "quotes": {
+                "title": "Enigma of the Labyrinth: Auction Tycoon",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "※ The Auction Tycoon gameplay is limited-time and will close at 2027/01/13 05:59:59 (UTC+8). After this, the gameplay will no longer be available, and the limited-time rewards can no longer be claimed. Please participate on time."
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "The gameplay-close cutoff (05:59:59) differs by one second from the stated event end (05:59) and is listed separately.",
+              "No parser or merged winner candidate exists for this gameplay."
+            ]
+          },
+          {
+            "kind": "missing_event",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Opening Act: Enter the Knight",
+              "type": "other",
+              "summary": "Limited-time gameplay event with four acts of Primary and Secondary Commissions (requires Inter-Knot Lv. 45). Rewards include the exclusive avatar \"Bangboo Knight, Reporting!\", leaderboard title \"Best Action Director,\" Polychromes, and Hi-Fi Master Copies. Runs from the Version 3.4 update until 2027/01/13 05:59 (UTC+8).",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "After the Version 3.4 update",
+                "precision": "unknown",
+                "timeBasis": "update_relative",
+                "offset": null
+              },
+              "end": {
+                "raw": "2027/01/13 05:59 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "additionalDeadlines": []
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "8. New Gameplay > Opening Act: Enter the Knight",
+              "quotes": {
+                "title": "Opening Act: Enter the Knight",
+                "timing": "Event Duration: After the Version 3.4 update – 2027/01/13 05:59 (UTC+8)",
+                "extra": "• Complete all commissions to earn the exclusive avatar &quot;Bangboo Knight, Reporting!&quot;"
+              }
+            },
+            "uncertainties": [
+              "Start is update-relative; exact start instant depends on Version 3.4 update completion.",
+              "No parser or merged winner candidate exists for this event."
+            ]
+          },
+          {
+            "kind": "missing_deadline",
+            "action": "create_candidate",
+            "targetEventId": null,
+            "event": {
+              "title": "Version 3.4 \"The Finality of the Day\" Update",
+              "type": "maintenance",
+              "summary": "Version 3.4 update maintenance begins 2026/12/02 06:00 (UTC+8) and is expected to take about five hours. Separate compensation claim cutoffs: Server Update Compensation (Polychrome ×300) claimable until the end of Version 3.4 on 2027/01/13 06:00 (UTC+8); Issue Fix Compensation (Polychrome ×300) must be claimed before 2027/01/01 23:59 (UTC+8), with the in-game mail expiring after 30 days.",
+              "recognitionSubjects": [],
+              "provenanceStatus": "official",
+              "start": {
+                "raw": "2026/12/02 06:00 (UTC+8)",
+                "precision": "exact",
+                "timeBasis": "fixed_offset",
+                "offset": "+08:00"
+              },
+              "end": {
+                "raw": null,
+                "precision": "unknown",
+                "timeBasis": "unknown",
+                "offset": null
+              },
+              "additionalDeadlines": [
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/13 06:00 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "※ Can be claimed until the end of Version 3.4. Please note that Version 3.4 will run for 42 days, ending on 2027/01/13 06:00 (UTC+8)."
+                },
+                {
+                  "purpose": "reward_claim",
+                  "raw": "2027/01/01 23:59 (UTC+8)",
+                  "precision": "exact",
+                  "timeBasis": "fixed_offset",
+                  "offset": "+08:00",
+                  "quote": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+                }
+              ]
+            },
+            "patchFields": [],
+            "evidence": {
+              "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+              "noticeId": "667252863011917056",
+              "section": "Version 3.4 \"The Finality of the Day\" Update Announcement > [Update Start Time] / [Compensation Details]",
+              "quotes": {
+                "title": "Version 3.4 \"The Finality of the Day\" Update Announcement",
+                "timing": "[Update Start Time]\n2026/12/02 06:00 (UTC+8)\nIt will take about five hours to complete.",
+                "extra": "Please log in to the game and claim the compensation before 2027/01/01 23:59 (UTC+8)."
+              }
+            },
+            "uncertainties": [
+              "Maintenance end time is only described as approximately five hours; no explicit end timestamp is given, so end is left null.",
+              "Compensation claim cutoffs (2027/01/13 06:00 and 2027/01/01 23:59 UTC+8) are version-wide reward deadlines with no dedicated event card in parser candidates or merged winners."
+            ]
+          }
+        ],
+        "uncertainties": [
+          "Several parser/winner candidates use day-precision start placeholders at 00:00:00Z (e.g., Advanced Bounty: Area Patrol 2026-12-14T00:00:00Z vs notice 2026/12/14 04:00 server time; Surprises Are on the Way 2027-01-01T00:00:00Z vs notice 2027/01/01 10:00 server time). These resolve to the correct server-side day but not the exact start instant; they were not treated as boundary errors in this packet because startPrecision is declared as \"day\".",
+          "All end timestamps in existing candidates match the notice when converted with the standard server offsets (Asia UTC+8, Europe UTC+1, America UTC-5) for \"server time\" events and UTC+8 for events explicitly labeled (UTC+8).",
+          "No previousNotice was supplied for this noticeId, so no cross-version content_change comparison was performed; prior version event IDs must be preserved if this window is added for Version 3.4.",
+          "Cosmetic shop items (Sunbringer: Moonlit Promenade, Robin: Cosmic Beat, Starlit Stroll gift) share the 2027/01/13 05:59 (UTC+8) version-end boundary and were not proposed as separate calendar cards."
+        ]
+      },
+      "deterministicAudit": []
+    }
+  ]
+}

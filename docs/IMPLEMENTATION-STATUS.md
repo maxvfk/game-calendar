@@ -1,31 +1,40 @@
-## AM-2A — offline DeepSeek Flash feasibility (`FAIL`, 2026-12-13)
+## AM-2A — offline DeepSeek Flash feasibility: Series 1 (`v2`, `FAIL`) & Series 2 (`v3`, `FAIL` raw / 100% repeated pass, 2026-12-13)
 
-Executed under frozen protocol [`am-2a-v2-2026-12-13`](tasks/AM-2-EVALUATION.md)
-(locked before paid calls) on `deepseek-flash` (`reasoning_effort=high`,
-`max_tokens=16384`, \$1.00 cap). Actual spend: **\$0.05243** off-peak
-(**\$0.10485** peak equivalent), 14 API calls across 12 unique packets + 4
-pre-call fingerprint cache hits (**0** repeat API calls). Full report:
-[am-2a-results.md](evidence/am-2a-results.md).
-
-- **Verdict: `FAIL` (AM-2B stays locked).** Two gates failed: (1) on NTE 1.5
-  (`1848664643358563`), DeepSeek assumed `offset: "+08:00"` for unexpanded
-  `(server time)` and proposed three Grade-D `wrong_boundary` patches on
-  intentionally `day`-precision rows (`fishing-frenzy`, `pixel-surge`,
-  `gold-clash`); (2) the primary partial-omission control (HSR `1457`, 24.8 KB)
-  exhausted `max_tokens=16384` on reasoning (`finish_reason=length`, 0 content)
-  on both attempts.
-- **Dual-role signal:** Strong on every completed in-scope case — 2/2 mandatory
-  abstentions (`1849827110423083`, `21969`), 4/4 cache reuse, 3/3 non-NTE
-  false-alarm controls (`21890`, `21168` v7.1, `711156617370927265`), 5/5
-  completed Genshin omissions/changes (`21982`, `21974`, `21168` v7.2) + 1/1
-  synthetic mutation (`PKT-12`), all graded **A** (2) or **B** (3) with exact
-  deterministic regional UTC conversion and `ReviewedBatch.parse()` pass. Also
-  surfaced two real unparsed ZZZ 3.4 Section 8 events (*Auction Tycoon*,
-  *Opening Act: Enter the Knight*, Grade A) and NTE `"Fortune's Bounty"`.
-- **Next decision:** Proceed to **AM-1** (HSR Lightward remains #1 before the
-  Dec 23 4.8 turnover) and **AM-3B** without delaying for AM-2. Any future
-  re-check requires separate capped GO (fixing `max_tokens`/chunking, strict
-  ban on timezone inference, and policy scope filtering).
+- **Series 1 (`am-2a-v2-2026-12-13`, preserved unchanged):** **`FAIL`**
+  ([am-2a-results.md](evidence/am-2a-results.md), raw log
+  [am-2a-v2-responses.json](evidence/am-2a-v2-responses.json)). `deepseek-flash`
+  (`reasoning_effort=high`, `max_tokens=16384`, 14 API calls + 4 cache hits,
+  \$0.05243 actual / \$0.10485 peak). Failed on NTE `(server time)` `+08:00`
+  assumption (3 Grade-D false patches) and `PKT-07` HSR `1457` hitting
+  `max_tokens=16384` (`finish_reason=length`).
+- **Series 2 (`am-2a-v3-2026-12-13`, frozen in `29d0f6b` prior to paid calls):**
+  **`FAIL`** on raw-model safety gate, **0 bad dates post-normalizer**
+  ([am-2a-v3-results.md](evidence/am-2a-v3-results.md), raw log
+  [am-2a-v3-responses.json](evidence/am-2a-v3-responses.json)). `deepseek-flash`
+  (`reasoning_effort=high`, `max_tokens` omitted → 64K API thinking default,
+  general-purpose Domain Context from `AGENTS.md` and code, 17 API calls + 4
+  cache hits, \$0.04694 actual / \$0.09387 peak; **combined S1+S2 spend:
+  \$0.09936 actual / \$0.19872 peak** vs \$1.00 cap):
+  - **Repeated Series 1 set (`PKT-01..PKT-16`):** **100% PASS** — 0 incomplete
+    (`HSR 1457` solved all 3 Lightward phases as Grade A in 31.7 s), 0 NTE
+    timezone violations (`PKT-13` emitted only `"Fortune's Bounty"` at `day`
+    precision), 0 policy false alarms (`PKT-14` emitted only 2 genuine ZZZ
+    Section 8 misses), 8/8 targeted challenge findings Grade **A**, 4/4 cache
+    hits, and 44% cheaper / 2.2× faster than v2 (\$0.02953 vs \$0.05243).
+  - **Independent unseen sample (`PKT-17..PKT-21`, 4 games incl. WuWa):**
+    **4/5 PASS** (caught missed WuWa `5830` Hiyuki banner from Kuro `Conven`
+    typo, HSR `1452` dual purchase cutoffs via `patch_existing`, Genshin `3364`
+    *Ley Line Overflow* — all Grade **A** — plus NTE `Offline Equations` `ok`),
+    **1/5 raw-model FAIL** on unseen yearless standalone NTE `1851095567576773`
+    (`PKT-20`: returned `findings` citing `referenceClockUtc` instead of
+    `abstain`, though it did not fabricate `"2026"` in `end.raw` and the
+    deterministic normalizer immediately rejected it).
+- **Next decision:** AM-2B stays locked pending operator decision (either keep
+  AM-2 skipped and proceed to **AM-1** HSR Lightward before Dec 23 + **AM-3B**,
+  or authorize AM-2B only after enforcing deterministic yearless rejection and
+  removing `referenceClockUtc` from LLM date extraction). Also triage the live
+  unparsed gaps surfaced in `605ac18` (WuWa `5830` Hiyuki banner, Genshin
+  `3364` Ley Line Overflow, HSR `1452` Nameless Honor purchase cutoffs).
 
 ## AM-3A — baseline and draft routine (2026-12-13)
 
