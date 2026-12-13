@@ -236,7 +236,7 @@
       "reviewedAt": "2026-12-13T15:37:00.000Z",
       "title": "Fortune's Bounty",
       "type": "other",
-      "summary": "Version 1.5 progress milestone event rewarding 'Pop-Up Divination House', 'Tiny Friend', dice, and materials. Notice lists 'Dec 23, 05:59 (server time)' without an explicit UTC offset, so end stays day precision.",
+      "summary": "Earn Fortune Coins and reach progress milestones for rewards including the Pop-Up Divination House, the accessory Tiny Friend, dice and materials. Ends Dec 23, 05:59 server time.",
       "startsAt": "2026-11-11T00:00:00.000Z",
       "startPrecision": "day",
       "endsAt": "2026-12-23T00:00:00.000Z",
