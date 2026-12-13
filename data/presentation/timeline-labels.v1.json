@@ -1162,10 +1162,11 @@
     },
     {
       "eventId": "hsr:version-4-7-nameless-honor:2026-11-11",
-      "fingerprint": "sha256:0029a51795c40ed2842124c11b0e582bfee6746879f09f575d0dd75f1bdca4cd",
+      "fingerprint": "sha256:d0ef8cc04e5161a3bff6ae790624fb98e983f3698220d49556f8e11711c65e22",
       "rulesVersion": "v1",
-      "decision": "keep_original",
-      "reason": "The versioned battle-pass name is already clear and distinctive."
+      "decision": "label",
+      "timelineTitle": "Version 4.7 Battle Pass: Nameless Honor",
+      "reason": "Makes the Battle Pass category explicit while preserving the version and official name."
     },
     {
       "eventId": "wuwa:second-coming-of-solaris-unwritten-dreams:2026-11-12",
@@ -1881,6 +1882,76 @@
       "decision": "label",
       "timelineTitle": "Giveaway: Workers' Guard: Roll Call",
       "reason": "Adds the supported giveaway category so players can identify the event's purpose at a glance."
+    },
+    {
+      "eventId": "genshin:ley-line-overflow:2026-12-07",
+      "fingerprint": "sha256:f4de11295334f41031278f957104d9b7f479897f699ef974a958f85a45bfd39e",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
+      "fingerprint": "sha256:84eb112b3cc0d8216480457000b6a63a1a339b419e46b695d6d637dbe30d03c0",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "genshin:stygian-onslaught-version-7-2:2026-11-11",
+      "fingerprint": "sha256:d2380173a4a5a5918154cf3996c9406dd672460842c98f14f4d2ca52991da7f0",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "genshin:epitome-invocation-lightbearing-moonshard-and-golden-frostbound-oath:2026-11-24",
+      "fingerprint": "sha256:51ce7cfa109445aad0b1fd084d3dd123496495c31da0deef5aab9d267f24820c",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Lightbearing Moonshard and Golden Frostbound Oath",
+      "reason": "Adds the weapon-banner category and preserves both featured weapon names; the input supplies no character association."
+    },
+    {
+      "eventId": "wuwa:thousand-futures-mirrored-in-snow:2026-12-03",
+      "fingerprint": "sha256:335a04e118c179c7b6dac00c50eb6dd8cf1db5ad9cc8fcc1de155ea495bc4a82",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:fortunes-bounty:2026-11-11",
+      "fingerprint": "sha256:9e488e017993f553ab79cb82cbdaa3d65307bf7e51f3ee66a82ca575144b04b0",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Fortune's Bounty: Pop-Up Divination House and Tiny Friend",
+      "reason": "Retains the event name and adds two distinctive rewards named in the summary."
+    },
+    {
+      "eventId": "hsr:apocalyptic-shadow-navigators-netherveil:2026-11-16",
+      "fingerprint": "sha256:16969c07868a85c2a8bd055b7a924db2391ca52cc0bca5a8c5e0b328639d5b4e",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:pure-fiction-fiction-made-truth:2026-11-30",
+      "fingerprint": "sha256:fee6da672e888c3d5e6eefb4f1577fd42b4374466f78e76418479d4af1cd8b96",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "zzz:enigma-of-the-labyrinth-auction-tycoon:2026-12-02",
+      "fingerprint": "sha256:b87044562b2e00cbcec246f314b89f47b8fdbb5713fc2395f18c2353fc4dea13",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "zzz:opening-act-enter-the-knight:2026-12-02",
+      "fingerprint": "sha256:4a157c1109373186366fef96f45cad2d5fd51601554a9cba3edf9716aa4903d5",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:memory-of-chaos-echo-of-darkness:2026-12-14",
+      "fingerprint": "sha256:f28b16ccbd69a7642db18073c4ff1124d7be01931a99c18dc62834d52fb8184f",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
     }
   ]
 }
