@@ -36,6 +36,8 @@ import {
   type Am2pModelResponse,
 } from "./am2p-contract.ts";
 
+export const AM2P_VALIDATOR_VERSION = "am-2p-validator-v3" as const;
+
 export type Am2pRejectionCode =
   | "incomplete_response"
   | "invalid_json"
@@ -91,6 +93,7 @@ export interface Am2pValidationContext {
   sourceUrl: string;
   noticeTitle?: string | undefined;
   noticeText: string;
+  parserCandidates?: GachaEvent[] | undefined;
   mergedWinners: GachaEvent[];
   /**
    * Evaluation-side clock used ONLY for post-extraction expiry filtering and
@@ -103,10 +106,10 @@ export interface Am2pValidationContext {
    */
   updateAnchors?: Record<string, Am2pUpdateAnchor> | undefined;
   /**
-   * Optional set of event IDs already proposed in earlier packets of the same run
-   * for cross-packet deduplication (M5). Mutated when new candidate drafts pass.
+   * Optional list of draft events already passed in earlier packets of the same run
+   * for cross-packet deduplication including title variants (R4 / M5).
    */
-  seenRunEventIds?: Set<string> | undefined;
+  seenRunDrafts?: GachaEvent[] | undefined;
 }
 
 export interface Am2pNormalizedDeadline {
@@ -951,7 +954,10 @@ interface LocatedTimingScope {
 }
 
 const SUBFIELD_BULLET_RE =
-  /^(?:duration|event\s+duration|event\s+period|availability|time|schedule|overview|details|requirements|eligibility|rewards|unlock\s+requirement|claim\s+period|purchase|note|rules|gameplay|how\s+to\s+participate|participation|content|maintenance|bug\s+fix|distribution)\b/i;
+  /^(?:duration|event\s+duration|event\s+period|availability|time|schedule|overview|details|requirements|eligibility|rewards|unlock\s+requirement|claim\s+period|purchase|note|rules|gameplay|how\s+to\s+participate|participation|content|maintenance|bug\s+fix|distribution|update\s+start\s+time|update\s+details|how\s+to\s+update)\b/i;
+
+const BBCODE_TAG_NAMES_RE =
+  /^\/?(?:p|b|i|u|h[1-6]|url|img|list|\*|quote|code|spoiler|strike|table|tr|td|th|hr)(?:=|\s|$)/i;
 
 /**
  * Detect markdown heading level (1..6) of the line containing `origStart`, or null.
@@ -965,20 +971,23 @@ function lineMarkdownHeadingLevel(text: string, origStart: number): number | nul
 
 /**
  * True when the slice between `quotes.title` and `quotes.timing` crosses an
- * intervening sibling/parent heading or another event header (catches C1 and C6),
- * while allowing deeper child sub-headings (e.g. `## Event Duration` under `# Title`).
+ * intervening sibling/parent heading, another event header (Markdown, BBCode,
+ * WuWa HTML `<p><strong>[...]`, NTE `\[Title]`, HSR `**■ Title**`), or another
+ * known event title (catches C1, C6, and C14), while allowing deeper child
+ * sub-headings under a top-level `#` single-event markdown heading.
  */
 function hasInterveningHeading(
   between: string,
   titleHeadingLevel: number | null,
+  knownOtherTitles: readonly string[],
 ): boolean {
-  // Markdown headings: block any heading at equal or higher level than the title,
+  // 1. Markdown headings: block any heading at equal or higher level than the title,
   // or any markdown heading when the title itself is a bullet/inline item.
   for (const m of between.matchAll(/(?:^|\n)\s*(#{1,6})\s+\S/g)) {
     const level = m[1]!.length;
     if (titleHeadingLevel === null || level <= titleHeadingLevel) return true;
   }
-  // HSR Lightward mode entries
+  // 2. HSR Lightward mode entries
   if (
     /(?:^|\n)\s*-\s+(?:Memory of Chaos|Apocalyptic Shadow|Pure Fiction):/i.test(
       between,
@@ -986,19 +995,48 @@ function hasInterveningHeading(
   ) {
     return true;
   }
-  // BBCode bold section headers (excluding inline short labels like [b]Duration[/b])
+  // 3. HSR bold-square section headers (`**■ Title**` or leading `■ Title`)
+  if (/(?:\*\*■\s*[^*\n]{3,120}\*\*|(?:^|\n)\s*■\s*[^\n]{3,120})/.test(between)) {
+    return true;
+  }
+  // 4. WuWa HTML bracketed bold headings (`<p><strong>[Title]...</strong></p>`)
+  for (const m of between.matchAll(
+    /<(?:strong|b)\b[^>]*>\s*\[([^\]<]{3,120})\][^<]*<\/(?:strong|b)>/gi,
+  )) {
+    const label = m[1]!.trim();
+    if (!SUBFIELD_BULLET_RE.test(label)) return true;
+  }
+  // 5. BBCode bold section headers (`[b]...[/b]`)
   for (const m of between.matchAll(/\[b\]([^[\]\n]{3,80})\[\/b\]/gi)) {
     const inner = m[1]!.replace(/\\|\[|\]/g, "").trim();
     if (!SUBFIELD_BULLET_RE.test(inner)) return true;
   }
-  // Bulleted event titles (● / •) separate sibling bullet events (e.g. NTE/ZZZ),
+  // 6. NTE / plain escaped-bracket section headers (`\[Title]` or `[Title]` at line/paragraph start)
+  for (const m of between.matchAll(
+    /(?:^|\n|\[p\]|<p[^>]*>)\s*\\?\[([^\]\n<]{3,100})\]/gi,
+  )) {
+    const label = m[1]!.trim();
+    if (BBCODE_TAG_NAMES_RE.test(label)) continue;
+    if (!SUBFIELD_BULLET_RE.test(label)) return true;
+  }
+  // 7. Bulleted event titles (● / •) separate sibling bullet events (e.g. NTE/ZZZ),
   // whereas inside a top-level `#` single-event markdown article they are body detail bullets.
   if (titleHeadingLevel === null) {
     for (const m of between.matchAll(
-      /(?:^|\n|\[p\]|<p>|<br\s*\/?>)\s*[●•]\s*([^\n[<]{3,120})/gi,
+      /(?:^|\n|\[p\]|<p[^>]*>|<br\s*\/?>)\s*[●•]\s*([^\n[<]{3,120})/gi,
     )) {
       const label = m[1]!.trim();
       if (!SUBFIELD_BULLET_RE.test(label)) return true;
+    }
+  }
+  // 8. Format-agnostic R1 check: any other known event title occurring between
+  // `quotes.title` and `quotes.timing` indicates crossing into another event's block.
+  if (knownOtherTitles.length > 0) {
+    const normBetween = normalizeForVerbatim(between);
+    if (normBetween.length > 0) {
+      for (const other of knownOtherTitles) {
+        if (normBetween.includes(other)) return true;
+      }
     }
   }
   return false;
@@ -1006,14 +1044,15 @@ function hasInterveningHeading(
 
 /**
  * Locate the cited `timingQuote` inside `noticeText`, requiring it to follow
- * `titleQuote` within the same block (no intervening heading) whenever `titleQuote`
- * is present (M3 + H1).
+ * `titleQuote` within the same block (no intervening heading or other known event
+ * title) whenever `titleQuote` is present (M3 + H1 + R1).
  */
 function locateTimingScope(
   noticeText: string,
   noticeMap: NormalizedTextMap,
   titleQuote: string | null | undefined,
   timingQuote: string | null | undefined,
+  knownOtherTitles: readonly string[] = [],
 ):
   | { ok: true; scope: LocatedTimingScope }
   | { ok: false; code: "quote_not_verbatim" | "quote_block_mismatch"; detail: string } {
@@ -1047,7 +1086,7 @@ function locateTimingScope(
       const between = noticeText.slice(hOcc.origEnd, tOcc.origStart);
       const headingLevel = lineMarkdownHeadingLevel(noticeText, hOcc.origStart);
       if (between.length > (headingLevel === 1 ? 12000 : 4000)) return false;
-      return !hasInterveningHeading(between, headingLevel);
+      return !hasInterveningHeading(between, headingLevel, knownOtherTitles);
     });
     if (paired) matched.push(tOcc);
   }
@@ -1835,14 +1874,31 @@ function isStartPatchField(field: string): boolean {
   );
 }
 
+function collectOtherKnownTitles(
+  ownTitles: Array<string | null | undefined>,
+  allCandidateTitles: readonly string[],
+): string[] {
+  const ownList = ownTitles.filter((t): t is string => Boolean(t && t.trim()));
+  const others = new Set<string>();
+  for (const raw of allCandidateTitles) {
+    const trimmed = raw.trim();
+    if (trimmed.length < 6) continue;
+    if (ownList.some((own) => titlesCompatible(own, trimmed))) continue;
+    const norm = normalizeForVerbatim(trimmed);
+    if (norm.length >= 6) others.add(norm);
+  }
+  return [...others];
+}
+
 function validateSingleFinding(
   finding: Am2pFinding,
   findingIndex: number,
   ctx: Am2pValidationContext,
   noticeMap: NormalizedTextMap,
   pubYears: number[],
-  seenIds: Set<string>,
+  seenDrafts: GachaEvent[],
   seenPatchKeys: Set<string>,
+  allKnownTitles: readonly string[],
 ): Am2pValidatedFinding {
   const out: Am2pValidatedFinding = {
     findingIndex,
@@ -1978,11 +2034,16 @@ function validateSingleFinding(
       return out;
     }
 
+    const knownOtherTitles = collectOtherKnownTitles(
+      [target.title, q.title, finding.event.title],
+      allKnownTitles,
+    );
     const timingScopeRes = locateTimingScope(
       ctx.noticeText,
       noticeMap,
       q.title,
       q.timing,
+      knownOtherTitles,
     );
     if (!timingScopeRes.ok) {
       out.codes.push(timingScopeRes.code);
@@ -2079,12 +2140,30 @@ function validateSingleFinding(
         "event.provenanceStatus differs from target without listing 'provenanceStatus' in patchFields";
       return out;
     }
+    // R3: Reject unlisted type / recognitionSubjects mutations as well
+    if (!listsType && finding.event.type && finding.event.type !== target.type) {
+      out.codes.push("patch_field_mismatch");
+      out.detail =
+        "event.type differs from target without listing 'type' in patchFields";
+      return out;
+    }
+    if (
+      !listsSubj &&
+      (finding.event.recognitionSubjects?.length ?? 0) > 0 &&
+      JSON.stringify(finding.event.recognitionSubjects) !==
+        JSON.stringify(target.recognitionSubjects ?? [])
+    ) {
+      out.codes.push("patch_field_mismatch");
+      out.detail =
+        "event.recognitionSubjects differs from target without listing 'recognitionSubjects' in patchFields";
+      return out;
+    }
 
     // Validate supplied boundaries
     let resolvedStart: ResolvedBoundary | null = null;
     let resolvedEnd: ResolvedBoundary | null = null;
 
-    if (finding.event.start && listsStart) {
+    if (finding.event.start) {
       const sr = resolveBoundary({
         role: "start",
         boundary: finding.event.start,
@@ -2095,14 +2174,22 @@ function validateSingleFinding(
         pubYears,
         updateAnchors: ctx.updateAnchors,
       });
-      if (!sr.ok) {
-        out.disposition = sr.disposition;
-        out.codes.push(sr.code);
-        out.detail = sr.detail;
+      if (listsStart) {
+        if (!sr.ok) {
+          out.disposition = sr.disposition;
+          out.codes.push(sr.code);
+          out.detail = sr.detail;
+          return out;
+        }
+        resolvedStart = sr.value;
+        out.warnings.push(...sr.value.warnings);
+      } else if (sr.ok && sr.value.iso && sr.value.iso !== target.startsAt) {
+        // R3: Unlisted start mutation that differs from target is rejected
+        out.codes.push("patch_field_mismatch");
+        out.detail =
+          "event.start differs from target without listing a start field in patchFields";
         return out;
       }
-      resolvedStart = sr.value;
-      out.warnings.push(...sr.value.warnings);
     }
 
     if (finding.event.end && (listsEnd || listsDeadlines)) {
@@ -2304,11 +2391,16 @@ function validateSingleFinding(
     out.detail = `event.title "${ev.title}" does not match evidence.quotes.title "${q.title}"`;
     return out;
   }
+  const knownOtherTitles = collectOtherKnownTitles(
+    [ev.title, q.title],
+    allKnownTitles,
+  );
   const timingScopeRes = locateTimingScope(
     ctx.noticeText,
     noticeMap,
     q.title,
     q.timing,
+    knownOtherTitles,
   );
   if (!timingScopeRes.ok) {
     out.codes.push(timingScopeRes.code);
@@ -2441,10 +2533,19 @@ function validateSingleFinding(
   const derivedId = eventId(ctx.game, ev.title, startRes.value.iso);
   out.derivedEventId = derivedId;
 
-  // M5: Deduplicate within the same response / run
-  if (seenIds.has(derivedId) || ctx.seenRunEventIds?.has(derivedId)) {
+  // R4 / M5: Deduplicate within the same response / run using both exact ID and title similarity
+  const priorDrafts = [...seenDrafts, ...(ctx.seenRunDrafts ?? [])];
+  const inRunDuplicate = findMatchingWinner(
+    ctx.game,
+    ev.title,
+    startRes.value.iso,
+    derivedId,
+    priorDrafts,
+  );
+  if (inRunDuplicate) {
+    out.matchedWinnerId = inRunDuplicate.id;
     out.codes.push("duplicate_in_run");
-    out.detail = `Candidate duplicates derived ID '${derivedId}' already emitted in this run`;
+    out.detail = `Candidate duplicates draft '${inRunDuplicate.id}' already emitted in this run`;
     return out;
   }
 
@@ -2506,8 +2607,8 @@ function validateSingleFinding(
       out.detail = "materializeReviewedBatch returned zero events";
       return out;
     }
-    seenIds.add(derivedId);
-    ctx.seenRunEventIds?.add(derivedId);
+    seenDrafts.push(event);
+    ctx.seenRunDrafts?.push(event);
     out.disposition = "passed_deterministic_checks";
     out.validationMode = "reviewed_batch_materialized";
     out.draftEvent = event;
@@ -2551,8 +2652,19 @@ export function validateAm2pEnvelope(
   }
 
   const noticeMap = normalizeWithPositions(ctx.noticeText);
-  const seenIds = new Set<string>();
+  const seenDrafts: GachaEvent[] = [];
   const seenPatchKeys = new Set<string>();
+
+  // R1: Collect all known event titles for format-agnostic cross-event block boundary checks
+  const allKnownTitles: string[] = [
+    ...ctx.mergedWinners.filter((w) => w.game === ctx.game).map((w) => w.title),
+    ...(ctx.parserCandidates ?? [])
+      .filter((c) => c.game === ctx.game)
+      .map((c) => c.title),
+    ...envelope.response.findings
+      .flatMap((f) => [f.event?.title, f.evidence.quotes.title])
+      .filter((t): t is string => Boolean(t && t.trim())),
+  ];
 
   const findings = envelope.response.findings.map((finding, index) =>
     validateSingleFinding(
@@ -2561,8 +2673,9 @@ export function validateAm2pEnvelope(
       ctx,
       noticeMap,
       pubYears,
-      seenIds,
+      seenDrafts,
       seenPatchKeys,
+      allKnownTitles,
     ),
   );
 
@@ -2609,12 +2722,17 @@ export interface Am2pShadowReport {
   schemaVersion: 2;
   contractVersion: string;
   domainContextVersion: string;
+  validatorVersion: string;
   promptHash: string;
   model: string;
   mode: "dry-run" | "live";
   generatedAtUtc: string;
+  runDir?: string | undefined;
   budget: {
     maxSpendUsd: number;
+    maxCumulativeUsd: number;
+    priorCumulativePeakUsd: number;
+    cumulativePeakUsd: number;
     actualUsd: number;
     peakUsd: number;
     reservedPeakUsd: number;
@@ -2623,10 +2741,12 @@ export interface Am2pShadowReport {
   totals: {
     noticesScanned: number;
     excludedNoDateSpans: number;
+    unchangedBaselineSkipped: number;
     noticesSelected: number;
     examinedCount: number;
     cacheHits: number;
-    repeatSuppressed: number;
+    previouslyReportedCount: number;
+    newAlertPackets: number;
     dryRunSkipped: number;
     budgetSkipped: number;
     apiCalls: number;
@@ -2640,7 +2760,7 @@ export interface Am2pShadowReport {
     sourceId: string;
     game: GameId;
     noticeId: string;
-    reason: "no_date_spans";
+    reason: "no_date_spans" | "unchanged_baseline";
   }>;
   ledger: Am2pCallLedgerEntry[];
   packets: Array<{
@@ -2651,7 +2771,7 @@ export interface Am2pShadowReport {
     sourceUrl: string;
     cacheFingerprint: string;
     cacheHit: boolean;
-    repeatSuppressed: boolean;
+    previouslyReported: boolean;
     dryRunSkipped: boolean;
     budgetSkipped: boolean;
     validation: Am2pPacketValidationResult | null;
@@ -2675,25 +2795,39 @@ export function renderAm2pMarkdownReport(report: Am2pShadowReport): string {
     "> Items labelled `passed_deterministic_checks` or `needs_agent_verification` passed offline deterministic checks only and **must not** be copied into `data/reviewed/` without independent semantic verification against the official notice.",
     "",
     `- Generated: \`${report.generatedAtUtc}\``,
-    `- Contract: \`${report.contractVersion}\` / Context: \`${report.domainContextVersion}\` / Model: \`${report.model}\``,
+    `- Contract: \`${report.contractVersion}\` / Context: \`${report.domainContextVersion}\` / Validator: \`${report.validatorVersion}\` / Model: \`${report.model}\``,
     `- Prompt hash: \`${report.promptHash.slice(0, 16)}\``,
-    `- Notices: ${report.totals.noticesScanned} scanned | ${report.totals.excludedNoDateSpans} excluded (no date spans) | ${report.totals.noticesSelected} selected | ${report.totals.examinedCount} examined | ${report.totals.repeatSuppressed} repeat-suppressed | ${report.totals.dryRunSkipped} dry-run skipped | ${report.totals.budgetSkipped} budget-skipped | ${report.totals.apiCalls} API calls`,
+    `- Notices: ${report.totals.noticesScanned} scanned | ${report.totals.excludedNoDateSpans} excluded (no date spans) | ${report.totals.unchangedBaselineSkipped} unchanged (baseline) | ${report.totals.noticesSelected} selected | ${report.totals.examinedCount} examined (${report.totals.newAlertPackets} new-alert, ${report.totals.previouslyReportedCount} previously reported) | ${report.totals.dryRunSkipped} dry-run skipped | ${report.totals.budgetSkipped} budget-skipped | ${report.totals.apiCalls} API calls`,
     `- Outcomes: **${report.totals.passedDeterministicChecks} passed_deterministic_checks**, **${report.totals.needsAgentVerification} needs_agent_verification**, **${report.totals.flagOnly} flag_only**, **${report.totals.rejected} rejected**, **${report.totals.unresolved} unresolved**`,
-    `- Budget: cap $${report.budget.maxSpendUsd.toFixed(4)} | actual $${report.budget.actualUsd.toFixed(5)} | peak $${report.budget.peakUsd.toFixed(5)} | reserved $${report.budget.reservedPeakUsd.toFixed(5)} | stoppedByBudget=${report.budget.stoppedByBudget}`,
+    `- Budget: run cap $${report.budget.maxSpendUsd.toFixed(4)} | cumulative cap $${report.budget.maxCumulativeUsd.toFixed(4)} (prior $${report.budget.priorCumulativePeakUsd.toFixed(5)} -> total $${report.budget.cumulativePeakUsd.toFixed(5)}) | run actual $${report.budget.actualUsd.toFixed(5)} | run peak $${report.budget.peakUsd.toFixed(5)} | stoppedByBudget=${report.budget.stoppedByBudget}`,
     "",
   ];
 
   const skippedPackets = report.packets.filter(
-    (p) => p.dryRunSkipped || p.budgetSkipped || p.repeatSuppressed,
+    (p) => p.dryRunSkipped || p.budgetSkipped,
   );
   if (skippedPackets.length > 0 || report.excludedNotices.length > 0) {
     lines.push("## Skipped & Excluded Notices", "");
-    if (report.excludedNotices.length > 0) {
+    const noDates = report.excludedNotices.filter(
+      (e) => e.reason === "no_date_spans",
+    );
+    if (noDates.length > 0) {
       lines.push(
-        `- Excluded (no date spans, ${report.excludedNotices.length}): ${report.excludedNotices
+        `- Excluded (no date spans, ${noDates.length}): ${noDates
           .slice(0, 20)
           .map((e) => `\`${e.game}:${e.noticeId}\``)
-          .join(", ")}${report.excludedNotices.length > 20 ? " …" : ""}`,
+          .join(", ")}${noDates.length > 20 ? " …" : ""}`,
+      );
+    }
+    const unchangedBase = report.excludedNotices.filter(
+      (e) => e.reason === "unchanged_baseline",
+    );
+    if (unchangedBase.length > 0) {
+      lines.push(
+        `- Excluded (unchanged since baseline, ${unchangedBase.length}): ${unchangedBase
+          .slice(0, 20)
+          .map((e) => `\`${e.game}:${e.noticeId}\``)
+          .join(", ")}${unchangedBase.length > 20 ? " …" : ""}`,
       );
     }
     const budgetList = report.packets.filter((p) => p.budgetSkipped);
@@ -2714,28 +2848,18 @@ export function renderAm2pMarkdownReport(report: Am2pShadowReport): string {
           .join(", ")}${dryList.length > 20 ? " …" : ""}`,
       );
     }
-    const repeatList = report.packets.filter((p) => p.repeatSuppressed);
-    if (repeatList.length > 0) {
-      lines.push(
-        `- Repeat-suppressed unchanged cache hits (${repeatList.length}): ${repeatList
-          .slice(0, 20)
-          .map((p) => `\`${p.game}:${p.noticeId}\``)
-          .join(", ")}${repeatList.length > 20 ? " …" : ""}`,
-      );
-    }
     lines.push("");
   }
 
   if (report.totals.examinedCount === 0) {
     lines.push(
-      `No notices were examined in this \`${report.mode}\` run (selected=${report.totals.noticesSelected}, dryRunSkipped=${report.totals.dryRunSkipped}, budgetSkipped=${report.totals.budgetSkipped}, repeatSuppressed=${report.totals.repeatSuppressed}).`,
+      `No notices were examined in this \`${report.mode}\` run (selected=${report.totals.noticesSelected}, unchangedBaseline=${report.totals.unchangedBaselineSkipped}, dryRunSkipped=${report.totals.dryRunSkipped}, budgetSkipped=${report.totals.budgetSkipped}).`,
     );
     return lines.join("\n") + "\n";
   }
 
   const interesting = report.packets.filter(
     (p) =>
-      !p.repeatSuppressed &&
       p.validation &&
       (p.validation.envelopeError !== null ||
         p.validation.modelStatus === "abstain" ||
@@ -2752,8 +2876,9 @@ export function renderAm2pMarkdownReport(report: Am2pShadowReport): string {
   lines.push("## Findings & Dispositions (Requires Agent Verification)", "");
   for (const pkt of interesting) {
     const v = pkt.validation!;
+    const repeatBadge = pkt.previouslyReported ? " — previously reported" : "";
     lines.push(
-      `### \`${escapeMarkdown(pkt.packetId)}\` — \`${pkt.game}\` notice \`${escapeMarkdown(pkt.noticeId)}\` (${pkt.cacheHit ? "cache hit" : "live"})`,
+      `### \`${escapeMarkdown(pkt.packetId)}\` — \`${pkt.game}\` notice \`${escapeMarkdown(pkt.noticeId)}\` (${pkt.cacheHit ? "cache hit" : "live"}${repeatBadge})`,
     );
     lines.push(`- Source: ${pkt.sourceUrl}`);
     if (v.envelopeError) {

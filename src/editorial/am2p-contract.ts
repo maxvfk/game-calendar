@@ -15,18 +15,23 @@ import {
   type GameId,
 } from "../shared/schema.ts";
 
-export const AM2P_CONTRACT_VERSION = "am-2p-v2" as const;
+export const AM2P_CONTRACT_VERSION = "am-2p-v3" as const;
 export const AM2P_DOMAIN_CONTEXT_VERSION = "am-2p-domain-v2" as const;
 export const AM2P_MODEL = "deepseek-flash" as const;
 export const AM2P_REASONING_EFFORT = "high" as const;
 /**
  * Explicit output ceiling sent in every request (`max_tokens: 65536`).
- * Matches the documented DeepSeek Flash thinking default (64K) so reasoning is
- * not throttled, while enforcing the exact cap assumed by the budget reservation.
  */
 export const AM2P_MAX_OUTPUT_TOKENS = 65_536 as const;
-/** Alias kept for budget math clarity. */
-export const AM2P_WORST_CASE_OUTPUT_TOKENS = AM2P_MAX_OUTPUT_TOKENS;
+/**
+ * B1: Documented DeepSeek Flash hard maximum output ceiling (384K = 393,216 tokens).
+ * AM-2A Series 1 (`PKT-07`) showed DeepSeek billing 2x `max_tokens` in thinking mode;
+ * reserving against the full documented 384K hard maximum guarantees that even an
+ * extreme call cannot breach `--max-spend-usd` / `--max-cumulative-usd`.
+ */
+export const AM2P_WORST_CASE_OUTPUT_TOKENS = 393_216 as const;
+export const AM2P_USER_PROMPT_PREFIX =
+  "Inspect this notice packet and return ONLY the JSON response matching the schema:\n" as const;
 
 /**
  * Verified DeepSeek Flash API rates (USD per 1M tokens, checked 2026-12-13).
@@ -68,15 +73,18 @@ export function calcDeepSeekFlashCostUsd(
 
 /**
  * Conservative sequential worst-case reservation before each live API call.
- * Assumes peak pricing, zero cache hits, 1 token per 2 chars of input, and
- * the full `AM2P_MAX_OUTPUT_TOKENS` (65,536) output ceiling enforced in the request.
+ * Assumes peak pricing, zero cache hits, 1 token per 2 chars of input (including
+ * user-message prefix), and the full documented 384K (`AM2P_WORST_CASE_OUTPUT_TOKENS`)
+ * hard output maximum so a single call can never push spend past the cap (B1).
  */
 export function estimateWorstCasePeakUsd(
   systemPromptChars: number,
   userPromptChars: number,
-  maxOutputTokens: number = AM2P_MAX_OUTPUT_TOKENS,
+  maxOutputTokens: number = AM2P_WORST_CASE_OUTPUT_TOKENS,
 ): number {
-  const estPromptTokens = Math.ceil((systemPromptChars + userPromptChars) / 2);
+  const estPromptTokens = Math.ceil(
+    (systemPromptChars + AM2P_USER_PROMPT_PREFIX.length + userPromptChars) / 2,
+  );
   return (
     (estPromptTokens * DEEPSEEK_FLASH_RATES.peak.inputMiss +
       maxOutputTokens * DEEPSEEK_FLASH_RATES.peak.output) /
@@ -400,25 +408,47 @@ export function compactEventForPacket(event: GachaEvent): Am2pCompactEvent {
   };
 }
 
+function normalizeForTitleMatch(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[\/?[a-z*][^\]]*\]/gi, " ")
+    .replace(/[‘’`]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[–—−]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
 /**
- * Select only the merged winners relevant to a specific notice (same sourceUrl
- * or matching an attributed parser candidate ID). Used for cache fingerprinting
- * so adding an unrelated event for the same game never invalidates unchanged notices.
+ * R2: Select the exact set of winners relevant to a notice — matching `sourceUrl`,
+ * attributed `parserCandidates`, or whose title is mentioned inside the notice text
+ * (title or body). Used identically by BOTH `buildAm2pModelPacket` and
+ * `am2pCacheFingerprint` so the model never sees any winner excluded from the cache key.
  */
 export function selectRelevantWinners(
   noticeSourceUrl: string,
+  noticeText: string,
   parserCandidates: ReadonlyArray<Pick<Am2pCompactEvent, "id">>,
   mergedWinners: ReadonlyArray<Am2pCompactEvent>,
 ): Am2pCompactEvent[] {
   const candidateIds = new Set(parserCandidates.map((c) => c.id));
-  return mergedWinners.filter(
-    (w) => w.sourceUrl === noticeSourceUrl || candidateIds.has(w.id),
-  );
+  const normNotice = normalizeForTitleMatch(noticeText);
+  return mergedWinners.filter((w) => {
+    if (w.sourceUrl === noticeSourceUrl || candidateIds.has(w.id)) return true;
+    const normTitle = normalizeForTitleMatch(w.title);
+    if (normTitle.length >= 4 && normNotice.includes(normTitle)) return true;
+    // Also match base title before a version/subtitle separator (e.g. "Foo — Version 7.2 Battle Pass")
+    const baseTitle = normTitle.split(/\s+-\s+/)[0]?.trim() ?? "";
+    return baseTitle.length >= 6 && normNotice.includes(baseTitle);
+  });
 }
 
 /**
  * Build the exact JSON packet sent to DeepSeek.
- * Explicitly picks only neutral fields so clock metadata can never leak into model input.
+ * Explicitly picks only neutral fields so clock metadata can never leak into model input,
+ * and filters `mergedWinners` through `selectRelevantWinners` so packet and cache
+ * fingerprint always cover the exact same winner set (R2).
  */
 export function buildAm2pModelPacket(input: {
   packetId: string;
@@ -431,6 +461,14 @@ export function buildAm2pModelPacket(input: {
   parserCandidates: GachaEvent[];
   mergedWinners: GachaEvent[];
 }): Am2pModelPacket {
+  const compactCandidates = input.parserCandidates.map(compactEventForPacket);
+  const compactWinners = input.mergedWinners.map(compactEventForPacket);
+  const relevantWinners = selectRelevantWinners(
+    input.sourceUrl,
+    `${input.title}\n${input.noticeText}`,
+    compactCandidates,
+    compactWinners,
+  );
   return {
     contractVersion: AM2P_CONTRACT_VERSION,
     packetId: input.packetId,
@@ -440,8 +478,8 @@ export function buildAm2pModelPacket(input: {
     sourceUrl: input.sourceUrl,
     title: input.title,
     noticeText: input.noticeText,
-    parserCandidates: input.parserCandidates.map(compactEventForPacket),
-    mergedWinners: input.mergedWinners.map(compactEventForPacket),
+    parserCandidates: compactCandidates,
+    mergedWinners: relevantWinners,
   };
 }
 
@@ -477,6 +515,7 @@ export function am2pCacheFingerprint(input: {
   const relevantWinners = input.sourceUrl
     ? selectRelevantWinners(
         input.sourceUrl,
+        `${input.title}\n${input.noticeText}`,
         input.parserCandidates,
         input.mergedWinners,
       )
@@ -541,9 +580,7 @@ export function buildAm2pDeepSeekRequest(
       { role: "system", content: AM2P_SYSTEM_PROMPT },
       {
         role: "user",
-        content:
-          "Inspect this notice packet and return ONLY the JSON response matching the schema:\n" +
-          JSON.stringify(packet),
+        content: AM2P_USER_PROMPT_PREFIX + JSON.stringify(packet),
       },
     ],
   };

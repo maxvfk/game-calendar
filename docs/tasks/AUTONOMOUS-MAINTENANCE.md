@@ -123,6 +123,7 @@ AM-1 priorities. Never wait for new traffic or infer savings from these cases.
 **Completed 2026-12-13 (Series 1 `v2` `FAIL`, Series 2 `v3` `FAIL`; AM-2B remains strictly locked):**
 see [Series 1 results](../evidence/am-2a-results.md) and [Series 2 comparative report](../evidence/am-2a-v3-results.md).
 Any future path to AM-2B requires a new gate frozen in advance that passes.
+Optional offline/report-only deterministic validation tooling (**AM-2P**, High-risk, no production writes) is tracked in [AM-2P-SHADOW-VALIDATOR.md](AM-2P-SHADOW-VALIDATOR.md).
 Proceed to **AM-1** (HSR Lightward + turnover continuity check) and **AM-3B** without delaying for AM-2.
 
 ## AM-1 — target recurring gaps that justify parser work

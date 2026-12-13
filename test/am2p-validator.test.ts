@@ -1,13 +1,14 @@
 import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { link, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import {
   AM2P_DOMAIN_CONTEXT,
   AM2P_MAX_OUTPUT_TOKENS,
   AM2P_MODEL,
   AM2P_SYSTEM_PROMPT,
+  AM2P_WORST_CASE_OUTPUT_TOKENS,
   am2pCacheFingerprint,
   buildAm2pDeepSeekRequest,
   buildAm2pModelPacket,
@@ -17,6 +18,7 @@ import {
   normalizeNoticeTextForCache,
 } from "../src/editorial/am2p-contract.ts";
 import {
+  AM2P_VALIDATOR_VERSION,
   deriveUpdateAnchors,
   extractPublicationYears,
   parseAm2pEnvelope,
@@ -27,9 +29,13 @@ import {
   type Am2pValidationContext,
 } from "../src/editorial/am2p-validator.ts";
 import {
+  acquireShadowLock,
   assertShadowOutputPath,
+  buildShadowBaseline,
+  commitReportedMarks,
+  computeCumulativePeakUsd,
   runShadowHarness,
-  type Am2pTransport,
+  type Am2pDurableLedgerRecord,
 } from "../scripts/am2p-shadow.ts";
 import { loadReviewedBatches } from "../src/ingest/reviewed.ts";
 import { EvidenceSidecar, HASH_CONTRACT } from "../src/editorial/event-evidence.ts";
@@ -296,9 +302,64 @@ describe("AM-2P contract, packet isolation, M8 context & M1 fingerprinting", () 
 
     expect(fp1).toBe(fpWithUnrelated);
     expect(fp1).not.toBe(fpChangedRelevant);
+
+    // R2: removing a reviewed winner mentioned by title in the notice (even with a different
+    // official-site URL) MUST change BOTH the model packet and the cache fingerprint!
+    const mentionedWinner = makeWinner({
+      id: "genshin:across-the-frozen-wilds-honing-ones-edge:2026-09-23",
+      title: "Across the Frozen Wilds, Honing One's Edge",
+      sourceUrl: "https://genshin.hoyoverse.com/en/news/detail/166200",
+      sourceId: "reviewed-genshin",
+      extractionMethod: "manual",
+    });
+    const noticeMentioningWinner =
+      "Reminder: Across the Frozen Wilds, Honing One's Edge continues through Version 7.2.";
+    const pktWith = buildAm2pModelPacket({
+      packetId: "P-R2",
+      game: "genshin",
+      sourceId: "genshin-kqm-ginews",
+      noticeId: "21968",
+      sourceUrl: "https://github.com/KQM-git/GINews/blob/master/archive/21968.md",
+      title: "Version Notes",
+      noticeText: noticeMentioningWinner,
+      parserCandidates: [],
+      mergedWinners: [mentionedWinner],
+    });
+    const pktWithout = buildAm2pModelPacket({
+      packetId: "P-R2",
+      game: "genshin",
+      sourceId: "genshin-kqm-ginews",
+      noticeId: "21968",
+      sourceUrl: "https://github.com/KQM-git/GINews/blob/master/archive/21968.md",
+      title: "Version Notes",
+      noticeText: noticeMentioningWinner,
+      parserCandidates: [],
+      mergedWinners: [],
+    });
+    expect(pktWith.mergedWinners.map((w) => w.id)).toEqual([mentionedWinner.id]);
+    expect(pktWithout.mergedWinners).toEqual([]);
+    const fpWithMentioned = am2pCacheFingerprint({
+      sourceId: pktWith.sourceId,
+      noticeId: pktWith.noticeId,
+      sourceUrl: pktWith.sourceUrl,
+      title: pktWith.title,
+      noticeText: pktWith.noticeText,
+      parserCandidates: pktWith.parserCandidates,
+      mergedWinners: pktWith.mergedWinners,
+    });
+    const fpWithoutMentioned = am2pCacheFingerprint({
+      sourceId: pktWithout.sourceId,
+      noticeId: pktWithout.noticeId,
+      sourceUrl: pktWithout.sourceUrl,
+      title: pktWithout.title,
+      noticeText: pktWithout.noticeText,
+      parserCandidates: pktWithout.parserCandidates,
+      mergedWinners: pktWithout.mergedWinners,
+    });
+    expect(fpWithMentioned).not.toBe(fpWithoutMentioned);
   });
 
-  test("pricing and worst-case budget estimator respect peak/off-peak windows", () => {
+  test("pricing and worst-case budget estimator respect peak/off-peak windows and 384K bound (B1)", () => {
     const peakDate = new Date("2026-12-14T07:00:00.000Z");
     const offPeakDate = new Date("2026-12-13T15:00:00.000Z");
     const peakCost = calcDeepSeekFlashCostUsd(0, 10_000, 2_000, peakDate);
@@ -306,7 +367,8 @@ describe("AM-2P contract, packet isolation, M8 context & M1 fingerprinting", () 
     expect(peakCost.tier).toBe("peak");
     expect(offPeakCost.tier).toBe("offPeak");
     expect(peakCost.actualUsd).toBeCloseTo(offPeakCost.actualUsd * 2, 8);
-    expect(estimateWorstCasePeakUsd(4000, 4000)).toBeGreaterThan(0.07);
+    expect(AM2P_WORST_CASE_OUTPUT_TOKENS).toBe(393_216);
+    expect(estimateWorstCasePeakUsd(4000, 4000)).toBeGreaterThan(0.47);
   });
 });
 
@@ -1122,7 +1184,195 @@ describe("AM-2P safety counterexamples (H1–H4, M3–M5, L1–L4)", () => {
     expect(c9.findings[0]?.codes).toContain("missing_year");
   });
 
-  test("M6: allowlist output guard refuses repo files outside tmp/am2p/ and refuses non-regular files", async () => {
+  test("R1 (C14 & NTE 999 Nights) and R4 (in-run title-variant dedup)", () => {
+    // C14: WuWa HTML notice where Lollo Campaign title is paired with Dreamfield Odyssey timing
+    const wuwaHtml = [
+      "<p><strong>[Lollo Campaign: Groundwork] Limited-Time Event</strong></p>",
+      "<p>Duration: 2026-12-03 10:00 - 2026-12-17 03:59 (server time)</p>",
+      "<p><strong>[Dreamfield Odyssey] Limited-Time Event</strong></p>",
+      "<p>Duration: 2026-12-03 10:00 - 2026-12-21 03:59 (server time)</p>",
+    ].join("\n");
+
+    const lolloTarget = makeWinner({
+      id: "wuwa:lollo-campaign-groundwork:2026-12-03",
+      game: "wuwa",
+      title: "Lollo Campaign: Groundwork",
+      sourceId: "wuwa-kuro-mirror",
+      startsAt: "2026-12-03T00:00:00.000Z",
+      endsAt: "2026-12-16T19:59:00.000Z",
+    });
+
+    // C14 create
+    const c14Create = validateAm2pEnvelope(
+      makeEnvelope([
+        makeFinding({
+          event: {
+            title: "Lollo Campaign: Groundwork",
+            type: "other",
+            summary: null,
+            recognitionSubjects: [],
+            provenanceStatus: "official",
+            start: { raw: "2026-12-03 10:00", precision: "exact", timeBasis: "server_local", offset: null },
+            end: { raw: "2026-12-21 03:59", precision: "exact", timeBasis: "server_local", offset: null },
+            additionalDeadlines: [],
+          },
+          evidence: {
+            sourceUrl: "https://example.com/wuwa/5783",
+            noticeId: "5783",
+            section: null,
+            quotes: {
+              title: "Lollo Campaign: Groundwork",
+              timing: "Duration: 2026-12-03 10:00 - 2026-12-21 03:59 (server time)",
+              extra: null,
+            },
+          },
+        }),
+      ]),
+      {
+        game: "wuwa",
+        sourceId: "wuwa-kuro-mirror",
+        noticeId: "5783",
+        sourceUrl: "https://example.com/wuwa/5783",
+        noticeText: wuwaHtml,
+        mergedWinners: [],
+        nowUtc: "2026-12-05T00:00:00.000Z",
+      },
+      "PKT-TEST",
+    );
+    expect(c14Create.findings[0]?.disposition).toBe("rejected");
+    expect(c14Create.findings[0]?.codes).toContain("quote_block_mismatch");
+
+    // C14 patch
+    const c14Patch = validateAm2pEnvelope(
+      makeEnvelope([
+        makeFinding({
+          kind: "wrong_boundary",
+          action: "patch_existing",
+          targetEventId: lolloTarget.id,
+          patchFields: ["endsAt", "regionEnds"],
+          event: {
+            end: { raw: "2026-12-21 03:59", precision: "exact", timeBasis: "server_local", offset: null },
+          },
+          evidence: {
+            sourceUrl: lolloTarget.sourceUrl,
+            noticeId: "5783",
+            section: null,
+            quotes: {
+              title: "Lollo Campaign: Groundwork",
+              timing: "Duration: 2026-12-03 10:00 - 2026-12-21 03:59 (server time)",
+              extra: null,
+            },
+          },
+        }),
+      ]),
+      {
+        game: "wuwa",
+        sourceId: "wuwa-kuro-mirror",
+        noticeId: "5783",
+        sourceUrl: lolloTarget.sourceUrl,
+        noticeText: wuwaHtml,
+        mergedWinners: [lolloTarget],
+        nowUtc: "2026-12-05T00:00:00.000Z",
+      },
+      "PKT-TEST",
+    );
+    expect(c14Patch.findings[0]?.disposition).toBe("rejected");
+    expect(c14Patch.findings[0]?.codes).toContain("quote_block_mismatch");
+
+    // R1: NTE "999 Nights" crossing \[Summer Special Gift Pack] heading
+    const nteBracket = [
+      "Welcome to Version 1.2 \"999 Nights\" (published Nov 1, 2026).",
+      "\\[Summer Special Gift Pack]",
+      "Duration: Nov 10 – Nov 24, 05:59 (UTC+8)",
+    ].join("\n");
+    const nteCross = validateAm2pEnvelope(
+      makeEnvelope([
+        makeFinding({
+          event: {
+            title: "999 Nights",
+            type: "other",
+            summary: null,
+            recognitionSubjects: [],
+            provenanceStatus: "official",
+            start: { raw: "Nov 10", precision: "day", timeBasis: "day_only", offset: null },
+            end: { raw: "Nov 24, 05:59 (UTC+8)", precision: "exact", timeBasis: "fixed_offset", offset: "+08:00" },
+            additionalDeadlines: [],
+          },
+          evidence: {
+            sourceUrl: "https://example.com/nte/999",
+            noticeId: "1836506165577421",
+            section: null,
+            quotes: {
+              title: '"999 Nights"',
+              timing: "Duration: Nov 10 – Nov 24, 05:59 (UTC+8)",
+              extra: null,
+            },
+          },
+        }),
+      ]),
+      {
+        game: "nte",
+        sourceId: "nte-steamnews-official",
+        noticeId: "1836506165577421",
+        sourceUrl: "https://example.com/nte/999",
+        noticeText: nteBracket,
+        mergedWinners: [],
+        nowUtc: "2026-11-12T00:00:00.000Z",
+      },
+      "PKT-TEST",
+    );
+    expect(nteCross.findings[0]?.disposition).toBe("rejected");
+    expect(nteCross.findings[0]?.codes).toContain("quote_block_mismatch");
+
+    // R4: Title variants in one response (Lollo Campaign: Groundwork / Lollo Campaign Groundwork Event / Lollo Campaign) -> only 1 passes!
+    const mkLollo = (title: string) =>
+      makeFinding({
+        event: {
+          title,
+          type: "other",
+          summary: null,
+          recognitionSubjects: [],
+          provenanceStatus: "official",
+          start: { raw: "2026-12-03 10:00", precision: "exact", timeBasis: "server_local", offset: null },
+          end: { raw: "2026-12-17 03:59", precision: "exact", timeBasis: "server_local", offset: null },
+          additionalDeadlines: [],
+        },
+        evidence: {
+          sourceUrl: "https://example.com/wuwa/5783",
+          noticeId: "5783",
+          section: null,
+          quotes: {
+            title: "Lollo Campaign: Groundwork",
+            timing: "Duration: 2026-12-03 10:00 - 2026-12-17 03:59 (server time)",
+            extra: null,
+          },
+        },
+      });
+    const r4 = validateAm2pEnvelope(
+      makeEnvelope([
+        mkLollo("Lollo Campaign: Groundwork"),
+        mkLollo("Lollo Campaign Groundwork Event"),
+        mkLollo("Lollo Campaign"),
+      ]),
+      {
+        game: "wuwa",
+        sourceId: "wuwa-kuro-mirror",
+        noticeId: "5783",
+        sourceUrl: "https://example.com/wuwa/5783",
+        noticeText: wuwaHtml,
+        mergedWinners: [],
+        nowUtc: "2026-12-05T00:00:00.000Z",
+      },
+      "PKT-TEST",
+    );
+    expect(r4.findings[0]?.disposition).toBe("passed_deterministic_checks");
+    expect(r4.findings[1]?.disposition).toBe("rejected");
+    expect(r4.findings[1]?.codes).toContain("duplicate_in_run");
+    expect(r4.findings[2]?.disposition).toBe("rejected");
+    expect(r4.findings[2]?.codes).toContain("duplicate_in_run");
+  });
+
+  test("M6 & R5: allowlist refuses repo files, sibling clones outside tmpdir, non-regular files, and hard links (nlink > 1)", async () => {
     const forbidden = [
       "public/data/events.v1.json",
       "data/reviewed/genshin.json",
@@ -1131,6 +1381,8 @@ describe("AM-2P safety counterexamples (H1–H4, M3–M5, L1–L4)", () => {
       "AGENTS.md",
       ".github/workflows/ci.yml",
       "snapshots/hsr-kqm-hsrnews.md",
+      // Sibling clone outside repo (not under os.tmpdir()) MUST be refused!
+      resolve(process.cwd(), "..", "sibling-clone", "public", "events.v1.json"),
     ];
     for (const p of forbidden) {
       await expect(assertShadowOutputPath(p)).rejects.toThrow(/tmp\/am2p\//);
@@ -1139,7 +1391,6 @@ describe("AM-2P safety counterexamples (H1–H4, M3–M5, L1–L4)", () => {
     const okInRepo = await assertShadowOutputPath("tmp/am2p/report.v2.json");
     expect(okInRepo.toLowerCase()).toContain("am2p");
 
-    // Outside-repo temp dir is allowed for files, but a directory path fails lstat regular-file check
     const tempDir = await mkdtemp(join(tmpdir(), "am2p-guard-"));
     try {
       const okOutside = await assertShadowOutputPath(join(tempDir, "out.json"));
@@ -1147,6 +1398,30 @@ describe("AM-2P safety counterexamples (H1–H4, M3–M5, L1–L4)", () => {
       await expect(assertShadowOutputPath(tempDir)).rejects.toThrow(
         /non-regular files/,
       );
+
+      // R5: hard-linked file (nlink === 2) MUST be refused (real OS link where permitted + deterministic stat check)
+      const original = join(tempDir, "orig.json");
+      const hardlink = join(tempDir, "linked.json");
+      await writeFile(original, "{}\n", "utf8");
+      let createdRealHardlink = false;
+      try {
+        await link(original, hardlink);
+        createdRealHardlink = true;
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException)?.code !== "EPERM") throw err;
+      }
+      if (createdRealHardlink) {
+        await expect(assertShadowOutputPath(hardlink)).rejects.toThrow(
+          /hard-linked files/,
+        );
+      }
+      await expect(
+        assertShadowOutputPath(original, process.cwd(), async () => ({
+          isSymbolicLink: () => false,
+          isFile: () => true,
+          nlink: 2,
+        })),
+      ).rejects.toThrow(/hard-linked files/);
     } finally {
       await rm(tempDir, { recursive: true, force: true });
     }
@@ -1182,17 +1457,17 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     });
   }
 
-  test("H6b/c/d & M1: missing usage charged full reservation, failed attempts charged, 4xx not retried, budget stops, cache suppresses repeats", async () => {
+  test("B1, B2, H6, M1 baseline, M2 durable ledger & L5 lock: full harness orchestration", async () => {
     const sidecar = buildTestSidecar([
       {
         id: "1001",
         title: "Event One",
-        content: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+        content: "# Event One\n2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
       },
       {
         id: "1002",
         title: "Event Two",
-        content: "2026/12/08 04:00 - 2026/12/15 03:59 (server time)",
+        content: "# Event Two\n2026/12/08 04:00 - 2026/12/15 03:59 (server time)",
       },
       {
         id: "1003",
@@ -1205,7 +1480,7 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     const dry = await runShadowHarness({
       sidecar,
       finalEvents: [],
-      cache: { schemaVersion: 2, entries: {} },
+      cache: { schemaVersion: 3, entries: {} },
       mode: "dry-run",
       maxSpendUsd: 0.5,
       nowUtc: "2026-12-10T00:00:00.000Z",
@@ -1219,11 +1494,37 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     expect(dryMd).toContain("Excluded (no date spans, 1)");
     expect(dryMd).not.toContain("No findings or unresolved responses");
 
-    // 2) Missing usage on packet 1 -> charged full worstCaseUsd (~$0.08), triggers budget stop before packet 2 on $0.12 cap!
-    const seenBodies: Array<Record<string, unknown>> = [];
-    const missingUsageTransport: Am2pTransport = async (body) => {
-      seenBodies.push(body);
-      return {
+    // 2) M1 unpaid baseline: unchanged notices are skipped; new/changed notices are selected
+    const baseline = buildShadowBaseline(sidecar, "2026-12-10T00:00:00.000Z");
+    const dryAfterBaseline = await runShadowHarness({
+      sidecar,
+      finalEvents: [],
+      cache: { schemaVersion: 3, entries: {} },
+      baseline,
+      mode: "dry-run",
+      maxSpendUsd: 0.5,
+      nowUtc: "2026-12-10T01:00:00.000Z",
+    });
+    expect(dryAfterBaseline.report.totals.unchangedBaselineSkipped).toBe(2);
+    expect(dryAfterBaseline.report.totals.noticesSelected).toBe(0);
+
+    // 3) B1 regression: fake transport returns 2 * max_tokens (131,072) completion tokens;
+    // with 384K reservation and cap just above reservation ($0.50), peakUsd MUST stay <= maxSpendUsd!
+    const twoXRun = await runShadowHarness({
+      sidecar: buildTestSidecar([
+        {
+          id: "1001",
+          title: "Event One",
+          content: "# Event One\n2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+        },
+      ]),
+      finalEvents: [],
+      cache: { schemaVersion: 3, entries: {} },
+      mode: "live",
+      maxSpendUsd: 0.5,
+      apiKey: "test-key",
+      nowUtc: "2026-12-10T00:00:00.000Z",
+      transport: async () => ({
         status: 200,
         ok: true,
         body: {
@@ -1242,67 +1543,314 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
               },
             },
           ],
-          // usage intentionally omitted!
+          usage: {
+            prompt_tokens: 4000,
+            completion_tokens: AM2P_MAX_OUTPUT_TOKENS * 2,
+          },
         },
-      };
-    };
+      }),
+    });
+    expect(twoXRun.report.budget.peakUsd).toBeLessThanOrEqual(
+      twoXRun.report.budget.maxSpendUsd,
+    );
+    expect(twoXRun.report.budget.stoppedByBudget).toBe(true);
 
-    const runMissingUsage = await runShadowHarness({
+    // 4) H6b missing usage -> charged full 384K reservation (~$0.475), triggers budget stop before packet 2 on $0.60 cap
+    const seenBodies: Array<Record<string, unknown>> = [];
+    const durableLedger: Am2pDurableLedgerRecord[] = [];
+    const missingUsageRun = await runShadowHarness({
       sidecar,
       finalEvents: [],
-      cache: { schemaVersion: 2, entries: {} },
+      cache: { schemaVersion: 3, entries: {} },
       mode: "live",
-      maxSpendUsd: 0.12,
+      maxSpendUsd: 0.6,
       apiKey: "test-key",
       nowUtc: "2026-12-10T00:00:00.000Z",
-      transport: missingUsageTransport,
+      onLedgerRecord: (rec) => {
+        durableLedger.push(rec);
+      },
+      transport: async (body) => {
+        seenBodies.push(body);
+        return {
+          status: 200,
+          ok: true,
+          body: {
+            choices: [
+              {
+                finish_reason: "stop",
+                message: {
+                  content: JSON.stringify({
+                    schemaVersion: 1,
+                    packetId: "genshin-kqm-ginews:1001",
+                    status: "ok",
+                    abstentionReason: null,
+                    findings: [],
+                    uncertainties: [],
+                  }),
+                },
+              },
+            ],
+          },
+        };
+      },
     });
     expect(seenBodies.length).toBe(1);
     expect(seenBodies[0]?.max_tokens).toBe(AM2P_MAX_OUTPUT_TOKENS);
-    expect(runMissingUsage.report.ledger[0]?.usageFallback).toBe(true);
-    expect(runMissingUsage.report.budget.peakUsd).toBeGreaterThan(0.07);
-    expect(runMissingUsage.report.budget.stoppedByBudget).toBe(true);
-    expect(runMissingUsage.report.totals.budgetSkipped).toBe(1);
+    expect(missingUsageRun.report.ledger[0]?.usageFallback).toBe(true);
+    expect(missingUsageRun.report.budget.peakUsd).toBeGreaterThan(0.47);
+    expect(missingUsageRun.report.budget.stoppedByBudget).toBe(true);
+    expect(missingUsageRun.report.totals.budgetSkipped).toBe(1);
+    // M2 ledger has pre-call reservation + post-call settlement
+    expect(durableLedger.map((r) => r.type)).toEqual(["reservation", "settlement"]);
 
-    // 3) Re-run with populated cache -> packet 1 is cache hit AND repeat-suppressed (0 API calls for 1001!)
-    let callsOnRerun = 0;
-    const rerun = await runShadowHarness({
+    // 5) M2 cumulative cap with unsettled crash reservation blocks next run
+    const crashedLedger: Am2pDurableLedgerRecord[] = [
+      {
+        type: "reservation",
+        callId: "crashed-1",
+        runId: "r0",
+        packetId: "p0",
+        noticeId: "0",
+        reservedPeakUsd: 0.48,
+        atUtc: "2026-12-10T00:00:00.000Z",
+      },
+    ];
+    expect(computeCumulativePeakUsd(crashedLedger)).toBeCloseTo(0.48, 5);
+    let callsAfterCrash = 0;
+    const blockedByCumulative = await runShadowHarness({
       sidecar: buildTestSidecar([
         {
-          id: "1001",
-          title: "Event One",
-          content: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+          id: "1002",
+          title: "Event Two",
+          content: "# Event Two\n2026/12/08 04:00 - 2026/12/15 03:59 (server time)",
         },
       ]),
       finalEvents: [],
-      cache: runMissingUsage.cache,
+      cache: { schemaVersion: 3, entries: {} },
+      priorLedgerRecords: crashedLedger,
       mode: "live",
-      maxSpendUsd: 0.5,
+      maxSpendUsd: 0.6,
+      maxCumulativeUsd: 0.6,
       apiKey: "test-key",
-      nowUtc: "2026-12-11T00:00:00.000Z",
       transport: async () => {
-        callsOnRerun += 1;
-        throw new Error("should not call API on cache hit");
+        callsAfterCrash += 1;
+        throw new Error("should be blocked by cumulative cap");
       },
     });
-    expect(callsOnRerun).toBe(0);
-    expect(rerun.report.totals.cacheHits).toBe(1);
-    expect(rerun.report.totals.repeatSuppressed).toBe(1);
+    expect(callsAfterCrash).toBe(0);
+    expect(blockedByCumulative.report.budget.stoppedByBudget).toBe(true);
+    expect(blockedByCumulative.report.totals.budgetSkipped).toBe(1);
 
-    // 4) HTTP 400 (4xx) must NOT be retried (1 attempt only, charged reservation)
+    // 6) B2 interrupted-run regression: Run 1 caches finding, crashes BEFORE commitReportedMarks;
+    // Run 2 MUST still re-validate and emit the finding with previouslyReported=false (0 API calls)!
+    // Then after commitReportedMarks, Run 3 STILL emits the validated finding with previouslyReported=true!
+    const singleSidecar = buildTestSidecar([
+      {
+        id: "1001",
+        title: "Event One",
+        content: "# Event One\n2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+      },
+    ]);
+    const validFindingResponse = JSON.stringify({
+      schemaVersion: 1,
+      packetId: "genshin-kqm-ginews:1001",
+      status: "findings",
+      abstentionReason: null,
+      findings: [
+        makeFinding({
+          event: {
+            title: "Event One",
+            type: "other",
+            summary: "Test event.",
+            recognitionSubjects: [],
+            provenanceStatus: "official",
+            start: { raw: "2026/12/07 04:00", precision: "exact", timeBasis: "server_local", offset: null },
+            end: { raw: "2026/12/14 03:59", precision: "exact", timeBasis: "server_local", offset: null },
+            additionalDeadlines: [],
+          },
+          evidence: {
+            sourceUrl: "https://example.com/genshin/1001",
+            noticeId: "1001",
+            section: null,
+            quotes: {
+              title: "Event One",
+              timing: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+              extra: null,
+            },
+          },
+        }),
+      ],
+      uncertainties: [],
+    });
+
+    const run1 = await runShadowHarness({
+      sidecar: singleSidecar,
+      finalEvents: [],
+      cache: { schemaVersion: 3, entries: {} },
+      mode: "live",
+      maxSpendUsd: 0.6,
+      apiKey: "test-key",
+      nowUtc: "2026-12-10T00:00:00.000Z",
+      transport: async () => ({
+        status: 200,
+        ok: true,
+        body: {
+          choices: [{ finish_reason: "stop", message: { content: validFindingResponse } }],
+          usage: { prompt_tokens: 1000, completion_tokens: 200 },
+        },
+      }),
+    });
+    // Simulate crash BEFORE report write: do NOT call commitReportedMarks(run1.cache, run1.pendingReportMarks)
+    let rerunCalls = 0;
+    const run2AfterCrash = await runShadowHarness({
+      sidecar: singleSidecar,
+      finalEvents: [],
+      cache: run1.cache,
+      mode: "live",
+      maxSpendUsd: 0.6,
+      apiKey: "test-key",
+      nowUtc: "2026-12-10T01:00:00.000Z",
+      transport: async () => {
+        rerunCalls += 1;
+        throw new Error("should use cache");
+      },
+    });
+    expect(rerunCalls).toBe(0);
+    expect(run2AfterCrash.report.totals.cacheHits).toBe(1);
+    expect(run2AfterCrash.report.totals.passedDeterministicChecks).toBe(1);
+    expect(run2AfterCrash.report.totals.newAlertPackets).toBe(1);
+    expect(run2AfterCrash.report.packets[0]?.previouslyReported).toBe(false);
+
+    // Now commit reported marks (simulating successful report write) -> Run 3 keeps findings visible, badged previouslyReported=true
+    const committedCache = commitReportedMarks(
+      run2AfterCrash.cache,
+      run2AfterCrash.pendingReportMarks,
+    );
+    const run3AfterCommit = await runShadowHarness({
+      sidecar: singleSidecar,
+      finalEvents: [],
+      cache: committedCache,
+      mode: "live",
+      maxSpendUsd: 0.6,
+      apiKey: "test-key",
+      nowUtc: "2026-12-10T02:00:00.000Z",
+      transport: async () => {
+        throw new Error("should use cache");
+      },
+    });
+    expect(run3AfterCommit.report.totals.passedDeterministicChecks).toBe(1);
+    expect(run3AfterCommit.report.totals.previouslyReportedCount).toBe(1);
+    expect(run3AfterCommit.report.totals.newAlertPackets).toBe(0);
+    expect(run3AfterCommit.report.packets[0]?.previouslyReported).toBe(true);
+    expect(renderAm2pMarkdownReport(run3AfterCommit.report)).toContain(
+      "previously reported",
+    );
+
+    // 7) B2 anchor-appears-later regression: cached unresolved missing_update_anchor automatically
+    // re-validates into passed_deterministic_checks (previouslyReported=false) when 7.2 update notice arrives!
+    const bpOnlySidecar = buildTestSidecar([
+      {
+        id: "21974",
+        title: '"Sacred Spirit Chronicle" Event Details',
+        content:
+          '# "Sacred Spirit Chronicle" Event Details\nAfter the Version 7.2 update – <t class="t_lc">2026/12/14 03:59</t>',
+      },
+    ]);
+    const bpFindingJson = JSON.stringify({
+      schemaVersion: 1,
+      packetId: "genshin-kqm-ginews:21974",
+      status: "findings",
+      abstentionReason: null,
+      findings: [
+        makeFinding({
+          event: {
+            title: "Sacred Spirit Chronicle",
+            type: "shop",
+            summary: "Battle Pass.",
+            recognitionSubjects: [],
+            provenanceStatus: "official",
+            start: { raw: "After the Version 7.2 update", precision: "unknown", timeBasis: "update_relative", offset: null },
+            end: { raw: "2026/12/14 03:59", precision: "exact", timeBasis: "server_local", offset: null },
+            additionalDeadlines: [],
+          },
+          evidence: {
+            sourceUrl: "https://example.com/genshin/21974",
+            noticeId: "21974",
+            section: null,
+            quotes: {
+              title: '"Sacred Spirit Chronicle" Event Details',
+              timing:
+                'After the Version 7.2 update – <t class="t_lc">2026/12/14 03:59</t>',
+              extra: null,
+            },
+          },
+        }),
+      ],
+      uncertainties: [],
+    });
+    const bpRun1 = await runShadowHarness({
+      sidecar: bpOnlySidecar,
+      finalEvents: [],
+      cache: { schemaVersion: 3, entries: {} },
+      mode: "live",
+      maxSpendUsd: 0.6,
+      apiKey: "test-key",
+      nowUtc: "2026-12-01T00:00:00.000Z",
+      transport: async () => ({
+        status: 200,
+        ok: true,
+        body: {
+          choices: [{ finish_reason: "stop", message: { content: bpFindingJson } }],
+          usage: { prompt_tokens: 1000, completion_tokens: 200 },
+        },
+      }),
+    });
+    expect(bpRun1.report.totals.unresolved).toBe(1);
+    const bpCommitted = commitReportedMarks(bpRun1.cache, bpRun1.pendingReportMarks);
+
+    // Now Version 7.2 Update Details notice arrives -> anchorsDigest changes -> 0 API calls for 21974, resolves to draft!
+    const bpWithAnchorSidecar = buildTestSidecar([
+      {
+        id: "21974",
+        title: '"Sacred Spirit Chronicle" Event Details',
+        content:
+          '# "Sacred Spirit Chronicle" Event Details\nAfter the Version 7.2 update – <t class="t_lc">2026/12/14 03:59</t>',
+      },
+      {
+        id: "21970",
+        title: "Version 7.2 Update Details",
+        content:
+          '# Version 7.2 Update Details\nUpdate maintenance begins <t class="t_gl">2026/11/04 06:00</t>',
+      },
+    ]);
+    const bpRun2 = await runShadowHarness({
+      sidecar: bpWithAnchorSidecar,
+      finalEvents: [],
+      cache: bpCommitted,
+      mode: "live",
+      maxSpendUsd: 0.6,
+      onlyNoticeId: "21974",
+      apiKey: "test-key",
+      nowUtc: "2026-12-01T01:00:00.000Z",
+      transport: async () => {
+        throw new Error("should use cached 21974 response");
+      },
+    });
+    expect(bpRun2.report.totals.apiCalls).toBe(0);
+    expect(bpRun2.report.totals.passedDeterministicChecks).toBe(1);
+    expect(bpRun2.report.packets[0]?.previouslyReported).toBe(false);
+    expect(
+      bpRun2.report.packets[0]?.validation?.findings[0]?.draftEvent?.startsAt,
+    ).toBe("2026-11-04T00:00:00.000Z");
+
+    // 8) HTTP 400 (4xx) must NOT be retried (1 attempt only, charged reservation)
     let fourXxCalls = 0;
     const fourXxRun = await runShadowHarness({
-      sidecar: buildTestSidecar([
-        {
-          id: "1001",
-          title: "Event One",
-          content: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
-        },
-      ]),
+      sidecar: singleSidecar,
       finalEvents: [],
-      cache: { schemaVersion: 2, entries: {} },
+      cache: { schemaVersion: 3, entries: {} },
       mode: "live",
-      maxSpendUsd: 0.5,
+      maxSpendUsd: 1.0,
       apiKey: "test-key",
       transport: async () => {
         fourXxCalls += 1;
@@ -1311,22 +1859,16 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     });
     expect(fourXxCalls).toBe(1);
     expect(fourXxRun.report.ledger[0]?.attempts).toBe(1);
-    expect(fourXxRun.report.budget.peakUsd).toBeGreaterThan(0.07);
+    expect(fourXxRun.report.budget.peakUsd).toBeGreaterThan(0.47);
 
-    // 5) 5xx failure then success -> 2 attempts, bills failed attempt reservation + success cost
+    // 9) 5xx failure then success (with $1.00 cap allowing retry) -> 2 attempts, bills failed reservation + success cost
     let retryCalls = 0;
     const retrySuccessRun = await runShadowHarness({
-      sidecar: buildTestSidecar([
-        {
-          id: "1001",
-          title: "Event One",
-          content: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
-        },
-      ]),
+      sidecar: singleSidecar,
       finalEvents: [],
-      cache: { schemaVersion: 2, entries: {} },
+      cache: { schemaVersion: 3, entries: {} },
       mode: "live",
-      maxSpendUsd: 0.5,
+      maxSpendUsd: 1.0,
       apiKey: "test-key",
       transport: async () => {
         retryCalls += 1;
@@ -1357,25 +1899,18 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     });
     expect(retryCalls).toBe(2);
     expect(retrySuccessRun.report.ledger[0]?.attempts).toBe(2);
-    // Must include full failed-attempt reservation (>0.07) PLUS actual success cost
     expect(retrySuccessRun.report.budget.peakUsd).toBeGreaterThan(
       retrySuccessRun.report.ledger[0]!.reservedPeakUsd,
     );
 
-    // 6) Double 5xx failure -> charges 2 * worstCaseUsd reservation!
+    // 10) Double 5xx failure -> charges 2 * worstCaseUsd reservation!
     let doubleFailCalls = 0;
     const doubleFailRun = await runShadowHarness({
-      sidecar: buildTestSidecar([
-        {
-          id: "1001",
-          title: "Event One",
-          content: "2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
-        },
-      ]),
+      sidecar: singleSidecar,
       finalEvents: [],
-      cache: { schemaVersion: 2, entries: {} },
+      cache: { schemaVersion: 3, entries: {} },
       mode: "live",
-      maxSpendUsd: 0.5,
+      maxSpendUsd: 1.0,
       apiKey: "test-key",
       transport: async () => {
         doubleFailCalls += 1;
@@ -1387,31 +1922,50 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
       doubleFailRun.report.ledger[0]!.reservedPeakUsd * 2,
       5,
     );
+
+    // 11) L5 exclusive wx lock prevents concurrent runs
+    const lockDir = await mkdtemp(join(tmpdir(), "am2p-lock-"));
+    try {
+      const lockPath = join(lockDir, "am2p.lock");
+      const release = await acquireShadowLock(lockPath);
+      await expect(acquireShadowLock(lockPath)).rejects.toThrow(/already held/);
+      await release();
+      const release2 = await acquireShadowLock(lockPath);
+      await release2();
+    } finally {
+      await rm(lockDir, { recursive: true, force: true });
+    }
   });
 
   test("L4: renderAm2pMarkdownReport escapes model-controlled markdown and prints draft banner", () => {
     const md = renderAm2pMarkdownReport({
       schemaVersion: 2,
-      contractVersion: "am-2p-v2",
+      contractVersion: "am-2p-v3",
       domainContextVersion: "am-2p-domain-v2",
+      validatorVersion: AM2P_VALIDATOR_VERSION,
       promptHash: "0123456789abcdef0123456789abcdef",
       model: AM2P_MODEL,
       mode: "live",
       generatedAtUtc: "2026-12-13T20:00:00.000Z",
       budget: {
         maxSpendUsd: 0.5,
+        maxCumulativeUsd: 0.5,
+        priorCumulativePeakUsd: 0,
+        cumulativePeakUsd: 0.002,
         actualUsd: 0.001,
         peakUsd: 0.002,
-        reservedPeakUsd: 0.08,
+        reservedPeakUsd: 0.475,
         stoppedByBudget: false,
       },
       totals: {
         noticesScanned: 1,
         excludedNoDateSpans: 0,
+        unchangedBaselineSkipped: 0,
         noticesSelected: 1,
         examinedCount: 1,
         cacheHits: 0,
-        repeatSuppressed: 0,
+        previouslyReportedCount: 0,
+        newAlertPackets: 1,
         dryRunSkipped: 0,
         budgetSkipped: 0,
         apiCalls: 1,
@@ -1432,7 +1986,7 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
           sourceUrl: "https://example.com/1",
           cacheFingerprint: "abc",
           cacheHit: false,
-          repeatSuppressed: false,
+          previouslyReported: false,
           dryRunSkipped: false,
           budgetSkipped: false,
           validation: {
