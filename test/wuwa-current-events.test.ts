@@ -59,7 +59,7 @@ test("all previous seven candidates/reviewed winners remain unchanged, and each 
   expect(baseline).toHaveLength(7);
   expect(events.filter(e => !names.has(e.title))).toEqual(baseline);
   const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/wuwa.json").json()).events;
-  expect(reviewed).toHaveLength(12);
+  expect(reviewed).toHaveLength(13);
   const before = mergeEvents([reviewed, baseline]);
   for (const groups of [[reviewed, events], [reviewed, events, restored]]) {
     const result = mergeEvents(groups);

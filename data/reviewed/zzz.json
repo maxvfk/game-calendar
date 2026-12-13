@@ -978,6 +978,38 @@
       "sourceUrl": "https://zenless.hoyoverse.com/en-us/news/167559",
       "provenanceStatus": "estimated",
       "confidence": 0.8
+    },
+    {
+      "id": "zzz:enigma-of-the-labyrinth-auction-tycoon:2026-12-02",
+      "reviewedAt": "2026-12-13T15:37:00.000Z",
+      "title": "Enigma of the Labyrinth: Auction Tycoon",
+      "type": "other",
+      "summary": "Version 3.4 limited-time Enigma of the Labyrinth gameplay (Auction Tycoon, Processing Gold, Research Center Investigation) for Polychromes and Proxy accessory Who Else But Snake. Auction Tycoon closes 2027/01/13 05:59:59 UTC+8.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T21:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+      "provenanceStatus": "official",
+      "confidence": 1
+    },
+    {
+      "id": "zzz:opening-act-enter-the-knight:2026-12-02",
+      "reviewedAt": "2026-12-13T15:37:00.000Z",
+      "title": "Opening Act: Enter the Knight",
+      "type": "other",
+      "summary": "Version 3.4 four-act limited-time commission gameplay rewarding Polychromes, Hi-Fi Master Copies, exclusive avatar Bangboo Knight, Reporting!, and leaderboard title Best Action Director.",
+      "startsAt": "2026-12-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-12T21:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://steamcommunity.com/games/4162040/announcements/detail/667252863011917056",
+      "provenanceStatus": "official",
+      "confidence": 1
     }
   ]
 }

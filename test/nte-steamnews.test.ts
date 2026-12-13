@@ -45,7 +45,11 @@ describe("NTE Steam real snapshot", () => {
     expect(parse(single("[p]Duration: September 9, 2026 – September 30, 2026[/p]", "Version 1.4 Preview Special Program"))).toEqual([]);
   });
   test("all 14 reviewed identities and Perfect World provenance survive merging", async () => {
-    const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events.filter((e) => !e.title.startsWith("Beyond the Rails"));
+    // Reviewed-only rows are left out: the Steam parser does not emit them. Beyond the
+    // Rails comes from NTEBuild; Fortune's Bounty sits under the 1.5 notes' "Other Content"
+    // bullets, which the parser does not read.
+    const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events
+      .filter((e) => !e.title.startsWith("Beyond the Rails") && e.title !== "Fortune's Bounty");
     expect(reviewed).toHaveLength(14);
     const result = mergeEvents([reviewed, events]);
     const merged = result.events;
