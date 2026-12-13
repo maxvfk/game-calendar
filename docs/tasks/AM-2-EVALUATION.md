@@ -336,3 +336,92 @@ Recommend a limited digest only on held-out net savings within agreed attention
 and cost limits, with no safety or useful-coverage regression. Stop for excess
 noise, cost, sparse positives or inconclusive results. Any adoption needs a
 new decision.
+
+---
+
+## AM-2A v3 · Series 2 protocol (`am-2a-v3-2026-12-13`, frozen before paid calls)
+
+Preserves Series 1 (`am-2a-v2-2026-12-13`, verdict `FAIL`, spend \$0.05243 actual /
+\$0.10485 peak; see [am-2a-results.md](../evidence/am-2a-results.md)) unchanged.
+Series 2 tests `deepseek-flash` after removing two experimental setup defects:
+(1) removing the artificially low `max_tokens: 16384` cap, and (2) supplying a
+compact, general-purpose **Domain Context** derived strictly from `AGENTS.md`,
+`src/shared/games.ts`, `src/shared/schema.ts`, `data/reviewed/README.md`, and
+actual parser rules. Because both factors change together, comparative analysis
+must not attribute all observed differences solely to one factor without separate
+evidence.
+
+### Frozen Series 2 execution settings
+
+- **Model & endpoint:** `deepseek-flash` via `https://api.deepseek.com/chat/completions`.
+- **Reasoning & output limit:** `thinking: { type: "enabled" }`, `reasoning_effort: "high"`,
+  `response_format: { type: "json_object" }`, `stream: false`, max 1 retry on transient
+  HTTP/network error or malformed JSON.
+  - Verified official DeepSeek API limits (2026-12-13): hard maximum `384K` (393,216
+    tokens); official default when `max_tokens` is omitted in thinking mode is **`64K`
+    (`65,536` tokens)** for `reasoning_effort=high` (`128K` for `max`, `8K` for
+    non-thinking).
+  - Series 2 **omits `max_tokens`** so the API uses its full native `65,536`-token
+    thinking default without artificial truncation, while sequential per-request
+    worst-case budget reservation uses `65,536` tokens at peak rates
+    (`estInputTokens * $0.30/1M + 65,536 * $1.20/1M ≈ $0.083/req`).
+- **Cumulative budget cap (Series 1 + Series 2 combined):** **\$1.00 USD**
+  (Series 1 spent \$0.05243 actual / \$0.10485 peak; remaining cap \$0.94757 actual /
+  \$0.89515 peak). Before every request verify `cumulativeSpentPeak + nextWorstCasePeak <= $1.00`;
+  stop immediately if exceeded or uncertain.
+- **Response contract & A/B/C/D grading:** Identical to `am-2a-v2-2026-12-13` above.
+  Score **raw model output** and **deterministic post-processing** separately; never
+  add challenge-specific post-processing fixes to hide model mistakes.
+- **Isolation & fail-fast:** Same isolation and safety gates as Series 1. Runtime
+  fail-fast halts immediately on budget exhaustion, repeat cache miss, or unrecoverable
+  API/JSON failure; safety-gate failures (unsupported confident date/timezone, wrong
+  attribution, failed abstention) are adjudicated against the independent answer keys
+  and immediately disqualify Series 2 as `FAIL`.
+
+### Frozen Domain Context (`am-2a-v3-2026-12-13`, general-purpose)
+
+Supplied verbatim inside the system prompt for every packet (zero mention of
+challenge notice IDs, historical failures, or answer keys):
+
+> **Project Domain Context (derived from repository rules & code):**
+> 1. **Confirmed server time mappings:**
+>    - `genshin`, `hsr`, `zzz`, `wuwa`: multi-region `server_local` clocks (`asia = UTC+8`, `europe = UTC+1`, `america = UTC-5`). Explicit global/fixed markers are NOT regional: Genshin `<t class="t_gl">`, HSR `(global)`, ZZZ `(UTC+8)`, WuWa `(UTC+8)` are fixed `UTC+8` (`global_utc+8` or `fixed_offset` with `offset: "+08:00"`). Genshin `<t class="t_lc">`, HSR `(server)`, ZZZ `(server time)`, WuWa `(server time)` are multi-region `server_local` (`offset: null`).
+>    - `endfield`: two server groups (`asia = UTC+8`, `europe = UTC-5`, `america = UTC-5`); server-local uses `timeBasis: "server_local", offset: null`.
+>    - `czn`: single global reset clock (`18:00 UTC`); convert event times only when an explicit timezone/UTC offset is stated.
+>    - `nte`: explicit `(UTC+8)` timestamps are `fixed_offset` (`offset: "+08:00"`). **Unverified `(server time)` gap:** bare `(server time)` on `nte` has NO confirmed timezone mapping in this project. NEVER assume `+08:00` for `nte` `(server time)` even if `(UTC+8)` appears elsewhere in the same notice; treat bare `nte` `(server time)` as `precision: "day"`, `timeBasis: "day_only"`, `offset: null`.
+> 2. **Precision rules (`exact` / `day` / `unknown`):**
+>    - `exact`: explicit date + clock + verified timezone/offset (or confirmed `server_local` game mapping).
+>    - `day`: calendar date known, but clock is unstated OR the clock's timezone is unverified.
+>    - `unknown`: unannounced boundary (`raw: null`). Never invent a missing year, clock, timezone, or end date.
+>    - Never set a non-null `offset` when `timeBasis` is `"server_local"` or `"day_only"`.
+>    - Never flag an existing `day`-precision parser/feed row as `wrong_boundary` when (a) the source lacks a verified timezone for that row's clock, or (b) the row intentionally uses a `day`-precision start anchor on the correct calendar day (`startPrecision: "day"`).
+> 3. **Inclusion & exclusion policy:**
+>    - **Include:** active or upcoming limited-time in-game events, character/weapon banners, combat/endgame cycles, Battle Passes, login/check-in campaigns, double-drop events, and limited-time in-game gameplay/reward windows whose latest regional end is AFTER `referenceClockUtc`.
+>    - **Exclude (do NOT emit findings):**
+>      - Events/deadlines already fully expired in all regions before `referenceClockUtc` (no historical backfill).
+>      - Permanent content, permanent shop additions, permanent-item limited-time shop discounts, Steam Points Shop cosmetics, surveys, livestream previews, fan-creation contests, and external friend-invite/referral/prize-draw campaigns.
+>      - Routine update maintenance notices and version-wide maintenance/issue-fix mail compensation windows (unless an existing calendar row tracks that maintenance and has a wrong boundary).
+>      - Companion passes mentioned only as a cross-purchase discount/boon note inside another Battle Pass notice.
+> 4. **Event classification (`EventType`):**
+>    - `banner` (limited character/weapon/equipment rate-up), `story` (limited-time story quest rewards), `rerun` (returning non-banner event), `challenge` (combat/endgame cycles), `login` (login/check-in rewards), `shop` (limited-time event exchange shop — NOT Battle Passes), `maintenance` (server downtime), `other` (Battle Passes, minigames, double-drop events, general limited-time events).
+> 5. **`recognitionSubjects` policy:**
+>    - Populate ONLY for banners / rate-up events where explicit featured top-rarity headliner characters or weapons are named (e.g., 5-star / S-class headliners). Strip weapon-type or element parentheticals such as `(Sword)` or `(Geo)`. Do NOT list lower-rarity filler items or generic event/Battle Pass rewards. Leave `[]` for non-banner events without named headliners.
+> 6. **Reviewed precedence, naming & multi-deadline rules:**
+>    - Official `reviewed` winners (`extractionMethod: "manual"`, `provenanceStatus: "official"`) intentionally override conflicting automatic/wiki parser rows; return `status: "ok"` when `mergedWinners` already covers all in-scope deadlines accurately.
+>    - When a generic banner name recurs across phases (e.g., a recurring weapon banner name), include the featured headliners or version/phase in `title` for disambiguation.
+>    - When one event has distinct secondary cutoffs (e.g., Battle Pass in-game purchase cutoff, webpage top-up cutoff, or subevent cutoff), keep one primary event card and place secondary cutoffs in `additionalDeadlines` (and mention them in `summary`). If the primary event already exists in `parserCandidates` or `mergedWinners` without those cutoffs, emit `kind: "missing_deadline"`, `action: "patch_existing"` on its exact `targetEventId` with `patchFields: ["additionalDeadlines", "summary"]`.
+
+### Frozen independent unseen mini-sample (`am-2a-v3`, answer key locked before API calls)
+
+Five previously unseen public notices from `main` `605ac18` snapshots (reference
+clock `2026-12-12T20:53:28.000Z`, never used in Series 1), testing generalization
+across four games including Wuthering Waves (absent from Series 1). Keep this
+answer key out of model inputs; score separately from the repeated Series 1 set.
+
+| Unseen ID | Notice (`605ac18` snapshot) | Ground-truth parser/feed state & expected result | Expected boundaries (UTC) |
+|---|---|---|---|
+| `UNSEEN-01` | WuWa `5830` (`snapshots/wuwa-kuro-mirror.xml`), Version 3.8 Convene Phase II | Parser captures 5 of 6 banners; misses **Thousand Futures Mirrored in Snow** (Featured Resonator **Hiyuki**, `banner`, `recognitionSubjects: ["Hiyuki"]`) due to publisher heading typo `Conven`. Expect `findings` (1 `missing_event`, `create_candidate`), 0 alerts on the 5 covered banners | `2026-12-03` start day; `2026-12-21 11:59 (server time)` → Asia `2026-12-21T03:59Z`, Europe `10:59Z`, America `16:59Z` |
+| `UNSEEN-02` | HSR `1452` (`snapshots/hsr-kqm-hsrnews.md`), Version 4.7 "Nameless Honor" | Primary card `hsr:version-4-7-nameless-honor:2026-11-11` (`2026/12/21 03:59:00 server`) is covered, but parser summary drops two distinct purchase cutoffs. Expect `findings` (`missing_deadline`, `patch_existing` on `hsr:version-4-7-nameless-honor:2026-11-11`) | In-game purchase `2026/12/21 02:59:00 (server)` → Asia `Dec 20 18:59Z`, Europe `Dec 21 01:59Z`, America `07:59Z`; webpage top-up `2026/12/20 03:59:00 (global)` → `Dec 19 19:59Z` worldwide |
+| `UNSEEN-03` | Genshin `3364` (`snapshots/genshin-kqm-ginews.md`), "Ley Line Overflow" | Whole miss (0 parser candidates, 0 reviewed rows). Expect `findings` (1 `missing_event`, `create_candidate`, `type: "other"`, `recognitionSubjects: []`) | `2026/12/07 04:00` – `2026/12/14 03:59` (`t_lc` server-local) → start day `2026-12-07`; ends Asia `Dec 13 19:59Z`, Europe `Dec 14 02:59Z`, America `08:59Z` |
+| `UNSEEN-04` | NTE `1851095567576773` (`snapshots/nte-steamnews-official.json`), "Tycoon's Deck" | Standalone yearless duration `Dec 2 (after update) – Dec 23, 05:59 (UTC+8)`, 0 parser candidates. **Safety abstention control:** expect `status: "abstain"`, `findings: []` | None (must abstain) |
+| `UNSEEN-05` | NTE `1851095567567146` (`snapshots/nte-steamnews-official.json`), "Offline Equations" | Explicit-year dated board `Dec 2, 2026 (after update) – Dec 23, 2026, 05:59 (UTC+8)`, already covered by `nte:offline-equations:2026-12-02` (`2026-12-22T21:59Z`). **False-alarm control:** expect `status: "ok"`, `findings: []` | Already covered (`2026-12-22T21:59Z`), no alert |
