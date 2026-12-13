@@ -57,6 +57,12 @@ import { decodeBody, SnapshotStore } from "../src/ingest/snapshots.ts";
 import { ECHOES_EVENT_SOURCE_ID, ECHOES_SOURCE_ID, echoesSeasonUrl, selectEchoesSeason } from "../src/ingest/echoes-season.ts";
 import { captureZzzBannerFacts, ZZZ_BANNER_SOURCE_ID } from "../src/ingest/parsers/zzz-zenlessgg-banners.ts";
 import { parseWikiGgEventsPage } from "../src/ingest/parsers/wikigg.ts";
+import {
+  findLostActiveEvents,
+  formatTurnoverSummaryMarkdown,
+  formatTurnoverWarning,
+  type SourceTurnoverLoss,
+} from "../src/ingest/turnover-continuity.ts";
 
 const DEFAULT_CONTACT =
   "https://github.com/maxvfk/game-calendar";
@@ -121,6 +127,12 @@ export interface RefreshSummary {
    * normal run, and on every CI run — the flag is refused there.
    */
   forced: string[];
+  /**
+   * Report-only turnover continuity findings for snapshots that changed this
+   * cycle and dropped one or more still-active event IDs. Never rejects a
+   * snapshot or weakens the hard-reject guards.
+   */
+  turnoverLosses?: SourceTurnoverLoss[];
 }
 
 export interface RobotsGate {
@@ -186,6 +198,8 @@ interface Cycle {
   assumedRobots: Set<string>;
   /** Sources asked before their interval was up, under `--force`. */
   forced: Set<string>;
+  /** Report-only active-event losses observed on accepted snapshot changes. */
+  turnoverLosses: SourceTurnoverLoss[];
 }
 
 export async function runRefresh(
@@ -202,12 +216,14 @@ export async function runRefresh(
     hardFailure: null,
     assumedRobots: [],
     forced: [],
+    turnoverLosses: [],
   };
 
   const cycle: Cycle = {
     requestedHosts: new Set(),
     assumedRobots: new Set(),
     forced: new Set(),
+    turnoverLosses: [],
   };
 
   const selected =
@@ -325,6 +341,11 @@ export async function runRefresh(
         `this run. Re-read it in a browser and confirm AGENTS.md § Scraping ` +
         `conduct still describes it.`,
     );
+  }
+
+  summary.turnoverLosses = [...cycle.turnoverLosses];
+  for (const loss of summary.turnoverLosses) {
+    summary.warnings.push(formatTurnoverWarning(loss));
   }
 
   // Every source failing is not "a wiki is down", it is us: no network, a bad
@@ -628,10 +649,19 @@ async function refreshOne(
     };
   }
 
+  // Read the previous snapshot before `store.save` overwrites it, so accepted
+  // rotations can run the report-only turnover continuity check below.
+  const previousSnapshot = hasBody
+    ? await store.read(adapter.id).catch(() => null)
+    : null;
+
+  // Existing hard-reject guard contract is intentionally preserved unchanged
+  // (AM-1b is report-only and must neither weaken rejections nor block normal
+  // version turnover).
   const dropped = !statesNoEvents && previousCount !== null &&
     previousCount > 0 && events < previousCount * DROP_WARNING_RATIO;
   if (dropped || adapter.id === ZZZ_BANNER_SOURCE_ID) {
-    const old = await store.read(adapter.id);
+    const old = previousSnapshot ?? await store.read(adapter.id);
     if (old !== null) {
       // A page normally drops entries that have finished. Reject a steep drop
       // only when most of its still-live identities have disappeared; otherwise
@@ -662,7 +692,7 @@ async function refreshOne(
 
   // This secondary RSS is archived as factual records + the original HTTP hash,
   // not as a public mirror of article prose/assets. Validators remain upstream.
-  const bannerFacts = adapter.id === ZZZ_BANNER_SOURCE_ID ? captureZzzBannerFacts(bytes, parsed, nowIso, (await store.read(adapter.id))?.html) : null;
+  const bannerFacts = adapter.id === ZZZ_BANNER_SOURCE_ID ? captureZzzBannerFacts(bytes, parsed, nowIso, (previousSnapshot ?? await store.read(adapter.id))?.html) : null;
   const saved = await store.save(adapter.id, {
     contentKind: bannerFacts === null ? adapter.contentKind ?? "html" : "json",
     url: adapter.url,
@@ -689,17 +719,48 @@ async function refreshOne(
     };
   }
 
+  let lostCount = 0;
+  let previousActiveCount = 0;
+  if (previousSnapshot !== null) {
+    try {
+      const previousParsed = adapter.parse(previousSnapshot.html, {
+        now: nowIso,
+        sourceUrl: adapter.url,
+        sourceId: adapter.id,
+        game: adapter.game,
+      });
+      const continuity = findLostActiveEvents(previousParsed, parsed, now);
+      if (continuity.lost.length > 0) {
+        lostCount = continuity.lost.length;
+        previousActiveCount = continuity.previousActiveCount;
+        cycle.turnoverLosses.push({
+          sourceId: adapter.id,
+          ...continuity,
+        });
+      }
+    } catch {
+      // Previous snapshot bytes could not be parsed cleanly; skip report-only
+      // continuity diagnostics without rejecting the accepted snapshot.
+    }
+  }
+
+  // Say which of the two empties this is. "0 events — down from 6" reads as
+  // the shape change it is not, and this note is what a reader checking on a
+  // quiet lane actually sees.
+  const baseNote = statesNoEvents
+    ? "0 events — the page states it currently lists none"
+    : dropped
+      ? `${events} events — down from ${previousCount}, check the page shape`
+      : `${events} events`;
+  const note =
+    lostCount > 0
+      ? `${baseNote}; ${lostCount}/${previousActiveCount} still-active event(s) disappeared (report-only)`
+      : baseNote;
+
   return {
     sourceId: adapter.id,
     result: "fetched",
-    // Say which of the two empties this is. "0 events — down from 6" reads as
-    // the shape change it is not, and this note is what a reader checking on a
-    // quiet lane actually sees.
-    note: statesNoEvents
-      ? "0 events — the page states it currently lists none"
-      : dropped
-        ? `${events} events — down from ${previousCount}, check the page shape`
-        : `${events} events`,
+    note,
     status: response.status,
     eventCount: events,
   };
@@ -756,14 +817,15 @@ export function annotations(summary: RefreshSummary): string[] {
     );
   }
   for (const warning of summary.warnings) {
-    lines.push(`::warning title=refresh::${warning}`);
+    lines.push(`::warning title=refresh::${warning.replace(/[\r\n]+/g, " ")}`);
   }
   return lines;
 }
 
 /** `$GITHUB_STEP_SUMMARY` markdown: one row per source, statuses included. */
 export function stepSummary(summary: RefreshSummary): string {
-  const cell = (text: string) => text.replaceAll("|", "\\|");
+  const cell = (text: string) =>
+    text.replace(/[\r\n]+/g, " ").replaceAll("|", "\\|");
   const broken = new Set(summary.broken.map((source) => source.sourceId));
   const newlyBroken = new Set(summary.newlyBroken.map((source) => source.sourceId));
   const rows = summary.outcomes.map(
@@ -781,12 +843,14 @@ export function stepSummary(summary: RefreshSummary): string {
     `| source | result | health | status | events | note |\n` +
     `| --- | --- | --- | --- | --- | --- |\n`;
 
+  const turnover = formatTurnoverSummaryMarkdown(summary.turnoverLosses ?? []);
+
   const tail =
     summary.hardFailure === null
       ? ""
       : `\n**Hard failure:** ${summary.hardFailure}\n`;
 
-  return `${head}${rows.join("\n")}\n${tail}`;
+  return `${head}${rows.join("\n")}\n${turnover}${tail}`;
 }
 
 /**
