@@ -1,3 +1,398 @@
+# [Version 7.3 Update Maintenance Preview](archive/22078.md)
+## Version 7.3 Update Maintenance Preview
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/07/30/c941908b14dcaf160083796a10645f89_8616124327291380672_transformed.jpg)
+
+Dear Traveler,
+
+The development team will begin update maintenance on <t class="t_gl" contenteditable="false">2026/12/16 06:00</t>. Once maintenance is complete, the game will be updated to the all-new Version 7.0: "The World She Loves."
+
+At the same time, pre-installation for Version 7.3 is now available. Travelers can download part of the update resources in advance to enjoy faster access once the version update goes live.
+
+As required by Apple for the App Store, the minimum supported iOS version will change from iOS 14 to iOS 15 after the Version 7.3 update. All other system requirements will remain unchanged.
+
+〓Update Maintenance Information〓
+
+Update maintenance begins <t class="t_gl" contenteditable="false">2026/12/16 06:00</t> and is estimated to take 5 hours.
+
+Maintenance Compensation: Primogems ×300 (60 Primogems per hour the servers are down)
+
+〓Scope of Maintenance Compensation〓
+
+Maintenance Compensation: Travelers who have reached Adventure Rank 5 or above by <t class="t_gl" contenteditable="false">2026/12/16 06:00</t>.
+
+Compensation must be claimed before the end of Version 7.3.
+
+Our developers will distribute compensation to Travelers via in-game mail within 5 hours after the update maintenance is finished. The mail will expire after 30 days, so don't forget to claim the attached compensation in time.
+
+〓Pre-Installation Details〓
+
+The estimated storage space required for pre-installation is as follows:
+
+PC: 10 GB
+
+Mobile: 4 GB
+
+*The exact download size may differ depending on which voice-over packs are installed. The estimate above is based on a typical setup with one voice-over pack selected.
+
+For more update details, including adjustments, optimizations, bug fixes, and other compensation details, please see the Version Update Details notice to be posted at <t class="t_gl" contenteditable="false">2026/12/16 07:00</t>.
+
+<details open="true">
+<summary>Summary of Update Methods</summary>
+
+![img](https://sdk.hoyoverse.com/upload/ann/2026/04/02/63132cf77c487a61ddfd4f1fc3808c6c_3767529921317771834_transformed.jpg)
+
+</details>
+
+-----
+
+# ["Contest Season" Season Opening Announcement](archive/22055.md)
+## Contest Season
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/02/ab189dab91079c9f3027170b88cd13b7_654223192199728855_transformed.jpg)
+
+〓Season Duration〓
+
+Preparation Phase: After the Version 7.3 update – <t class="t_lc" contenteditable="false">2026/12/17 09:59</t>
+
+Play Phase: <t class="t_lc" contenteditable="false">2026/12/17 10:00</t> – <t class="t_lc" contenteditable="false">2027/01/26 03:59</t>
+
+Showcase Phase: <t class="t_lc" contenteditable="false">2027/01/26 04:00</t> – End of Version 7.3
+
+〓Eligibility〓
+
+After awakening your Miliastra Wonderland Manekin
+
+〓Season Details〓
+
+● Each season consists of three phases: Preparation Phase, Play Phase, and Showcase Phase.
+
+● During the Play Phase, Travelers can earn points or leaderboard scores by participating in Wonderlands that feature ranks or leaderboards.
+
+※ In some Wonderlands, points and leaderboard scores cannot be earned through Room Mode. For specific details, please refer to the Craftsperson's configuration for each Wonderland.
+
+● During the Preparation and Showcase Phases, Travelers can still participate in Wonderlands, though points and leaderboard scores will no longer be awarded.
+
+● Whether a ranked Wonderland will update its leaderboard standings after the season ends depends on what the Craftsperson has planned for it! Ranks will be reset with each season.
+
+-----
+
+# [Participate in "Raiment Collection: Valor Unbound" to Obtain the "Frostline Carver" Manekin Cosmetics Set of Your Choice](archive/22053.md)
+## Raiment Collection: Valor Unbound
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/4c5a61021b43650566ac999904e2ac7a_6009754779508212703_transformed.jpg)
+
+〓Event Duration〓
+
+After the Version 7.3 update – <t class="t_lc" contenteditable="false">2027/01/27 05:59</t>
+
+〓Event Rewards〓
+
+A "Frostline Carver" Manekin Cosmetics Set of your choice and Geodes of Replication
+
+〓Eligibility〓
+
+After awakening your Miliastra Wonderland Manekin
+
+〓Event Details〓
+
+● During the event, Travelers can obtain corresponding "Treasured Insights" and Geodes of Replication by completing Treasured Quests. Rewards from these quests are subject to a weekly limit.
+
+● During the event, once your total accumulated "Treasured Insights" reach the required amount, you can claim the Manekin Cosmetics Set "Frostline Carver."
+
+● Before claiming your first component of the "Frostline Carver" Manekin Cosmetics Set, you may freely switch between available set rewards. Once you've claimed any component of the set, your choice will be locked and cannot be changed.
+
+※ The Manekin Cosmetics Set "Frostline Carver" will be available for a limited time in the Miliastra Shop after Version 7.3 ends. Please visit the Miliastra Shop for more details.
+
+-----
+
+# ["Wonderland Treasures: Cloudglow in the Drifting Mist" – Manekin Cosmetics Now Available](archive/22051.md)
+## Wonderland Treasures: Cloudglow in the Drifting Mist
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/02/8b02b03a7de0c9a82bd0b63cceba25f3_4197107703978967356_transformed.jpg)
+
+〓Event Ode Details〓
+
+Event Ode Duration | Limited Legendary (5-Star) Cosmetic | Elite (4-Star) Cosmetic
+--- | --- | ---
+After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | Cloud Edge's Glory | Divine Providence
+^ | ^ | Grand Slam Passion
+^ | ^ | Drip-Drop Ribbit
+
+● During the event, the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" and Elite (4-Star) Cosmetics "Divine Providence," "Grand Slam Passion," and "Drip-Drop Ribbit" will be available in the Manekin Cosmetic Event Ode 2!
+
+● During the event, upon obtaining the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" for the same Manekin/Manekina a second time (whether obtained in an Ode, redeemed at the Shop, or received as a gift), you will unlock its Ascension "Cloud Edge's Glory: Blazing Radiance."
+
+※ Event Ode 2 follows the same rules as Event Ode. For more information on Event Odes, go to the Event Ode screen and select Details in the bottom-left corner.
+
+※ Manekin cosmetics and actions are for reference only. Please refer to the actual in-game appearance.
+
+-----
+
+# ["Wonderland Treasures: A Game of Formation and Finesse" – New Manekin Cosmetics Now Available](archive/22050.md)
+## Wonderland Treasures: A Game of Formation and Finesse
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/6277d2909db5502282f97901a2fcba95_67703659089148029_transformed.jpg)
+
+During the event, Travelers can obtain desired Manekin Cosmetics via the "A Game of Formation and Finesse" Event Ode, A Contest of Wits, or the Miliastra Shop!
+
+Play Popular Miliastra Wonderland stages with your new Sets or Try-On Capes equipped to obtain a Primogems ×60 reward!
+
+〓Event Ode Details〓
+
+Event Ode Duration | Limited Legendary (5-Star) Cosmetic | Elite (4-Star) Cosmetic
+--- | --- | ---
+After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | Crowned Gambit | Snaring a Spark
+^ | ^ | Mushroom Trails
+^ | ^ | Wildvale Drifter
+
+● During the event, the limited Legendary (5-Star) Cosmetic "Crowned Gambit" and Elite (4-Star) Cosmetics "Snaring a Spark," "Mushroom Trails," and "Wildvale Drifter" will be available in the Manekin Cosmetic Event Ode!
+
+● During the event, upon obtaining the limited Legendary (5-Star) Cosmetic "Crowned Gambit" for the same Manekin/Manekina a second time (whether obtained in an Ode, redeemed at the shop, or received as a gift), you will unlock its Ascension "Crowned Gambit: Purple Robe."
+
+※ The current Event Ode follows the same rules as previous events. For more information on Event Odes, go to the Event Ode screen and select Details in the bottom-left corner.
+
+※ Manekin cosmetics and actions are for reference only. Please refer to the actual in-game appearance.
+
+〓Standard Ode Set Catalog Update〓
+
+● After the Version 7.3 update, a new Elite (4-Star) Set Catalog "Orange Pop" will be added to the Standard Ode "Encounter Echoes."
+
+● After the Version 7.3 update, the Elite (4-Star) Set Catalogs "Offbeat District" and "Astral Beacon" will be removed from the Standard Ode "Encounter Echoes" and made available for redemption in the Miliastra Shop.
+
+※ For more information, go to the Standard Ode screen and select Details in the bottom-left corner.
+
+〓Encounter Echoes: Catalog Wish〓
+
+● After the Version 7.3 update, "Catalog Wish" will be added to the Standard Ode "Encounter Echoes." Travelers can select one Set Catalog from those added to Encounter Echoes in previous versions as their Wish Target. Once confirmed, the next Set Catalog you obtain from an Ode is guaranteed to be your selected Wish Target. Obtaining your selected Set Catalog completes the current Catalog Wish. You'll then need to select a new Wish Target.
+
+● Each Catalog Wish costs 4 "Odes of Aspiration." Each time you obtain a Set Catalog through an Ode, you will receive 1 "Ode of Aspiration." You can hold up to 20 Odes of Aspiration at a time. After confirming your Wish Target, you can change it at no cost until you obtain the corresponding Set Catalog.
+
+※ Upon entering the Encounter Echoes screen for the first time after the Version 7.3 update, you will receive 4 Odes of Aspiration!
+
+〓Miliastra Shop〓
+
+Cosmetics Release Time | Cosmetics Release Time
+--- | ---
+After the Version 7.3 update  Available for 3 consecutive versions | After the Version 7.3 update  Available for 3 consecutive versions
+Limited-Time Discount Period | Limited-Time Discount Period
+After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/25 03:59</t> | After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/25 03:59</t>
+Elite (4-Star) Cosmetics | Exceptional (3-Star) Cosmetic
+Manekin Cosmetic "Whispers in the Treetops" Manekina Cosmetic "Whispers in the Treetops" | Manekin Cosmetic "Frostbound Journey" Manekina Cosmetic "Frostbound Journey"
+Manekin Cosmetic "Tinker's Treasures" Manekina Cosmetic "Tinker's Treasures" | Manekin Cosmetic "Valiant Guard" Manekina Cosmetic "Valiant Guard"
+Manekin Cosmetic "Galaxy Wanderer" Manekina Cosmetic "Galaxy Wanderer" | ^
+
+● After the Version 7.3 update, a total of 6 Elite (4-Star) Cosmetics and 4 Exceptional (3-Star) Cosmetics will be available in the Miliastra Shop for a limited time. Each Cosmetic can be purchased once during its availability period.
+
+● New sets released in Version 7.3! For the current event, the featured Elite (4-Star) Cosmetic Sets are available for Chronal Nexus ×960 during the discount period and will revert to Chronal Nexus ×1,200 once the offer ends. The featured Exceptional (3-Star) Cosmetic Set "Frostbound Journey" in the current event is available for Chronal Nexus ×160 during the discount period and will revert to Chronal Nexus ×200 once the offer ends. The "Valiant Guard" set is available for Chronal Nexus ×240 during the discount period and will revert to Chronal Nexus ×300 once the offer ends.
+
+● New Cosmetic Sets can be purchased as bundles that include both the Manekin and Manekina versions. For the current event, the featured Elite (4-Star) Cosmetic Bundle is priced at Chronal Nexus ×1,440 while the featured Exceptional (3-Star) Cosmetic Bundle "Frostbound Journey" is priced at Chronal Nexus ×240. In addition, the "Valiant Guard" Set Bundle is priced at Chronal Nexus ×360. These bundles are only available during the limited-time discount period for the corresponding Cosmetic Sets. For more details about Cosmetic Bundles, please visit the Miliastra Shop.
+
+● After the Version 7.3 update, more information on the available Facial Makeup will be provided in the Miliastra Shop.
+
+● You can check your purchased Manekin Cosmetics via Paimon Menu > Cosmetic Plans.
+
+〓A Contest of Wits〓
+
+● Event Duration: After the Version 7.3 update – <t class="t_lc" contenteditable="false">2027/01/25 03:59</t>
+
+● During the event, Travelers can earn an abundance of rewards through the Miliastra Pass. By unlocking "Chronicles of the Realms" or "Epic of the Realms," you'll obtain the limited (4-Star) Cosmetic "Gallant Maneuvers." Those who purchase "Epic of the Realms" directly will also receive the Miliastra Pass-exclusive lobby "Radiant Chess Parlor: A Mind at Ease."
+
+※ Travelers who have already unlocked Chronicles of the Realms need only exchange the remaining difference in cost through purchasing Chronicle Recompilation in order to unlock Epic of the Realms.
+
+※ The purchase of Chronicles of the Realms, Epic of the Realms, and Chronicle Recompilation for this Miliastra Pass period will be available until 2027/01/25 02:59. After the purchase period ends, you can still complete Chronicle Missions and claim rewards. Traveler, please take note of the purchase period and event duration of the Miliastra Pass.
+
+● After unlocking "Chronicles of the Realms" or "Epic of the Realms," you will unlock the Battle Pass Boon effect, granting a discount when purchasing the corresponding Battle Pass in Teyvat. Likewise, unlocking "Gnostic Hymn" or "Gnostic Chorus" will grant the Chronicle Boon effect, offering a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
+
+● The Miliastra Pass and Battle Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
+
+-----
+
+# [Event Wish "Darkest Night Turns to Dawn" - Boosted Drop Rate for "Frostcrown Revival" Anastasya (Cryo)!](archive/22037.md)
+## Event Wish "Darkest Night Turns to Dawn"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/b6853f032fb09cb2b643964c18e80467_3774562794291537879_transformed.jpg)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+After the Version 7.3 update — <t class="t_lc" contenteditable="false">2027/01/05 17:59</t> | "Frostcrown Revival" Anastasya (Cryo) | "Swift-Striding Hound" Alyosha (Electro)
+^ | ^ | "Fantastical Evening Star" Layla (Cryo)
+^ | ^ | "Harmless Sweetie" Sucrose (Anemo)
+
+● During this event wish, the event-exclusive 5-star character "Frostcrown Revival" Anastasya (Cryo) will receive a huge drop-rate boost!
+
+● During this event wish, the 4-star characters "Swift-Striding Hound" Alyosha (Electro), "Fantastical Evening Star" Layla (Cryo), and "Harmless Sweetie" Sucrose (Anemo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers that complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "In the Pale Star's Service" - Boosted Drop Rate for "Winter Palace's Attendant Shadow" Danica (Electro)!](archive/22038.md)
+## Event Wish "In the Pale Star's Service"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/21950242dbca340cba011181ad3c433a_272234883063065089_transformed.jpg)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+After the Version 7.3 update — <t class="t_lc" contenteditable="false">2027/01/05 17:59</t> | "Winter Palace's Attendant Shadow" Danica (Electro) | "Swift-Striding Hound" Alyosha (Electro)
+^ | ^ | "Fantastical Evening Star" Layla (Cryo)
+^ | ^ | "Harmless Sweetie" Sucrose (Anemo)
+
+● During this event wish, the event-exclusive 5-star character "Winter Palace's Attendant Shadow" Danica (Electro) will receive a huge drop-rate boost!
+
+● During this event wish, the 4-star characters "Swift-Striding Hound" Alyosha (Electro), "Fantastical Evening Star" Layla (Cryo), and "Harmless Sweetie" Sucrose (Anemo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish-2." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "Epitome Invocation" - Boosted Drop Rate for Silverdawn (Bow) and Torrents of Spring (Claymore)!](archive/22043.md)
+## Event Wish "Epitome Invocation"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/09/6a4b2f5dda237ccec23fa888d4057c94_3102694493107309613_transformed.jpg)
+
+Travelers, stock up on weapons and characters in "Epitome Invocation" to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
+--- | --- | ---
+After the Version 7.3 update — <t class="t_lc" contenteditable="false">2027/01/05 17:59</t> | Silverdawn (Bow)  Torrents of Spring (Claymore) | Breezeborne Refrain (Bow)
+^ | ^ | Lion's Roar (Sword)
+^ | ^ | Rainslasher (Claymore)
+^ | ^ | Favonius Lance (Polearm)
+^ | ^ | Sacrificial Fragments (Catalyst)
+
+● During this event wish, the event-exclusive 5-star weapons Silverdawn (Bow) and Torrents of Spring (Claymore) will receive a huge drop-rate boost!
+
+● During the event wish, the event-exclusive 4-star weapon Breezeborne Refrain (Bow) as well as the 4-star weapons Lion's Roar (Sword), Rainslasher (Claymore), Favonius Lance (Polearm), and Sacrificial Fragments (Catalyst) will receive a huge drop-rate boost!
+
+● During this event wish, use Epitomized Path to chart a course towards a promotional 5-star weapon, such as Silverdawn (Bow) or Torrents of Spring (Claymore). For more information on Epitomized Path, go to the Wish screen and select Details in the bottom-left corner.
+
+※ Of the above weapons, the event-exclusive weapons will not be available in the standard wish "Wanderlust Invocation."
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Complete the Archon Quest "The World She Loves" within the specified duration to obtain additional Primogems, Character Ascension Materials, and other rewards](archive/22039.md)
+## "The World She Loves"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/e56eefd79d6dfb55a4899aac18d37c31_2798811161843866994_transformed.jpg)
+
+After the Version update, Archon Quests Chapter VII: Act VII and Act VIII will be permanently available. Meet the unlock criteria to unlock said Archon Quests.
+
+Complete the corresponding Archon Quest within the specified duration to obtain Primogems, Character Ascension Materials, Character Level-Up Materials, Snezhnaya regional specialties, and other rewards.
+
+〓Specified Duration〓
+
+After the Version 7.3 update – <t class="t_lc" contenteditable="false">2027/01/26 14:59</t>
+
+〓Archon Quest Unlock Criteria〓
+
+Adventure Rank 18 or above
+
+Complete Archon Quest Chapter VII: Act VI "A Yesterday Sent From Beyond"
+
+※ Once you reach Adventure Rank 18 and complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom," you can explore the Snezhnaya region to automatically accept Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and continue progressing up to the latest Archon Quest introduced in the current version update.
+
+-----
+
+# ["Palace Maid's Discipline" World Quest Overview](archive/22040.md)
+## Palace Maid's Discipline
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/201cb9f3c97af1db36194b8e763933d8_1743451726318575394_transformed.jpg)
+
+Travelers who reach the required Adventure Rank and meet the prerequisites will automatically receive the World Quest "Palace Maid's Discipline."
+
+Complete "Palace Maid's Discipline" to obtain special quest rewards: "A Small Gift for Danica" and the Recipe "Berry Crumble Roll."
+
+※ Use "A Small Gift for Danica" to switch her hair accessory to a different style.
+
+〓Quest Start Time〓
+
+Permanently available after the Version 7.3 update
+
+※ It will take 6 calendar days to complete all quests in "Palace Maid's Discipline." Travelers, please plan your time accordingly.
+
+〓Quest Unlock Criteria〓
+
+Adventure Rank 18 or above
+
+Complete Archon Quest Chapter VII: Act VIII "The World She Loves"
+
+Unlock "Meeting Point: Royal Railway Transport Bureau" and upgrade the Meeting Point to Level 2
+
+-----
+
+# ["Adventurer's Booster Bundles" - Round 54 Available for a Limited Time](archive/22041.md)
+## Adventurer's Booster Bundles
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/3e07db07365ed33c172f3dd505f6b92a_589675550910185674_transformed.jpg)
+
+Round 54 of Adventurer's Booster Bundles is available for a limited time in the Shop!
+
+〓Adventurer's Instructional Bundle〓
+
+Duration: After the Version 7.3 update – <t class="t_lc" contenteditable="false">2026/12/30 23:59</t>
+
+Purchase Requirements: Adventure Rank 25 or above
+
+Bundle Contents: Virtuous Share Bundle ×25, Mora ×150,000
+
+Bundle Price: Now 10% off for a limited time! The price after discount is 680 Genesis Crystals. Can be purchased up to three times in total.
+
+※ Virtuous Share Bundle: After usage, you can select any one 3-star Talent Level-Up Material from all the options available in the current Version.
+
+〓Adventurer's Jumbo Ore Bundle〓
+
+Duration: After the Version 7.3 update – <t class="t_lc" contenteditable="false">2026/12/30 23:59</t>
+
+Purchase Requirements: Adventure Rank 25 or above
+
+Bundle Contents: Mystic Enhancement Ore ×100, Mora ×100,000
+
+Bundle Price: Now 10% off for a limited time! The price after discount is 680 Genesis Crystals. Can be purchased up to five times in total.
+
+-----
+
+# ["Bequeathed Bounty" Event Details](archive/22042.md)
+## Bequeathed Bounty
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/a88a99e2bf9c6aaeff0cb47ff282c963_720440476232388931_transformed.jpg)
+
+Travelers can earn rich rewards in "Bequeathed Bounty" during the event duration. Unlock Gnostic Hymn or Gnostic Chorus to further earn Intertwined Fate and a designated 4-star weapon! Purchase Gnostic Chorus directly to get the exclusive BP namecard "Travel Notes: Bequeathed Bounty" and Furnishing Blueprint "A Gift for Lifting the Veil" and Dust of Enlightenment.
+
+〓Event Duration〓
+
+After the Version 7.3 update – <t class="t_lc" contenteditable="false">2027/01/25 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 20 or above
+
+〓Event Details〓
+
+● Sojourner's Battle Pass will be unlocked by default every BP Period. Travelers can also unlock either Gnostic Hymn or Gnostic Chorus in order to earn even more rewards, or directly purchase Gnostic Chorus at a discounted price.
+
+※ Travelers who have already unlocked Gnostic Hymn need only exchange the remaining difference in cost through purchasing Travel Notes in order to unlock Gnostic Chorus.
+
+※ The purchasing of Gnostic Hymn, Gnostic Chorus, and Travel Notes for this Battle Pass will end on <t class="t_lc" contenteditable="false">2027/01/25 02:59</t>. Travelers can still complete Battle Pass Missions and claim rewards after the purchase period ends. Travelers, please take note of the purchase period and start time of the Battle Pass.
+
+● After unlocking Gnostic Hymn or Gnostic Chorus, you will unlock the Chronicle Boon effect, granting a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. Likewise, unlocking Chronicles of the Realms or Epic of the Realms will grant the Battle Pass Boon effect, offering a discount when purchasing the corresponding Battle Pass in Teyvat. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
+
+● The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
+
+-----
+
 # [New Content Overview](archive/22011.md)
 ## Version 7.2 Now Available
 
@@ -736,30 +1131,6 @@ Fixes an issue whereby, under certain circumstances, teleporting or starting cha
 
 -----
 
-# [Version Satisfaction Survey Now Open](archive/22075.md)
-## Version Satisfaction Survey
-![Banner](https://sdk.hoyoverse.com/upload/ann/2022/10/24/cfc21128e6d6e39a4e7e011ae5f14779_6352103327130460565.jpg)
-
-Dear Traveler,
-
-Our developers have prepared a survey to help us bring you the best-possible Genshin Impact experience. Please complete the survey to win a reward~
-
-〓Survey Duration〓
-
-2026/12/11 10:00:00 (global) - 2026/12/14 23:59:59 (global)
-
-〓Survey Address〓
-
-[Click here to fill out the survey](https://webstatic.hoyoverse.com/common/event/survey-user-v2/index.html?auth_appid=survey_CNnuiEN4sh-seXZlJUP2c9jil72oTCOomMjBo8NDuY0g1rC&game_biz=hk4e_global&surveyId=42233&format=1&sign_type=2&authkey_ver=1)
-
-Travelers can also open the link via Paimon Menu > Mail > Version Satisfaction Survey > Survey Link to access the survey or via Paimon Menu > Survey > Select "Version Satisfaction Survey" to fill out the survey. After completing filling out the survey through any of the steps, you will get a prize, and you don't need to fill it in again~
-
-Answers cannot be edited after submitting the survey, so please be sure to fill it out carefully.
-
-We thank all Travelers for your invaluable feedback!
-
------
-
 # [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
 ## Genshin Impact · Memories of Teyvat Now Live!
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
@@ -785,6 +1156,38 @@ Travelers who have reached Adventure Rank 1 or above can participate in this eve
 2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
 
 3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+
+-----
+
+# ["Genius Invokation TCG" The Forge Realm's Temper: Game of Wits](archive/20661.md)
+## Genius Invokation TCG - The Forge Realm's Temper
+![Banner](https://sdk.hoyoverse.com/upload/ann/2024/08/15/233c6a90dce605704bba99efe3583062_580634854721065214.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2024/07/26/77bc8ce33030bc36a950e3ef25faf437_7237335422633764693.png)
+
+〓Event Duration〓
+
+Available throughout the entirety of Version 7.3
+
+〓Eligibility〓
+
+Adventure Rank 32 or above
+
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+And complete the World Quest "Battlefield of Dice, Cats, and Cards"
+
+〓Event Details〓
+
+● After the event starts, Travelers can go to Prince at The Cat's Tail to select stages to challenge.
+
+● This event includes 4 stages and some stages will have special victory and defeat conditions. Each stage also has specific rules related to the victory and defeat conditions.
+
+● Fully utilize the special rules and avoid the conditions for defeat to complete these stage challenges.
+
+● Complete stage challenges to obtain the corresponding rewards.
 
 -----
 
@@ -1029,66 +1432,6 @@ Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapo
 ※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
 
 ※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Stygian Onslaught Event: Disturbance-affected Ley Line challenges](archive/21168.md)
-## Stygian Onslaught
-![Banner](https://sdk.hoyoverse.com/upload/ann/2025/10/23/40da7ab1ce17afd008e7a10c6ee6e67b_3372052251159312794_transformed.jpg)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2025/06/05/2b8eaa5bc75b36d842c22a91c3bb4fb4_2475835335613495492.png)
-
-〓Event Duration〓
-
-Event Duration: <t class="t_lc" contenteditable="false">2026/11/11 10:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 03:59</t>
-
-Disturbance Outbreak: <t class="t_lc" contenteditable="false">2026/11/11 10:00</t> - <t class="t_lc" contenteditable="false">2026/11/21 03:59</t>
-
-〓Eligibility〓
-
-Adventure Rank 20 or above
-
-And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-※Complete Archon Quest "Perilous Trail" first to get the best experience from this event.
-
-〓Event Details〓
-
-● Challenge gameplay: You must select a difficulty first. After you enter a challenge, you must complete 3 phases, for a total of 3 time-limited battles. The challenge is considered complete once all opponents in all 3 battles are beaten.
-
-● Difficulty: difficulty levels in ascending order are "Normal," "Advancing," "Hard," "Menacing," "Fearless," and "Dire."
-
-The higher the initial difficulty selected, the more restrictive the rules applied during the challenge, and the tougher enemies will be.
-
-From the "Hard" difficulty onward, you can only unlock the next difficulty by clearing the current one.
-
-● "Exalted Ones": There can be a maximum of 16 "Exalted Ones" at any one time during the challenge.
-
-"Exalted Ones" will obtain buff effects; adding them to your party will help you complete the challenge.
-
-There can be a maximum of 16 "Exalted Ones" at any one time during the challenge, and their number is subject to change.
-
-Under the "Dire" difficulty, "Exalted Ones" no longer obtain buff effects.
-
-● Disturbance Outbreak: In the first 10 days from when the challenge is available, the Ley Line disturbance will be in an "Outbreak" state.
-
-During the Disturbance Outbreak, players with Adventure Rank 45 and above can challenge stages at "Hard" difficulty onwards, and upon completing them, can consume Resin to earn the rewards from their chosen Domains of Blessing, while also accumulating Dire Prestige.
-
-Accumulate a certain amount of Dire Prestige to receive extra Artifact rewards and Dust of Enlightenment.
-
-After the Disturbance Outbreak ends, players will not be able to consume Resins to claim rewards from their selected Domain of Blessing.
-
-● Completing a more difficult challenge will also let you obtain the rewards from the difficulties below that one.
-
-Rewards for "Fearless" and "Dire" difficulties can only be claimed upon completing the single-player challenge.
-
-● Co-Op Mode: All difficulty levels support Co-Op Mode of up to 4 players.
-
-"Normal," "Advancing," and "Hard" difficulties support matchmaking or Co-Op Mode within the same world.
-
-"Menacing," "Fearless," and "Dire" difficulties only support Co-Op challenges within the same world.
 
 -----
 
