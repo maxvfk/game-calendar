@@ -67,7 +67,8 @@ describe("ZZZ official Steam captured RSS", () => {
       expect(merged.events.filter(e => e.sourceId === ctx.sourceId)).toHaveLength(24);
       expect(new Set(merged.events.map(e => e.id)).size).toBe(73);
       for (const r of reviewed) expect(merged.events.find(e => e.id === r.id)).toEqual(r);
-      expect(merged.events.filter(e => e.endsAt! > now)).toHaveLength(33);
+      expect(merged.events.filter(e => e.endsAt !== null && e.endsAt > now)).toHaveLength(32);
+      expect(merged.events.filter(e => e.endsAt === null).map(e => e.id)).toEqual(["zzz:deadly-assault-jan-1:2027-01-01"]);
     }
   });
 
