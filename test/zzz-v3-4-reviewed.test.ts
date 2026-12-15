@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { mergeEvents } from "../src/ingest/merge.ts";
 import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 import { recurringEndgame } from "../src/ingest/recurring-endgame.ts";
 import { loadRussianGlossary } from "../src/presentation/timeline-label-glossary.ts";
@@ -64,38 +65,80 @@ test("Russian names come from the paired Russian notice and are glossary anchors
   }
 });
 
-test("Deadly Assault: three contiguous 14-day phases from the announced Phase I start", () => {
+test("Deadly Assault: Phase I timer-verified through Dec 18 03:59 server time; Phases II-III return to Friday grid", () => {
   const start = /Phase I of Version 3\.4's Deadly Assault will be updated on (\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}) \(UTC\+8\)/
     .exec(notice.updateNotes.lines.join("\n"))![1]!;
-  const phaseIStart = serverTimeToUtc(start, 8);
-  expect(phaseIStart).toBe("2026-12-01T20:00:00.000Z");
+  expect(serverTimeToUtc(start, 8)).toBe("2026-12-01T20:00:00.000Z");
   expect(notice.updateNotes.lines.filter(l => /^Phase I+ \(Trial\)/.test(l))).toHaveLength(3);
-  const phases = [["Deadly Assault (Dec 2)", "2026-12-02"], ["Deadly Assault (Dec 16)", "2026-12-16"], ["Deadly Assault (Dec 30)", "2026-12-30"]] as const;
-  phases.forEach(([title, day], i) => {
-    const end = new Date(Date.parse(phaseIStart) + (i + 1) * 14 * 86_400_000 - 60_000).toISOString();
-    expect(byTitle(title, day)).toMatchObject({
-      type: "challenge", titleRu: "Опасный штурм", startsAt: `${day}T00:00:00.000Z`, startPrecision: "day",
-      endsAt: end, endPrecision: "exact", regionEnds: { asia: end, europe: end, america: end },
-      provenanceStatus: "estimated", sourceUrl: notice.updateNotes.articleUrl,
-    });
+
+  const regionalEnds = (stamp: string) =>
+    Object.fromEntries(Object.entries(SERVER_OFFSET_H).map(([r, h]) => [r, serverTimeToUtc(stamp, h)]));
+
+  const phase1Ends = regionalEnds("2026/12/18 03:59");
+  expect(byTitle("Deadly Assault (Dec 2)", "2026-12-02")).toMatchObject({
+    id: "zzz:deadly-assault-dec-2:2026-12-02",
+    type: "challenge", titleRu: "Опасный штурм",
+    startsAt: "2026-12-02T00:00:00.000Z", startPrecision: "day",
+    endsAt: phase1Ends.asia, endPrecision: "exact",
+    regionScoped: true, regionEnds: phase1Ends,
+    provenanceStatus: "estimated", sourceUrl: notice.updateNotes.articleUrl,
+    firstSeenAt: "2026-12-02T15:30:00.000Z",
   });
-  // Phase III ends before the Version 3.5 update (2027/01/13 06:00 UTC+8).
-  expect(byTitle("Deadly Assault (Dec 30)", "2026-12-30").endsAt! < serverTimeToUtc("2027/01/13 06:00", 8)).toBe(true);
+  // Observed Europe timer at 2026-12-15T21:45:00Z showed 2d 5h left (2d 5h 14m to 2026-12-18T02:59:00Z).
+  const remainingMs = Date.parse(phase1Ends.europe!) - Date.parse("2026-12-15T21:45:00.000Z");
+  expect(Math.floor(remainingMs / 3_600_000)).toBe(2 * 24 + 5);
+
+  const phase2Ends = regionalEnds("2027/01/01 03:59");
+  expect(byTitle("Deadly Assault (Dec 18)", "2026-12-18")).toMatchObject({
+    id: "zzz:deadly-assault-dec-18:2026-12-18",
+    type: "challenge", titleRu: "Опасный штурм",
+    startsAt: "2026-12-18T00:00:00.000Z", startPrecision: "day",
+    endsAt: phase2Ends.asia, endPrecision: "exact",
+    regionScoped: true, regionEnds: phase2Ends,
+    provenanceStatus: "estimated", sourceUrl: notice.updateNotes.articleUrl,
+  });
+
+  // Phase III end is left unknown until verified in-game (may close before 3.5 maintenance Jan 13 or on Friday Jan 15).
+  expect(byTitle("Deadly Assault (Jan 1)", "2027-01-01")).toMatchObject({
+    id: "zzz:deadly-assault-jan-1:2027-01-01",
+    type: "challenge", titleRu: "Опасный штурм",
+    startsAt: "2027-01-01T00:00:00.000Z", startPrecision: "day",
+    endsAt: null, endPrecision: "unknown",
+    regionScoped: false, regionEnds: null,
+    provenanceStatus: "estimated", sourceUrl: notice.updateNotes.articleUrl,
+  });
+
+  // Old speculative Dec 16 / Dec 30 rows are absent.
+  expect(reviewed.some(e => e.id === "zzz:deadly-assault-dec-16:2026-12-16" || e.id === "zzz:deadly-assault-dec-30:2026-12-30")).toBe(false);
 });
 
-test("the frozen 14-day projection publishes no Deadly Assault row next to the reviewed phases", () => {
-  // Only the Nov 20 cycle is still projected, and only because the reviewed row with the
-  // same ID replaces it in the merge; no 14-day cycle (Dec 4, Dec 18, ...) is published.
+test("the frozen 14-day projection publishes no unreviewed Deadly Assault row next to the reviewed phases", () => {
+  // Under the freeze, recurringEndgame emits only grid IDs already carried by reviewed
+  // rows (so merge lets reviewed win); unreviewed cycles (Dec 4, Jan 15, ...) stay suppressed.
+  const reviewedIds = new Set(reviewed.map(e => e.id));
   const projected = recurringEndgame("2026-12-02T16:00:00.000Z", undefined, reviewed);
-  expect(projected.filter(e => e.title.startsWith("Deadly Assault")).map(e => e.id)).toEqual(["zzz:deadly-assault-nov-20:2026-11-20"]);
+  const da = projected.filter(e => e.title.startsWith("Deadly Assault"));
+  expect(da.map(e => e.id)).toEqual([
+    "zzz:deadly-assault-nov-20:2026-11-20",
+    "zzz:deadly-assault-dec-18:2026-12-18",
+    "zzz:deadly-assault-jan-1:2027-01-01",
+  ]);
+  expect(da.every(e => reviewedIds.has(e.id))).toBe(true);
+  const merged = mergeEvents([reviewed, da]);
+  expect(merged.conflicts.map(c => c.kept.id)).toEqual(["zzz:deadly-assault-nov-20:2026-11-20"]);
+  expect(merged.events.find(e => e.id === "zzz:deadly-assault-dec-18:2026-12-18")?.regionEnds?.europe).toBe("2027-01-01T02:59:00.000Z");
+  expect(merged.events.find(e => e.id === "zzz:deadly-assault-jan-1:2027-01-01")?.endsAt).toBeNull();
 });
 
 test("the freeze holds after the corrected Nov 20 cycle has ended everywhere", () => {
-  // The projected Nov 20 cycle ran to Dec 4 08:59 UTC (America). Once it left the window
-  // the freeze lifted and the Dec 4 / Dec 18 / ... grid came back beside the 3.4 phases.
+  // Even after Nov 20 leaves the window, no unreviewed Friday cycle (Dec 4, Jan 15, Jan 29, ...)
+  // returns; only IDs already in reviewed pass through for merge replacement, and post-3.4 is empty.
+  const reviewedIds = new Set(reviewed.map(e => e.id));
   for (const now of ["2026-12-04T09:00:00.000Z", "2026-12-06T12:00:00.000Z", "2027-01-20T12:00:00.000Z"]) {
     const projected = recurringEndgame(now, undefined, reviewed);
-    expect(projected.filter(e => e.title.startsWith("Deadly Assault")), now).toEqual([]);
+    const da = projected.filter(e => e.title.startsWith("Deadly Assault"));
+    expect(da.filter(e => !reviewedIds.has(e.id)), now).toEqual([]);
+    if (now === "2027-01-20T12:00:00.000Z") expect(da, now).toEqual([]);
     // The other ZZZ mode keeps projecting.
     expect(projected.some(e => e.title.startsWith("Shiyu Defense")), now).toBe(true);
   }
