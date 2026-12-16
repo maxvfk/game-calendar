@@ -1012,10 +1012,10 @@
     },
     {
       "eventId": "zzz:deadly-assault-dec-18:2026-12-18",
-      "fingerprint": "sha256:8359ff484b31264ee0680ecafd25fad574e4a969bc5b10f34cf012c6172a9b8f",
+      "fingerprint": "sha256:3ebc6338f9a455e92bd1db350972b904fe290e43d75d8c453607b1b2d3d50916",
       "rulesVersion": "v1",
       "decision": "keep_original",
-      "reason": "Mode name plus rotation date already distinguishes this Deadly Assault cycle."
+      "reason": "Mode name plus date distinguish this phase from the Dec 2 and Jan 1 entries; no clearer truthful alternative is supported."
     },
     {
       "eventId": "wuwa:whimpering-wastes-respawning-waters:2026-12-21",
@@ -1033,10 +1033,10 @@
     },
     {
       "eventId": "zzz:deadly-assault-jan-1:2027-01-01",
-      "fingerprint": "sha256:00b30a599855231a092cc177fd483d7b298e64394208f7abe2ae26f233b03b19",
+      "fingerprint": "sha256:0098f7bfdfc7399d6ec52f5cd348f822d460a7a8f17a6f27fb3a3e2341500e75",
       "rulesVersion": "v1",
       "decision": "keep_original",
-      "reason": "Mode name plus rotation date already distinguishes this Deadly Assault cycle."
+      "reason": "Mode name plus date already distinguish this phase; the unknown end does not change the label need."
     },
     {
       "eventId": "endfield:echoes-of-war-season-of-fervor-cycle-i:2026-11-05",
@@ -1568,10 +1568,10 @@
     },
     {
       "eventId": "zzz:deadly-assault-dec-2:2026-12-02",
-      "fingerprint": "sha256:4e448137ee403d8e032fd471ec3cdeda073387e569810cfab50e6c6ce18ee0d0",
+      "fingerprint": "sha256:2ecd6feafe0150daeaa408c5ae0330a93becc3327b5614671a58660feaf10d6b",
       "rulesVersion": "v1",
       "decision": "keep_original",
-      "reason": "Date-qualified Deadly Assault cycle is already recognizable and distinguishes the phase."
+      "reason": "Mode name plus date already identify this Deadly Assault phase at a glance; no truthful alternative adds recognition."
     },
     {
       "eventId": "nte:beyond-the-rails-dec-3:2026-12-03",
@@ -1952,6 +1952,13 @@
       "fingerprint": "sha256:f28b16ccbd69a7642db18073c4ff1124d7be01931a99c18dc62834d52fb8184f",
       "rulesVersion": "v1",
       "decision": "keep_original"
+    },
+    {
+      "eventId": "endfield:workers-guards-roll-call:2026-12-16",
+      "fingerprint": "sha256:8542d0481c7f6cd1622ea93936a242c5e427188fbc1a23c47b6bbba2dcee7188",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Distinctive event name is already recognizable; the summary supplies only generic 'Giveaway Event' wording, not a distinguishing reward."
     }
   ]
 }
