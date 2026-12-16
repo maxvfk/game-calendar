@@ -1,47 +1,672 @@
-# [Version 7.3 Update Maintenance Preview](archive/22078.md)
-## Version 7.3 Update Maintenance Preview
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/07/30/c941908b14dcaf160083796a10645f89_8616124327291380672_transformed.jpg)
+# [Version 7.3 "The World She Loves" Update Details](archive/22090.md)
+## Version 7.3 Update Details
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/08/c31233b6780c3a5a1b8a82450f122ef9_3013846325047207054_transformed.jpg)
 
 Dear Traveler,
 
-The development team will begin update maintenance on <t class="t_gl" contenteditable="false">2026/12/16 06:00</t>. Once maintenance is complete, the game will be updated to the all-new Version 7.0: "The World She Loves."
+Below are the details of the Version 7.3 update "The World She Loves" and the update compensation.
 
-At the same time, pre-installation for Version 7.3 is now available. Travelers can download part of the update resources in advance to enjoy faster access once the version update goes live.
-
-As required by Apple for the App Store, the minimum supported iOS version will change from iOS 14 to iOS 15 after the Version 7.3 update. All other system requirements will remain unchanged.
-
-〓Update Maintenance Information〓
-
-Update maintenance begins <t class="t_gl" contenteditable="false">2026/12/16 06:00</t> and is estimated to take 5 hours.
+〓Compensation Details〓
 
 Maintenance Compensation: Primogems ×300 (60 Primogems per hour the servers are down)
 
-〓Scope of Maintenance Compensation〓
+Issue Fix Compensation: Primogems ×300 (please refer to the relevant compensation mail for more details)
+
+〓Scope of Compensation〓
 
 Maintenance Compensation: Travelers who have reached Adventure Rank 5 or above by <t class="t_gl" contenteditable="false">2026/12/16 06:00</t>.
 
 Compensation must be claimed before the end of Version 7.3.
 
+Issue Fix Compensation: Travelers who have reached Adventure Rank 5 or above by <t class="t_gl" contenteditable="false">2026/12/16 06:00</t>.
+
+Please log in and claim your compensation before <t class="t_gl" contenteditable="false">2026/12/19 06:00</t>.
+
 Our developers will distribute compensation to Travelers via in-game mail within 5 hours after the update maintenance is finished. The mail will expire after 30 days, so don't forget to claim the attached compensation in time.
 
-〓Pre-Installation Details〓
+〓Update Schedule〓
 
-The estimated storage space required for pre-installation is as follows:
+Update maintenance begins <t class="t_gl" contenteditable="false">2026/12/16 06:00</t> and is estimated to take 5 hours.
 
-PC: 10 GB
+〓How to Update Game Client〓
 
-Mobile: 4 GB
+PC: Close the game, open the Genshin Impact Launcher, and click Update.
 
-*The exact download size may differ depending on which voice-over packs are installed. The estimate above is based on a typical setup with one voice-over pack selected.
+iOS: Open the App Store and tap Update.
 
-For more update details, including adjustments, optimizations, bug fixes, and other compensation details, please see the Version Update Details notice to be posted at <t class="t_gl" contenteditable="false">2026/12/16 07:00</t>.
+Android: Open the game and follow the directions on-screen.
+
+PlayStation®: Highlight "Genshin Impact" from the Home screen, press the OPTIONS button and select "Check for Update."
+
+Xbox Series X|S: Open the system main menu, select "My games & apps," select the "Manage" tab, and on the "Updates" page, find "Genshin Impact" and confirm to update.
+
+Please do not hesitate to contact Customer Service if you encounter any issues installing the new version. We will do our very best to resolve the issue.
+
+〓Update Details〓
+
+I. New Characters
 
 <details open="true">
-<summary>Summary of Update Methods</summary>
+<summary><span style="color:rgba(53,170,204,1)"><span>5-Star Character "Frostcrown Revival" Anastasya (Cryo)</span></span></summary>
 
-![img](https://sdk.hoyoverse.com/upload/ann/2026/04/02/63132cf77c487a61ddfd4f1fc3808c6c_3767529921317771834_transformed.jpg)
+◇ Gnosis: Cryo
+
+◇ Weapon: Bow
+
+◇ The Tsaritsa, sovereign of all Snezhnaya and the Cryo Archon whom the Fatui serve — she who has sworn to defy the Heavenly Principles.
+
+Anastasya is a Cryo character who allows her party to trigger both Stellar-Conduct and Stellar Swirl reactions and who can switch freely between on-field and off-field DPS modes.
 
 </details>
+
+<details open="true">
+<summary><span style="color:rgba(105,87,194,1)"><span>5-Star Character "Winter Palace's Attendant Shadow" Danica (Electro)</span></span></summary>
+
+◇ Stellar Linchpin: Electro
+
+◇ Weapon: Claymore
+
+◇ The Head Maid of Zapolyarny Palace, exacting in her duties and formidable in combat.
+
+Danica is an Electro character who allows her party to trigger Stellar-Conduct reactions and excels at supporting her teammates.
+
+</details>
+II. New Equipment
+
+- Event-Exclusive Weapons
+
+<details open="true">
+<summary><span>Silverdawn (5-Star Bow)</span></summary>
+
+After using an Elemental Skill or Elemental Burst, the equipping character gains White Crown's Bequest, increasing their ATK and Stellar Glimmer reaction CRIT DMG. When the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active, its duration is extended, and the equipping character regenerates Elemental Energy.
+
+The aforementioned effects can still trigger even when the equipping character is not on the field.
+
+</details>
+
+<details open="true">
+<summary><span>Torrents of Spring (5-Star Claymore)</span></summary>
+
+The equipping character's ATK is increased. When their Electro attacks hit opponents, they gain "Attendant's Measure": The Stellar-Conduct reaction DMG dealt by the active party member is increased. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional ATK Bonus and the active party member an additional Stellar-Conduct reaction DMG bonus.
+
+The aforementioned effects can still trigger even when the equipping character is not on the field.
+
+</details>
+◆ The event-exclusive weapons can be obtained from the Event Wish. Please refer to the relevant official Event Notices for specific acquisition details.
+
+- Event Weapon
+
+<details open="true">
+<summary><span>Blazing Lionfang (4-Star Claymore)</span></summary>
+
+After the equipping character has been off-field for a certain duration, they gain the Revitalizing Spark effect: ATK is increased. Switching them on-field while in combat will deal AoE DMG to nearby opponents.
+
+The Revitalizing Spark effect will be canceled after the equipping character has been on-field for more than a certain duration.
+
+◆ Blazing Lionfang (Claymore) and its refinement materials can be obtained in the event "The Wind's Refrain, the Flower's Name."
+
+</details>
+- New Artifact Sets
+
+<details open="true">
+<summary><span>Epochal Advent (4-Star and 5-Star)</span></summary>
+
+◇ 2-Piece Set: ATK +18%.
+
+◇ 4-Piece Set: The equipping character gains 1 Starspark when they use an Elemental Skill, Elemental Burst, or perform a Normal Attack. Up to 2 Starsparks can be held at once. The equipping character gains Undying Radiance while holding at least 1 Starspark. This effect increases the CRIT Rate of their Cryo DMG by 20%, with an additional 20% CRIT Rate if that DMG is Stellar Glimmer reaction DMG. The equipping character loses 1 Starspark every 3s while on the field. Undying Radiance ends when all Starsparks are extinguished.
+
+</details>
+
+<details open="true">
+<summary><span>"Empyrean Sojourn" (4-Star and 5-Star)</span></summary>
+
+◇ 2-Piece Set: Energy Recharge +20%.
+
+◇ 4-Piece Set: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%. This may gain completely new blessings once the Xiao Lanterns rise high in the sky once more...
+
+</details>
+How to Obtain: Challenge the new Domain of Blessing in Snezhnaya, Novokitezhgrad, "Shadow-Tarnished Scars."
+
+III. New Main Story
+
+- Archon Quest
+
+<details open="true">
+<summary><span>Chapter VII: Act VII - "To a Dawn Unstained"</span></summary>
+
+Permanently available after the Version 7.3 update
+
+◆ Quest Unlock Criteria:
+
+• Adventure Rank 18 or above
+
+• Complete Archon Quest Chapter VII: Act VI - "A Yesterday Sent From Beyond"
+
+◇ The "Focused Experience Mode" function is available for this quest.
+
+</details>
+
+<details open="true">
+<summary><span>Chapter VII: Act VIII - "The World She Loves"</span></summary>
+
+Permanently available after the Version 7.3 update
+
+◆ Quest Unlock Criteria:
+
+• Adventure Rank 18 or above
+
+• Complete Archon Quest Chapter VII: Act VII - "To a Dawn Unstained"
+
+◇ The "Focused Experience Mode" function is available for this quest.
+
+</details>
+※ Travelers who have reached Adventure Rank 18 or above and completed Archon Quest Prologue: Act III - "Song of the Dragon and Freedom" can use the automatically unlocked Teleport Waypoint to reach Snezhnaya and begin Archon Quest Chapter VII: Act I - "Everwinter Without Mercy" even if they have not completed the preceding Archon Quests, such as "Song of the Welkin Moon: Act X."
+
+- World Quests
+
+<details open="true">
+<summary><span>Palace Maid's Discipline</span></summary>
+
+Permanently available after the Version 7.3 update
+
+◆ Quest Unlock Criteria:
+
+• Adventure Rank 18 or above
+
+• Complete Archon Quest Chapter VII: Act VIII - "The World She Loves"
+
+• Reach Lv. 2 at the "Meeting Point: Royal Railway Transport Bureau"
+
+◇ The "Focused Experience Mode" function is available for this quest.
+
+</details>
+IV. New Enemies
+
+<details open="true">
+<summary><span>Matrix of Eternally Transcendent Algorithms</span></summary>
+
+An illusion born of light-suffused thought.
+
+In battle, the Matrix of Eternally Transcendent Algorithms draws upon the four authorities of Life, Death, Time, and Space to shape different trial realms. Unravel the trials within and emerge victorious.
+
+Located in Everfrozen Earth
+
+</details>
+
+<details open="true">
+<summary><span>Chimeric Shellspinner</span></summary>
+
+A chimeric monster created through alchemy, protected by a sturdy shell.
+
+Each time it is attacked, it builds up Rage. After fully building up Rage twice, Chimeric Shellspinner flips over and enters the Enraged State. In this state, it launches more aggressive attacks, but also exposes its soft, vulnerable underside. Before entering the Enraged State, it will perform a wide sweeping spin. Interrupting its spinning attack with a Stellar Glimmer reaction is said to stop it in its tracks for a short time...
+
+Located in Novokitezhgrad
+
+</details>
+V. New Domain
+
+<details open="true">
+<summary><span>Domain of Blessing: Shadow-Tarnished Scars</span></summary>
+
+◇ Challenge the Domain to obtain artifacts for the "Epochal Advent" and "Empyrean Sojourn" sets.
+
+◆ Unlock Criteria (satisfy any one of the criteria below to unlock):
+
+• Reach Adventure Rank 10 or above
+
+• Complete "Knights of Favonius" in Archon Quest Prologue: Act I - "The Outlander Who Caught the Wind"
+
+</details>
+VI. System Update
+
+<details open="true">
+<summary><span>"Secret Tsarist Assignment" Update: "Secret Tsarist Assignment: Part III"</span></summary>
+
+Complete all missions in "Secret Tsarist Assignment: Part III" to obtain rewards including a weapon appearance and a namecard.
+
+</details>
+
+<details open="true">
+<summary><span>Serenitea Pot Update</span></summary>
+
+New Serenitea Pot Realm Layout "Winterlight": Unlocked after using the item "Winterlight Frostpane."
+
+○ After completing the Archon Quest Chapter VII: Act I - "Everwinter Without Mercy," you will be able to purchase "Winterlight Frostpane" from Tubby the teapot spirit via the Realm Depot.
+
+○ Adds "Gift Sets" for Snezhnaya characters, with Furnishing Set Blueprints purchasable from Tubby in the Realm Depot.
+
+○ Furnishings and Furnishing Blueprints introduced in Versions 5.0–5.8 in the Realm Depot will receive a permanent discount.
+
+</details>
+VII. Miliastra Wonderland
+
+<details open="true">
+<summary><span>Miliastra Wonderland Update</span></summary>
+
+◆ Cosmetic Sets
+
+The "A Game of Formation and Finesse" Event Ode brings 4 new sets: "Crowned Gambit," "Mushroom Trails," "Snaring a Spark," and "Wildvale Drifter."
+
+"Chronicles of the Realms"/"Epic of the Realms" features 3 new sets: "Gallant Maneuvers," "Gentle Breeze," and "Efficient Rhythm."
+
+Available for a limited time only from the Miliastra Shop: 3 new sets. They are "Whispers in the Treetops," "Valiant Guard," and "Frostbound Journey."
+
+The "Tinker's Treasures" and "Galaxy Wanderer" sets will also be available in the Shop.
+
+"Encounter Echoes" Standard Ode: 1 new Set Catalog, "Orange Pop," will be available.
+
+Take part in the "Raiment Collection: Valor Unbound" event to obtain the new "Frostline Carver" set.
+
+The new version also adds additional cosmetic components, expressions, and special effects.
+
+◆ Lobby
+
+With the new version update, the Public Lobby will be changed to a new theme: "Radiant Chess Parlor: Hues Upon the Breeze."
+
+Travelers can purchase the new Private Lobby "Radiant Chess Parlor: A Mind at Ease" through the Miliastra Pass.
+
+◆ Other Updates
+
+Adds a "Team Recruitment" feature: Travelers can post Team Invitation cards in the "Public Channel" and "Lobby Channel" from the "Team Recruitment" screen or the Wonderland details page. Other Travelers can accept the invitations directly through these cards to join the team.
+
+At the end of a stage, Travelers can like each other to see which interest tags they have in common.
+
+Adds an "Additional Features" section to the Wonderland details page.
+
+Adds an "Asynchronous Interaction Data" tab to the "Manage Stages" screen, where Travelers can manage asynchronous interaction data generated during gameplay.
+
+Adds asynchronous interaction options to the "Settings > Other" screen. Travelers can choose whether to make the asynchronous interaction feature available to Miliastra Wonderland Craftspeople.
+
+New "Catalog Wish" feature:
+
+Wish Rules
+
+You can select any Set Catalog added to the Encounter Echoes Standard Ode in previous versions as your Wish Target. Once you confirm your choice, the next time you obtain a Set Catalog through an Ode, it is guaranteed to be your selected Wish Target.
+
+Obtaining your selected Set Catalog completes the current Catalog Wish. You'll then need to select a new Wish Target.
+
+Ode of Aspiration
+
+Each Catalog Wish costs 4 "Odes of Aspiration." Each time you obtain a Set Catalog through an Ode, you will receive 1 "Ode of Aspiration." After confirming your Wish Target, you can change it at no cost until you obtain the corresponding Set Catalog.
+
+</details>
+VIII. Genius Invokation TCG
+
+<details open="true">
+<summary><span>Genius Invokation TCG Gameplay Update</span></summary>
+
+New Character Card: Linnea and the corresponding Talent card. Corresponding invitation duel and guest challenges have been added to the Player List.
+
+New Action Cards: "The Eye of Ibni-Belum," "To the Moon," and "Elemental Transfiguration: Frozen Blessing" have been added. These can now be purchased from Prince at The Cat's Tail.
+
+The Forge Realm's Temper is once again available. The theme of this edition is "The Forge Realm's Temper: Game of Wits."
+
+(1) During The Forge Realm's Temper: Game of Wits, some stages will have special victory and defeat conditions or unique Special Rules. Adeptly adapt your tactics to complete the challenge and avoid the conditions for defeat!
+
+(2) Within The Forge Realm's Temper: Game of Wits event stages, there will also be special victory or defeat rules that can easily exert influence on the tempo of the match. Fully utilizing these special rules will contribute greatly to your success.
+
+</details>
+IX. Imaginarium Theater
+
+<details open="true">
+<summary><span>Update Scheduled for January 1</span></summary>
+
+◇ After the Version 7.3 update, a new season of Imaginarium Theater will be available on January 1.
+
+Required Elemental Types: Electro, Cryo, and Anemo
+
+Opening Characters: Yae Miko, Beidou, Sandrone, Charlotte, Yumemizuki Mizuki, and Jahoda
+
+When Imaginarium Theater is open, the corresponding Opening Characters will obtain Fantastical Blessings.
+
+Special Guest Stars: Nicole, Durin, Xilonen, and Aino
+
+After the new season of Imaginarium Theater begins, the characters Iansan, Durin, Lan Yan, and Zibai will each gain a new "Thespian Trick" that can be exchanged from the NPC Wolfy.
+
+</details>
+X. Spiral Abyss
+
+<details open="true">
+<summary><span>Update Scheduled for January 16</span></summary>
+
+◇ Following the Version 7.3 update, a new season of Spiral Abyss will come online on January 16.
+
+◆ Floor 11 Ley Line Disorder changed to:
+
+All party members gain a 60% Pyro DMG Bonus.
+
+All party members receive a 60% Cryo DMG Bonus.
+
+◆ Floor 12 Ley Line Disorders changed to:
+
+First Half: Characters' Superconduct DMG increased by 200% and Stellar-Conduct DMG increased by 75%.
+
+Second Half: For 4s after the active character triggers a Swirl reaction, they gain a 75% bonus to the corresponding Elemental DMG based on the Elemental Types involved in the reaction. This effect cannot trigger again while active.
+
+◆ Updated the monster lineup on Floors 11 – 12 of the Spiral Abyss.
+
+◆ Blessing of the Abyssal Moon:
+
+Crowning Moon
+
+While the active character is protected by a Shield, when they deal DMG to opponents, their attacks will unleash a shockwave at the opponent's position that deals True DMG. This can trigger once every 3s.
+
+</details>
+XI. Other Update Details
+
+- New Recipe:
+
+○ Quest Rewards: "Berry Crumble Roll."
+
+- New Character Specialty Dish:
+
+○ Anastasya's specialty: "Grace of Everwinter"
+
+○ Danica's specialty: "Order of the Morning"
+
+- Adds new Achievements to the "Wonders of the World" category.
+
+- Adds Set 54 of "Paimon's Paintings" chat emojis.
+
+- New Namecards:
+
+"Anastasya: Miracle": Reward for reaching Friendship Lv. 10 with Anastasya
+
+"Danica: Haven": Reward for reaching Friendship Lv. 10 with Danica
+
+"Travel Notes: Bequeathed Bounty": Reward obtained via the BP system
+
+* Following the version update, the "Edge of Survival" > "Frontrunners' Edge" > "All Records" screen in the "Third-Person Shooter Combat" gameplay will enter a data compilation period, and will reopen once data compilation is complete.
+
+〓Adjustments & Optimizations〓
+
+<details open="true">
+<summary><span>● Audio</span></summary>
+
+- Optimizes some Korean, English, and Japanese voice-overs in some Quests and dialogues.
+
+- Optimizes the wording of some Japanese and English voice-over lines for the character "Vesna" in the characters' Profile > Voice-Over interfaces.
+
+</details>
+
+<details open="true">
+<summary><span>● Prime Ice Construct</span></summary>
+
+Updates the icon for "Prime Ice Construct Permission" and adds a shortcut to this feature under "Map > Manage Prime Ice Constructs."
+
+</details>
+
+<details open="true">
+<summary><span>● Miliastra Wonderland</span></summary>
+
+Optimizes the item description for "Radiant Shard."
+
+</details>
+
+<details open="true">
+<summary><span>● Third-Person Shooter Combat Gameplay</span></summary>
+
+Optimizes the visual effects of the corresponding skills when the enemies "Winged Halberd-Knight" and "Winged Soarer Knight" recover HP in the Shadow Realm (Third-Person Shooter Combat Gameplay).
+
+</details>
+
+<details open="true">
+<summary><span>● Other</span></summary>
+
+- Adjusts the enemy lineup in specific Ley Line Outcrops in Sumeru.
+
+- Adds a "Translucency Sharpening" option under Settings > Graphics on mobile devices. Enabling this option makes certain visual effects appear sharper. (After the version update, this option will be enabled by default on devices with Graphics Quality set to High or above. Travelers can also choose whether to enable it based on their device's performance.)
+
+</details>
+〓Bug Fixes〓
+
+<details open="true">
+<summary><span>● Quests</span></summary>
+
+- Fixes issues with NPCs, dialogues, and environments in certain quests.
+
+- Fixes an issue whereby, under certain circumstances, the objective "Make use of the stone pillars to aid Razmaspes" in "Ripples That Will Never Reach" of the Archon Quest "A Nocturne of the Far North" could not be completed.
+
+- Fixes an issue whereby, under certain circumstances, the objective "Talk to the other trapped people" in "The White Curtain Falls" of the Archon Quest "Wraith's Nocturne" could not be completed.
+
+</details>
+
+<details open="true">
+<summary><span>● Enemies</span></summary>
+
+- Fixes an issue whereby the Local Legend "Elder Blighttree" could be abnormally pulled by wind currents while out of combat.
+
+- Fixes an issue whereby some DMG numbers would appear in incorrect positions when attacking the enemy "Immortal Construct."
+
+</details>
+
+<details open="true">
+<summary><span>● Exploration</span></summary>
+
+- Fixes an issue whereby, at certain camera angles, there was a chance that the "Detection Core: Steady State" created by Mitya's Elemental Skill would fail to clear some destructible rocks.
+
+- Fixes an issue whereby some Blightkristalls in the "Star-Piercing Canyon" area of "Wingspan Peak" would remain uncleared after completing the World Quest "Hatred, and the Throne of Those Who Hate."
+
+</details>
+
+<details open="true">
+<summary><span>● Characters</span></summary>
+
+- Fixes an issue whereby a black line would occasionally appear on certain characters' faces.
+
+- Fixes an issue whereby Clorinde would appear abnormally bright upon entering the "Night Vigil" state after using her Elemental Skill.
+
+- Fixes an issue in Co-Op Mode whereby, when another Traveler was controlling Vesna, the translucent effects on her wings were missing during certain actions.
+
+- Fixes an issue whereby Mitya's special Charged Attack may fail to deal DMG to enemies moving only vertically.
+
+- Fixes an issue in Trounce Domains whereby the "Gradient Beacons" carried by Mitya may fail to transform the surrounding area into a Polestar Field after an enemy entered a new combat phase.
+
+- Fixes an issue on mobile devices whereby Mitya's cape may clip through his body after he deployed the Wind Glider.
+
+- Fixes an issue in Co-Op Mode whereby, when another Traveler was controlling Mitya and had his Constellation Lv. 6 activated, the visual effects on his scarf would display incorrectly.
+
+- Fixes an issue whereby a small unintended texture would appear behind Flins after he performed a certain idle animation.
+
+- Fixes an issue whereby the visual effects on Lohen's cape would disappear when he used his Elemental Burst after entering the Masterstroke state via his Elemental Skill.
+
+- Fixes an issue whereby, when Lohen played a musical instrument after entering the Masterstroke state via his Elemental Skill, the visual effects on his cape would not disappear after the state ends.
+
+- Fixes an issue whereby Valeriy's eyes would display incorrectly at certain camera angles.
+
+- Fixes an issue whereby Sandrone's collision size would become abnormal when she entered the high-speed hover mode via her Elemental Skill.
+
+</details>
+
+<details open="true">
+<summary><span>● Equipment</span></summary>
+
+Fixes an issue whereby, under certain circumstances, the effects of the Weapon "Heretic's Molten Blade" would display abnormally.
+
+</details>
+
+<details open="true">
+<summary><span>● Audio</span></summary>
+
+- Fixes errors with the Chinese voice-overs for certain quests and dialogues.
+
+- Fixes an issue whereby the sound effects for certain quests, scenes, objects, enemies, and interfaces were incorrect or missing, and optimizes the related sound effects.
+
+- Fixes an issue whereby, when certain rocks in Snezhnaya were destroyed, the sound effects would occasionally play at a different location from the visual effects.
+
+- Fixes an issue whereby the wrong weapon sound effect would play when opening the Weapons tab on the Character screen for Valeriy.
+
+- Fixes an issue whereby Childe's "When It Snows: Snezhnaya" voice line could not be triggered.
+
+*Due to recording schedules, the Korean, English, and Japanese voice-overs for certain Snezhnayan characters' Gift Set interactions will be updated in Version 7.4.
+
+</details>
+
+<details open="true">
+<summary><span>● Prime Ice Construct</span></summary>
+
+Fixes an issue whereby Lanternberries could not be placed in the "Storage Device."
+
+</details>
+
+<details open="true">
+<summary><span>● Train</span></summary>
+
+- Fixes an issue whereby some character visual effects (including trail effects) would display incorrectly on the train while it was moving.
+
+- Fixes an issue whereby certain characters would jitter and appear blurry when seated on the train while it was moving.
+
+- Fixes an issue whereby, under certain circumstances, Travelers could not interact with the "Prime Ice Communicator" on the train.
+
+</details>
+
+<details open="true">
+<summary><span>● Genius Invokation TCG</span></summary>
+
+Fixes an issue whereby, under certain circumstances, the Support Card "Overloaded: Thunderstrike" could deal an incorrect amount of Piercing DMG.
+
+</details>
+
+<details open="true">
+<summary><span>● Miliastra Wonderland</span></summary>
+
+- Fixes display errors of certain cosmetics and improves their appearance.
+
+- Fixes an issue whereby the feet of other Travelers' characters would display incorrectly when standing at certain locations in the Lobby "Skydome Paradise: Serene Sojourn."
+
+- Fixes an issue whereby, under certain circumstances, display errors would occur when previewing 5-Star cosmetics on the "Ode" screen.
+
+- Fixes an issue whereby Mitya's chest accessory would display incorrectly in Miliastra Wonderland stages and on the "Character," "Switch Character," and "Party Setup" screens in the Miliastra Wonderland Lobby. (The accessory should display its original appearance on the aforementioned Lobby screens.)
+
+</details>
+
+<details open="true">
+<summary><span>● Third-Person Shooter Combat Gameplay</span></summary>
+
+- Fixes an issue whereby the "consecutive defeat count" counter would not appear on the game screen when operating a rapid-fire auto cannon in "Edge of Survival" stages.
+
+- Fixes an issue whereby, under certain circumstances, the "Accuracy" stat would display incorrectly on the results screen after completing an "Edge of Survival" stage in Third-Person Shooter Combat Gameplay.
+
+</details>
+
+<details open="true">
+<summary><span>● Other Systems</span></summary>
+
+- Fixes an issue whereby Linnea's backpack model would display incorrectly when switching to the "Hugging Lumi" pose under Take Photo > Pose.
+
+- Fixes an issue whereby, under certain circumstances, Valeriy's eyes would display incorrectly when switching tabs on the Character screen.
+
+- Fixes an issue whereby "Sold at Snezhnayan general goods shops" was missing from the list of sources for the cooking ingredient "Rye."
+
+- Fixes an issue whereby some dialogues from the Archon Quest "Hour of Ruin" would display abnormally on the Travel Log screen.
+
+- Fixes an issue whereby the coffee in Vesna's cup would briefly disappear during one of her idle animations on the Character screen.
+
+- Fixes an issue whereby, under certain circumstances, clicking on a weapon or character on the Wish results screen would cause display errors.
+
+</details>
+
+<details open="true">
+<summary><span>● Other</span></summary>
+
+- Fixes an issue whereby Nahida's Elemental Skill could not interact with certain Lanternberries.
+
+- Fixes an issue whereby, under certain circumstances, the equipped gadget "Conductor of the 'Ya-ho'" or other similar gadgets would not appear after teleporting out of the Silvermoon Hall.
+
+- Fixes an issue whereby, under certain circumstances, navigating between multiple screens would cause the game interface to display incorrectly.
+
+- Fixes an issue whereby Childe's Echo would display incorrectly when he deployed the Wind Glider.
+
+- Fixes an issue whereby unintended visual effects would appear around Wanderer's waist when performing Normal Attacks with his Echo equipped.
+
+- Fixes an issue whereby the wrong speaker would be displayed for certain dialogue options when contacting Katheryne via the Prime Ice Communicator.
+
+- Fixes an issue whereby some character effects would render in the wrong order on the Train.
+
+- Fixes an issue whereby, under certain circumstances, the visual effects of some custom settings would not update after changing "Graphics Quality" under "Settings > Graphics."
+
+- Fixes an issue whereby, under certain circumstances, weapon refinement effects would be displayed incorrectly under Weapon > Refine.
+
+- Fixes an issue whereby the NPC Dip Yeuk in Yilong Wharf would unexpectedly disappear.
+
+- Fixes text errors in certain quests, interfaces, dialogues and descriptions.
+
+- Fixes some text errors in certain languages and optimizes text. (Note: Related in-game functions have not changed. Travelers can view the changes in different languages by going to the Paimon Menu > Settings > Language and changing the Game Language.)
+
+◆ Optimizes inconsistencies between certain voice-overs and the corresponding lines.
+
+◆ Optimizes certain English translations.
+
+</details>
+〓Genius Invokation TCG Balance Adjustment〓
+
+<details open="true">
+<summary><span>Genius Invokation TCG Balance Adjustment</span></summary>
+
+- Adjusts the starting Max HP values for Character Cards: "Varka" is adjusted from 12 to 11, "Mika," "Freminet," "Eula," "Chongyun," "Kamisato Ayaka," "Mona," Xingqiu," and "Rosaria" from 10 to 11, and "Dehya," "Dahlia," "Yumemizuki Mizuki," and "Xiangling" from 10 to 12.
+
+- Adjusts the Elemental Dice cost for the Support Card "Zeitlind": The Elemental Dice cost will be adjusted from 0 to 1.
+
+- Adjusts the effect of the Event Card "Streaming Song": The effects "DMG dealt is increased by 1" and "Heal your most injured character for 1 HP" can now each be triggered up to 3 times per Round.
+
+- Adjusts the effect of the Support Card "The Mausoleum of King Deshret": Changes the effect to "After your opponent draws 3 cards cumulatively: Discard this card and create 1 Forbidden Knowledge at the top of your opponent's deck..."
+
+- Adjusts the Passive Skill of the Character Card "Columbina": The effect "When the opponent is affected by the Lunar-Charged/Lunar-Bloom/Lunar-Crystallize Reaction: Deals 1 Electro DMG/Dendro DMG/Geo DMG. (Once per Round)" has been changed to the Combat Status "Gravity Interference": When Action Phase begins, you gain 1 stack of Gravity Interference.
+
+- Adjusts the Normal Attack of the Character Card "Columbina": Changes "During this match, after opposing characters have been affected by a total of 3 instances of Lunar Reactions..." to "During this match, after opposing characters have been affected by a total of 4 instances of Lunar Reactions..."
+
+- Adjusts the effect of the "Pers Timer" status created by the Elemental Skill of the Character Card "Freminet": Changes "...If, after the Skill is finalized, the Pressure Level is at least 4..." to "...If, after the Skill is finalized, the Pressure Level is at least 3..."
+
+- Adjusts the Elemental Skill DMG of the Character Card "Eula": Increases the Cryo DMG dealt from 2 to 3 and reduces the DMG bonus provided by "Grimheart" from +3 to +2.
+
+</details>
+*This is a work of fiction and is not related to any actual people, events, groups, or organizations.
+
+"PlayStation", "PS5", "DualSense", "DUALSHOCK" are registered trademarks or trademarks of Sony Interactive Entertainment Inc.
+
+-----
+
+# [Version Details - What's New ](archive/22095.md)
+## Update Summary
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/16/0c4d0c742dde8334be30352fa3f5fb5b_4253178504281914403_transformed.jpg)
+
+Dear Travelers:
+
+To ensure that all Travelers have the best-possible Genshin Impact experience, our developers continually make optimizations and bug fixes to the game based on Travelers' feedback.
+
+〓Known Issues〓
+
+After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
+
+-----
+
+# ["A Study in Divergence" Event: Difference Check Challenge](archive/22044.md)
+## A Study in Divergence
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/0f02ca5312abd38f05d2d0142f6dcaad_8772580555059843944_transformed.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2026/11/13/2e555056972a13c32b46d9938c1360f8_5881404011250748817_transformed.png)
+
+〓Event Duration〓
+
+<t class="t_lc" contenteditable="false">2026/12/18 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/28 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 20 or above
+
+And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+※ Complete the Archon Quest Chapter VII: Act VIII "The World She Loves" and the World Quest "The Long-Failed 'Graph Adversarial Technology'" first to get the best experience from this event.
+
+〓Event Details〓
+
+● During the event, Travelers will put their observation skills to the test using a specially designed Kamera. Rotate the view and zoom in or out to examine both the 3D Intended and Divergent Scenes from different angles and spot the differences between them.
+
+● Find all 7 differences in each stage to complete the challenge and claim the corresponding rewards.
+
+● There are a total of 5 stages and a new stage will be unlocked each day for the first 5 days of the event.
 
 -----
 
@@ -100,6 +725,50 @@ After awakening your Miliastra Wonderland Manekin
 ● Before claiming your first component of the "Frostline Carver" Manekin Cosmetics Set, you may freely switch between available set rewards. Once you've claimed any component of the set, your choice will be locked and cannot be changed.
 
 ※ The Manekin Cosmetics Set "Frostline Carver" will be available for a limited time in the Miliastra Shop after Version 7.3 ends. Please visit the Miliastra Shop for more details.
+
+-----
+
+# [Web Event "Winter Nears Its End" Now Online: Take Part to Obtain Primogems and Other Rewards](archive/22076.md)
+## "Winter Nears Its End" — Genshin Impact Web Event Now Available!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/10/0d86b649e7a78708f369ff1127fd9be1_6950817887438915199_transformed.jpg)
+
+The new limited-time web event "Winter Nears Its End" is now available.
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261216invite-1ng2vj/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261216snezhnaya&authkey_ver=1&utm_source=ingame&utm_medium=notice)
+
+〓Event Duration〓
+
+2026/12/16 – <t class="t_gl" contenteditable="false">2026/12/29 23:59</t>
+
+*Rewards cannot be claimed after the event ends. Please claim them in time.
+
+〓Eligibility〓
+
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
+
+〓Event Description and Rewards〓
+
+During the event period, Travelers can complete the web event missions in the "Prepare for Battle," "Battle Rally," and "Exclusive Missions" sections to earn Primogems and Supply Vouchers. Use these Supply Vouchers to take part in the prize draw for even more rewards!
+
+1. Prepare for Battle: Earn up to Supply Voucher ×10. See the event page for details.
+
+2. Battle Rally: Earn up to Supply Voucher ×25. See the event page for details.
+
+3. Exclusive Missions: Available only to newly registered and returning Travelers. Complete the missions to earn up to Supply Voucher ×14 and Primogems ×20. See the event page for details.
+
+*There may be a lag in the data collection process. If the quest progress is not updated, please refresh the page or wait patiently.
+
+〓Event Notes〓
+
+Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
+
+After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
+
+The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
+
+This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
+
+This event is available on the Asia, Europe, America, TW, HK, and MO servers.
 
 -----
 
@@ -200,6 +869,46 @@ Manekin Cosmetic "Galaxy Wanderer" Manekina Cosmetic "Galaxy Wanderer" | ^
 ● After unlocking "Chronicles of the Realms" or "Epic of the Realms," you will unlock the Battle Pass Boon effect, granting a discount when purchasing the corresponding Battle Pass in Teyvat. Likewise, unlocking "Gnostic Hymn" or "Gnostic Chorus" will grant the Chronicle Boon effect, offering a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Miliastra Pass and Battle Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
+
+-----
+
+# ["Miliastra Wonderland Creator Contest: Where Stars Meet" Is Now Open!](archive/22061.md)
+## "Miliastra Wonderland Creator Contest: Where Stars Meet" Is Now Open!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/15/3cb1b60b9fe7e78d16f5a5d3b0f604be_7083201621004988374_transformed.jpg)
+
+The "Miliastra Wonderland Creator Contest: Where Stars Meet" is now open! Set your creativity in motion in the Miliastra Sandbox, then publish a Wonderland that meets the contest requirements for a chance to compete for a host of rewards, including "Creation Ticket No.1," Primogems, and more!
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261125creator-saldfk/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261216contribution&authkey_ver=1&utm_source=ingame&utm_medium=notice)
+
+〓Event Duration〓
+
+Creation & Submission Period: After the Version 7.3 update – <t class="t_gl" contenteditable="false">2027/01/18 11:59</t>.
+
+Judging Period: <t class="t_gl" contenteditable="false">2027/01/18 12:00</t> – <t class="t_gl" contenteditable="false">2027/02/26 10:59</t>.
+
+Results Announcement Period: Starts after the Judging Period ends and lasts for 7 calendar days.
+
+Please note that the judging period may be adjusted depending on the number of entries received. Any changes will be announced in advance.
+
+〓Eligibility〓
+
+(1) Be at least 18 years old and possess full civil capacity.
+
+(2) Have a Genshin Impact account, and have reached Craftsperson Level 2 or above in Miliastra Wonderland.
+
+(3) Have completed all required onboarding steps in the Craftspeople Center, and have enabled the monetization feature.
+
+Please refer to the official event page for the full eligibility requirements.
+
+〓Event Description〓
+
+The theme of this creation contest is "A Journey Shared," with the following requirements:
+
+"A Journey Shared" Theme Requirements: Wonderland stages must offer opportunities for social interaction, whether through playing together or asynchronous social features in single-player or multiplayer gameplay. Key criteria include how integral social interaction is to the gameplay and how creatively the social mechanics are designed. Wonderlands that make use of the "Asynchronous Interaction" feature will receive bonus points.
+
+Note: For more information on the "Asynchronous Interaction" feature, go to Craftspeople Center > Craftspeople Academy > Comprehensive Guide.
+
+Please refer to the official event page for the detailed event rules.
 
 -----
 
@@ -393,744 +1102,6 @@ Adventure Rank 20 or above
 
 -----
 
-# [New Content Overview](archive/22011.md)
-## Version 7.2 Now Available
-
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/11/03/b1bac72df4f40970af63cf05a89a2ff4_79568859335269460.jpg)
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/11/03/195e7ffb08127b8fb50ac8b82894bf23_7131154814382550869.jpg)
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/11/03/3ca59a6168c92a52f4a7c064b648c9d0_3668195159635493936.jpg)
-
------
-
-# ["Hour of Ruin" Version 7.2 Update Details](archive/22014.md)
-## Version 7.2 Update Details
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/02/b143065e5a3273202f4796ab5943eb99_7972061260441773084_transformed.jpg)
-
-Dear Traveler,
-
-Below are the details of the Version 7.2 update "Hour of Ruin" and the update compensation.
-
-〓Compensation Details〓
-
-Maintenance Compensation: Primogems ×300 (60 Primogems per hour the servers are down)
-
-Issue Fix Compensation: Primogems ×300 (please refer to the relevant compensation mail for more details)
-
-〓Scope of Compensation〓
-
-Maintenance Compensation: Travelers who have reached Adventure Rank 5 or above by <t class="t_gl" contenteditable="false">2026/11/04 06:00</t>.
-
-Compensation must be claimed before the end of Version 7.2.
-
-Issue Fix Compensation: Travelers who have reached Adventure Rank 5 or above by <t class="t_gl" contenteditable="false">2026/11/04 06:00</t>.
-
-Please log in and claim your compensation before <t class="t_gl" contenteditable="false">2026/11/07 06:00</t>.
-
-Our developers will distribute compensation to Travelers via in-game mail within 5 hours after the update maintenance is finished. The mail will expire after 30 days, so don't forget to claim the attached compensation in time.
-
-〓Update Schedule〓
-
-Update maintenance begins <t class="t_gl" contenteditable="false">2026/11/04 06:00</t> and is estimated to take 5 hours.
-
-〓How to Update Game Client〓
-
-PC: Close the game, open the Genshin Impact Launcher, and click Update.
-
-iOS: Open the App Store and tap Update.
-
-Android: Open the game and follow the directions on-screen.
-
-PlayStation®: Highlight "Genshin Impact" from the Home screen, press the OPTIONS button and select "Check for Update."
-
-Xbox Series X|S: Open the system main menu, select "My games & apps," select the "Manage" tab, and on the "Updates" page, find "Genshin Impact" and confirm to update.
-
-Please do not hesitate to contact Customer Service if you encounter any issues installing the new version. We will do our very best to resolve the issue.
-
-〓Update Details〓
-
-I. New Areas
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">New Areas in Snezhnaya Now Available</span></summary>
-
-◇ In Version 7.2, the following areas in Snezhnaya will become available: Novokitezhgrad and Wingspan Peak.
-
-After completing the "An Ancient Song of Flowing Crystal and Stone Chests" quest chain, the Shadow Realm area (Third-Person Shooter Combat Gameplay) east of Wingspan Peak will recede, allowing Travelers to freely add characters to their party and explore the area.
-
-※ Completing the "Gunfire in the Silent Lands" quest in Archon Quest Chapter VII: Act I "Everwinter Without Mercy" will automatically unlock a Teleport Waypoint northeast of Fellfrost Peak in Snezhnaya. You can use this Teleport Waypoint to head over to the new areas. You'll also receive the Primogem reward for this Teleport Waypoint when it unlocks automatically.
-
-※ Teleporting to this Waypoint will unlock a new railroad map.
-
-◇ "Meeting Point" Update: With the opening of the new areas, two new Meeting Points will be added to Snezhnaya: "Meeting Point: Teplo Oasis" and "Meeting Point: Royal Railway Transport Bureau." Complete the construction of each Meeting Point to unlock its corresponding Meeting Point Chronicle Quest.
-
-"Meeting Point: Teplo Oasis" Unlock Criteria:
-
-◆ Progress through Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and complete "Silence Alone is Disfavored."
-
-※ After meeting the above unlock criteria, complete the World Quest "A Lovely Oasis Holiday" to unlock the Meeting Point.
-
-"Meeting Point: Royal Railway Transport Bureau" Unlock Criteria:
-
-◆ Progress through Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and complete "Silence Alone is Disfavored."
-
-◆ Complete the World Quest "To the Kristall City."
-
-※ After meeting the above unlock criteria, complete the World Quest "Beneath Dust and Snow" to unlock the Meeting Point.
-
-In addition, there will be new Fishing Points and "Radiant Spincrystals" in the new areas.
-
-</details>
-II. New Characters
-
-<details open="true">
-<summary><span style="color: rgb(105, 87, 194);"><span style="font-size: 0.1rem;">"Rules Set at Naught" Mitya (Electro)</span></span><span style="color: rgb(53, 170, 204);"><span style="font-size: 0.1rem;"> </span></span><span style="font-size: 0.1rem;">(5-Star)</span></summary>
-
-◇ Stellar Linchpin: Electro
-
-◇ Weapon: Catalyst
-
-◇ An exceptionally ingenious energy specialist and a master of the fine art of "schedule-dodging."
-
-Mitya is an Electro DPS character who enables the party to trigger Stellar-Conduct and deals Stellar-Conduct reaction DMG in different ways.
-
-When Mitya is in the party, the Polestar Field will follow the current active character in real time.
-
-</details>
-
-<details open="true">
-<summary><span style="color: rgb(105, 87, 194);"><span style="font-size: 0.1rem;">"Fort Fulguration" Valeriy (Electro)</span></span><span style="color: rgb(53, 170, 204);"><span style="font-size: 0.1rem;"> </span></span><span style="font-size: 0.1rem;">(4-Star)</span></summary>
-
-◇ Vision: Electro
-
-◇ Weapon: Sword
-
-◇ Commander of the Special Assignments Battalion. A soldier skilled at protecting key personnel and keeping operations on track.
-
-Valeriy is a support character who can provide Electro-related buffs and shields.
-
-</details>
-III. New Equipment
-
-Event-Exclusive Weapons
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Starsealed Edict (5-Star Catalyst)</span></summary>
-
-Increases the equipping character's CRIT DMG. When the equipping character uses an Elemental Skill, they gain the "Crystal Compounding" effect, which increases their Elemental Mastery. While this effect is active, when nearby party members trigger Elemental Reactions, the equipping character also gains the "Law of Combustion" effect, further increasing their Elemental Mastery. When the equipping character enters the Radiance: Stellar-Conduct state, the "Law of Combustion" effect additionally increases the equipping character's Stellar-Conduct CRIT DMG.
-
-This effect can be triggered even when the equipping character is off-field.
-
-</details>
-◆ The event-exclusive weapons can be obtained from the Event Wish. Please refer to the relevant official Event Notices for specific acquisition details.
-
-IV. New Main Story
-
-- New Archon Quest
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Chapter VII: Act V - "Hour of Ruin"</span></summary>
-
-Permanently available after the Version 7.2 update
-
-◆ Quest Unlock Criteria:
-
-• Adventure Rank 18 or above
-
-• Complete Archon Quest Chapter VII: Act IV "A Rekviem for the Underworld"
-
-• The "Focused Experience Mode" function is available for this quest.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Chapter VII: Act VI - "A Yesterday Sent From Beyond"</span></summary>
-
-Permanently available after the Version 7.2 update
-
-◆ Quest Unlock Criteria:
-
-• Adventure Rank 18 or above
-
-• Complete Archon Quest Chapter VII: Act V "Hour of Ruin"
-
-• The "Focused Experience Mode" function is available for this quest.
-
-</details>
-※ Travelers who have reached Adventure Rank 18 or above and completed Archon Quest Prologue: Act III "Song of the Dragon and Freedom" can use the automatically unlocked Teleport Waypoint to reach Snezhnaya and begin Archon Quest Chapter VII: Act I "Everwinter Without Mercy" even if they have not completed the preceding Archon Quests, such as "Song of the Welkin Moon: Act X."
-
-- New World Quests
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">New World Quests</span></summary>
-
-The "An Ancient Song of Flowing Crystal and Stone Chests" Quest Chain, "Dark Clouds in a Wine Bottle," "Borrowing a Gold Coin From a Portrait," and more.
-
-※ Progress through Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and complete "Gunfire in the Silent Lands" to unlock these quests.
-
-※ This World Quest includes scenes involving natural disasters. All events and circumstances depicted in these scenes are entirely fictional.
-
-</details>
-V. New Enemies
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Wavebinder</span></summary>
-
-◇ A Volkodlak of peerless strength, brought into being to fulfill an ancient civilization's grand ambition of exploring the waters unhindered.
-
-At intervals, it drinks a hot beverage to build up its Courage. Once its Courage is full, it enters the Valiant state, causing its attacks to become more ferocious and greatly increasing all Elemental RES and Physical RES. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted. Taking Electro DMG or Electro DMG considered as DMG from the corresponding Stellar Glimmer reaction reduces its accumulated Courage, or causes it to exit the Valiant state more quickly. Additionally, Stellar Glimmer reactions also seem to interfere with its attempts to drink hot beverages...
-
-Located in Novokitezhgrad
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Mindless Iceborn</span></summary>
-
-Icebound Reflection
-
-◇ A snow-and-ice monster formed through the condensation of special frost and snow.
-
-The Icebound Reflection loses its immunity to Cryo DMG and its innate Cryo status when affected by the Stellar Glimmer reaction.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Aberrant Chimeric Monsters</span></summary>
-
-"Chimeric Skorp," "Chimeric Crocohoof"
-
-◇ These Aberrant Chimeric Monsters are products of the bio-alchemy that once flourished across the frozen wastes.
-
-Certain aspects of their behavior can be disrupted by the Stellar Glimmer Reaction.
-
-</details>
-VI. System Update
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">"Secret Tsarist Assignment" Update: "Secret Tsarist Assignment: Part II"</span></summary>
-
-Complete missions in "Secret Tsarist Assignment: Part II" to obtain rewards including a wind glider and a recipe.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Third-Person Shooter Combat Gameplay Update</span></summary>
-
-◆ Firearm Updates
-
-Adds two new shotguns: "Sosruko's Flame" and "Apsat's Mountain Hunt."
-
-The new firearms can be obtained by completing World Quests.
-
-◆ Edge of Survival Stage Updates
-
-After the Version 7.2 update, "Edge of Survival" adds three new stages: "Hammer and Anvil," "Harbor Under Heavy Guard," and "The Calamity-Torn Old City," along with their corresponding rewards.
-
-Following the version update, the "Edge of Survival" > "Frontrunners' Edge" > "All Records" screen will enter a data compilation period, and will reopen once data compilation is complete.
-
-</details>
-VII. Miliastra Wonderland
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Miliastra Wonderland Update</span></summary>
-
-◆ Cosmetic Sets
-
-The "Polyphonic Harmony" Event Ode brings 4 new sets: "Polyphonic Variations," "Dreamkeeper Plush," "Tea-Time Enchantment," and "A Study in Bloom."
-
-Chronicles of the Realms/Epic of the Realms features 3 new sets: "Harmonic Insight," "Clouds Unfurled," and "Run with the Wind."
-
-Available for a limited time only from the Miliastra Shop: 3 new sets. They are "Pixel Motion," "Fish on the Run," and "Masquerade."
-
-"Encounter Echoes" Standard Ode: 1 new Set Catalog, "Drifting with the Waves," is available.
-
-Take part in the "Raiment Collection: Radiance Ablaze" event to obtain the new "Tinker's Treasures" set.
-
-The previously released sets "Afternoon Nectar" and "Prelude to Spring" will return to the Miliastra Shop for a limited time after the version update.
-
-The new version also adds additional cosmetic components, expressions, and special effects.
-
-◆ Lobby
-
-With the new version update, the Public Lobby will be changed to a new theme: "Nocturne Theater: Tales Most Wondrous."
-
-Travelers can purchase the new Private Lobby "Nocturne Theater: Melodious Echoes" through the Miliastra Pass.
-
-</details>
-VIII. Genius Invokation TCG
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Genius Invokation TCG Gameplay Update</span></summary>
-
-New Character Card: Varka and the corresponding Talent card. The corresponding invitation duel and guest challenges have been added to the Player List.
-
-New Action Cards: "Streaming Song," "Dawn's Return," "Ode to Ascension," "Song of Days Past," "Zeitlind," and "Elemental Transfiguration: Burning Blessing" have been added. These can now be purchased from Prince at The Cat's Tail.
-
-The Forge Realm's Temper is once again available. The theme of this edition is "The Forge Realm's Temper: Endless Swarm."
-
-(1) Defeat endless waves of enemies during the rounds in "The Forge Realm's Temper: Endless Swarm" to accrue score.
-
-(2) After you complete the stage battle, you will gain a score and the corresponding rewards based on the highest score you got in the stage.
-
-(3) Different stages will contain different special rules that grant buffs. Use these rules well to fight more effectively.
-
-</details>
-IX. Imaginarium Theater
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Update Scheduled for December 1</span></summary>
-
-After the Version 7.2 update, a new season of "Imaginarium Theater" will be available on December 1.
-
-Required Elemental Types: Pyro, Hydro, and Geo
-
-Opening Characters: Arlecchino, Bennett, Furina, Xingqiu, Navia, and Illuga
-
-When Imaginarium Theater is open, the corresponding Opening Characters will obtain Fantastical Blessings.
-
-Special Guest Stars: Chasca, Varesa, Kinich, and Iansan
-
-After the new season of Imaginarium Theater begins, the characters Arlecchino, Linnea, Ifa, and Nefer will each gain a new "Thespian Trick" that can be exchanged from the NPC Wolfy.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Envisaged Echoes Update</span></summary>
-
-After the Version 7.2 update, new challenge stages and Echo cosmetics for Xilonen and Yae Miko will be added.
-
-</details>
-X. Spiral Abyss
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Update Scheduled for November 16</span></summary>
-
-◇ After the Version 7.2 update, Phase 1 of the Spiral Abyss will be updated on November 16.
-
-◆ Floor 11 Ley Line Disorder changed to:
-
-All party members gain a 60% Electro DMG Bonus.
-
-All party members gain a 60% Geo DMG Bonus.
-
-◆ Floor 12 Ley Line Disorders changed to:
-
-First Half: Lunar-Crystallize DMG is increased by 75%.
-
-Second Half: All party members' Elemental Mastery is increased by 200.
-
-◆ Updated the monster lineup on Floors 11 – 12 of the Spiral Abyss.
-
-◆ Blessing of the Abyssal Moon:
-
-Resounding Moon
-
-When a character triggers Superconduct or Stellar-Conduct reaction on an opponent, they gain 1 stack count, and when the stack count reaches 3, a shockwave is unleashed at the opponent's position, dealing True DMG and consuming all stack counts at the same time. Up to 1 stack count can be gained every 0.1s. A shockwave can be unleashed this way every 4s.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Update Scheduled for December 16</span></summary>
-
-◇ After the Version 7.2 update, Phase 2 of the Spiral Abyss will be updated on December 16.
-
-◆ Floor 11 Ley Line Disorder changed to:
-
-All party members receive a 60% Cryo DMG Bonus.
-
-All characters in the party gain a 60% Anemo DMG Bonus.
-
-◆ Floor 12 Ley Line Disorders changed to:
-
-First Half: Characters' Stellar Glimmer DMG increased by 75%.
-
-Second Half: Anemo DMG dealt by the active character is increased by 75%.
-
-◆ Updated the monster lineup on Floors 11 – 12 of the Spiral Abyss.
-
-◆ Blessing of the Abyssal Moon:
-
-Glistening Moon
-
-When a character deals Stellar-Conduct or Stellar Swirl DMG on an opponent, they gain 1 stack count, and when the stack count reaches 6, a shockwave is unleashed at the opponent's position, dealing True DMG and consuming all stack counts at the same time. Up to 1 stack count can be gained every 0.1s. A shockwave can be unleashed this way every 6s.
-
-</details>
-XI. Other Update Details
-
-- New Recipes:
-
-○ Exploration or Quest Rewards: "Chicken Kitezhgrad," "Caviar Blini," and "Snowy Nocturne"
-
-○ From Snezhnaya NPC Sapieha: "Solyanka"
-
-- New Character Specialty Dishes:
-
-○ Mitya's specialty: "Energy-Replenishing Meal"
-
-○ Valeriy's specialty: "Emergency Barricade"
-
-- Adds the "Snezhnaya: Sacred City of Ice and Pale Star (II)" and "Land of Surging Shadows (II)" Achievement categories, as well as new Achievements to the "Wonders of the World" category.
-
-- Adds Set 53 of "Paimon's Paintings" chat emojis.
-
-- Adds some prompts for loading screens.
-
-- New Namecards:
-
-"Mitya: Scarf": Reward for reaching Friendship Lv. 10 with Mitya
-
-"Valeriy: Rank": Reward for reaching Friendship Lv. 10 with Valeriy
-
-"Snezhnaya: Snow Wings": Reward for completing all achievements under "Snezhnaya: Sacred City of Ice and Pale Star (II)"
-
-"Achievement: Stillness": Reward for completing all achievements under "Land of Surging Shadows (II)"
-
-"Travel Notes: Sacred Spirit": Reward obtained via the BP system
-
-- Adds new wildlife: Tiny Ironquill and Shaleshell. You can use the Omni-Ubiquity Net to capture certain creatures.
-
-- Adds 3 new Local Legends to "Valiant Chronicles": Rowdy Beast Host, Elder Blighttree, and Ancient Ironquill. Complete the required number of challenges to obtain the "Crystalline Frost" avatar frame.
-
-- Repertoire of Myriad Melodies Update:
-
-○ Adds a new music album "Encounter: Interlude of the Long Journey."
-
-○ Adds a new score theme "Floating Lotus, Listening Spring."
-
-- Drops and Materials added between Versions Luna IV to 7.2 can now be placed in the Parametric Transformer, with new development items amongst the converted products.
-
-〓Adjustments & Optimizations〓
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Exploration</span></summary>
-
-Lowers the requirements for unlocking the Pale Crown Palace station on the railroad map. The station now unlocks after completing the "Gunfire in the Silent Lands" quest of Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and remains permanently visible on the map once unlocked.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Audio</span></summary>
-
-- Optimizes English, Japanese, and Korean voice-over lines in certain quests, and fixes related voice-over errors.
-
-- Optimizes the wording of some Japanese voice-over lines for the characters "Vesna" and "Odette" in the characters' Profile > Voice-Over interfaces.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Third-Person Shooter Combat Gameplay</span></summary>
-
-- Adds support for the DualSense® wireless controller's adaptive triggers when using firearms (This feature can be configured in Settings > Controls on PC and PS5.)
-
-- Adds visual effects when equipping full-loadout firearms.
-
-- After rotating a character in the Eye of Graeae interface, switching to another interface and returning to the character interface now resets the character to face forward.
-
-- In the Assemble interface of the firearms, the description of the full-loadout effect is grayed out when the effect is inactive.
-
-- In the Assemble interface of the firearms, clicking "Go" for a locked accessory obtainable through Access Cards, Meeting Points, or Edge of Survival will take you to its source.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Prime Ice Construct</span></summary>
-
-- Increases the batch deletion limit in Manage Prime Ice Constructs from 100 to 200.
-
-- Adds an "Only Friends" option for sending and receiving in Prime Ice Construct Permission Settings.
-
-- Prime Ice Constructs are no longer sent to areas near Statues of The Seven, the Adventurers' Guilds, Blacksmiths, or Meeting Points.
-
-- Newly unlocked Prime Ice Construct appearances now display a red dot or "New" indicator. Appearances unlocked before the version update do not display these indicators.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Miliastra Wonderland</span></summary>
-
-- Adds a like button to the profile screen opened by interacting with other Travelers in the Lobby.
-
-- Adds a "Like History" feature and related notifications. Like History can be accessed from the Miliastra Wonderland main screen and the Miliastra Information screen.
-
-- You can now give likes to other Travelers' shared Cosmetic Plans when viewing them.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Other Systems</span></summary>
-
-- Optimizes the display of Artifact rewards in Stygian Onslaught.
-
-- Optimizes some of the text descriptions and interaction experiences in the Stygian Onslaught interface.
-
-- Optimizes the order and layout of certain button icons in the Paimon Menu.
-
-- Optimizes some hints and interactions for the Artifact Lock Assistance feature.
-
-- Adds an "Enemy Details" section to the Ley Line Outcrop sidebar on the Map screen.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Other</span></summary>
-
-- Optimizes the marking logic for "Specialty Tracking": When tracking a particular Local Specialty, if there is a Character in the party who can display the corresponding regional specialties, the mini-map will prioritize marking the tracked specialty.
-
-- Optimizes the scene lighting for Xiao's Challenge within Envisaged Echoes to make the route guidance clearer.
-
-- Optimizes Vesna's movement when she gets caught on slopes or similar terrain while in the "Coursing" state. She can now tap the Jump button to gain height normally in this state, just as she can on flat terrain.
-
-- Adds a region-based filter to the Guiding Notes.
-
-- Optimizes the spelling of certain character names in the Guiding Notes.
-
-</details>
-〓Bug Fixes〓
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Quests</span></summary>
-
-- Fixes an issue whereby, during the battle against Ronova in the Archon Quest "A Rekviem for the Underworld," switching characters has a small chance of teleporting the active character to an abnormal location.
-
-- Fixes an issue whereby the chessboard was displayed incorrectly during dialogue in the Secret Tsarist Assignment "The Tsaritsa's Chess Game (I)."
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Enemies</span></summary>
-
-- Fixes an issue whereby, under certain circumstances, characters may unexpectedly exit combat when approaching the edge of the combat area while challenging "Guardian Blade of Drifting Snow" in the open world.
-
-- Fixes an issue whereby the enemy "Guardian Blade of Drifting Snow" may behave abnormally under certain circumstances during combat.
-
-- Fixes an issue whereby, under certain circumstances, certain Geo constructs can be created on the model of the enemy "Wildwood Leshy".
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Characters</span></summary>
-
-- Fixes an issue whereby, under certain circumstances, the tips of Vesna's ears may clip slightly through nearby parts of her model.
-
-- Fixes an issue whereby the effects of Yumemizuki Mizuki's Constellation Lv. 2 would cause abnormal visual effects to appear on certain objects.
-
-- Fixes some display issues with the Traveler character model on mobile devices, including issues with Aether's earring and Lumine's top.
-
-- Fixes an issue whereby the visual effects for Wriothesley's Charged Attack "Luster: Vaulting Fist" would play repeatedly when it deals Stellar-Conduct reaction DMG.
-
-- Fixes an issue whereby, while Vesna was in the "Coursing" state, if her Elemental Skill button was replaced by a button for the special gameplay mechanics, the Elemental Skill button could function abnormally after leaving the relevant gameplay mode.
-
-- Fixes an issue whereby after reconnecting to the game server, Vesna would fail to enter the "Coursing" state upon being switched onto the field, even if the current scene met the trigger conditions for her Talent "The Grand Circuit."
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Exploration</span></summary>
-
-Fixes an issue whereby the Quest Item "VIP Pass" associated with a World Quest in Snezhnaya had an incorrect icon.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Audio</span></summary>
-
-- Fixes an issue in the Anecdote "Vesna: Another Ticket Trouble" whereby a voice-over line had a chance of playing abnormally.
-
-- Fixes an issue whereby there were errors with Vodyanitsa's Chinese voice-over line "Vodyanitsa's Troubles" in Character > Profile > Voice-Over.
-
-- Fixes an issue whereby the sound effects for certain quests, scenes, objects, and enemies were incorrect or missing, and optimizes the related sound effects.
-
-- Fixes issues in the English voice-over for cutscenes in the Archon Quests "White Night, Like a Dream Upon Waking" and "One Move Left to Make," whereby pronouns and other lines do not match the corresponding text.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Miliastra Wonderland</span></summary>
-
-- Fixes an issue whereby the expressions of the Manekin wearing the Cosmetic Set: Whimsical Spectacle or the Cosmetic Set: Osmanthus in the Moonlight would display incorrectly when performing the "Colorful Entrance" action.
-
-- Fixes an issue whereby the top and bottom of Cosmetic Set: Feathers of Justice would clip through each other when worn by the Manekina.
-
-- Fixes an issue whereby, after adjusting an ornament to certain positions while a Manekina is wearing the Cosmetic Set "Azure Mountainshade," the ornament may display abnormally while the Manekina is walking.
-
-- Fixes an issue whereby the icon for the cosmetic "Leg Accessory: Afternoon Nectar Socks" does not match its in-game appearance.
-
-- Fixes an issue whereby Vodyanitsa does not reveal her true Water Imp form when swimming in the waters of the lobby.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Third-Person Shooter Combat Gameplay</span></summary>
-
-- Fixes an issue whereby the icons for certain Firearms and Frag Crystals do not match their in-game models.
-
-- Fixes an issue whereby, under certain circumstances, certain opponents' animations for vaulting over cover were unexpectedly interrupted in the Shadow Realm (Third-Person Shooter Combat gameplay).
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Genius Invokation TCG</span></summary>
-
-Fixes an issue whereby the Talent Card "Elk With Fanged Antlers" cannot be played while the Character Card "Illuga" is frozen.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Other Systems</span></summary>
-
-- Fixes an issue whereby the icons for certain "Cooking" interaction buttons in Snezhnaya would display incorrectly.
-
-- Fixes an issue whereby Vesna's "More About Vesna: I" voice-over line in Character > Profile > Voice-Over had an unlock requirement. (After the fix, this voice-over line is unlocked by default and no longer requires Friendship Lv. 4).
-
-- Fixes an issue whereby, under certain circumstances, Trounce Domains would display incorrect tags in Adventurer Handbook > Domains > Training Guide.
-
-- Fixes an issue whereby, under certain circumstances, the "Travel Account" gadget continues to display the "New anecdote recorded" notification after its recorded anecdotes have been viewed.
-
-- Fixes an issue whereby, under certain circumstances, previewing a weapon appearance on the "Secret Tsarist Assignment" screen causes weapons to display incorrectly on the Weapons screen.
-
-- Fixes an issue whereby, in Controller Mode, the left stick cannot be used to scroll down through the invitation in "Secret Tsarist Assignment."
-
-- Fixes an issue whereby Aether's hands would clip through his body in Character > Talents when wearing the outfit "As Heaven and Earth Are Made Anew."
-
-- Fixes an issue whereby Vesna's wings may appear abnormally semi-transparent if her idle animation is interrupted on the Character screen.
-
-</details>
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">● Other</span></summary>
-
-- Fixes an issue whereby the source descriptions for the Local Specialties "Golden Fern," "Flockingweed," and "Frostfairy Flower" do not include "Grown in the Serenitea Pot."
-
-- Fixes an issue whereby Flins's hand model displays incorrectly when switching to the "Lantern Up, Weapons Ready" pose under Take Photo > Pose.
-
-- Fixes text errors in certain quests, interfaces, dialogues and descriptions.
-
-- Fixes text errors in some dialogue lines for the NPC "Myatezhnaya" in Zapolyarny Palace.
-
-- Fixes an issue whereby the Brilliant Blessing "Hydro Crystal: Starting Stone Stream" in Imaginarium Theater has a small chance of causing Stone Streams to fall at incorrect locations.
-
-- Fixes an issue whereby certain characters' mouth animations were incorrectly displayed when they first appear in quests or when switching to them in the party.
-
-- Fixes some text errors in certain languages and optimizes text. (Note: Related in-game functions have not changed. Travelers can view the changes in different languages by going to the Paimon Menu > Settings > Language and changing the Game Language.)
-
-◆ Optimizes inconsistencies between certain voice-overs and the corresponding lines.
-
-◆ Optimizes certain English translations.
-
-</details>
-〓Genius Invokation TCG Balance Adjustment〓
-
-<details open="true">
-<summary><span style="font-size: 0.1rem;">Genius Invokation TCG Balance Adjustment</span></summary>
-
-- Adds "Hall of a Thousand Pillars" to the "Adventure" effects.
-
-- Increases the starting Max HP of Character Card "Black Serpent Knight: Windcutter" from 10 to 12.
-
-- Adjusts the Passive Skill of Character Card "Black Serpent Knight: Windcutter": Reduces its activation limit from twice per Round to once per Round.
-
-- Adjusts the effect of the Support Card "Overloaded: Thunderstrike": Changes the limit for "...the Piercing DMG dealt by this card is increased by 1 for this Round" from "(up to 3)" to "(up to 2)."
-
-- Adjusts the effect of the Support Card "Rimegrass Blessing: Thorn Frost": Changes its End Phase effect to "Deals 2 Piercing DMG to opposing characters affected by Cryo or Dendro, then removes their Cryo and Dendro applications."
-
-- Adjusts the effect of the Support Card "Rimegrass Blessing: Cold Vine": Changes "After you use a Skill, if the opponent's active character is affected by Dendro..." to "After you use a Skill, if the opponent's active character is affected by both Cryo and Dendro: Removes the Cryo application from the opponent's active character, deals 2 Dendro DMG, draws 1 card, and heals your most injured character for 1 HP. (Twice per Round)."
-
-</details>
-*This is a work of fiction and is not related to any actual people, events, groups, or organizations.
-
-"PlayStation", "PS5", "DualSense", "DUALSHOCK" are registered trademarks or trademarks of Sony Interactive Entertainment Inc.
-
------
-
-# [Version Details - What's New ](archive/22031.md)
-## Update Summary
-![Banner](https://sdk.hoyoverse.com/upload/announcement/2020/11/11/0c4d0c742dde8334be30352fa3f5fb5b_4067277611421326976.jpg)
-
-Dear Travelers:
-
-To ensure that all Travelers have the best-possible Genshin Impact experience, our developers continually make optimizations and bug fixes to the game based on Travelers' feedback.
-
-〓Known Issues〓
-
-- After the Version 7.2 update, the following issues exist with the character "Mitya." These issues will be fixed after the Version 7.3 update:
-
-a. When the character performs a special Charged Attack, there is a chance that it will fail to deal DMG to enemies that only move in the vertical direction.
-
-b. In Trounce Domains, after an enemy enters a new combat phase, there is a chance that Gradient Beacons carried by the character will fail to transform the nearby area into a Polestar Field.
-
-c. At certain camera angles, there is a chance that the "Detection Core: Steady State" created by Mitya's Elemental Skill will fail to clear some destructible rocks.
-
-d. The character's appearance will display incorrectly in certain scenes.
-
-Additionally, while the character performs special Charged Attacks consecutively, there is a chance that the attacks will hit enemies behind the character when adjusting the attacking direction automatically.
-
-The development team will continue to monitor this issue. Should there be any further updates, we will inform Travelers as soon as possible through official announcements.
-
-- After the Version 7.2 update, the collision volume of the character "Sandrone" would be abnormal when entering high-speed hover mode after using her Elemental Skill. Additionally, Fagio would clip through the environment when performing a Charged Attack under certain circumstances. These issues will be fixed in a future update.
-
-〓<t class="t_gl" contenteditable="false">2026/12/03 16:10</t> Update Details〓
-
-Fixes an issue where Moonglow Fireflies would not spawn correctly at certain locations on Kipumaki Cliff in Nod-Krai.
-
-〓<t class="t_gl" contenteditable="false">2026/11/26 16:10</t> Update Details〓
-
-Fixes an issue whereby, under certain circumstances, the Chronal Nexus product list was not displaying correctly on the "Obtain Nexus" page when accessing the Miliastra Shop via the Miliastra Pass > Purchase Level page.
-
-〓<t class="t_gl" contenteditable="false">2026/11/19 16:20</t> Update Details〓
-
-- Updates resources related to subsequent events.
-
-- Fixes an issue in the Open World Time Trial Challenge "Pass through 25 Ice Rings in 90 seconds" in the "Hallowed Plain" area of "Wingspan Peak" where the snowball could unexpectedly break apart.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/12 16:20</t> Update Details〓
-
-- Fixes an issue whereby, after the Version 7.2 update, players were occasionally unable to complete the "Meet up with the others" objective in Clorinde's Story Quest "Buried Honor," preventing further quest progress.
-
-- Fixes an issue whereby the Calamity Crystals in the quest cutscene did not fade away as intended after players completed the "Destroy the black crystal core" objective in the World Quest "Penumbral Escape."
-
-- Fixes an issue whereby the effects of Mitya's scarf would display abnormally (this issue mainly affected characters with Constellation Lv. 6 activated).
-
-- Fixes an issue whereby the acquisition descriptions were incorrect for "Construct Appearance: Snowman" for the "Prime Ice Construct: Storage Device" and "Construct Appearance: Snowflake" for the "Prime Ice Construct: Sign."
-
-- Fixes an issue whereby guidance icons would appear incorrectly when characters approached locations where certain firearm attachments had already been collected.
-
-- Adds compatibility support for iPad mini (A20 Pro) series devices.
-
-- Fixes an issue whereby enemies near a chest in the northeastern part of the Kresnik Kristall Mines in Wingspan Peak would sometimes disappear unexpectedly, preventing players from unlocking the chest.
-
-- Fixes a Japanese-language localization text error in the World Quest "Hatred, and the Throne of Those Who Hate."
-
-- Fixes an issue whereby the Japanese voice-over line "More About Vesna: IV" for Vesna under the Character > Profile > Voice-Over page was not updated to the latest version in Version 7.2, and selecting "More About Vesna: I" would play the audio of "More About Vesna: IV" instead.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/06 11:15</t> Update Details〓
-
-- Fixes an issue whereby, under certain circumstances, Kristallflies would disappear unexpectedly during certain puzzles involving them, preventing players from completing those puzzles.
-
-- Fixes an issue whereby, under certain circumstances, the train would disappear unexpectedly and the quest objective marker was incorrectly placed in midair during the "Go to Novokitezhgrad" objective in the World Quest "To the Kristall City" or the Archon Quest "Like Melting Snow," preventing characters from reaching the quest area.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/05 16:10</t> Update Details〓
-
-- Fixes an issue whereby the location of the Anecdote "Kachina: The First Step" was displayed incorrectly on the Map screen.
-
-- Fixes an issue whereby, under certain circumstances, completing a stage and navigating to the Quest menu would prevent players from exiting the current stage in "The Grand Defense: Defy the Unjust Judgment" event.
-
-Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
-
-〓<t class="t_gl" contenteditable="false">2026/11/04 14:40</t> Update Details〓
-
-Fixes an issue whereby, under certain circumstances, teleporting or starting challenges would be prevented in the event "The Grand Defense: Defy the Unjust Judgment."
-
------
-
 # [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
 ## Genshin Impact · Memories of Teyvat Now Live!
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
@@ -1191,196 +1162,6 @@ And complete the World Quest "Battlefield of Dice, Cats, and Cards"
 
 -----
 
-# [Event Wish "Harmonious Abundance" - Boosted Drop Rate for "White Horse's Fleeting Spring" Zibai (Geo)!](archive/21980.md)
-## Event Wish "Harmonious Abundance"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/e2c619b94dd87549d0d47868b71b60ef_6572500111887862760_transformed.png)
-
-Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "White Horse's Fleeting Spring" Zibai (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
-^ | ^ | "Clinky-Clank Gadgets-A-Gogo"  Aino (Hydro)
-^ | ^ | "Eclipsing Star" Ningguang (Geo)
-
-● During this event wish, the event-exclusive 5-star character "White Horse's Fleeting Spring" Zibai (Geo) will receive a huge drop-rate boost!
-
-● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
-
-※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
-
-※ This is for "Character Event Wish." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Event Wish "Ya-hoho! Compendium" - Boosted Drop Rate for "Augur of Wonders" Linnea (Geo)!](archive/21981.md)
-## Event Wish "Ya-hoho! Compendium"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/265a5b94d4bb4c579478a2af5074649c_574905966576030019_transformed.png)
-
-Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Augur of Wonders" Linnea (Geo) | "Nightmare's Burning Heart" Illuga (Geo)
-^ | ^ | "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro)
-^ | ^ | "Eclipsing Star" Ningguang (Geo)
-
-● During this Event Wish, the event-exclusive 5-star character "Augur of Wonders" Linnea (Geo) will receive a huge drop rate boost!
-
-● During this event wish, the 4-star characters "Nightmare's Burning Heart" Illuga (Geo), "Clinky-Clank Gadgets-A-Gogo" Aino (Hydro), and "Eclipsing Star" Ningguang (Geo) will receive a huge drop-rate boost!
-
-※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
-
-※ This is for "Character Event Wish-2." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# [Event Wish "Epitome Invocation" - Boosted Drop Rate for Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow)!](archive/21982.md)
-## Event Wish "Epitome Invocation"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/15fb09b86109a9517beb9183e89e1906_4296343326285390127_transformed.png)
-
-Travelers, stock up on weapons and characters in "Epitome Invocation" to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | Lightbearing Moonshard (Sword)   Golden Frostbound Oath (Bow) | Portable Power Saw (Claymore)
-^ | ^ | Range Gauge (Bow)
-^ | ^ | Sacrificial Sword (Sword)
-^ | ^ | Favonius Lance (Polearm)
-^ | ^ | Eye of Perception (Catalyst)
-
-● During this event wish, the event-exclusive 5-star weapons Lightbearing Moonshard (Sword) and Golden Frostbound Oath (Bow) will receive a huge drop-rate boost!
-
-● During the event, the event-exclusive 4-star weapons Portable Power Saw (Claymore) and Range Gauge (Bow), as well as the 4-star weapons Sacrificial Sword (Sword), Favonius Lance (Polearm), and Eye of Perception (Catalyst) will receive a huge drop rate boost!
-
-● During this event wish, use Epitomized Path to chart a course towards a promotional 5-star weapon, such as Lightbearing Moonshard (Sword) or Golden Frostbound Oath (Bow). For more information on Epitomized Path, go to the Wish screen and select Details in the bottom-left corner.
-
-※ Of the above weapons, the event-exclusive weapons will not be available in the standard wish "Wanderlust Invocation."
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# ["Polyphonic Season" Season Opening Announcement](archive/21993.md)
-## Polyphonic Season
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/fc8e12c95e7b2d400c80f04aaf7d749e_5129367042064515496_transformed.jpg)
-
-〓Season Duration〓
-
-Preparation Phase: After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/11/05 09:59</t>
-
-Play Phase: <t class="t_lc" contenteditable="false">2026/11/05 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/15 03:59</t>
-
-Showcase Phase: <t class="t_lc" contenteditable="false">2026/12/15 04:00</t> – End of Version 7.2
-
-〓Eligibility〓
-
-After awakening your Miliastra Wonderland Manekin
-
-〓Season Details〓
-
-● Each season consists of three phases: The Preparation Phase, Play Phase, and Showcase Phase.
-
-● During the Play Phase, Travelers can earn points or leaderboard scores by participating in Wonderlands that feature ranks or leaderboards.
-
-※ In some Wonderlands, points and leaderboard scores cannot be earned through Room Mode. For specific details, please refer to the Craftsperson's configuration for each Wonderland.
-
-● During the Preparation and Showcase Phases, Travelers can still participate in Wonderlands, though points and leaderboard scores cannot be earned.
-
-● After each season ends, ranked Wonderlands may or may not carry over their corresponding stage points to the next season, and those with leaderboards may reset their rankings. For specific details on point retention and leaderboard resets, please refer to the configuration set by each Craftsperson for their Wonderland.
-
------
-
-# [Take Part in "Raiment Collection: Radiance Ablaze" to Obtain an "Tinker's Treasures" Manekin Cosmetic Set of Your Choice](archive/21991.md)
-## Raiment Collection: Radiance Ablaze
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/26/ec56ac469ab2a28ca06108b4cf121dc8_5198805140344510161_transformed.jpg)
-
-〓Event Duration〓
-
-After Version 7.2 Update – <t class="t_lc" contenteditable="false">2026/12/16 05:59</t>
-
-〓Event Rewards〓
-
-An "Tinker's Treasures" Manekin Cosmetic Set of your choice and Geodes of Replication
-
-〓Eligibility〓
-
-After awakening your Miliastra Wonderland Manekin
-
-〓Event Details〓
-
-● During the event, Travelers can obtain corresponding "Treasured Insights" and Geodes of Replication by completing Treasured Quests. Rewards from these quests are subject to a weekly limit.
-
-● During the event, once your total accumulated "Treasured Insights" reaches the required amount, you can claim the Manekin Cosmetics Set "Tinker's Treasures."
-
-● Before claiming your first component of the "Tinker's Treasures" Manekin Cosmetic Set, you may freely switch between available set rewards. Once you've claimed any component of the set, your choice will be locked and cannot be changed.
-
-※ The Manekin Cosmetic Set "Tinker's Treasures" will be available for a limited time in the Miliastra Shop after Version 7.2 ends. Please visit the Miliastra Shop for more details.
-
------
-
-# [The “Long Night” Web Event Is Now Live! Pre-Register for the New Version and Collect “Silhouettes of the Long Night” From All Seven Nations to Obtain Primogems ×120!](archive/22023.md)
-## "Long Night" — Genshin Impact Web Event Now Available!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/1cfbf849463e6454c765d4a8976774d4_5731592269549850896_transformed.jpg)
-
-The new limited-time web event "Long Night" is now available.
-
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/ys73preview7dlgjw/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261204preview&authkey_ver=1&utm_source=ingame&utm_medium=notice)
-
-〓Event Duration〓
-
-2026/12/04 – <t class="t_gl" contenteditable="false">2026/12/15 23:59</t>
-
-*Rewards cannot be claimed after the event ends. Please claim them in time.
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Description and Rewards〓
-
-1. During the event period, complete the corresponding tasks to obtain random "Silhouettes of the Long Night." Visit the page to learn more.
-
-2. Consume "Silhouettes of the Long Night" to light up the corresponding Silhouettes and earn Primogems. Light up all "Silhouettes of the Long Night" to earn additional Primogems.
-
-*There may be a lag in the data collection process. If the quest progress is not updated, please refresh the page or wait patiently.
-
-〓Rules for Obtaining and Sharing "Silhouettes of the Long Night"〓
-
-※ Guarantee Mechanic for "Silhouettes of the Long Night"
-
-If you obtain duplicate "Silhouettes of the Long Night" twice in a row, your third Silhouette is guaranteed to be one you haven't obtained yet.
-
-※ Sharing Mechanic for "Silhouettes of the Long Night"
-
-Each Traveler can claim one Silhouette shared by another Traveler per day.
-
-〓Event Notes〓
-
-Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
-
-After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
-
-The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
-
-This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
-
------
-
 # [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
 ## Daily Check-In Feature
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
@@ -1399,106 +1180,6 @@ Permanent
 
 -----
 
-# [Event Wish "Names Forged Beneath Blazing Skies" - Chronicled Wish Now Available!](archive/21983.md)
-## Event Wish "Names Forged Beneath Blazing Skies"
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/10/cd78c33a1e5fc32fec8f2879ed0e582b_8764352741366149233_transformed.png)
-
-Travelers, stock up on weapons and characters in the Chronicled Wish to make your party stronger in combat!
-
-〓Event Wish Details〓
-
-Event Wish Duration | Designatable 5-Star Characters | Designatable 5-Star Weapons
---- | --- | ---
-<t class="t_lc" contenteditable="false">2026/11/24 18:00</t> - <t class="t_lc" contenteditable="false">2026/12/15 14:59</t> | "Strength in Serenity" Varesa (Electro)  "Skyborne Arbiter" Chasca (Anemo)  "Ardent Flames Forge the Soul" Xilonen (Geo)   "Splish-Splash Wavechaser" Mualani (Hydro)  "Turnfire Hunt" Kinich (Dendro) | Vivid Notions (Catalyst)
-^ | ^ | Astral Vulture's Crimson Plumage (Bow)
-^ | ^ | Peak Patrol Song (Sword) 
-^ | ^ | Surf's Up (Catalyst)
-^ | ^ | Fang of the Mountain King (Claymore)
-
-● During this Event Wish, you can freely select and chart a course towards your chosen boosted 5-star character or weapon amongst all 5-star items in the "Names Forged Beneath Blazing Skies" Event Wish of this period!
-
-● During this event, the event-exclusive 5-star Characters "Strength in Serenity" Varesa (Electro), "Skyborne Arbiter" Chasca (Anemo), "Ardent Flames Forge the Soul" Xilonen (Geo), "Splish-Splash Wavechaser" Mualani" (Hydro), "Turnfire Hunt" Kinich (Dendro), as well as the event-exclusive 5-star Weapons Vivid Notions (Catalyst), Astral Vulture's Crimson Plumage (Bow), Peak Patrol Song (Sword), Surf's Up (Catalyst), Fang of the Mountain King (Claymore), and event-exclusive 4-star Weapons Sturdy Bone (Sword), Fruitful Hook (Claymore), Mountain-Bracing Bolt (Polearm), Waveriding Whirl (Catalyst), and Flower-Wreathed Feathers (Bow) will be available for a limited time only.
-
-● All 5-star and 4-star items in this Chronicled Wish:
-
-5-Star Characters: Varesa/Chasca/Xilonen/Mualani/Kinich
-
-5-Star Weapons: Vivid Notions/Astral Vulture's Crimson Plumage/Peak Patrol Song/Surf's Up/Fang of the Mountain King
-
-4-Star Characters: Ifa/Iansan/Ororon/Kachina
-
-4-Star Weapons: Flower-Wreathed Feathers/Waveriding Whirl/Mountain-Bracing Bolt/Fruitful Hook/Sturdy Bone/Rust/Sacrificial Bow/The Stringless/Favonius Warbow/Eye of Perception/Sacrificial Fragments/The Widsith/Favonius Codex/Favonius Lance/Dragon's Bane/Rainslasher/Sacrificial Greatsword/The Bell/Favonius Greatsword/Lion's Roar/Sacrificial Sword/The Flute/Favonius Sword
-
-※ This is for "Chronicled Wish." The wish guarantee count for "Chronicled Wish" and "Lightrace Wish" is shared, and is accumulated between both "Chronicled Wish" and "Lightrace Wish." This wish guarantee count is independent of the guarantee counts of other types of wishes.
-
-※ For more information, go to the Wish screen and select Details in the bottom-left corner.
-
------
-
-# ["The Grand Defense: Defy the Unjust Judgment" Event: Participate to Invite a 4-Star Character of Your Choice](archive/21969.md)
-## The Grand Defense: Defy the Unjust Judgment
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/24d48be1e7998ca6e5f43f6771aedff5_2455336246588177925_transformed.png)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/09/24/405a55b86e5074691d97521dc6c0d5e5_6814700333827861367_transformed.png)
-
-〓Event Duration〓
-
-Available throughout the entirety of Version 7.2
-
-〓Eligibility〓
-
-Adventure Rank 20 or above
-
-Complete Archon Quest Chapter VII: Act IV "A Rekviem for the Underworld"
-
-※This event is closely tied to the Archon Quest and will unlock as you progress through Archon Quest Chapter VII: Act VI "A Yesterday Sent From Beyond."
-
-For the best experience, we recommend completing plenty of Story Quests, Hangout Events, and World Quests, and pacing your playthrough of this event alongside your Archon Quest progress!
-
-※Travelers who have reached Adventure Rank 20 or above and completed Archon Quest Prologue: Act III "Song of the Dragon and Freedom" can take part in the event via "Quick Start" on the event page.
-
-〓Event Details〓
-
-● During the event, Travelers must provide support across multiple battlefronts by completing three types of operations: Emergency Rescue, Securing Air Supremacy, and Tactical Sweep.
-
-● In "Emergency Rescue" operations, Travelers must use the overhead surveillance devices to search for and locate rescue targets, then head to their locations and help them escape.
-
-● In "Securing Air Supremacy" operations, Travelers must guide a Favonian Falcon along a designated flight path, defeating as many monsters as possible along the way and delivering intelligence.
-
-● In "Tactical Sweep" operations, Travelers must deploy members to complete various events, then take on a boss and reduce its HP as much as possible within the time limit.
-
-● Complete operations to reduce the Holy Soil threat. Once it drops to a certain level, you can invite one of the following 4-star characters of your choice and obtain rewards including Primogems, Crown of Insight, and other rewards.
-
-● Available 4-star characters: Amber, Xiangling, Thoma, Collei, Lynette, Kachina, Aino, and Alyosha.
-
-※After the event ends, you can still experience the "Trial of Usurpation" as you progress through Archon Quest Chapter VII: Act VI "A Yesterday Sent From Beyond." Your current progress will be retained.
-
------
-
-# [Complete the Archon Quest "Hour of Ruin" Within the Specified Duration to Obtain Additional Primogems, Character Ascension Materials, and Other Rewards](archive/21970.md)
-## Hour of Ruin
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/087457d4e71c622ef4310ac47ceaefbd_37499916569621753_transformed.png)
-
-After the Version update, Archon Quests Chapter VII: Act V and Act VI will be permanently available. Meet the unlock criteria to unlock said Archon Quests.
-
-Complete the corresponding Archon Quest within the specified duration to obtain Primogems, Character Ascension Materials, Character Level-Up Materials, Snezhnaya regional specialties, and other rewards.
-
-〓Specified Duration〓
-
-After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/12/15 14:59</t>
-
-〓Archon Quest Unlock Criteria〓
-
-Adventure Rank 18 or above
-
-Complete Archon Quest Chapter VII: Act IV "A Rekviem for the Underworld"
-
-※ Once you reach Adventure Rank 18 and complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom," you can explore the Snezhnaya region to automatically accept Archon Quest Chapter VII: Act I "Everwinter Without Mercy" and continue progressing up to the latest Archon Quest introduced in the current version update.
-
------
-
 # [Where Kristall Roots Run Deep: Complete the Exploration Missions Within the Specified Duration to Obtain an Additional Reward of Primogems ×400](archive/21971.md)
 ## Where Kristall Roots Run Deep
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/1848aa6ab1abbbfd8d5635f931dd8076_3177586817696557418_transformed.png)
@@ -1510,44 +1191,6 @@ Complete the corresponding exploration missions within the specified duration to
 〓Specified Duration〓
 
 After the Version 7.2 update – <t class="t_lc" contenteditable="false">2027/01/26 14:59</t>
-
------
-
-# [Beware of Phishing Websites: Keep Your Account Secure](archive/22008.md)
-## Beware of Phishing Websites: Keep Your Account Secure
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/29/a05b77dc19895db836ffa20ada9cc006_4235804805962751199_transformed.png)
-
-Dear Traveler,
-
-We have recently identified cases of Travelers' accounts being stolen through phishing websites in certain regions.
-
-To keep Travelers' accounts secure, we will continue to strengthen our security measures and take further legal action as appropriate. We would also like to remind all Travelers of the following:
-
-Always use official channels to log in and manage your account.
-
-• Please use only the official Genshin Impact client and website to log in, view, or update your account information.
-
-• Do not click links from unknown sources or enter your login details, password, or verification codes on unofficial pages. Phishing websites often lure visitors with promises of free rewards, prize draws and cashback offers, or warnings of unusual account activity. Please stay alert.
-
-• Regularly check that you still have control of the email address and phone number linked to your account. Reduce the risk of account theft by changing your password regularly, using a strong password, and strengthening your email account's security.
-
-• If you discover that the email address linked to your account has been changed to an unfamiliar one, or receive notifications of logins or changes to linked account information that you did not initiate, change your password through official channels or contact official Customer Service immediately for assistance.
-
-We are committed to keeping Travelers' accounts secure. We sincerely hope to work together with all Travelers to build and maintain a fair and welcoming gaming environment.
-
------
-
-# [Repertoire of Myriad Melodies Update - Encounter: Interlude of the Long Journey](archive/21972.md)
-## Encounter: Interlude of the Long Journey
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/22/537714f9a2caf9483166a9145e1998fe_2394825375141082324_transformed.png)
-
-After the Version 7.2 update, the new album "Encounter: Interlude of the Long Journey" will be added to Repertoire of Myriad Melodies.
-
-Complete the corresponding performance missions within the specified duration to obtain an additional reward of Primogems ×60.
-
-〓Specified Duration〓
-
-After the Version 7.2 update – <t class="t_lc" contenteditable="false">2026/12/15 14:59</t>
 
 -----
 
@@ -1572,38 +1215,6 @@ Travelers can also open the link via Paimon Menu > Mail > Game Survey > Survey L
 Survey answers cannot be changed after submission, so please fill it out carefully.
 
 We thank all Travelers for your invaluable feedback!
-
------
-
-# ["Genius Invokation TCG" The Forge Realm's Temper: Endless Swarm](archive/20834.md)
-## Genius Invokation TCG - The Forge Realm's Temper
-![Banner](https://sdk.hoyoverse.com/upload/ann/2024/11/05/cf324597e5d687e26d86f297e59c9ebd_2179973999643752178.jpg)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2024/10/17/77bc8ce33030bc36a950e3ef25faf437_4187973441338794750.png)
-
-〓Event Duration〓
-
-Available throughout the entirety of Version 7.2
-
-〓Eligibility〓
-
-Adventure Rank 32 or above
-
-Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-And complete the World Quest "Battlefield of Dice, Cats, and Cards"
-
-〓Event Details〓
-
-● After the event starts, Travelers can go to Prince at The Cat's Tail to select stages to challenge.
-
-● This event includes 4 stages and each stage has its distinctive challenge rules.
-
-● Defeat opponents within these stages to accrue score. Defeat as many opponents as possible within the Round limit to score more points.
-
-● After completing the challenge, points will be obtained based on the number of opponents defeated. Achieving the required scores will allow Travelers to claim the corresponding rewards.
 
 -----
 
