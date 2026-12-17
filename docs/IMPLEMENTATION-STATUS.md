@@ -1,3 +1,18 @@
+## AM-3B exception — Genshin 7.3 transition (2026-12-17; pending release)
+
+[Evidence and recovery](evidence/am-3b-genshin-73-transition-2026-12-17.md).
+Pages at `2426129` had 1 parsed Genshin event, 345 total winners. The optional
+quoted title in 7.3 Update Details prevented date anchoring; AM-1B correctly
+reported no old active winner loss, despite the new-notice omission. The
+bounded parser regression restores 4 automatic candidates; 8 reviewed winners
+include exact same-ID regional ends, BP, two continuing 7.2 reward windows
+and one dated Primogem web event. Fixed-clock local build: 353 winners, all
+345 prior event objects and two conflicts identical. Frozen install, typecheck,
+2,040 tests (19 skips), production build, 15 live snapshot checks and coverage
+report completed. No other game or AM-2P changes. Pending
+independent focused review, exact-head CI, operator merge GO and fresh Pages
+validation; handoff #225 tracks the residual scope decisions and Window 2.
+
 ## AM-1a — HSR Treasures Lightward in full Update Details (2026-12-14)
 
 `kqm-hsrnews` now reads Lightward from full notices per the accepted

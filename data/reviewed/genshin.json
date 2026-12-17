@@ -520,6 +520,164 @@
       "provenanceStatus": "official",
       "confidence": 1,
       "reviewedAt": "2026-12-13T15:37:00.000Z"
+    },
+    {
+      "title": "Darkest Night Turns to Dawn",
+      "type": "banner",
+      "summary": "Version 7.3 Phase I character Event Wish featuring Anastasya. Ends January 5 at 17:59 server time.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-05T09:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-05T09:59:00.000Z",
+        "europe": "2027-01-05T16:59:00.000Z",
+        "america": "2027-01-05T22:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22037.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z",
+      "recognitionSubjects": [
+        "Anastasya"
+      ]
+    },
+    {
+      "title": "In the Pale Star's Service",
+      "type": "banner",
+      "summary": "Version 7.3 Phase I character Event Wish featuring Danica. Ends January 5 at 17:59 server time.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-05T09:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-05T09:59:00.000Z",
+        "europe": "2027-01-05T16:59:00.000Z",
+        "america": "2027-01-05T22:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22038.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z",
+      "recognitionSubjects": [
+        "Danica"
+      ]
+    },
+    {
+      "title": "Epitome Invocation — Version 7.3 Phase I",
+      "type": "banner",
+      "summary": "One weapon Event Wish channel featuring Silverdawn and Torrents of Spring. Ends January 5 at 17:59 server time.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-05T09:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-05T09:59:00.000Z",
+        "europe": "2027-01-05T16:59:00.000Z",
+        "america": "2027-01-05T22:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22043.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z",
+      "recognitionSubjects": [
+        "Silverdawn",
+        "Torrents of Spring"
+      ]
+    },
+    {
+      "title": "The World She Loves — Limited-Time Archon Quest Rewards",
+      "type": "story",
+      "summary": "Complete the Archon Quest before January 26 at 14:59 server time for additional rewards; the quest itself remains permanently available.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-26T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-26T06:59:00.000Z",
+        "europe": "2027-01-26T13:59:00.000Z",
+        "america": "2027-01-26T19:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22039.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z"
+    },
+    {
+      "title": "Bequeathed Bounty — Version 7.3 Battle Pass",
+      "type": "other",
+      "summary": "Purchases of Gnostic Hymn, Gnostic Chorus and Travel Notes close January 25 at 02:59 server time. Complete missions and claim rewards until 03:59 server time.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-24T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-24T19:59:00.000Z",
+        "europe": "2027-01-25T02:59:00.000Z",
+        "america": "2027-01-25T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22042.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z"
+    },
+    {
+      "title": "Where Kristall Roots Run Deep",
+      "type": "other",
+      "summary": "Limited exploration rewards of 400 Primogems in Novokitezhgrad and Wingspan Peak. Available from the Version 7.2 update through January 26 at 14:59 server time.",
+      "startsAt": "2026-11-04T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-26T06:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-26T06:59:00.000Z",
+        "europe": "2027-01-26T13:59:00.000Z",
+        "america": "2027-01-26T19:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21971.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z"
+    },
+    {
+      "title": "To Temper Thyself and Journey Far",
+      "type": "other",
+      "summary": "Weekly training rewards and Stella Fortuna selection for the current cycle. Unclaimed rewards do not carry over; ends January 25 at 03:59 server time.",
+      "startsAt": "2026-11-02T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-24T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2027-01-24T19:59:00.000Z",
+        "europe": "2027-01-25T02:59:00.000Z",
+        "america": "2027-01-25T08:59:00.000Z"
+      },
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/21892.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z"
+    },
+    {
+      "title": "Winter Nears Its End",
+      "type": "other",
+      "summary": "Limited web event with Primogems and Supply Vouchers. Rewards cannot be claimed after December 29; the notice gives 23:59 in a global time tag, whose UTC conversion is not established here.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-29T00:00:00.000Z",
+      "endPrecision": "day",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://github.com/KQM-git/GINews/blob/master/archive/22076.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-17T09:34:24.089Z"
     }
   ]
 }
