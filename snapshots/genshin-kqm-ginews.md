@@ -636,7 +636,9 @@ To ensure that all Travelers have the best-possible Genshin Impact experience, o
 
 〓Known Issues〓
 
-After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
+- In the December 18 update, the combat difficulty of the Sretomorozsk operation objective "Set Up Temporary Camps to Secure the Gains" and the Snezhnograd operation objective "Cover the Civilians as They Evacuate" in the "A Parting Gift" section of the Archon Quest "To a Dawn Unstained" will be reduced.
+
+- After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
 
 -----
 
