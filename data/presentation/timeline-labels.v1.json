@@ -1959,6 +1959,22 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Distinctive event name is already recognizable; the summary supplies only generic 'Giveaway Event' wording, not a distinguishing reward."
+    },
+    {
+      "eventId": "genshin:a-study-in-divergence:2026-12-18",
+      "fingerprint": "sha256:053e6b9822916a9080dd5caa6abb0fce21424e9ef23f87cd593a05c5456135cd",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Kamera: Spot the Differences",
+      "reason": "The summary describes a Kamera-based spot-the-differences activity; this label states what players do instead of the opaque title."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-feb-25:2027-02-25",
+      "fingerprint": "sha256:0de294c4735dd27697101fd1d2a9dc076ef671bce62b721fdfb05113f54a1d21",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Special Route: Beyond the Rails (Feb 25)",
+      "reason": "Summary identifies a Special Route cycle; adding the mode prefix keeps the cycle date and improves recognition."
     }
   ]
 }
