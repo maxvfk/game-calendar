@@ -1,12 +1,12 @@
 {
   "sourceId": "nte-ntebuild-btr",
   "url": "https://www.ntebuild.com/events",
-  "contentHash": "4ae93542475629493d698e503abef818023331f2cf00afccb90b6ffc958a00f8",
+  "contentHash": "6c11b023b65474a64d566f825f5ae44d17847a7b1cf635b9a7d4648dc5192052",
   "bytes": 288410,
   "etag": null,
   "lastModified": null,
-  "contentChangedAt": "2026-12-17T11:47:27.592Z",
-  "lastConfirmedAt": "2026-12-17T11:47:27.592Z",
+  "contentChangedAt": "2026-12-17T21:22:28.167Z",
+  "lastConfirmedAt": "2026-12-17T21:22:28.167Z",
   "eventCount": 0,
   "charset": "utf-8"
 }
