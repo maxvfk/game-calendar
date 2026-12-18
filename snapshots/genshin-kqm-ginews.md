@@ -636,39 +636,23 @@ To ensure that all Travelers have the best-possible Genshin Impact experience, o
 
 〓Known Issues〓
 
-- In the December 18 update, the combat difficulty of the Sretomorozsk operation objective "Set Up Temporary Camps to Secure the Gains" and the Snezhnograd operation objective "Cover the Civilians as They Evacuate" in the "A Parting Gift" section of the Archon Quest "To a Dawn Unstained" will be reduced.
+- Currently, under certain circumstances, the "Celestia" model can appear abnormally in certain areas, such as the "Serenitea Pot," "Zapolyarny Palace," and "Spiral Abyss," after completing the Version 7.3 Archon Quest "The World She Loves." This issue will be fixed in a future update.
 
 - After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
 
------
+〓<t class="t_gl" contenteditable="false">2026/12/18 11:50</t> Update Details〓
 
-# ["A Study in Divergence" Event: Difference Check Challenge](archive/22044.md)
-## A Study in Divergence
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/0f02ca5312abd38f05d2d0142f6dcaad_8772580555059843944_transformed.jpg)
+- Reduces the combat difficulty of the operations "Set Up Temporary Camps to Secure the Gains" in Sretomorozsk and "Cover the Civilians as They Evacuate" in Snezhnograd during the "A Parting Gift" part of the Archon Quest "To a Dawn Unstained."
 
-〓Event Rewards〓
+- Fixes a typo in a specific skill name in the Archon Quest "The World She Loves" in the Simplified Chinese and Traditional Chinese versions of the game.
 
-![img](https://sdk.hoyoverse.com/upload/ann/2026/11/13/2e555056972a13c32b46d9938c1360f8_5881404011250748817_transformed.png)
+- Fixes an issue whereby, under certain circumstances, the game may occasionally crash during operations such as "Escort the Train Carrying the Knave to Byaroza Station" in the "A Parting Gift" part of the Archon Quest "To a Dawn Unstained."
 
-〓Event Duration〓
+- Fixes an issue on HarmonyOS devices whereby in the Domain during "Beneath the Pale Star's Radiance" of the Archon Quest "The World She Loves," the weapon effects of the character "Anastasya" would be partially missing and there was a small chance that the game would crash abnormally.
 
-<t class="t_lc" contenteditable="false">2026/12/18 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/28 03:59</t>
+- Fixes an issue on certain Android devices whereby in the Domain during "Beneath the Pale Star's Radiance" of the Archon Quest "The World She Loves," the weapon effects of the character "Anastasya" would be partially missing.
 
-〓Eligibility〓
-
-Adventure Rank 20 or above
-
-And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-※ Complete the Archon Quest Chapter VII: Act VIII "The World She Loves" and the World Quest "The Long-Failed 'Graph Adversarial Technology'" first to get the best experience from this event.
-
-〓Event Details〓
-
-● During the event, Travelers will put their observation skills to the test using a specially designed Kamera. Rotate the view and zoom in or out to examine both the 3D Intended and Divergent Scenes from different angles and spot the differences between them.
-
-● Find all 7 differences in each stage to complete the challenge and claim the corresponding rewards.
-
-● There are a total of 5 stages and a new stage will be unlocked each day for the first 5 days of the event.
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
 
 -----
 
@@ -914,6 +898,36 @@ Please refer to the official event page for the detailed event rules.
 
 -----
 
+# ["A Study in Divergence" Event: Difference Check Challenge](archive/22044.md)
+## A Study in Divergence
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/0f02ca5312abd38f05d2d0142f6dcaad_8772580555059843944_transformed.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2026/11/13/2e555056972a13c32b46d9938c1360f8_5881404011250748817_transformed.png)
+
+〓Event Duration〓
+
+<t class="t_lc" contenteditable="false">2026/12/18 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/28 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 20 or above
+
+And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+※ Complete the Archon Quest Chapter VII: Act VIII "The World She Loves" and the World Quest "The Long-Failed 'Graph Adversarial Technology'" first to get the best experience from this event.
+
+〓Event Details〓
+
+● During the event, Travelers will put their observation skills to the test using a specially designed Kamera. Rotate the view and zoom in or out to examine both the 3D Intended and Divergent Scenes from different angles and spot the differences between them.
+
+● Find all 7 differences in each stage to complete the challenge and claim the corresponding rewards.
+
+● There are a total of 5 stages and a new stage will be unlocked each day for the first 5 days of the event.
+
+-----
+
 # [Event Wish "Darkest Night Turns to Dawn" - Boosted Drop Rate for "Frostcrown Revival" Anastasya (Cryo)!](archive/22037.md)
 ## Event Wish "Darkest Night Turns to Dawn"
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/b6853f032fb09cb2b643964c18e80467_3774562794291537879_transformed.jpg)
@@ -1076,6 +1090,34 @@ Bundle Price: Now 10% off for a limited time! The price after discount is 680 Ge
 
 -----
 
+# [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
+## Genshin Impact · Memories of Teyvat Now Live!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
+
+Teyvat in a Nutshell is a commemorative album filled with the stories and experiences the development team has gathered along the way. We also hope to keep preserving the moments that make up Teyvat together with every Traveler.
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261204album/index.html?game_biz=hk4e_global&hyl_presentation_style=fullscreen&hyl_auth_required=true&hyl_landscape=true&hyl_hide_status_bar=true&utm_source=ingame&utm_medium=notice)
+
+● The Memory Gallery is now open with the "Traveler" and "Paimon" chapters. More chapters will be added for free over time, so stay tuned.
+
+〓Event Duration〓
+
+Starting December 4, 2026
+
+〓Eligibility〓
+
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
+
+〓Event Notes〓
+
+1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part.
+
+2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
+
+3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+
+-----
+
 # ["Bequeathed Bounty" Event Details](archive/22042.md)
 ## Bequeathed Bounty
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/a88a99e2bf9c6aaeff0cb47ff282c963_720440476232388931_transformed.jpg)
@@ -1104,31 +1146,21 @@ Adventure Rank 20 or above
 
 -----
 
-# [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
-## Genshin Impact · Memories of Teyvat Now Live!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
+# [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
+## Daily Check-In Feature
+![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
 
-Teyvat in a Nutshell is a commemorative album filled with the stories and experiences the development team has gathered along the way. We also hope to keep preserving the moments that make up Teyvat together with every Traveler.
+Dear Travelers,
 
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261204album/index.html?game_biz=hk4e_global&hyl_presentation_style=fullscreen&hyl_auth_required=true&hyl_landscape=true&hyl_hide_status_bar=true&utm_source=ingame&utm_medium=notice)
+The HoYoLAB Community "Daily Check-In" feature is now available!
 
-● The Memory Gallery is now open with the "Traveler" and "Paimon" chapters. More chapters will be added for free over time, so stay tuned.
+Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
+
+You will receive 100 Primogems and 10,000 Mora for your first check-in!
 
 〓Event Duration〓
 
-Starting December 4, 2026
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Notes〓
-
-1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part.
-
-2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
-
-3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+Permanent
 
 -----
 
@@ -1161,24 +1193,6 @@ And complete the World Quest "Battlefield of Dice, Cats, and Cards"
 ● Fully utilize the special rules and avoid the conditions for defeat to complete these stage challenges.
 
 ● Complete stage challenges to obtain the corresponding rewards.
-
------
-
-# [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
-## Daily Check-In Feature
-![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
-
-Dear Travelers,
-
-The HoYoLAB Community "Daily Check-In" feature is now available!
-
-Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
-
-You will receive 100 Primogems and 10,000 Mora for your first check-in!
-
-〓Event Duration〓
-
-Permanent
 
 -----
 
