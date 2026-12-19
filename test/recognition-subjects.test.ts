@@ -112,6 +112,9 @@ test("current offline feed build retains representative reviewed subjects and al
         ["Epitome Invocation — Version 7.1 Phase I", ["Beyond the Chrysalis", "Hymn of the Maelstrom"]],
         ["Epitome Invocation — Azurelight and Symphonist of Scents", ["Azurelight", "Symphonist of Scents"]],
         ["Epitome Invocation — Lightbearing Moonshard and Golden Frostbound Oath", ["Lightbearing Moonshard", "Golden Frostbound Oath"]],
+        ["Darkest Night Turns to Dawn", ["Anastasya"]],
+        ["In the Pale Star's Service", ["Danica"]],
+        ["Epitome Invocation — Version 7.3 Phase I", ["Silverdawn", "Torrents of Spring"]],
       ]);
     for (const [index, event] of after.entries()) {
       const { recognitionSubjects: subjects, ...rest } = event;
