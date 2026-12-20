@@ -36,7 +36,7 @@ function updateDays(archive: Article[]): Map<string, string> {
   const found = new Map<string, string>();
   for (const article of archive) {
     // The localized version title may precede the version or follow its number.
-    const version = /Version (\d+\.\d+)(?: "[^"\n]+")? Update Details/i.exec(article.heading)?.[1];
+    const version = /^(?:"[^"\n]+" )?Version (\d+\.\d+)(?: "[^"\n]+")? Update Details$/i.exec(article.heading.trim())?.[1];
     if (!version) continue;
     const schedule = /^Update maintenance begins\s+(.+)$/mi.exec(article.body)?.[1];
     const date = schedule && taggedDays(schedule)[0];

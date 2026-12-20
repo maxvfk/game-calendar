@@ -648,7 +648,7 @@
     {
       "title": "To Temper Thyself and Journey Far",
       "type": "other",
-      "summary": "Weekly training rewards and Stella Fortuna selection for the current cycle. Unclaimed rewards do not carry over; ends January 25 at 03:59 server time.",
+      "summary": "Weekly training rewards and Stella Fortuna selection for the current cycle. Stella Fortuna selection does not carry over to the next season; ends January 25 at 03:59 server time.",
       "startsAt": "2026-11-02T00:00:00.000Z",
       "startPrecision": "day",
       "endsAt": "2027-01-24T19:59:00.000Z",

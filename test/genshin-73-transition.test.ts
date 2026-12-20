@@ -45,6 +45,8 @@ test("missing schedule, a maintenance preview, another version or broken quotati
     raw.replace('Version 7.3 "The World She Loves" Update Details', "Version 7.3 Update Maintenance Preview"),
     raw.replace('Version 7.3 "The World She Loves" Update Details', 'Version 7.2 "The World She Loves" Update Details'),
     raw.replace('Version 7.3 "The World She Loves" Update Details', 'Version 7.3 "The World She Loves Update Details'),
+    raw.replace('Version 7.3 "The World She Loves" Update Details', 'Version 7.3 "The World She Loves" Update Details Preview'),
+    raw.replace('Version 7.3 "The World She Loves" Update Details', 'Version 7.3 "The World She Loves" Update Details"'),
   ]) expect(parseKqmGinNews(invalid, ctx).map(e => e.id)).toEqual([study]);
   const conflicting = raw.split("\n-----\n")[0]!.replace("2026/12/16 06:00", "2026/12/17 06:00");
   expect(() => parseKqmGinNews(`${raw}\n${conflicting}`, ctx)).toThrow("conflicting Version 7.3 update days");
@@ -71,7 +73,7 @@ test("reviewed exact deadlines preserve parser identity and all regional windows
       expect(rows).toHaveLength(1);
       expect(rows[0]).toMatchObject({ sourceId: "reviewed-genshin", sourceUrl: `https://github.com/KQM-git/GINews/blob/master/archive/${notice}.md`, provenanceStatus: "official", startPrecision: "day" });
       if (notice === "22076") {
-        expect(rows[0]).toMatchObject({ endsAt: "2026-12-29T00:00:00.000Z", endPrecision: "day", regionEnds: null });
+        expect(rows[0]).toMatchObject({ endsAt: "2026-12-29T00:00:00.000Z", endPrecision: "day", regionScoped: false, regionEnds: null });
       } else {
         const [asia, europe, america] = expectedEnds[Number(notice) as keyof typeof expectedEnds];
         expect(rows[0]).toMatchObject({ endsAt: asia, endPrecision: "exact", regionScoped: true, regionEnds: { asia, europe, america } });
