@@ -3,13 +3,14 @@ import { materializeReviewedBatch } from "../src/ingest/reviewed.ts";
 
 test("Genshin 7.1 coverage uses calendar dates without inventing server instants", async () => {
   const { events } = materializeReviewedBatch(await Bun.file("data/reviewed/genshin.json").json());
-  // Original coverage subset; Phase II precision and Starlight have separate merge tests.
+  // Original coverage subset; Phase II precision, Starlight and the 7.3 carry-over cycle have separate merge tests.
   expect(events.filter(e => e.startsAt < "2026-11-04" && !["genshin:void-stars-advent:2026-10-13",
     "genshin:la-chanson-cerise:2026-10-13",
     "genshin:starlight-voyage-heart-unbound:2026-10-19",
     "genshin:quest-completion-period-starlight-voyage-heart-unbound:2026-10-19",
     "genshin:overflowing-favor:2026-10-26",
-    "genshin:epitome-invocation-azurelight-and-symphonist-of-scents:2026-10-13"].includes(e.id))).toHaveLength(17);
+    "genshin:epitome-invocation-azurelight-and-symphonist-of-scents:2026-10-13",
+    "genshin:to-temper-thyself-and-journey-far:2026-11-02"].includes(e.id))).toHaveLength(17);
   expect(events.find(e => e.title === "Stygian Onslaught — Disturbance Outbreak (Version 7.1)"))
     .toMatchObject({ type: "challenge", endPrecision: "exact", regionScoped: true });
   for (const [title, start, end] of [

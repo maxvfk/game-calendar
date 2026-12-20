@@ -48,3 +48,14 @@ main before this fixture pin.
   Metadata SHA-256 `a99db574f5f0d519107a161feaa9c8cc67b3abd6acafc7e29af1a9eb1942c258`.
 
 Attribution: HoYoverse in-game notices via the KQM GINews archive. The mirror declares no licence. See `docs/research/coverage-genshin.md`. Source material remains subject to its original terms as stated in `NOTICE`.
+
+## Version 7.3 transition regression
+
+`transition-7-3-2026-12-16.md` contains verbatim factual headings and schedule
+rows from this repository's snapshot at `2426129e2f37e66339752ed264f2a25968b45dd8`
+(body first recorded at `231f716`, 2026-12-16T16:08:41.088Z).
+Full snapshot SHA-256 `c71fa7b567825943edb492c4864f693ac28a424f694b6fcd83ccbf8ebc629285`.
+Excerpt SHA-256 `da744f58e2205471fdd32663529b789072731b8c8d8202a6b9fc32b17786b870`.
+HoYoverse notices via https://github.com/KQM-git/GINews/tree/master/archive
+(22090, 22044, 22037, 22038, 22043, 22039, 22042, 21971, 21892, 22076).
+No new source fetch or capture timestamp; test-only, never a production fallback.
