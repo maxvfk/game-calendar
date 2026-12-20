@@ -196,6 +196,46 @@
       "confidence": 0.85
     },
     {
+      "id": "endfield:echoes-of-war-season-of-wariness-cycle-i:2026-12-16",
+      "reviewedAt": "2026-12-20T19:07:00.000Z",
+      "title": "Echoes of War: Season of Wariness — Cycle I",
+      "type": "challenge",
+      "summary": "Internal cycle deadline at 03:59 server time (Asia UTC+8; Americas/Europe UTC−5). Official notes (news 0740) state 3 cycles starting Dec 16 12:00 server time until before the next version update/maintenance, following the weekly 04:00 pattern of earlier seasons. Cycle II opens at 04:00 server time; the season continues. Start is a calendar-day anchor, not an exact regional opening.",
+      "startsAt": "2026-12-16T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-22T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-22T19:59:00.000Z",
+        "europe": "2026-12-23T08:59:00.000Z",
+        "america": "2026-12-23T08:59:00.000Z"
+      },
+      "sourceUrl": "https://endfield.gryphline.com/en-us/news/0740",
+      "provenanceStatus": "estimated",
+      "confidence": 0.85
+    },
+    {
+      "id": "endfield:echoes-of-war-season-of-wariness-cycle-ii:2026-12-23",
+      "reviewedAt": "2026-12-20T19:07:00.000Z",
+      "title": "Echoes of War: Season of Wariness — Cycle II",
+      "type": "challenge",
+      "summary": "Internal cycle deadline at 03:59 server time (Asia UTC+8; Americas/Europe UTC−5). Official notes (news 0740) state 3 cycles starting Dec 16 12:00 server time until before the next version update/maintenance, following the weekly 04:00 pattern of earlier seasons. Cycle III opens at 04:00 server time and runs until the season ends. Start is a calendar-day anchor, not an exact regional opening.",
+      "startsAt": "2026-12-23T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2026-12-29T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": true,
+      "regionEnds": {
+        "asia": "2026-12-29T19:59:00.000Z",
+        "europe": "2026-12-30T08:59:00.000Z",
+        "america": "2026-12-30T08:59:00.000Z"
+      },
+      "sourceUrl": "https://endfield.gryphline.com/en-us/news/0740",
+      "provenanceStatus": "estimated",
+      "confidence": 0.85
+    },
+    {
       "id": "endfield:monumental-etching-forest-of-maras:2026-10-22",
       "title": "Monumental Etching: Forest of Maras",
       "type": "challenge",
