@@ -1,3 +1,145 @@
+# [Version 4.8 Update and Maintenance Notice](archive/1496.md)
+## Version 4.8 Update and Maintenance Notice
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/24/64fd95b36b36413fe9fd8552655d8e6d_788746926346114247_transformed.png)
+
+Dear Trailblazers,
+
+The Version 4.8 pre-installation will begin at 2026/12/21 14:00:00 (global). Trailblazers can download some resources in advance, allowing for faster game access after the version update maintenance is complete.
+
+Additionally, the Express Crew will conduct version update maintenance on 2026/12/23 06:00:00 (global). After maintenance, the game will be updated to Version 4.8 "Traveler from the Film Reel."
+
+During the maintenance, Trailblazers will not be able to log in to the game. Please note the maintenance schedule and plan your gaming time accordingly. The game client must be updated after the maintenance. Due to the large size of the new game resources, we recommended Trailblazers to use a Wi-Fi connection to download the update.
+
+### Update Time
+
+Begins at 2026/12/23 06:00:00 (global). The update will take approximately **5** hours.
+
+### How to Update
+
+After maintenance for the version update begins, Trailblazers can follow the in-game instructions to update.
+
+- PC: Exit the game, restart the launcher, then click "Update"
+
+- Android: Enter the game and follow the instructions in the in-game pop-up window to complete the update
+
+- iOS: Enter the App Store and tap "Update"
+
+- PS5®: After entering the game, the game will automatically download and install the update
+
+### Compensation Details
+
+■ Server Maintenance Compensation
+
+Compensation: **Stellar Jade ×300**
+
+Eligible Recipients: Trailblazers with Trailblaze Level ≥ 4 before 2026/12/23 06:00:00 (global)
+
+※ The Express Crew will issue the compensation via in-game mail to Trailblazers within 5 hours after the update is complete. Please be sure to claim it before Version 4.8 ends.
+
+### Device Specifications
+
+■ Recommended Specifications:
+
+Processor: Intel i7-9700, AMD equivalent, or better
+
+RAM: 16 GB
+
+Graphics: NVIDIA GeForce GTX 1060 6GB or higher discrete graphics card
+
+System: Windows 10 64-bit or higher
+
+DirectX Version: 11
+
+- Android:
+
+Device specifications: Android devices with SoC performance equivalent to or better than Snapdragon 870 (Adreno 650), Dimensity 1300 (Mali-G77 MC9), or Kirin 9000 (Mali-G78 MP24)
+
+RAM: 6 GB or more
+
+System: Android 9 or higher
+
+- iOS:
+
+Device:
+
+iPhone 11 or later,
+
+iPad (9th generation, 2021, A13 chip) or later,
+
+iPad mini (6th generation, 2021, A15 chip) or later,
+
+iPad Pro 11-inch (3rd generation, 2021, M1 chip) or later
+
+System: iOS 15.0 or higher
+
+■ Supported Specifications
+
+- PC:
+
+Processor: Intel i5-4460, AMD equivalent, or better
+
+RAM: 8 GB
+
+Graphics: NVIDIA GeForce GTX 1050 or higher discrete graphics card
+
+System: Windows 10 64-bit or higher
+
+DirectX Version: 11
+
+- Android:
+
+Device specifications: Android devices with SoC performance equivalent to or better than Snapdragon 835 (Adreno 540), Dimensity 720 (Mali-G57 MC3), or Kirin 810 (Mali-G52 MP6)
+
+RAM: 4 GB or more
+
+System: Android 9 or higher
+
+Compatibility: Not supported by PowerVR architecture GPUs, except for the Imagination D-Series
+
+- iOS:
+
+Device:
+
+iPhone 8 Plus or later,
+
+iPad (7th generation, 2019 model, A10) or later,
+
+iPad Pro 10.5-inch (2017, A10X chip) or later,
+
+iPhone Duo
+
+System: iOS 15.0 or higher
+
+### Special Notice
+
+■ After the Version 4.8 update, the iOS system requirements will be adjusted to: iOS 15.0 or above. Compatibility support for the iPhone Duo model will also be added.
+
+-----
+
+# ["Traveler from the Film Reel" Mission Description](archive/1495.md)
+## "Traveler from the Film Reel" Mission Description
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/24/e1966e2128662f1b97f49bcce0421ede_3586525299830796835_transformed.png)
+
+The phantom of Finality returns once more, and destiny's coercion follows like a shadow. Deep within the anomaly, a traveler from another cosmos eagerly awaits your arrival...
+
+### Availability
+
+Permanently available after the Version 4.8 update
+
+### Unlock Requirement
+
+Trailblaze Level ≥ 21
+
+※ During Version 4.8, this content can be experienced in advance through the Finality's Vision function.
+
+※ It is recommended that Trailblazers complete the Trailblaze Mission "Planarcadia — Now, Lay Laughter to All Stars" before experiencing this content.
+
+### Mission Rewards
+
+![img](https://sdk.hoyoverse.com/upload/ann/2026/12/18/f2df45283d1a893f461e2d80a97424c8_5056015927679049329_transformed.png)
+
+-----
+
 # [Version 4.8 "Nameless Honor" Update](archive/1491.md)
 ## Nameless Honor Update
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/20/74a32fd10ead777afbd3727ef0925874_3008578633211389964_transformed.png)
@@ -693,48 +835,6 @@ Trailblaze Level ≥ 21
 ![img](https://sdk.hoyoverse.com/upload/ann/2026/10/29/cfbbd334e7473d4cc17adc86a4de3b42_4480389584264362434_transformed.png)
 
 ※ Complete the Version 4.7 Trailblaze Mission to receive the Superimposition Lv. 5 Light Cone "See You at the World's End! (Elation)" ×1.
-
------
-
-# [Version 4.7 "Nameless Honor" Update](archive/1452.md)
-## Nameless Honor Update
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/10/18/aacaeb10e01d7922cd349ae6adae1d5b_7855367392222189577_transformed.png)
-
-Dear Trailblazers,
-
-During the event, Trailblazers can increase their Nameless Honor level to obtain rewards such as **Star Rail Passes, Self-Modeling Resins, and Tracks of Destiny**.
-
-After unlocking Nameless Glory, you will immediately obtain **Stellar Jade ×680**. In addition, increasing Nameless Honor levels will allow Trailblazers to obtain **Light Cone Memory Shard ×1, Star Rail Special Pass ×4, a 4-star Light Cone of your choice, Variable Dice ×1, Self-Modeling Resin ×2, Relic Remains, the universal Path material Tears of Dreams**, and more!
-
-If the Trailblazer unlocks the Nameless Medal, in addition to the previous rewards, they will immediately **increase their Honor level by 10**, and obtain **the avatar "Nihilux: Parade," the avatar "Aeon ★ Aha: Parade," Light Cone Memory Shard ×1, Stellar Jade ×200, and Fuel** rewards!
-
-### Start Date
-
-After the Version 4.7 update — 2026/12/21 03:59:00 (server)
-
-### Participation Requirements
-
-Trailblaze Level ≥ 12 and have completed the Trailblaze Mission "Jarilo-VI — Long Wait for the Blade's Edge"
-
-### About Nameless Honor
-
-- After Nameless Honor is unlocked, the Nameless Gift will automatically be unlocked. Trailblazers can obtain EXP and increase their Nameless Honor level via This Week's Missions and This Period's Missions. The maximum Nameless Honor level is capped at **Level 70**. Attaining specific levels will allow the Trailblazer to obtain Star Rail Passes, Self-Modeling Resin, Tracks of Destiny, and more.
-
-- This Week's Missions will reset every Monday at 04:00 (server time).
-
-- Trailblazers who have unlocked the Nameless Glory can purchase Honor Badge to upgrade to Nameless Medal.
-
-### Attention
-
-- After reaching level cap, EXP will no longer be awarded through missions during this period.
-
-- In the event of special circumstances leading to the repeated purchase of Nameless Glory or Nameless Medal, The Nameless EXP will not be accumulated, and Oneiric Shards ×750 (or Oneiric Shards ×1,410) will be refunded depending on the price of the purchase.
-
-- In the event of special circumstances leading to the repeated purchase of the Honor Badge, Oneiric Shards ×860 will be refunded.
-
-- The purchase of Nameless Glory, Nameless Medal, and Honor Badge will be closed for this period at **2026/12/21 02:59:00 (server)**. After the purchase is closed, Trailblazers can still complete the Nameless Honor missions and receive rewards. Please note the available purchase time and event period.
-
-- In the webpage top-up center, the purchase deadline for Nameless Glory, Nameless Medal, and Honor Badge will be **2026/12/20 03:59:00 (global)**. Trailblazers who top up on the webpage should pay attention to the purchase availability time.
 
 -----
 
