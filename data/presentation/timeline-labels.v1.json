@@ -1975,6 +1975,158 @@
       "decision": "label",
       "timelineTitle": "Special Route: Beyond the Rails (Feb 25)",
       "reason": "Summary identifies a Special Route cycle; adding the mode prefix keeps the cycle date and improves recognition."
+    },
+    {
+      "eventId": "endfield:echoes-of-war-season-of-wariness-cycle-i:2026-12-16",
+      "fingerprint": "sha256:fda5334c5792f312f4e563db7aa40f12e97f801f472e0eb4bf12e77fc30b0e06",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Already includes mode, season and cycle; clear and distinguishable."
+    },
+    {
+      "eventId": "genshin:winter-nears-its-end:2026-12-16",
+      "fingerprint": "sha256:bfb0cf50bc6cffaf7849895f85d6ca0dcfa3f0aec4eccf65835282937ad00da3",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Web Event: Primogems and Supply Vouchers",
+      "reason": "Decorative title replaced by the concrete web-event rewards named in the summary."
+    },
+    {
+      "eventId": "genshin:darkest-night-turns-to-dawn:2026-12-16",
+      "fingerprint": "sha256:b538f6186d387e88c0d479d4c6c8b679f04f19b10c823cee316c01a59d6811db",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is already the featured character name."
+    },
+    {
+      "eventId": "genshin:epitome-invocation-version-7-3-phase-i:2026-12-16",
+      "fingerprint": "sha256:5ae9ec279d3fbc1c663faf9c613367da617eccf8f75ced1366a53f9d8d1ad893",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Silverdawn + Torrents of Spring — Version 7.3 Phase I",
+      "reason": "Adds weapon-banner category, keeps both featured weapons and phase; no character association is stated in the input."
+    },
+    {
+      "eventId": "genshin:in-the-pale-stars-service:2026-12-16",
+      "fingerprint": "sha256:64e9086427d59d9533eb2546176ab1f2535f362225099bdaa3ca02600d3e00b8",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is already the featured character name."
+    },
+    {
+      "eventId": "genshin:bequeathed-bounty-version-7-3-battle-pass:2026-12-16",
+      "fingerprint": "sha256:1bbf811648e3ba67c84aa051478e2b233776e1d77d7c868a650c04fa30ad6e74",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Title already identifies the Battle Pass and version."
+    },
+    {
+      "eventId": "genshin:to-temper-thyself-and-journey-far:2026-11-02",
+      "fingerprint": "sha256:b48fd090037df623f809d73c84c85377ab8913d60baab7d4824b0ed4a640ccbb",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weekly Training: Stella Fortuna Selection",
+      "reason": "Reward-focused label from the summary replaces the decorative title."
+    },
+    {
+      "eventId": "genshin:the-world-she-loves-limited-time-archon-quest-rewards:2026-12-16",
+      "fingerprint": "sha256:89b5f0f5bcbcaee6b73934aa9743779b08131c1509ec9c491ff527f7fae23363",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Title already names the Archon Quest and its limited-time rewards."
+    },
+    {
+      "eventId": "genshin:where-kristall-roots-run-deep:2026-11-04",
+      "fingerprint": "sha256:b440f53e00840d5eb889b15ddde828c7dbb29e8f268ff273a7d44b8bea5c0667",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Exploration Rewards: 400 Primogems — Novokitezhgrad and Wingspan Peak",
+      "reason": "Names the concrete Primogem reward and regions instead of the decorative title."
+    },
+    {
+      "eventId": "endfield:echoes-of-war-season-of-wariness-cycle-ii:2026-12-23",
+      "fingerprint": "sha256:c643bef718fd103ecf08c6c20a0924d6558cd73908182bdf0cc2201db8931ded",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Already includes mode, season and cycle; clear and distinguishable."
+    },
+    {
+      "eventId": "czn:ethea-rate-up-rescue:2026-12-23",
+      "fingerprint": "sha256:f631c16ed0aa43316343c3c2d3f2ca63f3881468b9d93c5dd897cbbe9cd84ee4",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Ethea",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:tonya-rate-up-rescue:2026-12-23",
+      "fingerprint": "sha256:71ed3689a058226113f8bbe746113ffc4a1f08546b8fcb1e618f4c7161020e11",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Tonya",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:felicity-rate-up-rescue:2027-01-13",
+      "fingerprint": "sha256:15830c93b9d7e43bc957314be89c9300730d3ef80214af276d9d92913abe87b6",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Felicity",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:latiora-rate-up-rescue:2027-01-13",
+      "fingerprint": "sha256:f8928d73dfc95cc6d0f426c0315a8f6cb00cf31f5f615b4079d2cca19086bf78",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Latiora",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:pathea-rate-up-rescue:2027-02-03",
+      "fingerprint": "sha256:4979b71b0867e0829fe0b566a3bec3948c147919df410226b4868a60da95a72e",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Pathea",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:whitepearl-rate-up-rescue:2027-02-03",
+      "fingerprint": "sha256:ff77be286fd32727b237328331c5e0d70a4f5c6091a2c792d7cf125b19cd9bdf",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Whitepearl",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:pisteis-rate-up-rescue:2027-02-24",
+      "fingerprint": "sha256:1b4ef433eb3531be192906f113e1cda27ab2d0e33a5f06f6041aad0859fab8e9",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Pisteis",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "czn:rinai-rate-up-rescue:2027-02-24",
+      "fingerprint": "sha256:518d58e9b3b0cb59f180d249254dd4a4a822bf356765ee61dbdb9c57d3fca9a0",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Rinai",
+      "reason": "Featured name alone, following the approved Alcea pattern for Rate-Up Rescue banners."
+    },
+    {
+      "eventId": "wuwa:tower-of-adversity-hazard-zone:2027-03-01",
+      "fingerprint": "sha256:23ffadf0b4470e01fd389a1854541813e1bae566f26fe66259a22564a79e7c96",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Mode and zone are already clear; no cycle name is supplied."
+    },
+    {
+      "eventId": "genshin:imaginarium-theater-march-2027-season:2027-03-01",
+      "fingerprint": "sha256:1d5690a9d17a5241727cadc01f0e9656a86214b242b6c7eda6fc1323d7c57050",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Already names the mode and season clearly."
     }
   ]
 }
