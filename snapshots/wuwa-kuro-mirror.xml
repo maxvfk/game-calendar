@@ -4,7 +4,7 @@
     <link href="https://wutheringwaves.kurogames.com/en/main/news/" rel="alternate" type="text/html"/>
     <link href="https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/articles_latest.xml" rel="self" type="application/atom+xml"/>
     <id>urn:wutheringwaves:feed</id>
-    <updated>2026-12-19T00:14:26+00:00</updated>
+    <updated>2026-12-21T15:14:36+00:00</updated>
     <subtitle>Latest articles from Wuthering Waves</subtitle>
     <icon>https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/logo.png</icon>
     <logo>https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/logo.png</logo>
@@ -16,6 +16,897 @@
         <uri>https://wutheringwaves.kurogames.com</uri>
     </author>
     
+                <entry>
+                    <id>urn:article:6043</id>
+                    <title>Event Preview | [Square Up: Game of Fate] Leisure Event, Coming Soon!</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6043" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<h1>Duration</h1>
+<p>Version 4.0 Update - 2027-02-01 11:59 (server time)</p>
+<h1>Rewards</h1>
+<p>Astrite x1200, Custom Livery: First Light (Mechsuit Livery), Phantom: Wreck Shark (Phantom Appearance), Fate in Your Grasp (Title), Modifier, Premium Tuner, Premium Sealed Tube, Premium Resonance Potion, Premium Energy Core, Shell Credit and other Materials.</p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/oewp8f4ngatcq25uby-1797836909059.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/o6lwqnv82koprur633-1797836923664.gif" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/z7wmtnny22fml5y5p7-1797837245267.gif" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ed2f8j5sxv84jvzg31-1797837036254.gif" /></p>]]></content>
+                    <published>2026-12-21T15:14:36+00:00</published>
+                    <updated>2026-12-21T15:14:36+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
+                <entry>
+                    <id>urn:article:6037</id>
+                    <title>Patch Notes for Version 4.0: Homebound, Into Twilight, Scars and All</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6037" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/avvf7dgk7piirhdooz-1797860077813.jpg" /></p>
+<p>Dear Rovers,</p>
+<p>Thank you for your continued support. The following is a summary of content that will become available in Version 4.0: Homebound, Into Twilight, Scars and All.</p>
+<p><strong>[Maintenance Time &amp; Compensation Details]</strong></p>
+<p><strong>✦Maintenance Time:</strong> <strong>2026-12-22 04:00 - 2026-12-22 11:00 (UTC+8)</strong></p>
+<p><strong>✦Maintenance Compensation: Astrite x300, Crystal Solvent x2</strong></p>
+<p><strong>✦Compensation Eligibility: Create a character and unlock the Mail feature before 2026-12-22 04:00 (UTC+8). The compensation will remain claimable until the next version update.</strong></p>
+<p><em>In the event that the maintenance is extended, the dev team will issue a follow-up notice and adjust the compensation accordingly.</em></p>
+<p><strong>✦Bug Fixes Compensation Astrite x300</strong></p>
+<p><strong>✦Compensation Eligibility: Create a character and unlock the Mail feature before 2026-12-22 04:00 (UTC+8). The compensation will remain claimable until the next version update.</strong></p>
+<p><strong>[Special Mail] Behold, New Federation&#39;s Tomorrow!</strong></p>
+<p>Log in to the game after Version 4.0 goes live and claim the following rewards via in-game mail.</p>
+<p><strong>✦Rewards:</strong> <strong>Radiant Tide x10, Crystal Solvent x10</strong></p>
+<p><strong>✦Eligibility: Reach Union Level 2 and unlock the Mail feature. The rewards will remain claimable until the next version update.</strong></p>
+<p><strong>[Version Update Details]</strong></p>
+<h1>New Resonators</h1>
+<p><strong>5-Star Resonator: Anna (Fusion/Rectifier)</strong></p>
+<p>Mistress of Old Eden. A figure of gray who walks between black and white.</p>
+<h2>Combat Roles: Concerto Efficiency, Basic Attack DMG, DMG Amplification, Basic Attack DMG Amplification, Tune Break Boost, Tune Concord Response, Tune Rupture Response</h2>
+<p><em>Obtainable through the [Night Drowned in Crimson] Featured Resonator Convene.</em></p>
+<p><strong>5-Star Resonator: Lucielle (Spectro/Pistols)</strong></p>
+<p>A cat-eared Goldrunner from Buffalo Rock, striving to be a leader everyone can depend on.</p>
+<h2>Combat Roles: Support and Healer, DMG Amplification, Off-Tune Buildup Rate, Tune Concord Response, Tune Rupture Response</h2>
+<p><em>Obtainable through the [Aubade of Sands and Tears] Featured Resonator Convene.</em></p>
+<h1>New Weapons</h1>
+<p><strong>5-Star Weapon: Nightmare&#39;s Desire (Rectifier)</strong></p>
+<p>Smoke clears easily, but the gulf of desire is hard to fill.</p>
+<p>She steps into the mire, beyond the divide between good and evil, and in the name of blooming, hastens toward her destined withering.</p>
+<p><em>Obtainable through the [Nightmare&#39;s Desire] Featured Weapon Convene.</em></p>
+<p><strong>5-Star Weapon: Meow (Pistols)</strong></p>
+<p>Everyone is just figuring out life as they go, so why not take it easy? Leave your worries to the wheel and tomorrow.</p>
+<p>It&#39;s alright to stop and shed a few tears. When you wake from your dreams, just stretch out beneath the sunshine like a cat, long and leisurely.</p>
+<p><em>Obtainable through the [Meow] Featured Weapon Convene.</em></p>
+<p><strong>4-Star Weapon: Old Fang (Broadblade)</strong></p>
+<p>Sand has long buried the old fang of the young cur.</p>
+<p>It belonged to Calcharo in his younger days. The inner hilt of the sword bears newly carved words: &#34;An eye for an eye.&#34;</p>
+<p><em>Obtainable by completing the Tales Quest &#34;Dust on the Old Trail.&#34;</em></p>
+<h1>New Area</h1>
+<p><strong>[Sierra Buffalo]</strong></p>
+<p><strong>Area includes: Lawless Zone, Dust Plains, Saltcoral Springs, South Sierra Buffalo, Archspring Depths, Abyssal Sands, Sunken Deep</strong></p>
+<p>In the southern New Federation, where the old Federated Cities once stood, lies Sierra Buffalo, an autonomous region with a character all its own. Far from Dome City, its rich natural resources, uncharted wilds, and seldom-seen ruins have fostered a culture unlike any other. Home to Goldrunners and a refuge for exiles, it is a land of freedom, untamed yet brimming with opportunity.</p>
+<p><em>Reach the area during Main Quest Chapter V Prologue.</em></p>
+<p><strong>New Vehicle: Strider Mechsuit</strong></p>
+<p>The Waybreaker is the first wearable Mechsuit the Spacetrek Collective built for Rover. Based on Exostrider technology, it was designed to help Rover handle anything the new environment might throw their way.</p>
+<p>[Mechsuit Stats] The Strider Mechsuit has its own stats. Leveling it up increases some of them. Earn Core Calibration Data by progressing Main Quests and Tales Quests in the New Federation, exploring the region, and participating in certain events. Use Core Calibration Data to level up the Strider Mechsuit.</p>
+<p>[Mechsuit Customization] The Strider Mechsuit has 5 part slots: Head, Torso, Legs, Thrusters, and Weapon. Each part can be replaced individually. Each replaceable part has 4 Paint Zones. You can change the color of each zone individually.</p>
+<p>[Mechsuit Skills] The Strider Mechsuit has different skills in Exploration Mode and Annihilation Mode. Spend Module Update Protocols to upgrade skills. In Annihilation Mode, switch to a Resonator and the Strider Mechsuit will automatically fight alongside them.</p>
+<p>[Mechsuit Stunts] The Strider Mechsuit can perform General Stunts and Dynamic Stunts. You can only perform stunts in Flight Mode.</p>
+<h1>New Echoes</h1>
+<p><strong>Ceto, Polemos, Wreckborn Siren, Wreckborn Siren: Fractured, Wreck Shark, Wreck Shark: Blast, Wreck Shark: Swift, Iron Roar, Iron Roar: Fractured, Ibar V2: Laser, Ibar V2: Blast, Spiny Saucer, Boomie Zoomie, Boomie Zoomie: Fractured, Mirabelle MBD-01, Deep Digger, Scavenging Miner, R8-DIO LDR600, and one new COST 4 Echo</strong></p>
+<p>**</p>
+<h2>New Sonata Effects: Vow for Tomorrow (5pcs Set), Thorns of Ambition (5pcs Set)**</h2>
+<p>Vow for Tomorrow (5pcs Set): When the Resonator heals Resonators in the team, they gain Dusk for 3s. Each time they deduct their HP, they gain Dawn for 3s. When they have both Dusk and Dawn, both are removed, and nearby Resonators in the team gain 0.01% All-Attribute DMG Bonus for every 0.1% Energy Regen the Resonator has, up to 25%. This effect lasts for 30s.</p>
+<p>Thorns of Ambition (5pcs Set): The Resonator gains Truce for 10s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for 10s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by 40% for 15s or until they are switched out.</p>
+<p>**</p>
+<h2>New Tacet Field: Lawless Zone Tacet Field**</h2>
+<p>**</p>
+<h2>New Tacet Discord Nest: Dust Plains Tacet Discord Nest**</h2>
+<h1>New Stories</h1>
+<p><strong>Main Quest Chapter V Act I: Rustbone&#39;s Plaint</strong></p>
+<p>To investigate the memories you saw in the Somnoire, you accept the New Federation Government&#39;s invitation and set out by submarine. Yet a sudden hijacking and missile strike derail your plans, forcing you to investigate alongside Lucielle, a young Goldrunner you have just met. Along the way, you discover that Ashridge Energy has a scheme in motion that threatens Sierra Buffalo...</p>
+<ul>
+<li>
+<p>Duration: Permanently available after the Version 4.0 update.</p>
+</li>
+<li>
+<p>Eligibility: Complete Main Quest Chapter IV Act V &#34;A Bouquet for Tomorrow.&#34;</p>
+</li>
+</ul>
+<p><em>In Version 4.0, once you meet the requirements for unlocking Pioneer Experience, you can use this fast-track feature to accept Main Quest Chapter V Prologue ahead of time. After accepting a Main Quest this way, all Main Quests can be experienced non-exclusively. Pioneer Experience does not affect the current Main Quests&#39; progress.</em></p>
+<p><em>The &#34;New Federation: An Invitation&#34; limited-time event will be available during Version 4.0. Progress through Main Quest Chapter V Act I &#34;Rustbone&#39;s Plaint&#34; during the event and complete tasks to win up to Astrite x300.</em></p>
+<p><strong>Tales Quest: Dust on the Old Trail</strong></p>
+<p>Upon arriving in the Lawless Zone, you receive a message from an old friend. Calcharo wants to hire you for a job. As you head deeper into the sands together, you stumble upon a secret from his past, long buried beneath the sand...</p>
+<ul>
+<li>
+<p>Duration: Permanently available after 2027-01-14 10:00 (server time)</p>
+</li>
+<li>
+<p>Eligibility: Complete the &#34;Help Anna with the second bid&#34; quest node in Main Quest Chapter V Act I &#34;Rustbone&#39;s Plaint&#34; and receive Calcharo&#39;s message.</p>
+</li>
+</ul>
+<p><strong>Exploration Quest: The Sea with a Heart at Peace</strong></p>
+<p><strong>Exploration Quest: Before the Storm Season</strong></p>
+<p><strong>Exploration Quest: The Clamor Beneath the Ruins</strong></p>
+<h1>New Events &amp; Gameplay Features</h1>
+<p><strong>Special Events:</strong></p>
+<p><strong>[Square Up: Game of Fate] Leisure Event</strong></p>
+<p>A game called &#34;Square Up: Game of Fate&#34; has been popular among folks around Sierra Buffalo. Rumor has it that this game is somewhat related to a certain project of Old Eden...</p>
+<ul>
+<li>Duration: Version 4.0 Update - 2027-02-01 11:59 (server time)</li>
+</ul>
+<p><strong>[Buffalo Gold Rush] Area Exploration Event</strong></p>
+<p>Spent casings litter the battle-scarred slopes of Sierra Buffalo. They bear the marks of war and turn up in new legends, tying the New Federation&#39;s past to its future.</p>
+<ul>
+<li>Duration: Permanently available after the Version 4.0 update.</li>
+</ul>
+<p><strong>[New Fed, Old Scars] Photo Collection Event</strong></p>
+<p>At Naya&#39;s request, you follow Goldrunner Dorran on a return journey through Sierra Buffalo. Together with him, you witness the marks the war left on this land, and come to know the people still trapped in the past...</p>
+<ul>
+<li>Duration: Permanently available after the Version 4.0 update.</li>
+</ul>
+<p><strong>[Mechsuit Prime] Combat Event</strong></p>
+<p>The Spacetrek Collective developed the Strider Mechsuit using technology derived from the Exostrider.</p>
+<p>Your companions from Lahai-Roi have invited you to a combat training in the New Federation to collect Mechsuit combat data. The data will help develop more powerful combat functions and improve the Mechsuit&#39;s capabilities.</p>
+<ul>
+<li>Duration: Permanently available after the Version 4.0 update.</li>
+</ul>
+<p><strong>[Traces of the Past] Leisure Event</strong></p>
+<p>What&#39;s it like in the New Federation?</p>
+<p>A few words could never capture it. Take these old photos with you and find the places they show. Walk the New Federation yourself, and remember it as you saw it with your own eyes.</p>
+<ul>
+<li>Duration: 2026-12-31 04:00 - 2027-01-14 03:59 (server time)</li>
+</ul>
+<p><strong>[Sync Simulation] Combat Event</strong></p>
+<p>Fight as one and find your rhythm. The Mechsuit combat trial is about to begin!</p>
+<ul>
+<li>Duration: 2027-01-14 10:00 - 2027-02-01 03:59 (server time)</li>
+</ul>
+<p><strong>[Beyond the Waves: Sierra Buffalo] Featured Exploration Event</strong></p>
+<p>During the event, you can complete event tasks once per day to obtain a set number of Adventure Logs. Each Adventure Log can be exchanged for an Adventure Package.</p>
+<ul>
+<li>Duration: 2027-01-21 04:00 - 2027-02-01 03:59 (server time)</li>
+</ul>
+<p><strong>[Gifts of Wilderness] 7-Day Login Event</strong></p>
+<p>During the event, log in to claim the day&#39;s login rewards from the event page.</p>
+<ul>
+<li>Duration: Version 4.0 Update - 2027-02-01 03:59 (server time)</li>
+</ul>
+<p><strong>[Dream in the Shell] Limited-Time Login Event</strong></p>
+<p>During the event, log in to claim the day&#39;s login rewards from the event page.</p>
+<ul>
+<li>Duration: 2027-01-14 10:00 - 2027-02-01 03:59 (server time)</li>
+</ul>
+<h1>New Merch</h1>
+<h2>Accessories: Anna - Crown of Silver Thorns, Lucielle - Sleepy Cat</h2>
+<h2>Mechsuit Weapon: Edge of Crimson Desire</h2>
+<h2>Mechsuit Livery: Custom Livery - Crimson Desire</h2>
+<h1>New Challenges</h1>
+<h2>Tactical Hologram: Shadow Reel Challenge: Thousand-Puppet Pavilion - Abyssal Wails</h2>
+<h2>3rd Endstate Matrix Cycle: Versions 4.0 - 4.4</h2>
+<h1>Other New Content</h1>
+<h2>Mechsuit Liveries: Custom Livery - First Light, Custom Livery - Silence</h2>
+<h2>Weapon Projection: Projection - Yesterday No More</h2>
+<h2>Sigils: Past the Endstate - Nightmare&#39;s End, Goldrunner Legend</h2>
+<h2>Phantom Appearance: Phantom - Wreck Shark, Phantom - Wreckborn Siren</h2>
+<h2>Titles: Echo of Dedication, Fate in Your Grasp, Absolute Synchronization, Relentless Battle Shade</h2>
+<h2>Accessory: A Wish Set in Starlight (※Exclusive to 2027 birthday feature)</h2>
+<p><strong>[Adjustments and Optimizations]</strong></p>
+<h1>Resonators &amp; Weapons</h1>
+<p>**</p>
+<h2>Combat Mechanics:**</h2>
+<p><strong>New combat mechanics - Tune Concord</strong></p>
+<ul>
+<li>
+<p>While in Resonance Mode - Tune Concord, inflict Tune Concord - Shifting on targets or respond to Tune Concord - Interfered to deal additional DMG over time that ignores target DEF.</p>
+</li>
+<li>
+<p>Enter combat to view an enemy&#39;s Defense Level and attribute RES. This display appears under the enemy&#39;s HP and lasts for 2s.</p>
+</li>
+<li>
+<p>Optimized the performance of Hiyuki&#39;s Resonance Liberation animation.</p>
+</li>
+<li>
+<p>Optimized the performance of Iuno&#39;s Convene animation.</p>
+</li>
+</ul>
+<h1>Features</h1>
+<p>**</p>
+<h2>Birthday Blessing:**</h2>
+<p><strong>Updated the Birthday Blessing system</strong></p>
+<ul>
+<li>
+<p>Added the 2027 birthday gift.</p>
+</li>
+<li>
+<p>Switched to New Federation-style Birthday Blessing screen and music.</p>
+</li>
+<li>
+<p>The 2027 Birthday Blessing system will take effect on January 1, 2027.</p>
+</li>
+<li>
+<p>If you do not log in within a week of your birthday, the birthday gift will still be sent to you via WavesLine. Gifts received through WavesLine remain available permanently.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Synthesis:**</h2>
+<p><strong>Optimized the functionality of Synthesis</strong></p>
+<ul>
+<li>
+<p>Added a new Purification material: Regenerative Cocoon. Via Purification, you can convert Regenerative Cocoons into weapons that some Tacet Discords drop or materials for leveling up skills.</p>
+</li>
+<li>
+<p>Expanded the range of collectibles producible via Bioprinting. Via Bioprinting, you can now spend Regenerative Pistils to produce collectibles for Resonator Ascension found in Lahai-Roi and Huanglong&#39;s Mengzhou.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Path of Growth:**</h2>
+<p><strong>Updated the functionality of Path of Growth</strong></p>
+<ul>
+<li>
+<p>In Version 4.0, at the end of the Solo Rotation Tutorial for each featured 5-Star Resonator, a combat rotation guide will be provided. You can follow the button prompts to further understand the Resonator&#39;s basic combat techniques.</p>
+</li>
+<li>
+<p>In Version 4.0, a Team Tutorial will be included for each featured 5-Star Resonator.</p>
+</li>
+<li>
+<p>Each Team Tutorial opens with an automated combat demo of a fully built team. Once the demo ends, you can follow the prompts on the left side to complete the tutorial and claim your rewards.</p>
+</li>
+</ul>
+<p><em>For Resonators with more than one Resonance Mode, a Team Tutorial will be provided for each of the Resonance Modes.</em></p>
+<p><em>Team Tutorials and Solo Rotation Tutorials for more Resonators will be added in future versions. Please stay tuned.</em></p>
+<ul>
+<li>The Recommended Lineup feature of the Resonator Ascension Planner is being upgraded. On this account, this feature will be temporarily unavailable in Version 4.0. We will announce its return once the upgrade is complete. We sincerely apologize for any inconvenience this may cause. Thank you for your support and understanding.</li>
+</ul>
+<h1>Challenges, Puzzles, &amp; Events</h1>
+<p>**</p>
+<h2>Support Resonators:**</h2>
+<p><strong>Updated the cast of unlockable Support Resonators in &#34;Herald of New Tides&#34; and &#34;Reprise of Tides.&#34;</strong></p>
+<ul>
+<li>
+<p>Rovers eligible for &#34;Herald of New Tides&#34; and &#34;Reprise of Tides&#34; can unlock and include Support Resonators in their teams to power up.</p>
+</li>
+<li>
+<p>In Version 4.0, the unlockable Support Resonators are: Carlotta, Cantarella, Cartethyia, Lupa, and Phrolova.</p>
+</li>
+</ul>
+<p><em>If you unlocked a Support Resonator via &#34;Herald of New Tides&#34; or &#34;Reprise of Tides&#34; before the Version 4.0 update and included them in a team, they will be automatically removed following the update. You will need to select from the renewed cast of Support Resonators to fill in the empty slot. If a team consists only of Support Resonators, they will automatically be replaced with Rover.</em></p>
+<h1>Quests</h1>
+<p>**</p>
+<h2>Chronicle:**</h2>
+<p><strong>New feature - Chronicle</strong></p>
+<ul>
+<li>
+<p>Key milestones are recorded as you progress through Main Quests. Complete a region&#39;s designated chapters to unlock its exclusive Medallion.</p>
+</li>
+<li>
+<p>In Version 4.0, it will cover the Land of Xuanfang in Mengzhou, Huanglong, along with selected content from the New Federation. More entries will be added in future versions.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Journey Log:**</h2>
+<p><strong>Updated Journey Log</strong></p>
+<ul>
+<li>
+<p>More information can be found in Journey Log. Building on your quest history, it now brings together information about Regional Quests, Exploration Progress, Boss Challenges, and Experiences in one place, along with your progress in each category. Visit the Journey Log screen to quickly access this information.</p>
+</li>
+<li>
+<p>Under Experiences, you&#39;ll find Resonator Encounters and Special Collectible progress for each region.</p>
+</li>
+<li>
+<p>In Version 4.0, Journey Log can be accessed directly from the Terminal.</p>
+</li>
+</ul>
+<p><strong>Optimized the functionality of Tidal Chronicle</strong></p>
+<ul>
+<li>
+<p>The feature that records Main Quest progress has been renamed Tidal Chronicle.</p>
+</li>
+<li>
+<p>Tidal Chronicle can be accessed from the Quests screen or by selecting the Main Quest Progress option in the upper-right corner of the Journey Log screen.</p>
+</li>
+<li>
+<p>Via Tidal Chronicle, you can check your current Main Quest progress and replay Main Quests that support Replay Mode.</p>
+</li>
+</ul>
+<p><strong>Made more Main Quests available in Replay Mode</strong></p>
+<ul>
+<li>
+<p>In Version 4.0, Replay Mode is available for the Version 2.4 Main Quests.</p>
+</li>
+<li>
+<p>If you&#39;ve already completed the above-mentioned Main Quests, you can go to the Tidal Chronicle page, select a quest, and press &#34;Replay&#34; to enter Replay Mode for the quest.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Quest combat:**</h2>
+<p><strong>New toggle option - HP Lock in Combat</strong></p>
+<ul>
+<li>
+<p>The &#34;HP Lock in Combat&#34; option is located at the top of the Quests screen.</p>
+</li>
+<li>
+<p>This option is enabled by default. When it is enabled, HP will be locked in combat during Main Quests.</p>
+</li>
+<li>
+<p>This feature is available for the Main Quests in Version 4.0 and later.</p>
+</li>
+<li>
+<p>Optimized loading times for story scenes in certain Main Quests on Xbox.</p>
+</li>
+</ul>
+<h1>Controls</h1>
+<p>**</p>
+<h2>Improved controller support:**</h2>
+<p><strong>Added advanced voice-coil haptic support and synchronization with combat sound effects</strong></p>
+<ul>
+<li>
+<p>Version 4.0 introduces advanced voice-coil haptic support and synchronization with combat sound effects for DualSense® and DualSense Edge™.</p>
+</li>
+<li>
+<p>With a compatible controller properly connected, PC and PS users can feel more detailed vibrations and finer tactile feedback in the game.</p>
+</li>
+<li>
+<p>With a compatible controller properly connected, PC and PS users can go to Settings &gt; Controls &gt; Controller: Vibration Range and select Full to sync the vibrations with combat sound effects. With this option enabled, the controller will vibrate based on the intensity of combat sound effects.</p>
+</li>
+</ul>
+<p><em>When using advanced voice-coil haptic support with a DualSense® or DualSense Edge™ controller on PC, we recommend not setting the controller as your audio output device, because this may affect the vibration feedback.</em></p>
+<h1>UI</h1>
+<p>**</p>
+<h2>Login Screen：**</h2>
+<p><strong>New Federation-style Login Screen in Version 4.0</strong></p>
+<ul>
+<li>
+<p>Adjusted the visuals displayed on the login screen.</p>
+</li>
+<li>
+<p>Adjusted the login music.</p>
+</li>
+<li>
+<p>Moved the location of Tactical Hologram from Guidebook &gt; Path of Growth to Guidebook &gt; Recurring Challenges.</p>
+</li>
+<li>
+<p>Adjusted the placement and order of some icons on the Terminal screen.</p>
+</li>
+<li>
+<p>Optimized the display of certain icons.</p>
+</li>
+</ul>
+<h1>Graphics &amp; Performance</h1>
+<p>**</p>
+<h2>Targeted optimization:**</h2>
+<p><strong>Improved smoothness across platforms</strong></p>
+<ul>
+<li>Based on past tests and analyses, we&#39;ve conducted an optimization of the game&#39;s smoothness across all platforms in Version 4.0, with a focus on the following three areas:</li>
+</ul>
+<ol>
+<li>
+<p>Improving the game&#39;s smoothness during Overworld exploration.</p>
+</li>
+<li>
+<p>Improving the game&#39;s smoothness in combat.</p>
+</li>
+<li>
+<p>Reducing unexpected stutters when casting skills.</p>
+</li>
+</ol>
+<ul>
+<li>The level of improvement may vary from platform to platform.</li>
+</ul>
+<p><em>These optimizations are not final and may be subject to change.</em></p>
+<p><strong>Shader compilation:</strong></p>
+<p><strong>Optimized mobile shader compilation</strong></p>
+<ul>
+<li>The optimization focuses on the following two areas:</li>
+</ul>
+<ol>
+<li>
+<p>When installing the game on mobile, shader compilation can now run while resources download on the title screen, greatly reducing the waiting time.</p>
+</li>
+<li>
+<p>When updating the game on mobile, shader compilation can now run while resources download and patches are compiled on the title screen, greatly reducing the waiting time.</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>iOS devices and Android devices with Vulkan enabled support compilation in the background.</p>
+</li>
+<li>
+<p>After the Version 4.0 update, iPhone 18 Pro and iPhone 18 Pro Max users can enable Frame Generation via Settings &gt; Graphics &gt; Frame Generation to raise the game&#39;s maximum frame rate to 120 FPS.</p>
+</li>
+<li>
+<p>After the Version 4.0 update, the iOS version of the Wuthering Waves client will support iPhone Duo.</p>
+</li>
+<li>
+<p>After the Version 4.0 update, 3D display mode will be enabled by default on the Team screen. You can switch to 2D display mode manually.</p>
+</li>
+<li>
+<p>Improved the display of Damage Numbers in Whimpering Wastes, reducing its impact on device performance.</p>
+</li>
+</ul>
+<h1>Audio</h1>
+<ul>
+<li>
+<p>Starting in Version 4.0, new encoding and compression technology is applied to the story audio assets across all platforms. Compared with previous versions, the assets will take up less storage space with improved audio quality.</p>
+</li>
+<li>
+<p>Optimized some audio/stereo effects.</p>
+</li>
+</ul>
+<h1>Other</h1>
+<p>**</p>
+<h2>Game Client:**</h2>
+<p><strong>Optimized the client&#39;s storage footprint on Console and Mac</strong></p>
+<ul>
+<li>
+<p>Resource compression technology on PC is applied to the client on Console and Mac in Version 4.0, reducing the required post-installation disk space to a certain degree.</p>
+</li>
+<li>
+<p>The installed PC client for Version 4.0 is expected to take up approximately 20 GB less storage space compared to Version 3.8.</p>
+</li>
+</ul>
+<p><em>The amount of reduced storage usage may vary from channel/platform to channel/platform.</em></p>
+<p><em>Note: Due to the application of resource compression technology in Version 4.0 to the existing resources, compared to some of the previous versions, there will be a noticeable increase in the size of the updated resources and the required temporary reserved space on Console and Mac in this version update. This is a one-time adjustment. The size of the updated resources and the required temporary reserved space on Console and Mac in subsequent versions are expected to return to the normal level. We sincerely apologize for any inconvenience you may experience in the meantime. Thank you for your support for Wuthering Waves.</em></p>
+<p><strong>Added support for Categorized Resource Downloads and Resource Cleanup on Mac</strong></p>
+<p>-When downloading game resources on Mac, you can choose between two package sizes: Full and Basic. Select Full to download all available environment assets in one go, and you only have to download small quantities of sources (unwatched cutscenes) based on your account progress after you enter the game; or select Basic to download only the resources required to launch the game, and you need to download the necessary environment assets and cutscenes based on your account progress after you enter the game, while the remaining resources will be downloaded in the background while you play.</p>
+<ul>
+<li>
+<p>When your account contains cutscenes that have been watched and environment/audio assets that are no longer needed, you can go to Settings &gt; Other &gt; Resource Cleanup to check the size of the cleanable files and choose to remove them to free up disk space.</p>
+</li>
+<li>
+<p>Optimized the descriptions of certain in-game settings and functions.</p>
+</li>
+</ul>
+<p><strong>[Bug Fixes]</strong></p>
+<p>**</p>
+<h2>Resonators &amp; Weapons**</h2>
+<ul>
+<li>
+<p>Fixed an issue where Resonator Suisui&#39;s skill animation might perform abnormally when switching motions.</p>
+</li>
+<li>
+<p>Fixed an issue in 3D display mode where Resonator Mornye&#39;s character model might behave abnormally while wearing the outfit &#34;Plush Dream.&#34;</p>
+</li>
+<li>
+<p>Fixed an issue where the VFX on the outfit &#34;Plush Dream,&#34; worn by Resonator Mornye, might display abnormally in the Overworld.</p>
+</li>
+<li>
+<p>Fixed an issue where Resonator Phrolova&#39;s character model might behave abnormally when riding a gondola or during the sequence of gazing at the blue planet.</p>
+</li>
+<li>
+<p>Fixed an issue in the fight with the enemy &#34;Denia&#34; where the bonus &#34;Denia takes 25% more total DMG from all types of Negative Statuses&#34; did not take effect when certain skills of Resonators Cartethyia and Zani dealt Negative Status DMG to Denia.</p>
+</li>
+<li>
+<p>Fixed an issue where after the current Resonator cast Tune Break, the next Resonator could cast Tune Break again under certain circumstances.</p>
+</li>
+<li>
+<p>Fixed an issue where certain player actions could cause the leveling materials to appear on trial Resonators&#39; Skill screen.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Enemies &amp; Echoes**</h2>
+<ul>
+<li>
+<p>Fixed an issue in the fight with the enemy &#34;Denia&#34; where the effect &#34;Denia takes 30% more total DMG&#34; could be triggered without being hit by Frostbind.</p>
+</li>
+<li>
+<p>Fixed an issue in the fight with Twin Nova: Void Revenant where the enemy became unkillable under certain circumstances.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Features**</h2>
+<ul>
+<li>
+<p>Fixed an issue where certain player actions could cause the Targeted Merge screen (under Data Bank &gt; Data Merge) to become unresponsive and cause a pop-up window to appear on the screen.</p>
+</li>
+<li>
+<p>Fixed an issue where the Bell-Borne Geochelone model on the &#34;Data Bank - Echo Gallery&#34; screen behaved abnormally in some situations.</p>
+</li>
+<li>
+<p>Fixed an issue where filtering by Crit. Rate/Crit. DMG in the &#34;Resonators - Echo&#34; screen failed to take effect.</p>
+</li>
+<li>
+<p>Fixed an issue in Controller mode where button inputs for adjusting the Camera zoom were not correctly registered.</p>
+</li>
+<li>
+<p>Fixed an issue where certain avatars on the Chat screen had black borders.</p>
+</li>
+<li>
+<p>Fixed textual errors in Exploration Report for Exploration Progress.</p>
+</li>
+<li>
+<p>Fixed an issue where the completed status of certain finished challenges/events would disappear from the Map screen.</p>
+</li>
+<li>
+<p>Fixed an issue in Controller mode where the screen might become unresponsive or a forced exit might occur when displaying the Announcement page.</p>
+</li>
+<li>
+<p>Fixed an issue where toggling between Fullscreen and Windowed Modes could cause the resolution of the 3D lineup screen on Mac devices to become abnormal.</p>
+</li>
+<li>
+<p>Fixed known issues that caused the game to crash on some PC devices.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Challenges, Puzzles, &amp; Events**</h2>
+<ul>
+<li>
+<p>Fixed an issue in the &#34;Tower of Adversity&#34; event where, after switching outfits for certain Resonators, the outfit displayed on the lineup page was not the same as the equipped outfit.</p>
+</li>
+<li>
+<p>Fixed an issue in the &#34;Fantasies of the Thousand Gateways&#34; event where the description of &#34;Metaphor - Spree - Ecstasy&#34; was incomplete.</p>
+</li>
+<li>
+<p>Fixed textual problems in the descriptions of certain items in the Weekly Activity&#39;s Phantasma Dreamland: Rhapsody.</p>
+</li>
+<li>
+<p>Fixed an issue where a pop-up prompt claiming a Rail Sliding challenge was incomplete might appear under certain circumstances even without starting the challenge.</p>
+</li>
+<li>
+<p>Fixed an issue where repeatedly interacting with the Nexus Fox Shadow could cause the icon to disappear.</p>
+</li>
+<li>
+<p>Fixed an issue where Resonators could move outside the bounds of the map in certain Tacet Field challenges.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Quests**</h2>
+<ul>
+<li>
+<p>Fixed an issue in the Tales Quest &#34;Moonlike Heart, Mortal Longing&#34; where the &#34;Absorb the Echo&#34; objective could not be completed when Resonator Lucilla cast Quick Glance to absorb the Echo.</p>
+</li>
+<li>
+<p>Fixed an issue in the Side Quest &#34;The Last Knight&#34; where the enemies might not appear during the objective &#34;Touch the Primordia Bloom.&#34;</p>
+</li>
+<li>
+<p>Fixed an issue in the &#34;Even When Divinity Remains Silent&#34; section of the Journey Log where certain parts of Main Quest Chapter II could not be replayed under certain circumstances.</p>
+</li>
+</ul>
+<p>**</p>
+<h2>Environments**</h2>
+<ul>
+<li>
+<p>Fixed a display issue with the tracking icons for certain Supply Chests in some parts of the &#34;Roya Frostlands - Lahai-Roi&#34; area.</p>
+</li>
+<li>
+<p>Fixed an issue where certain ground-level environment assets in some parts of the &#34;Huanglong - Mengzhou - Simulacrum Nexus&#34; area performed abnormally.</p>
+</li>
+<li>
+<p>Fixed an issue where Resonator Aemeath&#39;s character model behaved abnormally under certain circumstances while in the &#34;Roya Frostlands - Mount Gjallar - Ginnungamere&#34; area.</p>
+</li>
+<li>
+<p>Fixed an issue where swimming up the waterfall was not possible after interacting with certain &#34;Gondola Swim Up&#34; mechanisms in the &#34;Rinascita - Ragunna - Nimbus Sanctum&#34; area.</p>
+</li>
+</ul>]]></content>
+                    <published>2026-12-21T10:42:38+00:00</published>
+                    <updated>2026-12-21T10:42:38+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
+                <entry>
+                    <id>urn:article:6035</id>
+                    <title>Wuthering Waves Fan Creation Event Winners Reveal</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6035" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/oijhkjuhxvuwj5igg5-1797839108788.png" /></p>
+<p>Wuthering Waves Fan Creation Event &#34;Lilies in a Dying Dream&#34; has concluded, and we want to express our heartfelt appreciation to all participants for their dedication and creativity in our fan art event.</p>
+<p>Let&#39;s view the winning entries and their contributors!</p>
+<p><strong>1st Place</strong></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ekcjvzbuikdkmao80c-1797835205942.jfif" /><a href="https://x.com/rimu10749">@rimu10749</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/0se4ydbodjbwjpnxau-1797835248781.jfif" /><a href="https://x.com/ijacray82">@ijacray82</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/q0sfz2kdwbi00ljr7p-1797835287330.jfif" /><a href="https://x.com/mihan_art">@mihan_art</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/bl0r5ggioevbnijluu-1797835430788.jfif" /><a href="https://x.com/yoshi_houndbell">@yoshi_houndbell</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/s35f5zbulx4gcoo527-1797835619000.jfif" /><a href="https://x.com/kang_seo22">@kang_seo22</a></p>
+<p><strong>2nd Place</strong></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/h2x0yrtri8hbey5g84-1797835711176.jfif" /><a href="https://x.com/Yuuchi_ir">@Yuuchi_ir</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/niq6a2r2qy9q7m1yxl-1797835740452.jfif" /><a href="https://x.com/yirin3617">@yirin3617</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/oors951vnfgi73fosu-1797835767352.jfif" /><a href="https://x.com/dekian_w">@dekian_w</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/56sgjtnnyutziz33ir-1797835816701.jfif" /><a href="https://x.com/17_17will">@17_17will</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/iqg0auri0t7tctr9f7-1797835846072.jfif" /><a href="https://x.com/PoanDan">@PoanDan</a></p>
+<p><strong>3rd Place</strong></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/kf3kyivj5phgtzql0d-1797835982715.jfif" /><a href="https://x.com/_imnk_">@_imnk_</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/4elx8flx4n72m3m0xb-1797836012247.jfif" /><a href="https://x.com/vankusman">@vankusman</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/6pqzisr266b2ffehrc-1797836041745.jfif" /><a href="https://x.com/Kysteryz">@Kysteryz</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ikzzrhe7vxzfyhfney-1797836069090.jfif" /><a href="https://x.com/asterwowow">@asterwowow</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/5qz55yg7ox7ceqhnio-1797836098398.jfif" /><a href="https://x.com/Ui_Uiiiiiiiii">@Ui_Uiiiiiiiii</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/wagglq9yrza727econ-1797836125331.jfif" /><a href="https://x.com/olivieraa_">@olivieraa_</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/h9c9u38d4b55vlw2pk-1797836165324.jfif" /><a href="https://x.com/HeyPikoPiko">@HeyPikoPiko</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/4ec68gbxhxo4t8wguz-1797836193453.jfif" /><a href="https://x.com/Rave_1875">@Rave_1875</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/x9mv2uyenkbac0j1sg-1797836226513.jfif" /><a href="https://x.com/turi5712">@turi5712</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/io3tbga5q7ne1ricrn-1797836255893.jfif" /><a href="https://x.com/ssanTi2">@ssanTi2</a></p>
+<p><strong>4th Place</strong></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/jon0ksrvrcd7w2q4dy-1797836349124.jfif" /><a href="https://x.com/zia_asha72">@zia_asha72</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/gtvkhfnysw78kd472x-1797836381073.jfif" /><a href="https://x.com/morted14">@morted14</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/q0lfrvw0wgg2cgok0r-1797836404642.jfif" /><a href="https://x.com/zzzhiroo">@zzzhiroo</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/cf6gai6ldd45snmkd6-1797836433741.jfif" /><a href="https://x.com/X0cious">@X0cious</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ghbzsb67a7uago79ug-1797836468556.jfif" /><a href="https://x.com/miyama_aoi3">@miyama_aoi3</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/sdqe8xrfayhbbaun4f-1797836502994.jfif" /><a href="https://x.com/celsior500">@celsior500</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/inidc4xcogwx1ft2kf-1797836539632.jfif" /><a href="https://x.com/riiya_am">@riiya_am</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/dzb0ew081krkspjyli-1797836578671.jfif" /><a href="https://x.com/oiro_ik">@oiro_ik</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/emg2nl1ymtq9sm1za8-1797836610656.jfif" /><a href="https://x.com/monokulo_corn">@monokulo_corn</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/dgthxopt1zx4k3r4lh-1797836637559.jfif" /><a href="https://x.com/chucky1000sun">@chucky1000sun</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/hxzyd38f7dgncwdw3q-1797836669912.jfif" /><a href="https://x.com/sj0511">@sj0511</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/dm38uwh9ab23w8picm-1797836704696.jfif" /><a href="https://x.com/sioLe__">@sioLe__</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/6urik3a9nd5i86fd3y-1797836737441.jfif" /><a href="https://x.com/bowlp89">@bowlp89</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/1amr9547dpsadey9xp-1797836768556.jfif" /><a href="https://x.com/ggulgul_cm">@ggulgul_cm</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/4jc2h7jcyd6uklvwq5-1797836801054.jfif" /><a href="https://x.com/rena31415926">@rena31415926</a></p>
+<p><strong>5th Place</strong></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/wcsslgfqo4o68zfuv6-1797837096221.jfif" /><a href="https://x.com/_liellac">@_liellac</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/sv9h18e56qv8s1fflt-1797837132073.jfif" /><a href="https://x.com/Hoavu_u">@Hoavu_u</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/xjr8qgjqm01ohbxqvt-1797837165518.jfif" /><a href="https://x.com/FransuazaItorio">@FransuazaItorio</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/go7yocfnfoklg0p79y-1797837191141.jfif" /><a href="https://x.com/crynexiaorou11">@crynexiaorou11</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ewl2c2mrqlj959c16p-1797837300620.jfif" /><a href="https://x.com/paw000_">@paw000_</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/t948pau5lflx0a1ojq-1797837397897.jfif" /><a href="https://x.com/Peony_f4">@Peony_f4</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/26lm8yi534eva5iwgb-1797837429575.jfif" /><a href="https://x.com/ko_hiziri">@ko_hiziri</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/vq1617o26t2mevrs7s-1797838364976.jfif" /></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/v5rccvk5xlcsyp0ks2-1797838382561.jfif" /><a href="https://x.com/Nabenohalcas">@Nabenohalcas</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/07mnpn3jgc33rffljq-1797838425808.jfif" /><a href="https://x.com/itsukano1582">@itsukano1582</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/0vnkfavenyp8bc15zj-1797838471580.jfif" /><a href="https://x.com/kemushikemusso">@kemushikemusso</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/ag2etpv7dyugfr1tsj-1797840916568.jfif" /><a href="https://x.com/DogSurplus">@DogSurplus</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/tmfjw7pb2ule9tpa71-1797838508539.jfif" /><a href="https://x.com/jinzzaanim">@jinzzaanim</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/pf1febniunk9k3yb85-1797838538230.jfif" /><a href="https://x.com/nuuaen109">@nuuaen109</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/tz9g8ggvul3we9by2a-1797838573624.jfif" /><a href="https://x.com/morudori0102">@morudori0102</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/hm4vjq34hvachehz5a-1797838604381.jfif" /><a href="https://x.com/Nick_____123">@Nick_____123</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/wf22amvf2fql1n3g5z-1797838644257.jfif" /><a href="https://x.com/LEWYnim">@LEWYnim</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/qlcwvq58yx7qqw346z-1797838823107.jfif" /><a href="https://x.com/saki___0116">@saki___0116</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/63xpkmpxavv77wmvj9-1797838872928.jfif" /><a href="https://x.com/miinyu250924">@miinyu250924</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/a07yd4axdhwf1aw7ug-1797838906071.jfif" /><a href="https://x.com/HanasawaHsu">@HanasawaHsu</a></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/9l06cqbjgphtrpbxxu-1797838942972.jfif" /><a href="https://x.com/Coco_Sakeko">@Coco_Sakeko</a></p>]]></content>
+                    <published>2026-12-21T10:31:38+00:00</published>
+                    <updated>2026-12-21T10:31:38+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
+                <entry>
+                    <id>urn:article:6027</id>
+                    <title>[Version 4.0 Featured Resonator/Weapon Convene: Phase Ⅰ]</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6027" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<p><strong>[Night Drowned in Crimson] Featured Resonator Convene</strong></p>
+<p>During the event, <strong>5-Star Resonator: Anna, 4-Star Resonators: Chixia, Mortefi, and Lumi</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Night Drowned in Crimson] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
+</li>
+<li>
+<p>Featured Resonator Anna is exclusive to the [Night Drowned in Crimson] Featured Resonator Convene and will not be available by other means once the event ends.</p>
+</li>
+<li>
+<p>Featured Resonator Anna&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
+</li>
+<li>
+<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/i39eflvq869gt2o9zw-1797650360955.jpg" /></p>
+<p><strong>[Nightmare&#39;s Desire] Featured Weapon Convene</strong></p>
+<p>During the event, <strong>5-Star Weapon: Nightmare&#39;s Desire, 4-Star Weapons: Discord, Commando of Conviction, and Jinzhou Keeper</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
+</li>
+<li>
+<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
+</li>
+<li>
+<p>The 5-Star Weapon you Convene is guaranteed to be Nightmare&#39;s Desire.</p>
+</li>
+<li>
+<p>Featured Weapon Nightmare&#39;s Desire is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/9f2ra1as1tiet4p2cv-1797650442857.jpg" /></p>
+<p><strong>[Take Flight in Spring] Featured Resonator Convene</strong></p>
+<p>During the event, <strong>5-Star Resonator: Aemeath, 4-Star Resonators: Chixia, Mortefi, and Lumi</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Take Flight in Spring] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
+</li>
+<li>
+<p>Featured Resonator Aemeath is exclusive to the [Take Flight in Spring] Featured Resonator Convene and will not be available by other means once the event ends.</p>
+</li>
+<li>
+<p>Featured Resonator Aemeath&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
+</li>
+<li>
+<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/sitlq9izmnb3sl7vuv-1797650491938.jpg" /></p>
+<p><strong>[Everbright Polestar] Featured Weapon Convene</strong></p>
+<p>During the event, <strong>5-Star Weapon: Everbright Polestar, 4-Star Weapons: Discord, Commando of Conviction, and Jinzhou Keeper</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
+</li>
+<li>
+<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
+</li>
+<li>
+<p>The 5-Star Weapon you Convene is guaranteed to be Everbright Polestar.</p>
+</li>
+<li>
+<p>Featured Weapon Everbright Polestar is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/fpt7jktvwwxeh1xyot-1797650622637.jpg" /></p>
+<p><strong>[Distant May the Starlights Be] Featured Resonator Convene</strong></p>
+<p>During the event, <strong>5-Star Resonator: Mornye, 4-Star Resonators: Chixia, Mortefi, and Lumi</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Distant May the Starlights Be] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
+</li>
+<li>
+<p>Featured Resonator Mornye is exclusive to the [Distant May the Starlights Be] Featured Resonator Convene and will not be available by other means once the event ends.</p>
+</li>
+<li>
+<p>Featured Resonator Mornye&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
+</li>
+<li>
+<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/a3qvk4figj4znkdec6-1797650685642.jpg" /></p>
+<p><strong>[Starfield Calibrator] Featured Weapon Convene</strong></p>
+<p>During the event, <strong>5-Star Weapon: Starfield Calibrator, 4-Star Weapons: Discord, Commando of Conviction, and Jinzhou Keeper</strong> receive boosted drop rates!</p>
+<h1>Duration</h1>
+<p>Version 4.0 update - 2027-01-14 09:59 (server time)</p>
+<h1>Eligibility</h1>
+<ul>
+<li>
+<p>Reach Union Level 5.</p>
+</li>
+<li>
+<p>Or complete the combat trial in First Resonance.</p>
+</li>
+<li>
+<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
+</li>
+</ul>
+<h1>Convene Rules</h1>
+<ul>
+<li>
+<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
+</li>
+<li>
+<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
+</li>
+<li>
+<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
+</li>
+<li>
+<p>The 5-Star Weapon you Convene is guaranteed to be Starfield Calibrator.</p>
+</li>
+<li>
+<p>Featured Weapon Starfield Calibrator is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
+</li>
+</ul>
+<p><em>For more details, please refer to the in-game Convene page.</em></p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/79y2qljhok2on42bti-1797650742761.jpg" /></p>]]></content>
+                    <published>2026-12-19T11:30:58+00:00</published>
+                    <updated>2026-12-19T11:30:58+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
+                <entry>
+                    <id>urn:article:6026</id>
+                    <title>Resonator Review | Astral Mapping—Mornye</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6026" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<p>Mornye, a Spacetrek Collective Research Institute engineer and a Department of Exostrider Engineering professor at Startorch Academy. Each step on her prosthetic legs carries her toward the stars of her dreams.</p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/3gq77lqbjm2t9r0f21-1797650037632.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/eyphlq30bv3pceoroc-1797650057896.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/ohst9lqfq8gyf29gt8-1797650077758.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797609600000/iyxam0f9orjbu8yvlw-1797650097878.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797782400000/fktcsd3ey5360i15n1-1797847490617.png" /></p>]]></content>
+                    <published>2026-12-19T11:15:49+00:00</published>
+                    <updated>2026-12-19T11:15:49+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
                 <entry>
                     <id>urn:article:6025</id>
                     <title>Resonator Review | Guiding Starlance—Aemeath</title>
@@ -398,302 +1289,6 @@
 <p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796832000000/tekpg9o0vhrdjo2cwq-1796894310607.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796918400000/c6r1yrgdh13vk26se6-1796978626052.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796832000000/e4axehoe5p00ijofo3-1796894349936.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796832000000/v2rwytrcydsz2n41ss-1796894366918.jpg" /></p>]]></content>
                     <published>2026-12-10T17:22:12+00:00</published>
                     <updated>2026-12-10T17:22:12+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5878</id>
-                    <title>Wuthering Waves x Cyberpunk: Edgerunners Collab Convene Rerun Overview</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5878" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p>Wuthering Waves x Cyberpunk: Edgerunners Collab Convene, Illusive Coral Exchange, Sweetdream Tuning will become available in Version 4.0: Homebound, Into Twilight, Scars and All. Here&#39;s an overview of the upcoming Collab rerun. Don&#39;t miss out!</p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796745600000/pos5vtfrukky7dloq8-1796789444458.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796745600000/fwltqskuvhtu921i6a-1796789444411.jpg" /></p>]]></content>
-                    <published>2026-12-08T16:16:12+00:00</published>
-                    <updated>2026-12-08T16:16:12+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5830</id>
-                    <title>[Version 3.8 Featured Resonator/Weapon Convene: Phase Ⅱ]</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5830" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p><strong>[Voices on Azure Feathers] Featured Resonator Convene</strong></p>
-<p>During the event, <strong>5-Star Resonator: Yangyang: Xuanling, 4-Star Resonators: Danjin, Baizhi, and Yuanwu</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Voices on Azure Feathers] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
-</li>
-<li>
-<p>Featured Resonator Yangyang: Xuanling is exclusive to the [Voices on Azure Feathers] Featured Resonator Convene and will not be available by other means once the event ends.</p>
-</li>
-<li>
-<p>Featured Resonator Yangyang: Xuanling&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
-</li>
-<li>
-<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/eo5beajldj5ct7edf2-1795662787982.jpg" /></p>
-<p><strong>[Azure Oath] Featured Weapon Convene</strong></p>
-<p>During the event, <strong>5-Star Weapon: Azure Oath, 4-Star Weapons: Commando of Conviction, Variation, and Hollow Mirage</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
-</li>
-<li>
-<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
-</li>
-<li>
-<p>The 5-Star Weapon you Convene is guaranteed to be Azure Oath.</p>
-</li>
-<li>
-<p>Featured Weapon Azure Oath is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/sz4fsjwa1l44v2u92l-1795662878916.jpg" /></p>
-<p><strong>[Blessings From Dewy Winds] Featured Resonator Convene</strong></p>
-<p>During the event, <strong>5-Star Resonator: Suisui, 4-Star Resonators: Danjin, Baizhi, and Yuanwu</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Blessings From Dewy Winds] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
-</li>
-<li>
-<p>Featured Resonator Suisui is exclusive to the [Blessings From Dewy Winds] Featured Resonator Convene and will not be available by other means once the event ends.</p>
-</li>
-<li>
-<p>Featured Resonator Suisui&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
-</li>
-<li>
-<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/4ox5nkxuwxde3fg0m1-1795662980719.jpg" /></p>
-<p><strong>[Firstlight&#39;s Herald] Featured Weapon Convene</strong></p>
-<p>During the event, <strong>5-Star Weapon: Firstlight&#39;s Herald, 4-Star Weapons: Commando of Conviction, Variation, and Hollow Mirage</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
-</li>
-<li>
-<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
-</li>
-<li>
-<p>The 5-Star Weapon you Convene is guaranteed to be Firstlight&#39;s Herald.</p>
-</li>
-<li>
-<p>Featured Weapon Firstlight&#39;s Herald is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/0zi7ilqm7fooj7vnkr-1795663040055.jpg" /></p>
-<p><strong>[Thousand Futures Mirrored in Snow] Featured Resonator Conven</strong></p>
-<p>During the event, <strong>5-Star Resonator: Hiyuki, 4-Star Resonators: Danjin, Baizhi, and Yuanwu</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Thousand Futures Mirrored in Snow] is a Featured Resonator Convene event banner. Use Radiant Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Resonator Convene events and is carried over until a 5-Star Resonator is obtained.</p>
-</li>
-<li>
-<p>Featured Resonator Hiyuki is exclusive to the [Thousand Futures Mirrored in Snow] Featured Resonator Convene and will not be available by other means once the event ends.</p>
-</li>
-<li>
-<p>Featured Resonator Hiyuki&#39;s Waveband will be simultaneously made available in the Afterglow Coral Store with a limit of 2 purchases, and it will be removed once the Convene event ends.</p>
-</li>
-<li>
-<p>During the event, all the Resonators who receive boosted drop rates will become available in Ascendant Aces as Trial Resonators. Complete their Ascendant Aces challenges to obtain rewards.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/0izz5dz8pdy6temu4z-1795663121527.jpg" /></p>
-<p><strong>[Frostburn] Featured Weapon Convene</strong></p>
-<p>During the event, <strong>5-Star Weapon: Frostburn, 4-Star Weapons: Commando of Conviction, Variation, and Hollow Mirage</strong> receive boosted drop rates!</p>
-<h1>Duration</h1>
-<p>2026-12-03 10:00 - 2026-12-21 11:59 (server time)</p>
-<h1>Eligibility</h1>
-<ul>
-<li>
-<p>Reach Union Level 5.</p>
-</li>
-<li>
-<p>Or complete the combat trial in First Resonance.</p>
-</li>
-<li>
-<p>Or access Main Quest Fast Track Event and proceed with the Main Quest until you reach a certain point.</p>
-</li>
-</ul>
-<h1>Convene Rules</h1>
-<ul>
-<li>
-<p>[Absolute Pulsation] is a Featured Weapon Convene event banner.</p>
-</li>
-<li>
-<p>Use Forging Tide to convene. You are guaranteed at least one 4-Star or higher rarity Resonator or Weapon every 10 attempts.</p>
-</li>
-<li>
-<p>The guarantee count is shared among all Featured Weapon Convene events and is carried over until a 5-Star Weapon is obtained.</p>
-</li>
-<li>
-<p>The 5-Star Weapon you Convene is guaranteed to be Frostburn.</p>
-</li>
-<li>
-<p>Featured Weapon Frostburn is exclusive to the Featured Weapon Convene and will not be available by other means once the event ends.</p>
-</li>
-</ul>
-<p><em>For more details, please refer to the in-game Convene page.</em></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795622400000/a5i69996210ktnnqlx-1795663179259.jpg" /></p>]]></content>
-                    <published>2026-11-26T11:25:33+00:00</published>
-                    <updated>2026-11-26T11:25:33+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5828</id>
-                    <title>Resonator Review | Futures&#39; Tithe — Hiyuki</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5828" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p>Hailing from Ashinohara, the Miko of Flaming Sakura now remains in Lahai-Roi as the last and only member of the Special Response Force.</p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796054400000/4px7w8cxtzel27frbd-1796113527125.jpg" /></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795536000000/83f1wl4jgagcoisy7l-1795599884743.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795536000000/knraak21qorjtb2fyv-1795599901915.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795536000000/7femoqcwbrq9umj68a-1795599920701.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795536000000/m77swvm4q15aihcyfo-1795599949196.png" /></p>]]></content>
-                    <published>2026-11-25T17:46:24+00:00</published>
-                    <updated>2026-11-25T17:46:24+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5813</id>
-                    <title>Upcoming Events in Wuthering Waves Version 3.8</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5813" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p>Here is a compilation of the upcoming events in Version 3.8. Don&#39;t miss out!</p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/w86l5m8qhkkawh0szr-1795510575151.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/kkyjo6qzyl5dm96evn-1795510596189.jpg" /></p>]]></content>
-                    <published>2026-11-24T16:57:53+00:00</published>
-                    <updated>2026-11-24T16:57:53+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5811</id>
-                    <title>Resonator Review | Host of Harmony — Suisui</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5811" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p>Born into a noble family of Mingting, she is the brilliant young director of the Zhaoming Commerce Guild. Wielding a water fan, she weaves business deals into a grand tapestry of trade. Though she knows no swordplay, her financial mastery stitches together a lasting peace for the world.</p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1796054400000/a02j8hpwh2qajzpup1-1796105473488.jpg" /></p>
-<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/8klwza84e8t662ibb4-1795509697846.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/zv79d266ihdjny7gie-1795509734203.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/u05xdhgg5pblgnkdid-1795510263649.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1795449600000/lzab76s716vgqtplv5-1795510286068.png" /></p>]]></content>
-                    <published>2026-11-24T16:44:08+00:00</published>
-                    <updated>2026-11-24T16:44:08+00:00</updated>
                     <category term="Notice"/>
                     <author>
                         <name>Wuthering Waves</name>

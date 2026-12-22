@@ -820,28 +820,6 @@ This event is available on the Asia, Europe, America, TW, HK, and MO servers.
 
 -----
 
-# ["Wonderland Treasures: Cloudglow in the Drifting Mist" – Manekin Cosmetics Now Available](archive/22051.md)
-## Wonderland Treasures: Cloudglow in the Drifting Mist
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/02/8b02b03a7de0c9a82bd0b63cceba25f3_4197107703978967356_transformed.jpg)
-
-〓Event Ode Details〓
-
-Event Ode Duration | Limited Legendary (5-Star) Cosmetic | Elite (4-Star) Cosmetic
---- | --- | ---
-After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | Cloud Edge's Glory | Divine Providence
-^ | ^ | Grand Slam Passion
-^ | ^ | Drip-Drop Ribbit
-
-● During the event, the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" and Elite (4-Star) Cosmetics "Divine Providence," "Grand Slam Passion," and "Drip-Drop Ribbit" will be available in the Manekin Cosmetic Event Ode 2!
-
-● During the event, upon obtaining the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" for the same Manekin/Manekina a second time (whether obtained in an Ode, redeemed at the Shop, or received as a gift), you will unlock its Ascension "Cloud Edge's Glory: Blazing Radiance."
-
-※ Event Ode 2 follows the same rules as Event Ode. For more information on Event Odes, go to the Event Ode screen and select Details in the bottom-left corner.
-
-※ Manekin cosmetics and actions are for reference only. Please refer to the actual in-game appearance.
-
------
-
 # ["Wonderland Treasures: A Game of Formation and Finesse" – New Manekin Cosmetics Now Available](archive/22050.md)
 ## Wonderland Treasures: A Game of Formation and Finesse
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/6277d2909db5502282f97901a2fcba95_67703659089148029_transformed.jpg)
@@ -917,6 +895,28 @@ Manekin Cosmetic "Galaxy Wanderer" Manekina Cosmetic "Galaxy Wanderer" | ^
 ● After unlocking "Chronicles of the Realms" or "Epic of the Realms," you will unlock the Battle Pass Boon effect, granting a discount when purchasing the corresponding Battle Pass in Teyvat. Likewise, unlocking "Gnostic Hymn" or "Gnostic Chorus" will grant the Chronicle Boon effect, offering a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Miliastra Pass and Battle Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
+
+-----
+
+# ["Wonderland Treasures: Cloudglow in the Drifting Mist" – Manekin Cosmetics Now Available](archive/22051.md)
+## Wonderland Treasures: Cloudglow in the Drifting Mist
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/02/8b02b03a7de0c9a82bd0b63cceba25f3_4197107703978967356_transformed.jpg)
+
+〓Event Ode Details〓
+
+Event Ode Duration | Limited Legendary (5-Star) Cosmetic | Elite (4-Star) Cosmetic
+--- | --- | ---
+After the Version 7.3 update  —  <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | Cloud Edge's Glory | Divine Providence
+^ | ^ | Grand Slam Passion
+^ | ^ | Drip-Drop Ribbit
+
+● During the event, the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" and Elite (4-Star) Cosmetics "Divine Providence," "Grand Slam Passion," and "Drip-Drop Ribbit" will be available in the Manekin Cosmetic Event Ode 2!
+
+● During the event, upon obtaining the limited Legendary (5-Star) Cosmetic "Cloud Edge's Glory" for the same Manekin/Manekina a second time (whether obtained in an Ode, redeemed at the Shop, or received as a gift), you will unlock its Ascension "Cloud Edge's Glory: Blazing Radiance."
+
+※ Event Ode 2 follows the same rules as Event Ode. For more information on Event Odes, go to the Event Ode screen and select Details in the bottom-left corner.
+
+※ Manekin cosmetics and actions are for reference only. Please refer to the actual in-game appearance.
 
 -----
 
