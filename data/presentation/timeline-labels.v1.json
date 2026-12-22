@@ -2127,6 +2127,20 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "Already names the mode and season clearly."
+    },
+    {
+      "eventId": "endfield:monumental-revelation-tyranny:2026-12-02",
+      "fingerprint": "sha256:3b50ebc31236edcffa0a30656cc4af01ff3a7831bc1ebb25c530bed3ae07ee16",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The official title is distinctive and already recognizable; no clearer truthful alternative is supported."
+    },
+    {
+      "eventId": "endfield:endmin-lets-sort-the-prezzies:2026-12-23",
+      "fingerprint": "sha256:1f9257213b299d9d84adf9f92e7e6508d128274f223566bd71f96dddb0407132",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "The distinctive event title is already recognizable; the generic summary does not support a clearer alternative."
     }
   ]
 }
