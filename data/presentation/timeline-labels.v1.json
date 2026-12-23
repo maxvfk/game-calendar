@@ -2141,6 +2141,84 @@
       "rulesVersion": "v1",
       "decision": "keep_original",
       "reason": "The distinctive event title is already recognizable; the generic summary does not support a clearer alternative."
+    },
+    {
+      "eventId": "wuwa:distant-may-the-starlights-be:2026-12-22",
+      "fingerprint": "sha256:c788cc02cc629bd73c40a4af74f47e7b7519a3994041aaea4107966b47842a2f",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:everbright-polestar:2026-12-22",
+      "fingerprint": "sha256:229c50245f1b75bc13ddeee53cceaf503e5cf791ed8dbb5de947b0e34b0b580b",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Everbright Polestar",
+      "reason": "Adds the required weapon-banner category; no character association is stated."
+    },
+    {
+      "eventId": "wuwa:night-drowned-in-crimson:2026-12-22",
+      "fingerprint": "sha256:443f36810f4638da2f3bee9ee1bfbda59d4451b760eaa377f211e081fe869635",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:nightmares-desire:2026-12-22",
+      "fingerprint": "sha256:d6f8736db2f7c6e5b8cc1734996387352220889effcc7ad877ba5165a7616134",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Nightmare's Desire",
+      "reason": "Adds the required weapon-banner category; no character association is stated."
+    },
+    {
+      "eventId": "wuwa:starfield-calibrator:2026-12-22",
+      "fingerprint": "sha256:0586239851508eca6c496acf893ca33253aef21d8614c03fc6c3f200ee011586",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Weapon: Starfield Calibrator",
+      "reason": "Adds the required weapon-banner category; no character association is stated."
+    },
+    {
+      "eventId": "wuwa:take-flight-in-spring:2026-12-22",
+      "fingerprint": "sha256:398617b1931a25ed90425f9a59d92d598ea717c12174596d000c59437294cf6e",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:gifts-of-wilderness:2026-12-22",
+      "fingerprint": "sha256:d414173234b12c05acaeb2bcfaba0db30755bd46af9a6cb68c6a0558d3223f14",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:square-up-game-of-fate:2026-12-22",
+      "fingerprint": "sha256:cd89e39ce90308d18050e6e958439d69026a9c75ed1d83cf72f6c41bdc1fb46b",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:traces-of-the-past:2026-12-31",
+      "fingerprint": "sha256:4f47f022796d0dd06cdb131e78e47215951f09885aaf8f7fcffcd82a31042eb8",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:dream-in-the-shell:2027-01-14",
+      "fingerprint": "sha256:fda38a93772bad96c7ccd92da1200b3ec3f0c9d0594504dbace19d6445a7dbef",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:sync-simulation:2027-01-14",
+      "fingerprint": "sha256:ff270d45aefa1745ff6e65046ca8112e1cc356068aa67faf421e5c6e6a7b949f",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "wuwa:beyond-the-waves-sierra-buffalo:2027-01-21",
+      "fingerprint": "sha256:aac4b8647b851f8e32ad414ac15299a9466db2c7648795a02de63af60b071081",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
     }
   ]
 }
