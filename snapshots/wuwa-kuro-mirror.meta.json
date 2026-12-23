@@ -2,12 +2,12 @@
   "contentKind": "xml",
   "sourceId": "wuwa-kuro-mirror",
   "url": "https://api.github.com/repos/TheLovinator1/wutheringwaves/contents/articles_latest.xml",
-  "contentHash": "7d2c9ffdc3960442b27bd652dfbd4180276e012070a34b0db8d37c681b3bf5fa",
-  "bytes": 101820,
-  "etag": "\"77d8adadbd891f2e1ed34f341a44e7c7c42a79b2\"",
-  "lastModified": "Tue, 22 Dec 2026 20:38:49 GMT",
-  "contentChangedAt": "2026-12-22T22:12:41.193Z",
-  "lastConfirmedAt": "2026-12-23T12:29:41.686Z",
+  "contentHash": "991d9e0c802cb1af22c602f589ac1f1f97cc4269642a0b8a35e33a7e3ffddd30",
+  "bytes": 101904,
+  "etag": "\"947bb95092ff9a3ed95a8c50e3d9654b872457f8\"",
+  "lastModified": "Wed, 23 Dec 2026 20:19:27 GMT",
+  "contentChangedAt": "2026-12-23T21:59:46.534Z",
+  "lastConfirmedAt": "2026-12-23T21:59:46.534Z",
   "eventCount": 12,
   "charset": "utf-8"
 }
