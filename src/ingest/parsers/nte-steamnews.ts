@@ -31,24 +31,30 @@ const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 // Version 1.5 notes abbreviate the month ("Nov 11 – Dec 2"); earlier notes spell it out.
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sept", "Sep", "Oct", "Nov", "Dec"];
-const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})(?:,?\\s+(20\\d{2}))?`, "i");
-type Boundary = { at: string; precision: "exact" | "day"; month: number; year: number; explicitYear: boolean };
+const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})\\b(?:(?:,\\s*|\\s+)(20\\d{2})\\b)?`, "i");
+type Boundary = { at: string; precision: "exact" | "day"; month: number; year: number };
+
+function monthIndex(token: string): number {
+  return MONTHS.findIndex((m) => m.slice(0, 3).toLowerCase() === token.slice(0, 3).toLowerCase());
+}
 
 function boundary(raw: string, year: number | undefined, utc8: boolean): Boundary | null {
-  const match = DATE.exec(raw.trim());
+  const trimmed = raw.trim();
+  const match = DATE.exec(trimmed);
   if (!match) return null;
-  const explicitYear = Boolean(match[3]);
-  const y = explicitYear ? Number(match[3]) : year;
+  const rest = trimmed.slice(match[0].length);
+  if (!match[3] && /^,?\s*\d{4,}\b/.test(rest)) throw new Error(`Invalid NTE date: ${raw}`);
+  const y = match[3] ? Number(match[3]) : year;
   if (y === undefined) return null;
-  const month = MONTHS.findIndex((m) => m.slice(0, 3).toLowerCase() === match[1]!.slice(0, 3).toLowerCase());
+  const month = monthIndex(match[1]!);
   const day = Number(match[2]);
   const date = new Date(Date.UTC(y, month, day));
   if (date.getUTCMonth() !== month || date.getUTCDate() !== day) throw new Error(`Invalid NTE date: ${raw}`);
-  const clock = /\b(\d{1,2}):(\d{2})\b/.exec(raw.slice(match[0].length));
+  const clock = /\b(\d{1,2}):(\d{2})\b/.exec(rest);
   const exact = utc8 && clock !== null && !/after (?:the )?(?:update|maintenance)/i.test(raw);
   if (clock && (Number(clock[1]) > 23 || Number(clock[2]) > 59)) throw new Error(`Invalid NTE time: ${raw}`);
   if (exact) date.setTime(date.getTime() + (Number(clock[1]) * 60 + Number(clock[2]) - 480) * 60_000);
-  return { at: date.toISOString(), precision: exact ? "exact" : "day", month, year: y, explicitYear };
+  return { at: date.toISOString(), precision: exact ? "exact" : "day", month, year: y };
 }
 
 export function parseNtePeriod(raw: string, year?: number) {
@@ -64,18 +70,15 @@ export function parseNtePeriod(raw: string, year?: number) {
     const printedDate = DATE.exec(parts[0]!)![0];
     endText = `${printedDate}, ${endText}`;
   }
-  let end = boundary(endText, start.year, utc8);
+  const endMatch = DATE.exec(endText.trim());
+  if (!endMatch) throw new Error(`Unreadable NTE end: ${raw}`);
+  // Resolve bounded Nov/Dec -> Jan/Feb/Mar rollover before calendar validation
+  // so valid leap-year Feb 29 ends validate against start.year + 1.
+  const rolledYear = !endMatch[3] && start.month >= 10 && monthIndex(endMatch[1]!) <= 2;
+  const end = boundary(endText, rolledYear ? start.year + 1 : start.year, utc8);
   if (!end) throw new Error(`Unreadable NTE end: ${raw}`);
-  // Allow a single-year Nov/Dec -> Jan/Feb/Mar rollover only when the end
-  // omits its year, stays within 120 days, and yields a valid date.
-  if (end.at <= start.at) {
-    if (!end.explicitYear && start.month >= 10 && end.month <= 2) {
-      const rolled = boundary(endText, start.year + 1, utc8);
-      if (rolled && Date.parse(rolled.at) > Date.parse(start.at) && Date.parse(rolled.at) - Date.parse(start.at) <= 120 * 86_400_000) {
-        end = rolled;
-      }
-    }
-    if (end.at <= start.at) throw new Error(`Reversed/ambiguous NTE period: ${raw}`);
+  if (end.at <= start.at || (rolledYear && Date.parse(end.at) - Date.parse(start.at) > 120 * 86_400_000)) {
+    throw new Error(`Reversed/ambiguous NTE period: ${raw}`);
   }
   return { start, end };
 }
@@ -258,8 +261,13 @@ export function parseNteSteamNews(raw: string, ctx: ParseContext): GachaEvent[] 
     }
     const score = (c: Candidate) => (c.event.startPrecision === "exact" ? 2 : 0)
       + (c.event.endPrecision === "exact" ? 1 : 0);
-    if (score(next) > score(old) || (score(next) === score(old) &&
-      (Number(next.standalone) > Number(old.standalone) || (next.standalone === old.standalone && next.date > old.date)))) kept[i] = next;
+    const nextWins = score(next) > score(old) || (score(next) === score(old) &&
+      (Number(next.standalone) > Number(old.standalone) || (next.standalone === old.standalone && next.date > old.date)));
+    const winner = nextWins ? next : old;
+    const loser = nextWins ? old : next;
+    kept[i] = !winner.event.recognitionSubjects && loser.event.recognitionSubjects
+      ? { ...winner, event: { ...winner.event, recognitionSubjects: loser.event.recognitionSubjects } }
+      : winner;
   }
   return kept.map((c) => c.event).sort((a, b) => a.id.localeCompare(b.id));
 }

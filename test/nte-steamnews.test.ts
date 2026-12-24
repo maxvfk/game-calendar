@@ -74,12 +74,22 @@ describe("NTE date and duplicate safety", () => {
       start: { at: "2026-12-29T00:00:00.000Z", precision: "day", year: 2026 },
       end: { at: "2027-01-03T00:00:00.000Z", precision: "day", year: 2027 },
     });
+    expect(parseNtePeriod("Dec 23 – Feb 29", 2027)).toMatchObject({
+      start: { at: "2027-12-23T00:00:00.000Z", precision: "day", year: 2027 },
+      end: { at: "2028-02-29T00:00:00.000Z", precision: "day", year: 2028 },
+    });
+    expect(() => parseNtePeriod("Dec 23 – Feb 29", 2028)).toThrow("Invalid NTE date");
     expect(parseNtePeriod("Dec 23 – Jan 13")).toBeNull();
     for (const bad of [
       "December 29, 2026 – January 3, 2026",
+      "Dec 29, 2026 – Jan 3,2026",
+      "Dec 29, 2026 – Jan 3, 1999",
+      "Dec 29, 2026 – Jan 3, 20265",
+      "Dec 23 – Jan 123",
       "September 30 – September 9",
       "May 10 – April 2",
       "October 15 – January 15",
+      "Dec 31 – Apr 1",
       "December 1 – April 15",
       "December 1 – November 30",
       "November 1 – March 31",
@@ -169,6 +179,7 @@ describe("NTE Version 1.6 cross-year notice format", () => {
       id: "nte:theory-of-fluidity:2026-12-23", type: "banner",
       startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
       endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact", provenanceStatus: "official",
+      recognitionSubjects: ["Nitsa"],
     });
     expect(by("Theory of Fluidity").sourceUrl).toContain("1852363463754193");
 
@@ -195,12 +206,16 @@ describe("NTE Version 1.6 cross-year notice format", () => {
       startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
       endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
     });
-    for (const title of ["Anomaly Rumble", "Shadows of the Past"]) {
-      expect(by(title)).toMatchObject({
-        type: "other", startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
-        endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
-      });
-    }
+    expect(by("Anomaly Rumble")).toMatchObject({
+      id: "nte:anomaly-rumble:2026-12-23", type: "other",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
+    expect(by("Shadows of the Past")).toMatchObject({
+      id: "nte:shadows-of-the-past:2026-12-23", type: "other",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
     expect(by("Zero's Companion")).toMatchObject({
       id: "nte:zeros-companion:2026-12-30", type: "other",
       startsAt: "2026-12-30T21:00:00.000Z", startPrecision: "exact",
@@ -223,10 +238,15 @@ describe("NTE Version 1.6 cross-year notice format", () => {
     });
   });
 
-  test("notice-only Theory of Fluidity extracts Nitsa without 'the'", () => {
-    const notice = JSON.parse(raw16).appnews.newsitems.find((p: { gid: string }) => p.gid === "1852363463750422");
-    const parsed = nteSteamNewsParser.parse(JSON.stringify({ appnews: { appid: 4508340, newsitems: [notice] } }), ctx16);
-    expect(parsed.find((e) => e.title === "Theory of Fluidity")?.recognitionSubjects).toEqual(["Nitsa"]);
+  test("Theory of Fluidity retains Nitsa recognitionSubjects in both post orders", () => {
+    const parsedFeed = JSON.parse(raw16);
+    const reversed = JSON.stringify({
+      appnews: { appid: 4508340, newsitems: [...parsedFeed.appnews.newsitems].reverse() },
+    });
+    expect(nteSteamNewsParser.parse(reversed, ctx16).find((e) => e.title === "Theory of Fluidity")).toMatchObject({
+      recognitionSubjects: ["Nitsa"],
+      sourceUrl: expect.stringContaining("1852363463754193"),
+    });
   });
 
   test("excludes permanent story, outfits, shop discounts, and vehicles", () => {
