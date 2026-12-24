@@ -261,13 +261,8 @@ export function parseNteSteamNews(raw: string, ctx: ParseContext): GachaEvent[] 
     }
     const score = (c: Candidate) => (c.event.startPrecision === "exact" ? 2 : 0)
       + (c.event.endPrecision === "exact" ? 1 : 0);
-    const nextWins = score(next) > score(old) || (score(next) === score(old) &&
-      (Number(next.standalone) > Number(old.standalone) || (next.standalone === old.standalone && next.date > old.date)));
-    const winner = nextWins ? next : old;
-    const loser = nextWins ? old : next;
-    kept[i] = !winner.event.recognitionSubjects && loser.event.recognitionSubjects
-      ? { ...winner, event: { ...winner.event, recognitionSubjects: loser.event.recognitionSubjects } }
-      : winner;
+    if (score(next) > score(old) || (score(next) === score(old) &&
+      (Number(next.standalone) > Number(old.standalone) || (next.standalone === old.standalone && next.date > old.date)))) kept[i] = next;
   }
   return kept.map((c) => c.event).sort((a, b) => a.id.localeCompare(b.id));
 }

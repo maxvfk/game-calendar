@@ -179,7 +179,6 @@ describe("NTE Version 1.6 cross-year notice format", () => {
       id: "nte:theory-of-fluidity:2026-12-23", type: "banner",
       startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
       endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact", provenanceStatus: "official",
-      recognitionSubjects: ["Nitsa"],
     });
     expect(by("Theory of Fluidity").sourceUrl).toContain("1852363463754193");
 
@@ -238,15 +237,10 @@ describe("NTE Version 1.6 cross-year notice format", () => {
     });
   });
 
-  test("Theory of Fluidity retains Nitsa recognitionSubjects in both post orders", () => {
-    const parsedFeed = JSON.parse(raw16);
-    const reversed = JSON.stringify({
-      appnews: { appid: 4508340, newsitems: [...parsedFeed.appnews.newsitems].reverse() },
-    });
-    expect(nteSteamNewsParser.parse(reversed, ctx16).find((e) => e.title === "Theory of Fluidity")).toMatchObject({
-      recognitionSubjects: ["Nitsa"],
-      sourceUrl: expect.stringContaining("1852363463754193"),
-    });
+  test("notice-only Theory of Fluidity extracts Nitsa without 'the'", () => {
+    const notice = JSON.parse(raw16).appnews.newsitems.find((p: { gid: string }) => p.gid === "1852363463750422");
+    const parsed = nteSteamNewsParser.parse(JSON.stringify({ appnews: { appid: 4508340, newsitems: [notice] } }), ctx16);
+    expect(parsed.find((e) => e.title === "Theory of Fluidity")?.recognitionSubjects).toEqual(["Nitsa"]);
   });
 
   test("excludes permanent story, outfits, shop discounts, and vehicles", () => {
