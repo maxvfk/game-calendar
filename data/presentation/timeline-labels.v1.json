@@ -1761,10 +1761,9 @@
     },
     {
       "eventId": "nte:beyond-the-rails-dec-31:2026-12-31",
-      "fingerprint": "sha256:17a66bf8591f754843bb0d299cfd6180e97c341e65eb5779758385ba19bc5756",
+      "fingerprint": "sha256:da4543afd15d6eb0f14be6b197c0c2c58de6ea52ec8864baa73fa929ab90a420",
       "rulesVersion": "v1",
-      "decision": "keep_original",
-      "reason": "The mode name and the date suffix already distinguish this projected cycle, and the input does not support a better label."
+      "decision": "keep_original"
     },
     {
       "eventId": "zzz:snap-tracking-hot-topics:2027-01-01",
@@ -2217,6 +2216,56 @@
     {
       "eventId": "wuwa:beyond-the-waves-sierra-buffalo:2027-01-21",
       "fingerprint": "sha256:aac4b8647b851f8e32ad414ac15299a9466db2c7648795a02de63af60b071081",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:gift-of-odyssey:2026-12-23",
+      "fingerprint": "sha256:8671c551b5464186653008f3f0b1ffbe58375dd2366bdbe4663dc6f7f68b4a6f",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:en-nah-arcadia-symphony:2026-12-23",
+      "fingerprint": "sha256:9cb53078620d4de5589cb986fdc1029307db2b4c659a16dfefcee7b11beaeda7",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:version-4-8-nameless-honor:2026-12-23",
+      "fingerprint": "sha256:241d511552efd14f21ca8f73fb9d86cf1416b8ed9be4988a232e093b25747c77",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:apocalyptic-shadow-militant-celestial:2026-12-28",
+      "fingerprint": "sha256:a05e924d5cf1c056c22af81fe9153d88527d40085c1f5faa63b7b8000553cf86",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:pure-fiction-painted-mortal-realm:2027-01-11",
+      "fingerprint": "sha256:495ff00f4a2e411a01e9d66eb4831e0648673c35f84d21fbbb0274dde88925f8",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:containment-starts-with-a-roll:2027-01-13",
+      "fingerprint": "sha256:9b2edca135189278504e9732a975f110a329f0d5a237bcb6689d236f67e2ad1b",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:ready-to-move-out:2027-01-20",
+      "fingerprint": "sha256:29da1d7ded3b24e968468d6ab523c36ab7ebf02de148684c35fd1ddc24f42bf1",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Version 5.0 Relics Early Access + Extra Trailblaze Power ×120 Daily",
+      "reason": "Summary explicitly offers early access to Version 5.0 Relics and extra Trailblaze Power ×120 daily, which is clearer and more actionable than the opaque event title."
+    },
+    {
+      "eventId": "hsr:memory-of-chaos-lotus-of-afterlife:2027-01-25",
+      "fingerprint": "sha256:e702fb1e59f46c73de79bcdd5a638c1f58247f074bbdde1959675742efb938ab",
       "rulesVersion": "v1",
       "decision": "keep_original"
     }
