@@ -2,12 +2,12 @@
   "contentKind": "json",
   "sourceId": "zzz-zenlessgg-banners",
   "url": "https://zenless.gg/news/updates/feed/",
-  "contentHash": "425a72ffb8b28ecfd208e18d9ed8cbb6add3da74d2a0db38220fd34d42ed21d2",
+  "contentHash": "73f684a4f1137b61d6ebed7ee5998f6f4bc5996b84c7f292e16fa158584b31df",
   "bytes": 17753,
-  "etag": "W/\"c9313898a88f01b217c875357a0df56b\"",
-  "lastModified": "Thu, 10 Dec 2026 01:00:00 GMT",
-  "contentChangedAt": "2026-12-19T10:53:35.284Z",
-  "lastConfirmedAt": "2026-12-24T12:38:37.678Z",
+  "etag": "W/\"174237e8a0276ffa40eec5eb43e4db39\"",
+  "lastModified": "Wed, 23 Dec 2026 01:00:00 GMT",
+  "contentChangedAt": "2026-12-24T22:03:48.113Z",
+  "lastConfirmedAt": "2026-12-24T22:03:48.113Z",
   "eventCount": 16,
   "charset": "utf-8"
 }
