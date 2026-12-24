@@ -415,6 +415,38 @@
       "provenanceStatus": "official",
       "confidence": 1,
       "reviewedAt": "2026-12-13T15:37:00.000Z"
+    },
+    {
+      "id": "hsr:intersecting-melodies:2026-12-23",
+      "title": "Intersecting Melodies",
+      "type": "login",
+      "summary": "Log in during Version 4.8 through the end of Version 5.0 to claim the limited 5-star collaboration character Astra Yao (Harmony: Quantum) and Lv. 60 build materials. Version 5.0 end date is not yet announced.",
+      "startsAt": "2026-12-23T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": null,
+      "endPrecision": "unknown",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1498.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-24T16:15:35.543Z"
+    },
+    {
+      "id": "hsr:version-4-8-nameless-honor:2026-12-23",
+      "title": "Version 4.8 Nameless Honor",
+      "type": "other",
+      "summary": "Version 4.8 Battle Pass. In-game purchase of Nameless Glory, Nameless Medal, and Honor Badge closes 2027/02/01 02:59 global (Jan 31 18:59 UTC); webpage top-up center purchase closes 2027/01/31 03:59 global (Jan 30 19:59 UTC). Missions and reward claims remain open until 2027/02/01 03:59 global (Jan 31 19:59 UTC).",
+      "startsAt": "2026-12-23T00:00:00.000Z",
+      "startPrecision": "day",
+      "endsAt": "2027-01-31T19:59:00.000Z",
+      "endPrecision": "exact",
+      "regionScoped": false,
+      "regionEnds": null,
+      "sourceUrl": "https://github.com/KQM-git/HSRNews/blob/master/archive/1491.md",
+      "provenanceStatus": "official",
+      "confidence": 1,
+      "reviewedAt": "2026-12-24T16:15:35.543Z"
     }
   ]
 }

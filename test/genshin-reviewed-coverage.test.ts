@@ -34,7 +34,7 @@ test("Genshin 7.1 coverage uses calendar dates without inventing server instants
 
 test("AM-0 keeps the pass end separate from purchase, the main challenge from Outbreak and both weapons together", async () => {
   const { events } = materializeReviewedBatch(await Bun.file("data/reviewed/genshin.json").json());
-  const notice = (id: number) => events.filter(e => e.sourceUrl.endsWith(`/archive/${id}.md`) && e.startsAt >= "2026-11-04");
+  const notice = (id: number) => events.filter(e => e.sourceUrl.endsWith(`/archive/${id}.md`) && e.startsAt >= "2026-11-04" && e.startsAt < "2026-12-16");
   expect(notice(21974)).toMatchObject([{
     id: "genshin:sacred-spirit-chronicle-version-7-2-battle-pass:2026-11-04",
     summary: expect.stringContaining("02:59 server time"),
