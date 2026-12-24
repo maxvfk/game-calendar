@@ -636,11 +636,27 @@ To ensure that all Travelers have the best-possible Genshin Impact experience, o
 
 〓Known Issues〓
 
-- After the Version 7.3 update, the duration of the ending animation when the character "Mitya" performs a special Charged Attack would be abnormal. This issue will be fixed in a future update.
+After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
 
-- Currently, under certain circumstances, the "Celestia" model can appear abnormally in certain areas, such as the "Serenitea Pot," "Zapolyarny Palace," and "Spiral Abyss," after completing the Version 7.3 Archon Quest "The World She Loves." This issue will be fixed in a future update.
+〓<t class="t_gl" contenteditable="false">2026/12/24 16:15</t> Update Details〓
 
-- After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
+- Fixes an issue whereby, under certain circumstances, the path could be unexpectedly blocked during the "Pursue Drogin" objective of the World Quest "Beasts in a Cage," preventing further quest progress.
+
+If you encounter this issue, first enable Focused Experience Mode for the Archon Quest "To a Dawn Unstained" or "The World She Loves." Then enable Focused Experience Mode for the World Quest "Beasts in a Cage" and try to continue the quest. If you still cannot proceed, completing the Archon Quest "The World She Loves" will allow you to resume the World Quest.
+
+- Reduces the DMG dealt to characters by certain skills of the enemy "Matrix of Eternally Transcendent Algorithms."
+
+- Reduces the combat difficulty of the Trounce Domain "Wandering Tide of the Loneborn" in Co-Op Mode.
+
+- Fixes an issue whereby, under certain circumstances, the model of Celestia could appear in unintended locations, such as the Serenitea Pot, Zapolyarny Palace, and the Spiral Abyss after players completed the Archon Quest "The World She Loves."
+
+- Fixes an issue whereby, after the Version 7.3 update, the ending animation for Mitya's special Charged Attack had an incorrect duration.
+
+- Fixes errors in the English, Indonesian, and Italian versions whereby some lines of quest dialogue used incorrect forms of address or personal pronouns.
+
+- Fixes an issue whereby, in certain Miliastra Wonderland stages with more than 8 players, the game could incorrectly determine whether some enemies should enter combat.
+
+Travelers affected by the above issues can log out via the Paimon Menu by selecting "Exit to Login Interface" and close the game, then log in again to resolve the issues.
 
 〓<t class="t_gl" contenteditable="false">2026/12/18 11:50</t> Update Details〓
 

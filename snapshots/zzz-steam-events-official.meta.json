@@ -2,12 +2,12 @@
   "contentKind": "xml",
   "sourceId": "zzz-steam-events-official",
   "url": "https://steamcommunity.com/games/4162040/rss/",
-  "contentHash": "8ca0cb406f7806ee03975b554b42440e1a72b06f3bf2fb8ee0b33447c0b529c4",
+  "contentHash": "1dab7bdd97422ed5dd7d441f90b3591c5c2d7f3fc980dc2ca544f1310faf59dc",
   "bytes": 134259,
   "etag": null,
-  "lastModified": "Wed, 23 Dec 2026 21:58:00 GMT",
-  "contentChangedAt": "2026-12-23T21:59:44.001Z",
-  "lastConfirmedAt": "2026-12-23T21:59:44.001Z",
+  "lastModified": "Thu, 24 Dec 2026 12:38:00 GMT",
+  "contentChangedAt": "2026-12-24T12:38:37.818Z",
+  "lastConfirmedAt": "2026-12-24T12:38:37.818Z",
   "eventCount": 45,
   "charset": "utf-8"
 }

@@ -444,6 +444,12 @@ To provide a better gaming experience, the Crew will constantly make adjustments
 
 ### Game Updates and Improvements Overview
 
+■2026/12/24
+
+- Fixes an issue where the game screen abnormally turned black when entering the map "ASC Center" through a shuttle under specific circumstances.
+
+- Fixes an issue where the game abnormally closed when using certain graphics settings on some Android devices.
+
 ■2026/12/23
 
 - Fixes an issue where, when using certain mobile devices, some content on the "Eidolon Resonance" interface displayed abnormally under specific circumstances.
@@ -451,6 +457,22 @@ To provide a better gaming experience, the Crew will constantly make adjustments
 - Fixes an issue where, when using certain mobile devices with specific graphics settings, loading to enter the game could not proceed normally.
 
 - Fixes an issue where codes abnormally appeared in certain story dialogue text in the Trailblaze Mission "Planarcadia — Nothing Comes From Nothing."
+
+-----
+
+# [Astral Theater Vol. 4 Event Music OST Officially Released](archive/1505.md)
+## Astral Theater Vol. 4 Event Music OST Officially Released
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/17/762dbfde3e7320815fe42ef885c37050_2259805432673322282_transformed.jpg)
+
+Hello, Trailblazers!
+
+Honkai: Star Rail's new event music album, Astral Theater Vol. 4, has officially launched!
+
+The album includes 31 original tracks created by the HOYO-MiX music team for Honkai: Star Rail.
+
+We welcome all Trailblazers to have a listen.
+
+[ Check it out](https://bfan.link/ast40124we)
 
 -----
 
