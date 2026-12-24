@@ -89,7 +89,21 @@ test("HSR Version 4.8 Nameless Honor reviewed record overrides parser cleanly in
   expect(record!.summary).toContain("2027/02/01 02:59 global");
   expect(record!.summary).toContain("2027/01/31 03:59 global");
 
-  const raw = await Bun.file("snapshots/hsr-kqm-hsrnews.md").text();
+  // Pinned factual excerpt of Version 4.8 Update Details (1498) + Nameless Honor (1491)
+  // so this blocking unit test never depends on the rolling HSR snapshot.
+  const raw = [
+    '# [Version 4.8 "Traveler from the Film Reel" Update Details](archive/1498.md)',
+    "### Update and Compensation Details",
+    "Begins at 2026/12/23 06:00:00 (global). The update will take approximately 5 hours.",
+    "-----",
+    '# [Version 4.8 "Nameless Honor" Update](archive/1491.md)',
+    "### Start Date",
+    "After the Version 4.8 update — 2027/02/01 03:59:00 (global)",
+    "### Attention",
+    "- The purchase of Nameless Glory, Nameless Medal, and Honor Badge will be closed for this period at **2027/02/01 02:59:00 (global)**.",
+    "- In the webpage top-up center, the purchase deadline for Nameless Glory, Nameless Medal, and Honor Badge will be **2027/01/31 03:59:00 (global)**.",
+    "-----",
+  ].join("\n");
   const parsed = parseKqmHsrNews(raw, {
     game: "hsr",
     sourceId: "hsr-kqm-hsrnews",
