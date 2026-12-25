@@ -2,12 +2,12 @@
   "contentKind": "markdown",
   "sourceId": "hsr-kqm-hsrnews",
   "url": "https://api.github.com/repos/KQM-git/HSRNews/contents/readme.md",
-  "contentHash": "497f36cfe83621843d0e642eddb3428b1e7342d280d1d8e474ee602f744e7820",
-  "bytes": 47031,
-  "etag": "\"e7004c510f94f1f8acaf70f1a23379136ccdeaaf\"",
-  "lastModified": "Thu, 24 Dec 2026 11:44:00 GMT",
-  "contentChangedAt": "2026-12-24T12:38:38.430Z",
-  "lastConfirmedAt": "2026-12-24T22:03:48.767Z",
+  "contentHash": "b78ca3e4fce922f5432b1d281d74dc89ac96a2b836598b552e6b2a092a5532be",
+  "bytes": 47192,
+  "etag": "\"83962fb225cb55680901022e9b13801a1b863526\"",
+  "lastModified": "Fri, 25 Dec 2026 11:15:38 GMT",
+  "contentChangedAt": "2026-12-25T12:24:39.333Z",
+  "lastConfirmedAt": "2026-12-25T12:24:39.333Z",
   "eventCount": 8,
   "charset": "utf-8"
 }
