@@ -2233,7 +2233,7 @@
     },
     {
       "eventId": "hsr:version-4-8-nameless-honor:2026-12-23",
-      "fingerprint": "sha256:241d511552efd14f21ca8f73fb9d86cf1416b8ed9be4988a232e093b25747c77",
+      "fingerprint": "sha256:1dc28b520cdeba78c5fd581a87f23a2521c4d00733383d048783a414f678d70f",
       "rulesVersion": "v1",
       "decision": "keep_original"
     },
@@ -2266,6 +2266,95 @@
     {
       "eventId": "hsr:memory-of-chaos-lotus-of-afterlife:2027-01-25",
       "fingerprint": "sha256:e702fb1e59f46c73de79bcdd5a638c1f58247f074bbdde1959675742efb938ab",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:e8-q:2026-12-23",
+      "fingerprint": "sha256:cbb56e8bcbe3a6cc7a754e9dab9ce29eb7e271edb5fed935530306882e840804",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Arc: e8=Q#",
+      "reason": "Summary identifies e8=Q# as a limited S-Class Arc; the category prefix makes the item-banner identity recognizable."
+    },
+    {
+      "eventId": "nte:the-lifeline:2026-12-23",
+      "fingerprint": "sha256:e3f1ef44f5cbc9ca85ec105320026303fd47ed67279bfa9de15b5a857fcb4930",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:the-wrong-gate:2026-12-23",
+      "fingerprint": "sha256:b4adb03b7593ceca3e4215ab93b532c250c8164f54e9d01172553bb8ac2ea3bb",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Arc: The Wrong Gate",
+      "reason": "Summary identifies The Wrong Gate as a limited S-Class Arc; the category prefix makes the item-banner identity recognizable."
+    },
+    {
+      "eventId": "nte:theory-of-fluidity:2026-12-23",
+      "fingerprint": "sha256:32f0b2f1cddd20e9ccb611f41012ad2ab0f94a2e4401fa8171881de3a7cd877f",
+      "rulesVersion": "v1",
+      "decision": "needs_research",
+      "reason": "Banner title is opaque, and no summary or recognition subjects identify a featured character or item."
+    },
+    {
+      "eventId": "genshin:stygian-onslaught-version-7-3:2026-12-23",
+      "fingerprint": "sha256:4c29be74f40a9aabd01349927380a50149b048c3f593274ea09b19fad28c3989",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:circle-bounty:2026-12-23",
+      "fingerprint": "sha256:9f0cff589baefcd1d8844e4ece30603591c0cfc85a1084ac7aff4189474c8a6c",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:anomaly-rumble:2026-12-23",
+      "fingerprint": "sha256:efd71aa6f85dcd2f1d087ef8cdda8d5129605470d9055db310226a4de26498d4",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "nte:circle-gifts:2026-12-23",
+      "fingerprint": "sha256:df1a4609602147cfd87b333e58ed808b39874506826d4d107d16477ce53774c6",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "7-Day Log in: Solid Dice x10",
+      "reason": "Summary supports a clear seven-day log-in reward of Solid Dice x10."
+    },
+    {
+      "eventId": "nte:shadows-of-the-past:2026-12-23",
+      "fingerprint": "sha256:d6f1fdff39588c6edad3c5c8a47b73d8a1d6a0afd40e0b0f3071c9c08986f5c9",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "hsr:intersecting-melodies:2026-12-23",
+      "fingerprint": "sha256:23a6c8830fd74665bc2419329774aac73dfc7335b600b9d569d6bb15e84b0204",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Version 4.8–5.0 Log in: Astra Yao (Collaboration)",
+      "reason": "Summary identifies a log-in claim of the limited collaboration character Astra Yao across Versions 4.8–5.0."
+    },
+    {
+      "eventId": "nte:stamina-recharge:2026-12-28",
+      "fingerprint": "sha256:deb935889b78a5ba0eda86be6ede093412453ce8a54247b12e2acb9ca636a460",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "2x City Stamina: Hethereau Hobbies",
+      "reason": "Summary supports the 2x City Stamina benefit in Hethereau Hobbies."
+    },
+    {
+      "eventId": "nte:zeros-companion:2026-12-30",
+      "fingerprint": "sha256:cb6fcd7e0429826aec79bc8da6dfac8566d6f4d9b31816e30819a003e26d1136",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "zzz:shiyu-defense-critical-node-mar-5:2027-03-05",
+      "fingerprint": "sha256:0912c41bf08e6b05753e8b7e7b9c2c8a768bff114d7b252a29e62f84b318fc3c",
       "rulesVersion": "v1",
       "decision": "keep_original"
     }
