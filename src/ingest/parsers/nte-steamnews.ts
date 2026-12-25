@@ -31,7 +31,10 @@ const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
 // Version 1.5 notes abbreviate the month ("Nov 11 – Dec 2"); earlier notes spell it out.
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sept", "Sep", "Oct", "Nov", "Dec"];
-const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})\\b(?:(?:,\\s*|\\s+)(20\\d{2})\\b)?`, "i");
+const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})\\b(?:(?:\\s*,\\s*|\\s+)(20\\d{2})\\b)?`, "i");
+// Strict positive grammar for any suffix after "Month Day[, Year]". Anything
+// else (malformed years like ", 2026x" or "(2026)", extra digits, etc.) fails closed.
+const VALID_REST = /^(?:(?:\s*,\s*(?:at\s+)?|\s+at\s+|\s+)(?:\d{1,2}:\d{2}))?(?:\s*\((?:after (?:the )?(?:Version \d+\.\d+ )?(?:update|maintenance)|UTC\s*\+\s*8|server time)\))*\s*\.?$/i;
 type Boundary = { at: string; precision: "exact" | "day"; month: number; year: number };
 
 function monthIndex(token: string): number {
@@ -43,7 +46,7 @@ function boundary(raw: string, year: number | undefined, utc8: boolean): Boundar
   const match = DATE.exec(trimmed);
   if (!match) return null;
   const rest = trimmed.slice(match[0].length);
-  if (!match[3] && /^,?\s*\d{4,}\b/.test(rest)) throw new Error(`Invalid NTE date: ${raw}`);
+  if (!VALID_REST.test(rest)) throw new Error(`Invalid NTE date: ${raw}`);
   const y = match[3] ? Number(match[3]) : year;
   if (y === undefined) return null;
   const month = monthIndex(match[1]!);

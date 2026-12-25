@@ -83,6 +83,11 @@ describe("NTE date and duplicate safety", () => {
     for (const bad of [
       "December 29, 2026 – January 3, 2026",
       "Dec 29, 2026 – Jan 3,2026",
+      "Dec 29, 2026 – Jan 3 , 2026",
+      "Dec 29, 2026 – Jan 3 (2026)",
+      "Dec 29, 2026 – Jan 3, 2026x",
+      "Dec 29, 2026 – Jan 3, 202",
+      "Dec 29, 2026 – Jan 3 , 1999, 05:59 (UTC+8)",
       "Dec 29, 2026 – Jan 3, 1999",
       "Dec 29, 2026 – Jan 3, 20265",
       "Dec 23 – Jan 123",
