@@ -7,6 +7,7 @@ import { usesDocumentedSteamApi } from "../src/ingest/steam-api.ts";
 
 const raw = await Bun.file("fixtures/nte/steamnews-official-2026-09-22.json").text();
 const raw15 = await Bun.file("fixtures/nte/steamnews-official-2026-11-29-v1-5.json").text();
+const raw16 = await Bun.file("fixtures/nte/steamnews-official-2026-12-24-v1-6.json").text();
 const feed = JSON.parse(raw);
 const ctx = { game: "nte" as const, sourceId: "nte-steamnews-official", sourceUrl: "https://example.test/api", now: "2026-09-22T00:00:00.000Z" };
 const parse = (input = raw) => nteSteamNewsParser.parse(input, ctx);
@@ -69,8 +70,38 @@ describe("NTE date and duplicate safety", () => {
     expect(parseNtePeriod("September 9 – September 30")).toBeNull();
     expect(parseNtePeriod("September 9 (after update)", 2026)?.end).toBeNull();
     expect(parseNtePeriod("December 29, 2026, 10:00 – January 3, 2027, 05:59 (UTC+8)")?.end?.at).toBe("2027-01-02T21:59:00.000Z");
-    expect(() => parseNtePeriod("December 29 – January 3", 2026)).toThrow();
-    expect(() => parseNtePeriod("February 30 – March 3", 2026)).toThrow();
+    expect(parseNtePeriod("December 29 – January 3", 2026)).toMatchObject({
+      start: { at: "2026-12-29T00:00:00.000Z", precision: "day", year: 2026 },
+      end: { at: "2027-01-03T00:00:00.000Z", precision: "day", year: 2027 },
+    });
+    expect(parseNtePeriod("Dec 23 – Feb 29", 2027)).toMatchObject({
+      start: { at: "2027-12-23T00:00:00.000Z", precision: "day", year: 2027 },
+      end: { at: "2028-02-29T00:00:00.000Z", precision: "day", year: 2028 },
+    });
+    expect(() => parseNtePeriod("Dec 23 – Feb 29", 2028)).toThrow("Invalid NTE date");
+    expect(parseNtePeriod("Dec 23 – Jan 13")).toBeNull();
+    for (const bad of [
+      "December 29, 2026 – January 3, 2026",
+      "Dec 29, 2026 – Jan 3,2026",
+      "Dec 29, 2026 – Jan 3 , 2026",
+      "Dec 29, 2026 – Jan 3 (2026)",
+      "Dec 29, 2026 – Jan 3, 2026x",
+      "Dec 29, 2026 – Jan 3, 202",
+      "Dec 29, 2026 – Jan 3 , 1999, 05:59 (UTC+8)",
+      "Dec 29, 2026 – Jan 3, 1999",
+      "Dec 29, 2026 – Jan 3, 20265",
+      "Dec 23 – Jan 123",
+      "September 30 – September 9",
+      "May 10 – April 2",
+      "October 15 – January 15",
+      "Dec 31 – Apr 1",
+      "December 1 – April 15",
+      "December 1 – November 30",
+      "November 1 – March 31",
+      "February 30 – March 3",
+    ]) {
+      expect(() => parseNtePeriod(bad, 2026)).toThrow();
+    }
     expect(parse(single("[p]Duration: September 9 – September 30[/p]"))).toEqual([]);
   });
   test("two official exact ends that disagree fail, independent of order", () => {
@@ -137,5 +168,95 @@ describe("NTE Version 1.5 notice format", () => {
   test("patch notes that yield no dated limited content fail loudly", () => {
     const notes = single('[p]● New Event "Test" Limited-Time Event[/p][p]Starts: soon[/p]', 'Version 9.9 "Test" Patch Notes');
     expect(() => parse(notes)).toThrow("NTE patch notes yielded no dated limited content");
+  });
+});
+
+// Version 1.6 Update Notice prints "Dec 23, 2026" in Maintenance & Compensation
+// and then omits the year on Jan/Feb 2027 ends across New Year.
+describe("NTE Version 1.6 cross-year notice format", () => {
+  const ctx16 = { ...ctx, now: "2026-12-24T00:00:00.000Z" };
+  const events16 = nteSteamNewsParser.parse(raw16, ctx16);
+  const by = (title: string) => events16.find((e) => e.title === title)!;
+
+  test("extracts all 11 Version 1.6 events with bounded year rollover", () => {
+    expect(events16).toHaveLength(11);
+    expect(by("Theory of Fluidity")).toMatchObject({
+      id: "nte:theory-of-fluidity:2026-12-23", type: "banner",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact", provenanceStatus: "official",
+    });
+    expect(by("Theory of Fluidity").sourceUrl).toContain("1852363463754193");
+
+    expect(by("e8=Q#")).toMatchObject({
+      id: "nte:e8-q:2026-12-23", type: "banner",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact",
+      recognitionSubjects: ["e8=Q#"],
+    });
+    expect(by("The Lifeline")).toMatchObject({
+      id: "nte:the-lifeline:2026-12-23", type: "banner",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact",
+      recognitionSubjects: ["Iroi"],
+    });
+    expect(by("The Wrong Gate")).toMatchObject({
+      id: "nte:the-wrong-gate:2026-12-23", type: "banner",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-01-12T21:59:00.000Z", endPrecision: "exact",
+      recognitionSubjects: ["The Wrong Gate"],
+    });
+    expect(by("Circle Gifts")).toMatchObject({
+      id: "nte:circle-gifts:2026-12-23", type: "login",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
+    expect(by("Anomaly Rumble")).toMatchObject({
+      id: "nte:anomaly-rumble:2026-12-23", type: "other",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
+    expect(by("Shadows of the Past")).toMatchObject({
+      id: "nte:shadows-of-the-past:2026-12-23", type: "other",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
+    expect(by("Zero's Companion")).toMatchObject({
+      id: "nte:zeros-companion:2026-12-30", type: "other",
+      startsAt: "2026-12-30T21:00:00.000Z", startPrecision: "exact",
+      endsAt: "2027-02-02T21:59:00.000Z", endPrecision: "exact",
+    });
+    expect(by("Stamina Recharge")).toMatchObject({
+      id: "nte:stamina-recharge:2026-12-28", type: "other",
+      startsAt: "2026-12-28T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-01-11T00:00:00.000Z", endPrecision: "day",
+    });
+    expect(by("Circle Bounty")).toMatchObject({
+      id: "nte:circle-bounty:2026-12-23", type: "other",
+      startsAt: "2026-12-23T00:00:00.000Z", startPrecision: "day",
+      endsAt: "2027-02-02T15:59:00.000Z", endPrecision: "exact",
+    });
+    expect(events16.find((e) => e.type === "maintenance")).toMatchObject({
+      id: "nte:version-1-6-crimson-vows-and-final-bows-update-notice:2026-12-22",
+      startsAt: "2026-12-22T22:00:00.000Z", startPrecision: "exact",
+      endsAt: "2026-12-23T03:00:00.000Z", endPrecision: "exact",
+    });
+  });
+
+  test("notice-only Theory of Fluidity extracts Nitsa without 'the'", () => {
+    const notice = JSON.parse(raw16).appnews.newsitems.find((p: { gid: string }) => p.gid === "1852363463750422");
+    const parsed = nteSteamNewsParser.parse(JSON.stringify({ appnews: { appid: 4508340, newsitems: [notice] } }), ctx16);
+    expect(parsed.find((e) => e.title === "Theory of Fluidity")?.recognitionSubjects).toEqual(["Nitsa"]);
+  });
+
+  test("excludes permanent story, outfits, shop discounts, and vehicles", () => {
+    expect(events16.some((e) => /Stillwater Reverie|Snowfall's Hush|Indigo Moon|Tender Thoughts|Carnival Night|City Hangouts|Home Time|Inquisitor|Novus SW01 RS|Camp & Roam/i.test(e.title))).toBe(false);
+  });
+
+  test("merges cleanly with reviewed NTE records", async () => {
+    const reviewed = materializeReviewedBatch(await Bun.file("data/reviewed/nte.json").json()).events;
+    expect(mergeEvents([reviewed, events16]).conflicts).toEqual([]);
+    const combined = mergeEvents([reviewed, [...events, ...events16]]);
+    expect(combined.conflicts).toHaveLength(1);
+    expect(combined.conflicts[0]).toMatchObject({ field: "endsAt", deltaHours: 24, kept: { title: "Circle Bounty", sourceId: "reviewed-nte" } });
   });
 });
