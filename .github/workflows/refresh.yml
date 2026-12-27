@@ -175,7 +175,7 @@ jobs:
             failed=1
           fi
           if [ "$TURNOVER_REPORT_FAILED" = "true" ] || [ "$TURNOVER_ISSUE_OUTCOME" = "failure" ]; then
-            echo "::error::Turnover continuity diagnostic delivery failed (reportFailed=$TURNOVER_REPORT_FAILED, issueOutcome=$TURNOVER_ISSUE_OUTCOME). Refresh and CI dispatch still ran; verify Pages deployment separately and inspect logs or replay the uploaded turnover artifact."
+            echo "::error::Turnover continuity diagnostic delivery failed (reportFailed=$TURNOVER_REPORT_FAILED, issueOutcome=$TURNOVER_ISSUE_OUTCOME). Refresh completed. Verify CI dispatch and Pages deployment separately, and inspect logs or replay the uploaded turnover artifact."
             failed=1
           fi
           if [ "$failed" != "0" ]; then

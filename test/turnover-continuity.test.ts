@@ -13,7 +13,11 @@ import {
   type RefreshSummary,
   type RobotsGate,
 } from "../scripts/refresh-sources.ts";
-import { runTurnoverIssueCli } from "../scripts/turnover-continuity-issue.ts";
+import {
+  buildListBotCommentsArgs,
+  createGhTurnoverClient,
+  runTurnoverIssueCli,
+} from "../scripts/turnover-continuity-issue.ts";
 import { adapterById } from "../src/ingest/adapters/index.ts";
 import type { Adapter } from "../src/ingest/adapters/types.ts";
 import { SnapshotStore } from "../src/ingest/snapshots.ts";
@@ -1679,5 +1683,38 @@ describe("B1 — durable turnover continuity issue planner and workflow wiring",
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+
+  test("F05: createGhTurnoverClient.listBotComments passes explicit --method GET and filters bot comments", () => {
+    const seenArgs: string[][] = [];
+    const ghClient = createGhTurnoverClient((args) => {
+      seenArgs.push(args);
+      return JSON.stringify([
+        [
+          { body: "human note", user: { login: "maxvfk" } },
+          { body: "<!-- turnover-continuity-comment-keys: [\"k1\"] -->\nbot page 1", user: { login: "github-actions[bot]" } },
+        ],
+        [
+          { body: "bot page 2", user: { login: "github-actions[bot]" } },
+        ],
+      ]);
+    });
+    const args = buildListBotCommentsArgs(42);
+    expect(args).toEqual([
+      "api",
+      "--method",
+      "GET",
+      "--paginate",
+      "--slurp",
+      "repos/{owner}/{repo}/issues/42/comments",
+      "-f",
+      "per_page=100",
+    ]);
+    const comments = ghClient.listBotComments!(42);
+    expect(seenArgs).toEqual([args]);
+    expect(comments).toEqual([
+      "<!-- turnover-continuity-comment-keys: [\"k1\"] -->\nbot page 1",
+      "bot page 2",
+    ]);
   });
 });

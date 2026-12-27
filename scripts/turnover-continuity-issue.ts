@@ -80,56 +80,68 @@ function findOpenIssue(): OpenIssue | null {
     : { number: issue.number, body: issue.body ?? "" };
 }
 
-const client: TurnoverIssueClient = {
-  create(title, body) {
-    gh([
-      "label",
-      "create",
-      TURNOVER_ISSUE_LABEL,
-      "--color",
-      "D93F0B",
-      "--force",
-      "--description",
-      "Managed by refresh.yml: report-only turnover continuity findings (close manually)",
-    ]);
-    return gh(
-      [
-        "issue",
+export function buildListBotCommentsArgs(number: number): string[] {
+  return [
+    "api",
+    "--method",
+    "GET",
+    "--paginate",
+    "--slurp",
+    `repos/{owner}/{repo}/issues/${number}/comments`,
+    "-f",
+    "per_page=100",
+  ];
+}
+
+export function createGhTurnoverClient(
+  runGh: (args: string[], input?: string) => string = gh,
+): TurnoverIssueClient {
+  return {
+    create(title, body) {
+      runGh([
+        "label",
         "create",
-        "--title",
-        title,
-        "--label",
         TURNOVER_ISSUE_LABEL,
-        "--body-file",
-        "-",
-      ],
-      body,
-    ).trim();
-  },
-  edit(number, body) {
-    gh(["issue", "edit", String(number), "--body-file", "-"], body);
-  },
-  comment(number, body) {
-    gh(["issue", "comment", String(number), "--body-file", "-"], body);
-  },
-  listBotComments(number) {
-    const raw = gh([
-      "api",
-      "--paginate",
-      "--slurp",
-      `repos/{owner}/{repo}/issues/${number}/comments`,
-      "-f",
-      "per_page=100",
-    ]);
-    const pages = JSON.parse(raw) as Array<
-      Array<{ body: string | null; user: { login: string } | null }>
-    >;
-    return pages
-      .flat()
-      .filter((c) => c.user?.login === BOT_LOGIN)
-      .map((c) => c.body ?? "");
-  },
-};
+        "--color",
+        "D93F0B",
+        "--force",
+        "--description",
+        "Managed by refresh.yml: report-only turnover continuity findings (close manually)",
+      ]);
+      return runGh(
+        [
+          "issue",
+          "create",
+          "--title",
+          title,
+          "--label",
+          TURNOVER_ISSUE_LABEL,
+          "--body-file",
+          "-",
+        ],
+        body,
+      ).trim();
+    },
+    edit(number, body) {
+      runGh(["issue", "edit", String(number), "--body-file", "-"], body);
+    },
+    comment(number, body) {
+      runGh(["issue", "comment", String(number), "--body-file", "-"], body);
+    },
+    listBotComments(number) {
+      const raw = runGh(buildListBotCommentsArgs(number));
+      const pages = JSON.parse(raw) as Array<
+        Array<{ body: string | null; user: { login: string } | null }>
+      >;
+      return pages
+        .flat()
+        .filter((c) => c.user?.login === BOT_LOGIN)
+        .map((c) => c.body ?? "");
+    },
+  };
+}
+
+const client: TurnoverIssueClient = createGhTurnoverClient();
 
 function sanitizeSingleLine(text: string): string {
   return text.replace(/[\r\n]+/g, " ").trim();
