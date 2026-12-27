@@ -1,6 +1,6 @@
 # AM-2P — Report-Only Shadow Validator & Harness
 
-- **Status:** In review (PR #222). **AM-2B remains locked.** Nothing in AM-2P authorizes production integration or autonomous publication.
+- **Status:** Merged ([PR #222](https://github.com/maxvfk/game-calendar/pull/222), `33d1f30`; retry-reservation hardening `F09` in [PR #237](https://github.com/maxvfk/game-calendar/pull/237)). **AM-2B remains locked.** Nothing in AM-2P authorizes production integration or autonomous publication.
 - **Risk class:** **High** under [DEVELOPMENT-WORKFLOW.md](../DEVELOPMENT-WORKFLOW.md) (date extraction, timezone/server-day semantics, event-ID derivation, untrusted evidence handling).
 - **Design review record (P1):** Per operator decision (2026-12-13), the independent High-risk review on PR #222 (`#issuecomment-7678361426`) is accepted as the design review for AM-2P, and the invariants below reflect the exact verified contract.
 

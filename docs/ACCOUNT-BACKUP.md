@@ -7,16 +7,32 @@ documents the move to v3 with Daily Passes, validation of the first encrypted
 pair and an isolated PostgreSQL 17 restore. The recorded public revision is
 `8adad6d`. **Do not revert to the v2 pin `b5d46b5` on a v3 database.**
 
-Use the [Daily Passes recovery contract](tasks/DAILY-PASSES.md),
+Use the [Daily Passes recovery contract](tasks/DAILY-PASSES.md#pass-1b-implementation-notes-2026-11-17)
+(including the separate `...:passes:` local journal outside the generic Sync outbox),
 [v3-aware production tool](../scripts/czn-cutover/production.ts) and
 [isolated drill](../scripts/czn-cutover/local-drill.ts). Verify the authorized
 revision and current private instructions before any privileged action. The
 older v1 CLI examples and v2 transition below are historical. The
 [exclusions](#exclusions) still matter, particularly Auth and unsent local work.
 
+**Operator v3 quick-reference (privileged — never run by an unassisted agent):**
+
+- Run `scripts/czn-cutover/production.ts` only from a local checkout path **without spaces or `%`** (known non-blocking `git -C <URL pathname>` limitation).
+- Keep `supabase/daily-passes/20261112120000_daily_pass_ops.sql` bytes untouched (including line 1 `"Not installed in production"`), as the v3 contract hashes exact file bytes.
+- Validate a downloaded encrypted v3 pair locally (read-only, operator-held `age` identity; adjacent `.manifest.json` is verified automatically):
+  ```bash
+  bun scripts/czn-cutover/production.ts validate --project-ref vzzudezdigjwbwfejlsg --snapshot <pair.snapshot.age> --identity <AGE-IDENTITY-PATH>
+  ```
+- Emergency Daily Passes write-stop (preserves v3 backups and recovery):
+  ```sql
+  revoke execute on function public.daily_pass_apply(uuid, jsonb) from authenticated;
+  ```
+- For operational incident triage and agent stop-points, see [MAINTENANCE.md](MAINTENANCE.md#7-account-sync-daily-passes--private-v3-backup).
+
 The original drill does not establish current backup freshness or alert delivery.
 See [maintenance readiness](tasks/AUTONOMOUS-MAINTENANCE.md#readiness-criteria)
-for the private verification required before transition.
+and [AM-3B results](evidence/am-3b-results.md#5-private-v3-recovery--personal-data-isolation)
+for the private verification recorded before transition.
 
 ## Historical S6a implementation (2026-10-07)
 
