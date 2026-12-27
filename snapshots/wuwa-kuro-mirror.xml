@@ -4,7 +4,7 @@
     <link href="https://wutheringwaves.kurogames.com/en/main/news/" rel="alternate" type="text/html"/>
     <link href="https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/articles_latest.xml" rel="self" type="application/atom+xml"/>
     <id>urn:wutheringwaves:feed</id>
-    <updated>2026-12-22T16:25:52+00:00</updated>
+    <updated>2026-12-22T16:30:53+00:00</updated>
     <subtitle>Latest articles from Wuthering Waves</subtitle>
     <icon>https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/logo.png</icon>
     <logo>https://raw.githubusercontent.com/TheLovinator1/wutheringwaves/refs/heads/master/logo.png</logo>
@@ -16,6 +16,22 @@
         <uri>https://wutheringwaves.kurogames.com</uri>
     </author>
     
+                <entry>
+                    <id>urn:article:6071</id>
+                    <title>Post-Lament Anthropocene: Enemies—Satoris</title>
+                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/6071" rel="alternate" type="text/html"/>
+                    <content type="html"><![CDATA[<p>The mightiest Goldrunner, who chose to shoulder it all.</p>
+<p><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/92skje3yxkc9md148h-1798006446708.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/64kxfts3o1keqnql6s-1798006459940.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/sw5uyzcmhsigummwf1-1798006478888.gif" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/5bpbnb1eh555fno666-1798006497519.gif" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/kuq8zomkrv22j5a3xu-1798006513598.jpg" /><img alt="" src="https://hw-media-cdn-mingchao.kurogame.com/object/1797955200000/sj6p02h0wbh62dyddb-1798006529462.gif" /></p>]]></content>
+                    <published>2026-12-22T16:30:53+00:00</published>
+                    <updated>2026-12-22T16:30:53+00:00</updated>
+                    <category term="Notice"/>
+                    <author>
+                        <name>Wuthering Waves</name>
+                        <email>wutheringwaves_ensupport@kurogames.com</email>
+                        <uri>https://wutheringwaves.kurogames.com</uri>
+                    </author>
+                </entry>
+        
                 <entry>
                     <id>urn:article:6070</id>
                     <title>Post-Lament Anthropocene: Enemies—Polemos</title>
@@ -1395,24 +1411,6 @@
 <p><em>When you connect any other controller that supports multiple input modes to a PC, it is recommended that you set the controller to XInput mode for the best experience.</em></p>]]></content>
                     <published>2026-12-14T19:53:38+00:00</published>
                     <updated>2026-12-14T19:53:38+00:00</updated>
-                    <category term="Notice"/>
-                    <author>
-                        <name>Wuthering Waves</name>
-                        <email>wutheringwaves_ensupport@kurogames.com</email>
-                        <uri>https://wutheringwaves.kurogames.com</uri>
-                    </author>
-                </entry>
-        
-                <entry>
-                    <id>urn:article:5919</id>
-                    <title>Regarding Minimum Operating System Versions Supported for Wuthering Waves on iOS and Mac</title>
-                    <link href="https://wutheringwaves.kurogames.com/en/main/news/detail/5919" rel="alternate" type="text/html"/>
-                    <content type="html"><![CDATA[<p>Dear Rovers,</p>
-<p>In accordance with the latest policies regarding iOS and Mac, starting from Version 4.0, the minimum operating system versions supported for Wuthering Waves on these platforms will be iOS 15.0 and macOS 15.0. Lower OS versions will no longer be supported.</p>
-<p>Devices with operating system versions lower than the minimum supported version may be unable to launch Wuthering Waves. If you encounter startup errors or related issues, please update your operating system to the minimum supported version or higher.</p>
-<p>Thank you for your support. We will keep striving to bring you a better gaming experience.</p>]]></content>
-                    <published>2026-12-14T17:33:31+00:00</published>
-                    <updated>2026-12-14T17:33:31+00:00</updated>
                     <category term="Notice"/>
                     <author>
                         <name>Wuthering Waves</name>
