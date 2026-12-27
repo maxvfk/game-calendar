@@ -976,36 +976,6 @@ Please refer to the official event page for the detailed event rules.
 
 -----
 
-# ["A Study in Divergence" Event: Difference Check Challenge](archive/22044.md)
-## A Study in Divergence
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/0f02ca5312abd38f05d2d0142f6dcaad_8772580555059843944_transformed.jpg)
-
-〓Event Rewards〓
-
-![img](https://sdk.hoyoverse.com/upload/ann/2026/11/13/2e555056972a13c32b46d9938c1360f8_5881404011250748817_transformed.png)
-
-〓Event Duration〓
-
-<t class="t_lc" contenteditable="false">2026/12/18 10:00</t> – <t class="t_lc" contenteditable="false">2026/12/28 03:59</t>
-
-〓Eligibility〓
-
-Adventure Rank 20 or above
-
-And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
-
-※ Complete the Archon Quest Chapter VII: Act VIII "The World She Loves" and the World Quest "The Long-Failed 'Graph Adversarial Technology'" first to get the best experience from this event.
-
-〓Event Details〓
-
-● During the event, Travelers will put their observation skills to the test using a specially designed Kamera. Rotate the view and zoom in or out to examine both the 3D Intended and Divergent Scenes from different angles and spot the differences between them.
-
-● Find all 7 differences in each stage to complete the challenge and claim the corresponding rewards.
-
-● There are a total of 5 stages and a new stage will be unlocked each day for the first 5 days of the event.
-
------
-
 # [Event Wish "Darkest Night Turns to Dawn" - Boosted Drop Rate for "Frostcrown Revival" Anastasya (Cryo)!](archive/22037.md)
 ## Event Wish "Darkest Night Turns to Dawn"
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/b6853f032fb09cb2b643964c18e80467_3774562794291537879_transformed.jpg)
