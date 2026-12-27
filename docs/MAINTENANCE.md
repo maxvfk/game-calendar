@@ -83,7 +83,7 @@ game / family | publisher cursor / source URL | last checked UTC | covered throu
 
 ## 4. Refresh, LKG, Source Health & Monitoring Limits
 
-- **LKG & guards:** `scripts/refresh-sources.ts` rejects parser zeros, schema/parse errors, and steep drops (`DROP_WARNING_RATIO = 0.5`) without overwriting the last-known-good snapshot. Explicitly empty pages (`statesNoEvents: true`) are distinguished from failures.
+- **LKG & guards:** `scripts/refresh-sources.ts` rejects parser zeros and schema/parse errors without overwriting the last-known-good snapshot. Steep-drop rejection (`scripts/refresh-sources.ts:824–853`) runs two distinct rules: for ordinary sources, a drop below 50% (`DROP_WARNING_RATIO = 0.5`) triggers a live-identity check and rejects only when `live.length >= 3` and more than half (`missing > live.length * 0.5`) of still-live identities disappeared; for `zzz-zenlessgg-banners`, every fetch checks still-live regional banners and rejects if **any** (`missing > 0`) disappeared. Explicitly empty pages (`statesNoEvents: true`) are distinguished from failures.
 - **`BROKEN_AFTER_FAILURES = 3` & `newlyBroken`:** A source turns `broken` on its 3rd consecutive failure (~24–36h). `.github/workflows/refresh.yml` turns red on `newlyBroken > 0` transitions *after* committing healthy snapshots and dispatching `ci.yml`; ongoing outages remain annotated while subsequent runs may stay green. Always check per-source `lastConfirmedAt`.
 - **Stale-source issue (`liveness-stale-sources`):** `scripts/stale-source-issue.ts` opens/updates one bot issue on `main` when any scheduled source has gone >48h without a confirmed fetch, and auto-closes only on a confirmed fetch within 48h (or retirement removal from the schedule, e.g. `#192`). **Limit:** requires a completed `refresh.yml` run (`attempted != ''`).
 - **Cronitor heartbeat (`DEADMAN_PING_URL`):** Expects a ping every 12h with an 18h grace (~30h). Fired by `Deploy to Pages` in `.github/workflows/ci.yml` when `scripts/publication-liveness.ts` finds at least one scheduled confirmation within 30h (manual `reviewed-*` rows do not count).
@@ -100,12 +100,13 @@ game / family | publisher cursor / source URL | last checked UTC | covered throu
 - **Manual closure:** The `turnover-continuity` issue is **never auto-closed**. Link it from `#225` and close manually only after verifying a live correction, full-region expiry, or sourced withdrawal.
 - **Accepted limits:** `day`-precision rows use `latestBoundaryMs` (matching `clockFor`; late-day inclusive ends stay a residual runbook check); does not cover rule projections, retired Echoes, parser/reviewed edits, or events never extracted by any adapter.
 - **Diagnostic failure & replay (hardened in PR #237 / F05):**
-  - If `persistTurnoverReport()` fails (`turnoverReportFailed=true`), or `turnover-continuity-issue.ts` sees a missing/invalid report (strictly validated by `TurnoverRunReportSchema`) or a GitHub Issues API outage, `Turnover continuity issue` exits `1`, `refresh.yml` uploads artifact `turnover-continuity-undelivered-<run_id>` (14-day retention), and `Report source health` fails visibly *after* commit/dispatch.
-  - **Recovery procedure:** Download the `turnover-continuity-undelivered-<run_id>` artifact (or inspect `GITHUB_STEP_SUMMARY` / git diff `git show <prev>:<snapshot>`) and replay locally with:
+  - If `persistTurnoverReport()` fails (`turnoverReportFailed=true`), or `scripts/turnover-continuity-issue.ts` sees a missing/invalid report (strictly validated by `TurnoverRunReportSchema`) or a GitHub Issues API outage, `Turnover continuity issue` exits `1`, `.github/workflows/refresh.yml` attempts to upload artifact `turnover-continuity-undelivered-<run_id>` (14-day retention, `if-no-files-found: ignore`), and `Report source health` fails visibly *after* commit/dispatch.
+  - **Recovery when artifact exists (e.g. GitHub Issues API outage):** Download `turnover-continuity-undelivered-<run_id>` and inspect it first with `--dry-run`:
     ```bash
-    bun scripts/turnover-continuity-issue.ts <path-to-report.json>
+    bun scripts/turnover-continuity-issue.ts <path-to-report.json> --dry-run
     ```
-    Replay is idempotent: `applyTurnoverIssue()` checks `<!-- turnover-continuity-comment-keys: ... -->` on existing bot comments so a retry after a partial `comment → edit` failure completes the edit without posting a duplicate notification comment. Always inspect advisory workflow steps after any incident.
+    **Deduplication boundary:** `scripts/turnover-continuity-issue.ts` only matches issues and comments authored by `github-actions[bot]` (checking `<!-- turnover-continuity-comment-keys: ... -->` on bot comments to avoid duplicate bot notifications after a partial `comment → edit` failure). Running the script locally with a personal `gh` token creates human-authored issues/comments that a later bot run will not treat as bot-owned — therefore inspect existing open `turnover-continuity` issues manually before posting via personal `gh`, or record the finding directly in `#225` / an existing issue instead of re-posting blindly.
+  - **Recovery when artifact is absent (e.g. `persistTurnoverReport` failed before write):** Inspect `GITHUB_STEP_SUMMARY` and workflow annotations from the failed run, and compare `git show <prev>:<snapshot>` against `<curr>:<snapshot>` for changed sources. Always inspect advisory workflow steps after any incident.
 
 ---
 
@@ -153,8 +154,8 @@ When a user reports an Account Sync or Daily Passes fault, **preserve unsent loc
   ```
 - **Exclusions (never in backups):** Supabase Auth (`auth.users`, OAuth tokens, emails, providers, sessions), unsent local outboxes and Daily Passes journals, browser caches, project settings, and private `age` keys.
 - **PRIVILEGED STOP POINT:** The maintenance agent **MUST STOP and hand off to the operator** before touching any credentials (`BACKUP_DATABASE_URL`, `RESTORE_DATABASE_URL`, `postgres` admin password), decryption (`age-identity.txt` / `AGE-SECRET-KEY-...`), database writes/DDL, `--write` restore, or private repository secrets/workflows.
-- **Accepted household backup policy (`F06` / `F15`):** Private repository `maxvfk/game-calendar-backups` runs daily scheduled v3 encrypted backups (operator verified 9 consecutive green runs `#90–#98`, Dec 19–27, 2026, and confirmed private `age` key availability; Nov 16 isolated PG17 restore drill remains valid because v3 schema/recovery path is unchanged). Operator explicitly accepted the absence of a separate external dead-man heartbeat on private backups (2026-12-27).  
-  `[PENDING OPERATOR CONFIRMATION — F06: confirm target RPO (e.g., 3–7 days) and periodic manual check cadence, plus anonymized confirmation of a recent v3 pair validation if desired]`.
+- **Accepted household backup policy (`F06` / `F15`):** Private repository `maxvfk/game-calendar-backups` runs daily scheduled v3 encrypted backups (operator-reported 2026-12-27: 9 consecutive green runs `#90–#98`, Dec 19–27, ~1 min each, and private `age` key confirmed on hand; Nov 16 isolated PG17 restore drill remains valid because v3 SQL/contracts/recovery scripts are unchanged). Operator explicitly accepted the absence of a separate external dead-man heartbeat on private backups (2026-12-27).  
+  `[PENDING OPERATOR CONFIRMATION — F06: per AUTONOMOUS-MAINTENANCE.md readiness criteria, privately confirm a recent encrypted v3 pair validation (or explicitly record a household exception), target RPO (e.g., 3–7 days), and periodic manual freshness check cadence]`.
 
 ---
 

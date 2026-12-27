@@ -1,6 +1,6 @@
 # AM-3B Validation Results & AM-4 Readiness Summary (2026-12-14 – 2026-12-27)
 
-**Audit anchor (AM-4, 2026-12-27T15:01Z):** `main` `823d30b764a2eb0423642a0b80fa7539f123833f` · latest snapshot commit `485f1ae10f9b250b7c2b78b7f888015cb69c550f` (9/9 scheduled sources confirmed `2026-12-27T11:54:56Z–11:55:05Z`) · live Pages `events.v1.json` & `review.v1.json` `generatedAt = 2026-12-27T14:59:31.474Z` (`386` events across 7 games, `1` pre-existing historical conflict `nte:circle-bounty:2026-08-19` **Version 1.3**, `0` new conflicts; `CI + Deploy to Pages` run `52126416325`).
+**Audit anchor (AM-4, 2026-12-27T15:01Z):** `main` `823d30b764a2eb0423642a0b80fa7539f123833f` · latest snapshot commit `485f1ae10f9b250b7c2b78b7f888015cb69c550f` (9/9 scheduled sources confirmed `2026-12-27T11:54:56Z–11:55:05Z`, verified in local repo) · live Pages `events.v1.json` & `review.v1.json` `generatedAt = 2026-12-27T14:59:31.474Z` (`386` events across 7 games, `1` pre-existing historical conflict `nte:circle-bounty:2026-08-19` **Version 1.3**, `0` new conflicts; `CI + Deploy to Pages` run `52126416325`, verified via GitHub/Pages by maintenance session, external to offline Git).
 
 **AM-4 Independent Readiness Verdict (Codex `gpt-6.3-astra medium`, read-only, 2026-12-27):** **`READY FOR AM-5 WITH BLOCKERS`** (0 P0, 7 P1 blockers, 7 P2 non-blockers, 2 accepted residual risks). See Section 6 for closure status.
 
@@ -48,8 +48,8 @@ All timestamps UTC. Real live incidents only (distinct from historical replay fi
 | Incident | Primary evidence available | Detection | Merge commit | Live Pages `generatedAt` | Earliest affected expiry | Margin left at Pages deploy |
 |---|---|---|---|---|---|---|
 | **ZZZ #227** (Deadly Assault Phase I) | Dec 2 v3.4 launch (in-game timer observed Dec 15 `21:45Z`) | Dec 15 `21:45Z` (operator photo; 1h 46m past old speculative `19:59Z` end) | Dec 15 `22:18:27Z` (`622cb21`) | Dec 15 `22:19:56Z` | Dec 17 `19:59Z` (Asia) | **+45h 39m** before real Asia end |
-| **Genshin #228** (7.3 Update Details) | Dec 16 `23:28Z` snapshot `231f716` | Dec 17 `09:28Z` (unscheduled session; +10h) | Dec 20 `19:16Z` (`e696c48`) | Dec 20 `21:16:25Z` | Jan 5 `09:59Z` (Asia Phase I banners) | **+15d 12h** |
-| **NTE #232 / #233** (v1.6 rollover) | Dec 22 `12:50Z` (first failed refresh after Dec 21 `23:41Z` LKG) | Dec 23 `12:29Z` (red `refresh.yml` `51332457430`) / Dec 24 `#232` (>48h stale) | Dec 25 `08:42Z` (`9f9e2a9`); manual refresh `1bd7c0c` `08:46Z` | Dec 25 `08:48:28Z` | Jan 11 `00:00Z` (`Stamina Recharge`) / Jan 12 `21:59Z` (Phase I banners) | **+16d 15h** (81h stale outage) |
+| **Genshin #228** (7.3 Update Details) | Dec 16 `16:08:41Z` snapshot `231f716` *(Dec 16 `23:28Z` `2426129` was confirmation-only)* | Dec 17 `09:28Z` (unscheduled session; **+17h 19m**) | Dec 20 `19:16Z` (`e696c48`) | Dec 20 `21:16:25Z` | Dec 29 (`day`, `22076` *Winter Nears Its End*); earliest exact UTC: Jan 5 `09:59Z` (Asia Phase I banners) | **+8d** before Dec 29 (`day`) / **+15d 12h** before Jan 5 exact |
+| **NTE #232 / #233** (v1.6 rollover) | Dec 22 `12:50Z` (first failed refresh after Dec 21 `23:41Z` LKG) | Dec 23 `12:29Z` (red `refresh.yml` `51332457430`) / Dec 24 `#232` (>48h stale) | Dec 25 `08:42Z` (`9f9e2a9`); manual refresh `1bd7c0c` `08:46Z` | Dec 25 `08:48:28Z` | Jan 11 (`day`, `Stamina Recharge`, `test/nte-steamnews.test.ts:228–231`); earliest exact UTC: Jan 12 `21:59Z` (Phase I banners) | **+16d** before Jan 11 (`day`) / **+18d 13h** before Jan 12 exact (81h stale outage) |
 | **CZN #235 / #236** (Dimensional Twilight & S6) | Dec 2 (`14659038`) & Dec 23 (`14690654`) on STOVE | Dec 25 `20:44Z` (player report `#235`) | Dec 27 `14:57:49Z` (`823d30b`) | Dec 27 `14:59:31Z` | Dec 27 `18:00Z` (current *Dimensional Twilight*) | **+3h 00m 29s** |
 
 *Notification receipt & false-alert caveat:* GitHub email/notification receipt by the operator and Cronitor external delivery logs are operator-side external signals not independently re-verified from repository artifacts; `#226`, `#229`, `#232`, and `#235` were all observed, triaged, and closed with documented proof on GitHub.
@@ -72,9 +72,9 @@ All 4 `mode: live` runs recorded in local `tmp/am2p/ledger.jsonl` and `tmp/am2p/
 
 ## 5. Private v3 Recovery & Personal-Data Isolation
 
-- Code diff `8adad6d..823d30b` made **zero** changes to `src/client/`, SQL migrations/contracts, Account Sync, or backup/recovery scripts (only `supabase/daily-passes/README.md` changed under `supabase/`).
-- Historical Nov 16 isolated PostgreSQL 17.8 restore drill (`8adad6d`) remains applicable.
-- On 2026-12-27, the operator verified 9 consecutive green scheduled daily runs (`#90–#98`, Dec 19–27, ~1 min each) in private `maxvfk/game-calendar-backups`, confirmed private `age` decryption key availability, and explicitly accepted the absence of a separate external dead-man heartbeat on private backups (`F15`) for household use.
+- Across `8adad6d..823d30b` (since PASS-1A v3 rollout on 2026-11-16), **SQL migrations, backup contracts, and recovery scripts had zero functional changes** (only `supabase/daily-passes/README.md` changed under `supabase/`; SQL candidate `supabase/daily-passes/20261112120000_daily_pass_ops.sql` retains exact SHA-256 `60a69ef6…`). Earlier PASS-1B/PASS-2 client features (#177/#178/#179–#183, Nov 17–19) updated `src/client/` (including `syncEngine.ts`, `passProtocol.ts`, `passExport.ts`), whereas **AM-1 / AM-2P / AM-3B (`605ac18..823d30b`) made zero changes to `src/client/`, Account Sync, Daily Passes, SQL, or backup/recovery scripts**.
+- Historical Nov 16 isolated PostgreSQL 17.8 restore drill (`8adad6d`) remains applicable to the unchanged v3 schema and recovery contract.
+- **Operator-reported private check (2026-12-27, outside Git):** operator inspected private `maxvfk/game-calendar-backups` Actions (9 consecutive green scheduled daily runs `#90–#98`, Dec 19–27, ~1 min each), confirmed private `age` decryption key availability, and explicitly accepted the absence of a separate external dead-man heartbeat on private backups (`F15`) for household use.
 
 ---
 
@@ -82,13 +82,13 @@ All 4 `mode: live` runs recorded in local `tmp/am2p/ledger.jsonl` and `tmp/am2p/
 
 | ID | Severity | Status in AM-5 |
 |---|---|---|
-| **F01** | P1 Blocker | Addressed in [MAINTENANCE.md](../MAINTENANCE.md#mandatory-expected-family-registry-prevents-silent-green-parser-gaps) + `#225` expected-family registry |
+| **F01** | P1 Blocker | Addressed in [MAINTENANCE.md](../MAINTENANCE.md#mandatory-expected-family-registry-prevents-silent-green-parser-gaps) + `#225` expected-family registry (pending PR #238 merge) |
 | **F02** | P1 Blocker | `[PENDING OPERATOR CONFIRMATION]` — confirm no migration needed for future speculative ZZZ IDs replaced in #227, or authorize compat PR |
 | **F03** | P1 Blocker | `[PENDING OPERATOR CHECK]` — verify ZZZ Deadly Assault Phase II (`Dec 31 19:59Z` Asia) / Phase III (`Jan 1`) timer in-game |
-| **F04** | P1 Blocker | Closed by this document + `[PENDING OPERATOR CONFIRMATION]` on routine budget |
-| **F05** | P1 Blocker | Closed in [PR #237](https://github.com/maxvfk/game-calendar/pull/237) (`28302b1`, Codex `gpt-6.3-astra medium` `READY TO MERGE`, green Linux CI) |
-| **F06** | P1 Blocker | Partially closed (operator verified runs `#90–#98` & key, accepted `F15`); `[PENDING OPERATOR CONFIRMATION]` on target RPO / fresh-pair validation note |
-| **F07** | P1 Blocker | Closed by [MAINTENANCE.md](../MAINTENANCE.md), status doc updates, and post-edit fresh-agent takeover drill |
+| **F04** | P1 Blocker | **Partially closed** — AM-3B evidence recorded in this document; routine budget `[PENDING OPERATOR CONFIRMATION]` |
+| **F05** | P1 Blocker | Ready in [PR #237](https://github.com/maxvfk/game-calendar/pull/237) (`28302b1`, Codex `gpt-6.3-astra medium` `READY TO MERGE`, green Linux CI; pending merge) |
+| **F06** | P1 Blocker | **Partially closed** — operator-reported runs `#90–#98` & key on hand, accepted `F15`; `[PENDING OPERATOR CONFIRMATION]` on fresh v3 pair validation (or explicit household exception) + target RPO |
+| **F07** | P1 Blocker | **In progress (PR #238)** — `docs/MAINTENANCE.md` authored & stale docs refreshed; 4-scenario cold takeover drill (`Gemini Helium Medium`, read-only, 2026-12-27) returned **`PASS`**; closes once PR #237 + PR #238 merge |
 | **F08** | P2 | Closed in Section 4 above (all 4 runs + fallback separated) |
 | **F09** | P2 | Closed in [PR #237](https://github.com/maxvfk/game-calendar/pull/237) (`2×` durable reservation + ledger parity + crash-replay test) |
 | **F10** | P2 | Closed in [PR #237](https://github.com/maxvfk/game-calendar/pull/237) (NTE `AFTER_UPDATE` alignment + negative test) |
