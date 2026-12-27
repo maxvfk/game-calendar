@@ -996,7 +996,7 @@ export async function runShadowHarness(
       noticeId: notice.noticeId,
       promptHash,
       attempts: outcome.attempts,
-      reservedPeakUsd: Number(worstCaseUsd.toFixed(8)),
+      reservedPeakUsd: Number(maxCallPeakUsd.toFixed(8)),
       actualUsd: Number(callActualUsd.toFixed(8)),
       peakUsd: Number(callPeakUsd.toFixed(8)),
       usageFallback,

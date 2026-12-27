@@ -1965,11 +1965,19 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     });
     expect(retryCalls).toBe(2);
     expect(retrySuccessRun.report.ledger[0]?.attempts).toBe(2);
+    // F09: ledger[0].reservedPeakUsd matches report.budget.reservedPeakUsd (2x worstCaseUsd when allowRetry=true)
+    expect(retrySuccessRun.report.budget.reservedPeakUsd).toBeCloseTo(
+      retrySuccessRun.report.ledger[0]!.reservedPeakUsd,
+      6,
+    );
     expect(retrySuccessRun.report.budget.peakUsd).toBeGreaterThan(
+      retrySuccessRun.report.ledger[0]!.reservedPeakUsd / 2,
+    );
+    expect(retrySuccessRun.report.budget.peakUsd).toBeLessThanOrEqual(
       retrySuccessRun.report.ledger[0]!.reservedPeakUsd,
     );
 
-    // 10) Double 5xx failure -> charges 2 * worstCaseUsd reservation!
+    // 10) Double 5xx failure -> charges full 2 * worstCaseUsd reservation (matching ledger[0].reservedPeakUsd)
     let doubleFailCalls = 0;
     const doubleFailRun = await runShadowHarness({
       sidecar: singleSidecar,
@@ -1984,8 +1992,12 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
       },
     });
     expect(doubleFailCalls).toBe(2);
+    expect(doubleFailRun.report.budget.reservedPeakUsd).toBeCloseTo(
+      doubleFailRun.report.ledger[0]!.reservedPeakUsd,
+      6,
+    );
     expect(doubleFailRun.report.budget.peakUsd).toBeCloseTo(
-      doubleFailRun.report.ledger[0]!.reservedPeakUsd * 2,
+      doubleFailRun.report.ledger[0]!.reservedPeakUsd,
       5,
     );
 

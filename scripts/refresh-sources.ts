@@ -1009,9 +1009,11 @@ export function annotations(summary: RefreshSummary): string[] {
     );
   }
   if (summary.turnoverReportError) {
-    lines.push(
-      `::error title=Turnover continuity report write failed::${summary.turnoverReportError.replace(/[\r\n]+/g, " ")}`,
-    );
+    const escaped = summary.turnoverReportError
+      .replaceAll("%", "%25")
+      .replaceAll("\r", "%0D")
+      .replaceAll("\n", "%0A");
+    lines.push(`::error title=Turnover continuity report write failed::${escaped}`);
   }
   for (const warning of summary.warnings) {
     lines.push(`::warning title=refresh::${warning.replace(/[\r\n]+/g, " ")}`);

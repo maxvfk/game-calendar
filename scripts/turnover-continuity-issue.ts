@@ -8,7 +8,10 @@
 //   bun scripts/turnover-continuity-issue.ts <report.json> [--dry-run]
 import { appendFile } from "node:fs/promises";
 import type { OpenIssue } from "../src/ingest/liveness.ts";
-import type { TurnoverRunReport } from "../src/ingest/turnover-continuity.ts";
+import {
+  TurnoverRunReportSchema,
+  type TurnoverRunReport,
+} from "../src/ingest/turnover-continuity.ts";
 import {
   applyTurnoverIssue,
   itemsFromTurnoverReport,
@@ -109,7 +112,32 @@ const client: TurnoverIssueClient = {
   comment(number, body) {
     gh(["issue", "comment", String(number), "--body-file", "-"], body);
   },
+  listBotComments(number) {
+    const raw = gh([
+      "api",
+      "--paginate",
+      "--slurp",
+      `repos/{owner}/{repo}/issues/${number}/comments`,
+      "-f",
+      "per_page=100",
+    ]);
+    const pages = JSON.parse(raw) as Array<
+      Array<{ body: string | null; user: { login: string } | null }>
+    >;
+    return pages
+      .flat()
+      .filter((c) => c.user?.login === BOT_LOGIN)
+      .map((c) => c.body ?? "");
+  },
 };
+
+function sanitizeSingleLine(text: string): string {
+  return text.replace(/[\r\n]+/g, " ").trim();
+}
+
+function escapeWorkflowCommand(text: string): string {
+  return text.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+}
 
 export interface TurnoverIssueCliOptions {
   reportPath: string | undefined;
@@ -123,24 +151,20 @@ export interface TurnoverIssueCliOptions {
   error?: (line: string) => void;
 }
 
-function isValidTurnoverReport(value: unknown): value is TurnoverRunReport {
-  if (typeof value !== "object" || value === null) return false;
-  const r = value as Record<string, unknown>;
-  return (
-    r["schemaVersion"] === 1 &&
-    typeof r["generatedAt"] === "string" &&
-    Array.isArray(r["winnerLosses"]) &&
-    Array.isArray(r["coveredLosses"]) &&
-    Array.isArray(r["checks"])
-  );
-}
-
 export async function runTurnoverIssueCli(
   options: TurnoverIssueCliOptions,
 ): Promise<number> {
   const log = options.log ?? ((line: string) => console.log(line));
   const errorLog = options.error ?? ((line: string) => console.error(line));
   const onActions = options.isGitHubActions ?? process.env["GITHUB_ACTIONS"] === "true";
+
+  const emitDiagnosticError = (title: string, rawMsg: string): void => {
+    const msg = sanitizeSingleLine(rawMsg);
+    if (onActions) {
+      log(`::error title=${escapeWorkflowCommand(title)}::${escapeWorkflowCommand(msg)}`);
+    }
+    errorLog(msg);
+  };
 
   if (!options.reportPath) {
     errorLog(
@@ -151,36 +175,38 @@ export async function runTurnoverIssueCli(
 
   const file = Bun.file(options.reportPath);
   if (!(await file.exists())) {
-    const msg = `expected turnover continuity report missing at ${options.reportPath}`;
-    if (onActions) {
-      log(`::error title=Turnover continuity report missing::${msg.replace(/[\r\n]+/g, " ")}`);
-    }
-    errorLog(msg);
+    emitDiagnosticError(
+      "Turnover continuity report missing",
+      `expected turnover continuity report missing at ${options.reportPath}`,
+    );
     return 1;
   }
 
-  let parsed: unknown;
+  let parsedJson: unknown;
   try {
-    parsed = await file.json();
+    parsedJson = await file.json();
   } catch (err) {
-    const msg = `could not read turnover continuity report at ${options.reportPath}: ${String(err)}`;
-    if (onActions) {
-      log(`::error title=Turnover continuity report unreadable::${msg.replace(/[\r\n]+/g, " ")}`);
-    }
-    errorLog(msg);
+    emitDiagnosticError(
+      "Turnover continuity report unreadable",
+      `could not read turnover continuity report at ${options.reportPath}: ${String(err)}`,
+    );
     return 1;
   }
 
-  if (!isValidTurnoverReport(parsed)) {
-    const msg = `malformed turnover continuity report at ${options.reportPath} (expected schemaVersion 1)`;
-    if (onActions) {
-      log(`::error title=Turnover continuity report invalid::${msg.replace(/[\r\n]+/g, " ")}`);
-    }
-    errorLog(msg);
+  const validated = TurnoverRunReportSchema.safeParse(parsedJson);
+  if (!validated.success) {
+    const summary = validated.error.issues
+      .slice(0, 3)
+      .map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
+      .join("; ");
+    emitDiagnosticError(
+      "Turnover continuity report invalid",
+      `malformed turnover continuity report at ${options.reportPath}: ${summary}`,
+    );
     return 1;
   }
 
-  const report = parsed;
+  const report: TurnoverRunReport = validated.data;
   const items = itemsFromTurnoverReport(report);
   log(
     `turnover continuity: ${report.winnerLosses.length} winner loss(es), ` +
@@ -212,13 +238,12 @@ export async function runTurnoverIssueCli(
     log(applyTurnoverIssue(action, issueClient));
     return 0;
   } catch (err) {
-    const msg = `could not deliver turnover continuity issue (${items.length} item(s)): ${String(err)}`;
-    if (onActions) {
-      log(`::error title=Turnover continuity issue delivery failed::${msg.replace(/[\r\n]+/g, " ")}`);
-    }
-    errorLog(msg);
+    emitDiagnosticError(
+      "Turnover continuity issue delivery failed",
+      `could not deliver turnover continuity issue (${items.length} item(s)): ${String(err)}`,
+    );
     for (const item of items) {
-      errorLog(`  undelivered: ${item.line}`);
+      errorLog(`  undelivered: ${sanitizeSingleLine(item.line)}`);
     }
     return 1;
   }

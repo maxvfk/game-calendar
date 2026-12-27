@@ -66,7 +66,7 @@ test("current and next Dimensional Twilight windows enforce exact 18:00 UTC roll
     (e) =>
       e.id.startsWith("czn:basin-of-hyperspace-dimensional-twilight:") &&
       e.startsAt >= "2026-12-01" &&
-      e.startsAt < "2027-01-10",
+      e.startsAt < next.endsAt!,
   );
   expect(twilightInWindow.map((e) => e.id)).toEqual([current.id, next.id]);
 
@@ -105,7 +105,7 @@ test("current and next Full-Scale Offensive seasons enforce exact 18:00 UTC hand
     (e) =>
       e.id.startsWith("czn:full-scale-offensive:") &&
       e.startsAt >= "2026-11-01" &&
-      e.startsAt < "2027-01-31",
+      e.startsAt < next.endsAt!,
   );
   expect(fsoInWindow.map((e) => e.id)).toEqual([current.id, next.id]);
 

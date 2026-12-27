@@ -1,4 +1,5 @@
-import type { GachaEvent, GameId, Precision, Region } from "../shared/schema.ts";
+import { z } from "zod";
+import { GameId, Precision, type GachaEvent, type Region } from "../shared/schema.ts";
 import { latestBoundaryMs } from "../shared/time.ts";
 import { mergeEvents } from "./merge.ts";
 import { sanitizeText } from "./sanitize.ts";
@@ -106,6 +107,77 @@ export interface TurnoverRunReport {
   coveredLosses: CoveredSourceLoss[];
   checks: SourceContinuityCheck[];
 }
+
+const ActiveEndReasonSchema = z.enum([
+  "unknown_end",
+  "region_active",
+  "day_window_open",
+  "exact_active",
+]);
+
+const RegionEndsSchema = z.object({
+  asia: z.string().datetime(),
+  europe: z.string().datetime(),
+  america: z.string().datetime(),
+});
+
+const LostActiveEventSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  sourceUrl: z.string(),
+  endsAt: z.string().datetime().nullable(),
+  endPrecision: Precision,
+  regionEnds: RegionEndsSchema.nullable(),
+  latestEndUtc: z.string().datetime().nullable(),
+  reason: ActiveEndReasonSchema,
+});
+
+const WinnerTurnoverLossSchema = LostActiveEventSchema.extend({
+  game: GameId,
+  sourceId: z.string(),
+  classification: z.enum(["unexplained", "replaced"]),
+  replacedById: z.string().nullable(),
+  replacedByTitle: z.string().nullable(),
+  replacedBySourceId: z.string().nullable(),
+});
+
+const CoveredSourceLossSchema = z.object({
+  game: GameId,
+  sourceId: z.string().min(1),
+  coveredBySourceId: z.string().min(1),
+  event: LostActiveEventSchema,
+});
+
+const ContinuitySkipReasonSchema = z.enum([
+  "first_capture",
+  "url_changed",
+  "previous_unreadable",
+  "previous_unparseable",
+]);
+
+const SourceContinuityCheckSchema = z
+  .object({
+    sourceId: z.string().min(1),
+    game: GameId,
+    status: z.enum(["checked", "skipped"]),
+    skipReason: ContinuitySkipReasonSchema.nullable(),
+    previousCount: z.number().int().nonnegative().nullable(),
+    nextCount: z.number().int().nonnegative(),
+    previousActiveCount: z.number().int().nonnegative().nullable(),
+    lost: z.array(LostActiveEventSchema),
+  })
+  .refine(
+    (c) => (c.status === "skipped" ? c.skipReason !== null : c.skipReason === null),
+    { message: "skipped checks require non-null skipReason; checked checks require skipReason=null" },
+  );
+
+export const TurnoverRunReportSchema = z.object({
+  schemaVersion: z.literal(1),
+  generatedAt: z.string().datetime(),
+  winnerLosses: z.array(WinnerTurnoverLossSchema),
+  coveredLosses: z.array(CoveredSourceLossSchema),
+  checks: z.array(SourceContinuityCheckSchema),
+});
 
 function parseNowMs(now: string | number | Date): number {
   const ms =
