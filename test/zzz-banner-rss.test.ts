@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mkdir, mkdtemp, rm, symlink, unlink } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, unlink } from "node:fs/promises";
 import { stageSnapshotFixtures } from "./helpers/snapshot-fixtures.ts";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -164,7 +164,7 @@ test("full offline build preserves Steam E1, Shiyu/Deadly and every other prior 
   const root=join(import.meta.dir,"..");const dir=await mkdtemp(join(tmpdir(),"zzz-banner-feed-"));
   try {
     await mkdir(join(dir,"data"));
-    for(const path of ["fixtures","data/reviewed","data/presentation"])await symlink(join(root,path),join(dir,path));
+    for(const path of ["fixtures","data/reviewed","data/presentation"])await cp(join(root,path),join(dir,path),{recursive:true});
     stageSnapshotFixtures(join(dir,"snapshots"));
     for(const suffix of ["json","meta.json","state.json"])await rm(join(dir,"snapshots",`${ID}.${suffix}`),{force:true});
     const clock=join(dir,"clock.ts");

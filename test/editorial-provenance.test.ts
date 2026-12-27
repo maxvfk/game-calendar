@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { stageSnapshotFixtures } from "./helpers/snapshot-fixtures.ts";
-import { mkdtempSync, rmSync, mkdirSync, symlinkSync } from "node:fs";
+import { copyFileSync, cpSync, mkdtempSync, rmSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { EditorialDecisionV2, EditorialRegistryV2, editorialRegistryBytes, evidenceRequeueEligibility, rollbackToV1 } from "../src/editorial/timeline-decisions-v2.ts";
@@ -300,9 +300,9 @@ test("actual offline feed build and rollback rehearsal preserve every public JSO
   const dir = mkdtempSync(join(tmpdir(), "editorial-migration-build-"));
   try {
     for (const p of ["data/presentation", "public/data"]) mkdirSync(join(dir, p), { recursive: true });
-    for (const p of ["fixtures", "data/reviewed"]) symlinkSync(join(root, p), join(dir, p));
+    for (const p of ["fixtures", "data/reviewed"]) cpSync(join(root, p), join(dir, p), { recursive: true });
     stageSnapshotFixtures(join(dir, "snapshots"));
-    symlinkSync(join(root, "data/presentation/timeline-label-preferences.v1.json"), join(dir, "data/presentation/timeline-label-preferences.v1.json"));
+    copyFileSync(join(root, "data/presentation/timeline-label-preferences.v1.json"), join(dir, "data/presentation/timeline-label-preferences.v1.json"));
     await Bun.write(join(dir, REGISTRY_PATH), audit.raw);
     const clock = join(dir, "clock.ts");
     await Bun.write(clock, `const Original=Date; globalThis.Date=class extends Original { constructor(v?:string|number) { super(v??${JSON.stringify(ctx.now)}); } static now() { return Original.parse(${JSON.stringify(ctx.now)}); } } as DateConstructor;`);

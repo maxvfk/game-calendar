@@ -231,12 +231,16 @@ describe("EventRow provenance", () => {
   test("a date-only start is labelled with its date, not hours to a guessed time", () => {
     const event = asDisplayEvent(OWN);
     const now = Date.parse("2026-08-17T12:00:00.000Z");
+    const clock = clockFor(event, "europe", now);
+    const expectedDay = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(
+      new Date(clock.startsMs),
+    );
     const html = render(
       <ul>
-        <EventRow row={{ event, clock: clockFor(event, "europe", now) }} now={now} completed={false} onOpen={() => {}} />
+        <EventRow row={{ event, clock }} now={now} completed={false} onOpen={() => {}} />
       </ul>,
     );
-    expect(html).toContain("starts Aug 20 · date only");
+    expect(html).toContain(`starts ${expectedDay} · date only`);
     expect(html).not.toContain("starts in 2d");
   });
 });
@@ -861,7 +865,12 @@ describe("the derived-boundary note", () => {
         <EventDetail {...detailProps} row={{ event: reviewed, clock }} />
       </div>,
     );
-    expect(html).toContain("Sep 3 · date only");
+    const expectedEnd = new Intl.DateTimeFormat(undefined, {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(reviewed.endsAt!));
+    expect(html).toContain(`${expectedEnd} · date only`);
     expect(html).toContain("Time unconfirmed");
     expect(html).toContain("server reset");
   });

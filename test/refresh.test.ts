@@ -18,6 +18,7 @@ import type { Adapter, ParseContext } from "../src/ingest/adapters/types.ts";
 import { ADAPTERS, ALL_ADAPTERS, adapterById } from "../src/ingest/adapters/index.ts";
 import { SnapshotStore } from "../src/ingest/snapshots.ts";
 import { collectConfirmations, livenessReport, planStaleIssue } from "../src/ingest/liveness.ts";
+import { resolvePosixTool } from "./helpers/posix-tools.ts";
 import type { GachaEvent } from "../src/shared/schema.ts";
 
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
@@ -1419,7 +1420,7 @@ describe("the workflows that drive the refresh", () => {
         ["2", "1", "success", 1],
         ["", "", "failure", 0], // Already red from the Refresh hard failure.
       ] as const) {
-        const result = Bun.spawnSync(["bash", "-e", "-c", script], {
+        const result = Bun.spawnSync([resolvePosixTool("bash"), "-e", "-c", script], {
           env: { ...process.env, BROKEN: broken, NEWLY_BROKEN: newlyBroken, REFRESH_OUTCOME: outcome },
           stdout: "pipe", stderr: "pipe",
         });

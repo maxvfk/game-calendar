@@ -1,7 +1,7 @@
 import {test,expect} from 'bun:test';
 import {mkdtemp,rm,writeFile,readFile,symlink,mkdir,readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {dirname,join} from 'node:path';
 import {candidateDatabase} from '../scripts/czn-cutover/contract.ts';
 import {localDrill,localDrillConfig} from '../scripts/czn-cutover/local-drill.ts';
 import {detectContract,assertAccess,requireBackupGo,requireRecoveryGo,productionMain,PRODUCTION_PROJECT as project} from '../scripts/czn-cutover/production.ts';
@@ -89,6 +89,8 @@ test.skipIf(!Bun.which('age')||!Bun.which('age-keygen'))('production retention 3
     const before=await readdir(join(root,'v2/daily'));await writeFile(monthly,'corrupt');
     await expect(retainCzn(root,project,v2.schemaSha256)).rejects.toThrow('integrity');expect(await readdir(join(root,'v2/daily'))).toEqual(before);
     await expect(verifyCznPair(monthly)).rejects.toThrow();
-    await rm(monthly);await symlink(path,monthly);await expect(storeCzn(root,snapshot,recipient)).rejects.toThrow();
+    await rm(monthly);
+    try{await symlink(path,monthly);}catch(err){if(process.platform!=='win32'||(err as NodeJS.ErrnoException)?.code!=='EPERM')throw err;await symlink(dirname(path),monthly,'junction');}
+    await expect(storeCzn(root,snapshot,recipient)).rejects.toThrow();
   }finally{await db.close();await rm(dir,{recursive:true,force:true});}
 },30000);

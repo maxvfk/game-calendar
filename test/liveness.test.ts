@@ -18,6 +18,7 @@ import {
   type SourceConfirmation,
 } from "../src/ingest/liveness.ts";
 import { hashBody, SnapshotStore, type SnapshotMeta } from "../src/ingest/snapshots.ts";
+import { resolvePosixTool } from "./helpers/posix-tools.ts";
 import { STALE_AFTER_MS, type SourceHealth } from "../src/shared/feed.ts";
 import { acceptedSnapshotIds, heartbeatVerdict } from "../scripts/publication-liveness.ts";
 
@@ -823,7 +824,7 @@ describe("the workflows that carry liveness", () => {
     const ci = await read("ci.yml");
     const script = ci.slice(ci.indexOf("Dead-man ping")).split("run: |\n")[1]!
       .split("\n").map((line) => line.replace(/^ {10}/, "")).join("\n");
-    const result = Bun.spawnSync(["bash", "-e", "-c", script], {
+    const result = Bun.spawnSync([resolvePosixTool("bash"), "-e", "-c", script], {
       env: { ...process.env, DEADMAN_PING_URL: "" }, stdout: "pipe", stderr: "pipe",
     });
     expect(result.exitCode).toBe(0);

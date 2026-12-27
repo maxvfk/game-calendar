@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { stageSnapshotFixtures } from "./helpers/snapshot-fixtures.ts";
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -93,7 +93,7 @@ test("current offline feed build retains representative reviewed subjects and al
   const root = fileURLToPath(new URL("../", import.meta.url));
   const directory = mkdtempSync(join(tmpdir(), "recognition-feed-"));
   try {
-    for (const path of ["data", "fixtures"]) symlinkSync(join(root, path), join(directory, path));
+    for (const path of ["data", "fixtures"]) cpSync(join(root, path), join(directory, path), { recursive: true });
     stageSnapshotFixtures(join(directory, "snapshots"));
     mkdirSync(join(directory, "public/data"), { recursive: true });
     const result = Bun.spawnSync([process.execPath, "run", join(root, "scripts/build-feed.ts")], {
