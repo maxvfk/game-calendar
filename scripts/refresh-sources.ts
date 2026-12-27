@@ -151,6 +151,8 @@ export interface RefreshSummary {
   turnoverCoveredLosses?: CoveredSourceLoss[];
   /** Explicit `checked` / `skipped:<reason>` status for every changed source. */
   turnoverChecks?: SourceContinuityCheck[];
+  /** Non-null when persisting `--turnover-report` failed (diagnostic error). */
+  turnoverReportError?: string | null;
 }
 
 export interface RobotsGate {
@@ -1006,6 +1008,11 @@ export function annotations(summary: RefreshSummary): string[] {
         `This game's calendar is being built from a checked-in fixture.`,
     );
   }
+  if (summary.turnoverReportError) {
+    lines.push(
+      `::error title=Turnover continuity report write failed::${summary.turnoverReportError.replace(/[\r\n]+/g, " ")}`,
+    );
+  }
   for (const warning of summary.warnings) {
     lines.push(`::warning title=refresh::${warning.replace(/[\r\n]+/g, " ")}`);
   }
@@ -1044,12 +1051,16 @@ export function stepSummary(summary: RefreshSummary): string {
         })
       : formatTurnoverSummaryMarkdown(summary.turnoverLosses ?? []);
 
+  const turnoverError = summary.turnoverReportError
+    ? `\n**Turnover report diagnostic error:** ${cell(summary.turnoverReportError)}\n`
+    : "";
+
   const tail =
     summary.hardFailure === null
       ? ""
       : `\n**Hard failure:** ${summary.hardFailure}\n`;
 
-  return `${head}${rows.join("\n")}\n${turnover}${tail}`;
+  return `${head}${rows.join("\n")}\n${turnover}${turnoverError}${tail}`;
 }
 
 /**
@@ -1065,7 +1076,46 @@ export function outputs(summary: RefreshSummary): string[] {
     `confirmed=${summary.confirmed}`,
     `broken=${summary.broken.length}`,
     `newlyBroken=${summary.newlyBroken.length}`,
+    `turnoverReportFailed=${summary.turnoverReportError ? "true" : "false"}`,
   ];
+}
+
+/**
+ * Persist the structured turnover continuity report for `turnover-continuity-issue.ts`.
+ *
+ * Never throws so healthy snapshots can still be committed and published; on write
+ * failure records an observable diagnostic error on `summary` (`turnoverReportError`,
+ * warning, error annotation, step summary, and `turnoverReportFailed=true` output).
+ */
+export async function persistTurnoverReport(
+  reportPath: string,
+  summary: RefreshSummary,
+  generatedAt: string,
+  writeImpl?: (path: string, content: string) => Promise<void>,
+): Promise<boolean> {
+  const report: TurnoverRunReport = {
+    schemaVersion: 1,
+    generatedAt,
+    winnerLosses: summary.turnoverWinnerLosses ?? [],
+    coveredLosses: summary.turnoverCoveredLosses ?? [],
+    checks: summary.turnoverChecks ?? [],
+  };
+  const payload = `${JSON.stringify(report, null, 2)}\n`;
+  try {
+    if (writeImpl) {
+      await writeImpl(reportPath, payload);
+    } else {
+      await mkdir(dirname(reportPath), { recursive: true });
+      await Bun.write(reportPath, payload);
+    }
+    summary.turnoverReportError = null;
+    return true;
+  } catch (error) {
+    const detail = String(error);
+    summary.turnoverReportError = `could not write turnover report ${reportPath}: ${detail}`;
+    summary.warnings.push(summary.turnoverReportError);
+    return false;
+  }
 }
 
 /** Append to a file named by an env var, if the runner set one. */
@@ -1385,19 +1435,7 @@ async function main(): Promise<number> {
   }
 
   if (!args.dryRun && args.turnoverReport !== null && args.turnoverReport !== "") {
-    const report: TurnoverRunReport = {
-      schemaVersion: 1,
-      generatedAt: runClock.toISOString(),
-      winnerLosses: summary.turnoverWinnerLosses ?? [],
-      coveredLosses: summary.turnoverCoveredLosses ?? [],
-      checks: summary.turnoverChecks ?? [],
-    };
-    try {
-      await mkdir(dirname(args.turnoverReport), { recursive: true });
-      await Bun.write(args.turnoverReport, `${JSON.stringify(report, null, 2)}\n`);
-    } catch (error) {
-      console.warn(`could not write turnover report ${args.turnoverReport}: ${String(error)}`);
-    }
+    await persistTurnoverReport(args.turnoverReport, summary, runClock.toISOString());
   }
 
   console.log(

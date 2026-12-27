@@ -4,12 +4,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   annotations,
+  outputs,
   parseArgs,
+  persistTurnoverReport,
   runRefresh,
   stepSummary,
   type RefreshOptions,
+  type RefreshSummary,
   type RobotsGate,
 } from "../scripts/refresh-sources.ts";
+import { runTurnoverIssueCli } from "../scripts/turnover-continuity-issue.ts";
 import { adapterById } from "../src/ingest/adapters/index.ts";
 import type { Adapter } from "../src/ingest/adapters/types.ts";
 import { SnapshotStore } from "../src/ingest/snapshots.ts";
@@ -1389,9 +1393,155 @@ describe("B1 — durable turnover continuity issue planner and workflow wiring",
     expect(step).toBeGreaterThan(0);
     expect(step).toBeLessThan(health);
     const block = workflow.slice(step, health);
+    expect(block).toContain("id: turnover_issue");
     expect(block).toContain("github.ref == 'refs/heads/main'");
     expect(block).toContain("inputs.dry_run != true");
     expect(block).toContain("continue-on-error: true");
     expect(block).toContain("bun scripts/turnover-continuity-issue.ts");
+    expect(block).toContain("Upload undelivered turnover report");
+    expect(block).toContain("steps.turnover_issue.outcome == 'failure'");
+    const healthBlock = workflow.slice(health);
+    expect(healthBlock).toContain("TURNOVER_REPORT_FAILED");
+    expect(healthBlock).toContain("TURNOVER_ISSUE_OUTCOME");
+  });
+
+  test("F05: persistTurnoverReport surfaces write failures in warnings, annotations, step summary, and outputs", async () => {
+    const summary: RefreshSummary = {
+      changed: 1,
+      attempted: 1,
+      confirmed: 1,
+      outcomes: [],
+      warnings: [],
+      broken: [],
+      newlyBroken: [],
+      hardFailure: null,
+      assumedRobots: [],
+      forced: [],
+      turnoverWinnerLosses: sampleReport().winnerLosses,
+      turnoverCoveredLosses: [],
+      turnoverChecks: sampleReport().checks,
+    };
+
+    const ok = await persistTurnoverReport(
+      "/nonexistent/turnover-continuity.v1.json",
+      summary,
+      "2026-12-27T15:00:00.000Z",
+      async () => {
+        throw new Error("ENOSPC: disk full");
+      },
+    );
+    expect(ok).toBe(false);
+    expect(summary.turnoverReportError).toContain("ENOSPC: disk full");
+    expect(summary.warnings.some((w) => w.includes("ENOSPC: disk full"))).toBe(true);
+    expect(
+      annotations(summary).some((a) =>
+        a.startsWith("::error title=Turnover continuity report write failed::"),
+      ),
+    ).toBe(true);
+    expect(stepSummary(summary)).toContain("Turnover report diagnostic error:");
+    expect(outputs(summary)).toContain("turnoverReportFailed=true");
+
+    const dir = await mkdtemp(join(tmpdir(), "turnover-persist-ok-"));
+    try {
+      const reportFile = join(dir, "report.json");
+      const recovered = await persistTurnoverReport(
+        reportFile,
+        summary,
+        "2026-12-27T15:05:00.000Z",
+      );
+      expect(recovered).toBe(true);
+      expect(summary.turnoverReportError).toBeNull();
+      expect(outputs(summary)).toContain("turnoverReportFailed=false");
+      const written = (await Bun.file(reportFile).json()) as TurnoverRunReport;
+      expect(written.schemaVersion).toBe(1);
+      expect(written.winnerLosses).toHaveLength(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("F05: runTurnoverIssueCli fails visibly on missing/corrupt report and GitHub API outage, and recovers on replay", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "turnover-cli-f05-"));
+    try {
+      // 1. Missing report MUST exit 1 (never silent exit 0)
+      const missingLogs: string[] = [];
+      const missingErrs: string[] = [];
+      const missingCode = await runTurnoverIssueCli({
+        reportPath: join(dir, "missing.json"),
+        isGitHubActions: true,
+        log: (l) => missingLogs.push(l),
+        error: (l) => missingErrs.push(l),
+      });
+      expect(missingCode).toBe(1);
+      expect(missingLogs.some((l) => l.includes("::error title=Turnover continuity report missing::"))).toBe(true);
+      expect(missingErrs.some((l) => l.includes("missing.json"))).toBe(true);
+
+      // 2. Corrupt JSON / invalid schema MUST exit 1
+      const badJson = join(dir, "corrupt.json");
+      await Bun.write(badJson, "{not json");
+      expect(
+        await runTurnoverIssueCli({
+          reportPath: badJson,
+          isGitHubActions: true,
+          log: () => {},
+          error: () => {},
+        }),
+      ).toBe(1);
+
+      const wrongSchema = join(dir, "wrong-schema.json");
+      await Bun.write(wrongSchema, JSON.stringify({ schemaVersion: 99 }));
+      expect(
+        await runTurnoverIssueCli({
+          reportPath: wrongSchema,
+          isGitHubActions: true,
+          log: () => {},
+          error: () => {},
+        }),
+      ).toBe(1);
+
+      // 3. GitHub Issues API outage exits 1, logs undelivered items, and preserved JSON replays cleanly later
+      const preserved = join(dir, "preserved-turnover.v1.json");
+      await Bun.write(preserved, JSON.stringify(sampleReport(), null, 2));
+
+      const outageLogs: string[] = [];
+      const outageErrs: string[] = [];
+      const outageCode = await runTurnoverIssueCli({
+        reportPath: preserved,
+        isGitHubActions: true,
+        runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/999",
+        findOpenIssue: () => {
+          throw new Error("HTTP 503 Service Unavailable");
+        },
+        log: (l) => outageLogs.push(l),
+        error: (l) => outageErrs.push(l),
+      });
+      expect(outageCode).toBe(1);
+      expect(outageLogs.some((l) => l.includes("::error title=Turnover continuity issue delivery failed::"))).toBe(true);
+      expect(outageErrs.some((l) => l.includes("hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02"))).toBe(true);
+
+      // 4. Replay the preserved report artifact after API recovers -> delivers the lost item cleanly
+      const delivered: string[] = [];
+      const replayCode = await runTurnoverIssueCli({
+        reportPath: preserved,
+        runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/999",
+        findOpenIssue: () => null,
+        client: {
+          create(title, body) {
+            delivered.push(title);
+            delivered.push(body);
+            return "https://github.com/maxvfk/game-calendar/issues/77";
+          },
+          edit() {},
+          comment() {},
+        },
+        log: () => {},
+        error: () => {},
+      });
+      expect(replayCode).toBe(0);
+      expect(delivered[0]).toBe(TURNOVER_ISSUE_TITLE);
+      expect(delivered[1]).toContain("hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

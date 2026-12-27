@@ -1641,6 +1641,72 @@ describe("AM-2P shadow harness transport, budget & cache orchestration (H6, M1, 
     expect(blockedByCumulative.report.budget.stoppedByBudget).toBe(true);
     expect(blockedByCumulative.report.totals.budgetSkipped).toBe(1);
 
+    // 5b) F09 crash-replay regression: when allowRetry=true permits 2 attempts, the pre-call durable
+    // reservation MUST reserve 2 * worstCaseUsd so a crash during attempt 2 before settlement blocks
+    // a follow-up run from exceeding maxCumulativeUsd.
+    const retryCrashLedger: Am2pDurableLedgerRecord[] = [];
+    let attemptCount = 0;
+    await expect(
+      runShadowHarness({
+        sidecar: buildTestSidecar([
+          {
+            id: "1001",
+            title: "Event One",
+            content: "# Event One\n2026/12/07 04:00 - 2026/12/14 03:59 (server time)",
+          },
+        ]),
+        finalEvents: [],
+        cache: { schemaVersion: 3, entries: {} },
+        mode: "live",
+        maxSpendUsd: 1.0,
+        maxCumulativeUsd: 1.0,
+        apiKey: "test-key",
+        nowUtc: "2026-12-10T00:00:00.000Z",
+        onLedgerRecord: (rec) => {
+          if (rec.type === "settlement") {
+            throw new Error("simulated process crash before settlement");
+          }
+          retryCrashLedger.push(rec);
+        },
+        transport: async () => {
+          attemptCount += 1;
+          if (attemptCount === 1) {
+            return { status: 503, ok: false, body: {} };
+          }
+          return { status: 503, ok: false, body: {} };
+        },
+      }),
+    ).rejects.toThrow("simulated process crash before settlement");
+    expect(attemptCount).toBe(2);
+    expect(retryCrashLedger).toHaveLength(1);
+    expect(retryCrashLedger[0]?.type).toBe("reservation");
+    // 2 * worstCaseUsd (~$0.946), NOT 1 * worstCaseUsd (~$0.473)
+    expect(computeCumulativePeakUsd(retryCrashLedger)).toBeGreaterThan(0.9);
+    let followUpCalls = 0;
+    const blockedAfterRetryCrash = await runShadowHarness({
+      sidecar: buildTestSidecar([
+        {
+          id: "1002",
+          title: "Event Two",
+          content: "# Event Two\n2026/12/08 04:00 - 2026/12/15 03:59 (server time)",
+        },
+      ]),
+      finalEvents: [],
+      cache: { schemaVersion: 3, entries: {} },
+      priorLedgerRecords: retryCrashLedger,
+      mode: "live",
+      maxSpendUsd: 1.0,
+      maxCumulativeUsd: 1.0,
+      apiKey: "test-key",
+      transport: async () => {
+        followUpCalls += 1;
+        throw new Error("must not call API when unsettled 2x retry reservation exhausts cumulative cap");
+      },
+    });
+    expect(followUpCalls).toBe(0);
+    expect(blockedAfterRetryCrash.report.budget.stoppedByBudget).toBe(true);
+    expect(blockedAfterRetryCrash.report.totals.budgetSkipped).toBe(1);
+
     // 6) B2 interrupted-run regression: Run 1 caches finding, crashes BEFORE commitReportedMarks;
     // Run 2 MUST still re-validate and emit the finding with previouslyReported=false (0 API calls)!
     // Then after commitReportedMarks, Run 3 STILL emits the validated finding with previouslyReported=true!

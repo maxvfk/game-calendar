@@ -111,54 +111,131 @@ const client: TurnoverIssueClient = {
   },
 };
 
-async function main(): Promise<number> {
-  const args = Bun.argv.slice(2);
-  const dryRun = args.includes("--dry-run");
-  const reportPath =
-    args.find((a) => !a.startsWith("-")) ?? process.env["TURNOVER_REPORT_PATH"];
+export interface TurnoverIssueCliOptions {
+  reportPath: string | undefined;
+  dryRun?: boolean;
+  runUrl?: string | null;
+  outputPath?: string | undefined;
+  isGitHubActions?: boolean;
+  findOpenIssue?: () => OpenIssue | null;
+  client?: TurnoverIssueClient;
+  log?: (line: string) => void;
+  error?: (line: string) => void;
+}
 
-  if (!reportPath) {
-    console.error(
+function isValidTurnoverReport(value: unknown): value is TurnoverRunReport {
+  if (typeof value !== "object" || value === null) return false;
+  const r = value as Record<string, unknown>;
+  return (
+    r["schemaVersion"] === 1 &&
+    typeof r["generatedAt"] === "string" &&
+    Array.isArray(r["winnerLosses"]) &&
+    Array.isArray(r["coveredLosses"]) &&
+    Array.isArray(r["checks"])
+  );
+}
+
+export async function runTurnoverIssueCli(
+  options: TurnoverIssueCliOptions,
+): Promise<number> {
+  const log = options.log ?? ((line: string) => console.log(line));
+  const errorLog = options.error ?? ((line: string) => console.error(line));
+  const onActions = options.isGitHubActions ?? process.env["GITHUB_ACTIONS"] === "true";
+
+  if (!options.reportPath) {
+    errorLog(
       "usage: bun scripts/turnover-continuity-issue.ts <report.json> [--dry-run]",
     );
     return 2;
   }
 
-  const file = Bun.file(reportPath);
+  const file = Bun.file(options.reportPath);
   if (!(await file.exists())) {
-    console.log(`no turnover continuity report at ${reportPath}; skipping`);
-    return 0;
+    const msg = `expected turnover continuity report missing at ${options.reportPath}`;
+    if (onActions) {
+      log(`::error title=Turnover continuity report missing::${msg.replace(/[\r\n]+/g, " ")}`);
+    }
+    errorLog(msg);
+    return 1;
   }
 
-  const report = (await file.json()) as TurnoverRunReport;
+  let parsed: unknown;
+  try {
+    parsed = await file.json();
+  } catch (err) {
+    const msg = `could not read turnover continuity report at ${options.reportPath}: ${String(err)}`;
+    if (onActions) {
+      log(`::error title=Turnover continuity report unreadable::${msg.replace(/[\r\n]+/g, " ")}`);
+    }
+    errorLog(msg);
+    return 1;
+  }
+
+  if (!isValidTurnoverReport(parsed)) {
+    const msg = `malformed turnover continuity report at ${options.reportPath} (expected schemaVersion 1)`;
+    if (onActions) {
+      log(`::error title=Turnover continuity report invalid::${msg.replace(/[\r\n]+/g, " ")}`);
+    }
+    errorLog(msg);
+    return 1;
+  }
+
+  const report = parsed;
   const items = itemsFromTurnoverReport(report);
-  console.log(
+  log(
     `turnover continuity: ${report.winnerLosses.length} winner loss(es), ` +
       `${report.coveredLosses.length} covered (diagnostic), ` +
       `${items.filter((i) => i.kind === "skip").length} escalated skip(s)`,
   );
 
-  const outputPath = process.env["GITHUB_OUTPUT"];
-  if (outputPath) {
-    await appendFile(outputPath, `turnoverItems=${items.length}\n`);
+  if (options.outputPath) {
+    await appendFile(options.outputPath, `turnoverItems=${items.length}\n`);
   }
 
-  const runUrl = process.env["GITHUB_RUN_URL"] ?? null;
-  if (dryRun) {
-    console.log(
+  const runUrl = options.runUrl ?? null;
+  if (options.dryRun) {
+    log(
       `dry run: would ${planTurnoverIssue(null, report, { runUrl }).kind} (open issue not looked up)`,
     );
     return 0;
   }
 
   if (items.length === 0) {
-    console.log("no new turnover continuity findings");
+    log("no new turnover continuity findings");
     return 0;
   }
 
-  const action = planTurnoverIssue(findOpenIssue(), report, { runUrl });
-  console.log(applyTurnoverIssue(action, client));
-  return 0;
+  const lookup = options.findOpenIssue ?? findOpenIssue;
+  const issueClient = options.client ?? client;
+  try {
+    const action = planTurnoverIssue(lookup(), report, { runUrl });
+    log(applyTurnoverIssue(action, issueClient));
+    return 0;
+  } catch (err) {
+    const msg = `could not deliver turnover continuity issue (${items.length} item(s)): ${String(err)}`;
+    if (onActions) {
+      log(`::error title=Turnover continuity issue delivery failed::${msg.replace(/[\r\n]+/g, " ")}`);
+    }
+    errorLog(msg);
+    for (const item of items) {
+      errorLog(`  undelivered: ${item.line}`);
+    }
+    return 1;
+  }
+}
+
+async function main(): Promise<number> {
+  const args = Bun.argv.slice(2);
+  const dryRun = args.includes("--dry-run");
+  const reportPath =
+    args.find((a) => !a.startsWith("-")) ?? process.env["TURNOVER_REPORT_PATH"];
+
+  return runTurnoverIssueCli({
+    reportPath,
+    dryRun,
+    runUrl: process.env["GITHUB_RUN_URL"] ?? null,
+    outputPath: process.env["GITHUB_OUTPUT"],
+  });
 }
 
 if (import.meta.main) {
