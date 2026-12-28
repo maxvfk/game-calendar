@@ -2357,6 +2357,66 @@
       "fingerprint": "sha256:0912c41bf08e6b05753e8b7e7b9c2c8a768bff114d7b252a29e62f84b318fc3c",
       "rulesVersion": "v1",
       "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:special-tactical-training-200:2026-12-23",
+      "fingerprint": "sha256:b5aa3edd0ec1f661ddd45265d8542b31c0b3b87fb36c4c0a5dc9b130917c987f",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:full-scale-offensive:2026-11-11",
+      "fingerprint": "sha256:e8af6601754e069f52e467291b14af99b737a814300978c3afca02c8330d88f6",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Full-Scale Offensive: 54-Day Season",
+      "reason": "Adds the announced 54-day season length from the summary for clearer identification."
+    },
+    {
+      "eventId": "czn:basin-of-hyperspace-dimensional-twilight:2026-12-27",
+      "fingerprint": "sha256:c32cf4ae2a073b17d5130f46106491b67f90878310108ffa7cbd14ee6aa07295",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:etheas-cooking-class:2026-12-23",
+      "fingerprint": "sha256:6da5c8d441d791c62cabcb14b0d524a2e4696af339bca5294e2079a869fe14b1",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:virtual-tactical-simulation-ethea:2026-12-23",
+      "fingerprint": "sha256:96cc2cdfaf7b3c7cb741590acc02e26c868e443fe9a8c053994a860fdeea9e31",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:waiting-for-a-day-to-come:2026-12-23",
+      "fingerprint": "sha256:6e552364947b781a4e83c81dbc760a281e306ce3bb688245007dd2754895b898",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "New Year Event: Agent New Year's Cards",
+      "reason": "Uses the distinctive Agent New Year's Cards reward to identify the New Year event instead of the opaque original title."
+    },
+    {
+      "eventId": "czn:arkhianon-supply:2026-12-23",
+      "fingerprint": "sha256:5c5507bdb484aebeffb0c9e64bdd2b09e527810a5293ba193cef7c17bf585c75",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:galactic-disaster-season-6-immortality-a-hypothesis-main-content:2026-12-23",
+      "fingerprint": "sha256:2e540144b464cd40c0d50252c6f14c2fa5a056ad01a2bc90c2664c332a8f17c2",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
+    },
+    {
+      "eventId": "czn:full-scale-offensive:2027-01-03",
+      "fingerprint": "sha256:7cc95a96ff5bb217123db29f5d4e7eddc828808bc9638ed6e5b15603a6bb9626",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Full-Scale Offensive: Four-Week Season",
+      "reason": "Adds the announced four-week season qualifier from the summary for clearer identification."
     }
   ]
 }
