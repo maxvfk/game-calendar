@@ -626,6 +626,32 @@ Fixes an issue whereby, under certain circumstances, the Support Card "Overloade
 
 -----
 
+# [Winter Funfair Frolic: Complete Missions to Unlock Exclusive Winter Rewards](archive/22052.md)
+## Winter Funfair Frolic
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/96a11531293a9bd4890d91b4ef3d61cd_7789267191538152771_transformed.jpg)
+
+〓Event Duration〓
+
+Overall Event Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/15 03:59</t>
+
+Quest Completion Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/11 03:59</t>
+
+〓Event Rewards〓
+
+Geodes of Replication, Prismatic Crystals, Actions, and Expressions
+
+〓Eligibility〓
+
+After awakening your Miliastra Wonderland Manekin
+
+〓Event Details〓
+
+● During the event, Travelers can obtain corresponding "Expedition Insights" by completing missions. Rewards from these missions are subject to a weekly limit.
+
+● During the event, accumulate enough "Expedition Insights" to obtain rewards such as Geodes of Replication, Prismatic Crystals, actions, and expressions.
+
+-----
+
 # [Version Details - What's New ](archive/22095.md)
 ## Update Summary
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/16/0c4d0c742dde8334be30352fa3f5fb5b_4253178504281914403_transformed.jpg)
