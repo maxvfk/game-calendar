@@ -796,50 +796,6 @@ After awakening your Miliastra Wonderland Manekin
 
 -----
 
-# [Web Event "Winter Nears Its End" Now Online: Take Part to Obtain Primogems and Other Rewards](archive/22076.md)
-## "Winter Nears Its End" — Genshin Impact Web Event Now Available!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/10/0d86b649e7a78708f369ff1127fd9be1_6950817887438915199_transformed.jpg)
-
-The new limited-time web event "Winter Nears Its End" is now available.
-
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261216invite-1ng2vj/index.html?game_biz=hk4e_global&sign_type=2&auth_appid=e20261216snezhnaya&authkey_ver=1&utm_source=ingame&utm_medium=notice)
-
-〓Event Duration〓
-
-2026/12/16 – <t class="t_gl" contenteditable="false">2026/12/29 23:59</t>
-
-*Rewards cannot be claimed after the event ends. Please claim them in time.
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Description and Rewards〓
-
-During the event period, Travelers can complete the web event missions in the "Prepare for Battle," "Battle Rally," and "Exclusive Missions" sections to earn Primogems and Supply Vouchers. Use these Supply Vouchers to take part in the prize draw for even more rewards!
-
-1. Prepare for Battle: Earn up to Supply Voucher ×10. See the event page for details.
-
-2. Battle Rally: Earn up to Supply Voucher ×25. See the event page for details.
-
-3. Exclusive Missions: Available only to newly registered and returning Travelers. Complete the missions to earn up to Supply Voucher ×14 and Primogems ×20. See the event page for details.
-
-*There may be a lag in the data collection process. If the quest progress is not updated, please refresh the page or wait patiently.
-
-〓Event Notes〓
-
-Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part. This will ensure that your rewards can be sent and claimed correctly.
-
-After the event ends, you will no longer be able to take part and claim the rewards, so remember to take part in time.
-
-The in-game rewards will be distributed via in-game mail. The mail will expire after 30 days, so don't forget to claim the rewards in time.
-
-This web event is provided purely for entertainment. The content of the event does not represent any actual story or settings in the game. It is not indicative of any related gameplay features in Genshin Impact.
-
-This event is available on the Asia, Europe, America, TW, HK, and MO servers.
-
------
-
 # ["Wonderland Treasures: A Game of Formation and Finesse" – New Manekin Cosmetics Now Available](archive/22050.md)
 ## Wonderland Treasures: A Game of Formation and Finesse
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/6277d2909db5502282f97901a2fcba95_67703659089148029_transformed.jpg)
