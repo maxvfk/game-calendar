@@ -700,63 +700,41 @@ Travelers affected by the above issues can log out via the Paimon Menu by select
 
 -----
 
-# [Stygian Onslaught Event: Disturbance-affected Ley Line challenges](archive/21168.md)
-## Stygian Onslaught
-![Banner](https://sdk.hoyoverse.com/upload/ann/2025/10/23/40da7ab1ce17afd008e7a10c6ee6e67b_3372052251159312794_transformed.jpg)
+# ["The Wind's Refrain, the Flower's Name" Event: Take Part to Obtain the Event-Exclusive Weapon "Blazing Lionfang" (Claymore)](archive/22045.md)
+## The Wind's Refrain, the Flower's Name
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/8ade88efb017b5cdf1ed4ec78af4aba7_2833246068451216667_transformed.jpg)
 
 〓Event Rewards〓
 
-![img](https://sdk.hoyoverse.com/upload/ann/2025/06/05/2b8eaa5bc75b36d842c22a91c3bb4fb4_2475835335613495492.png)
+![img](https://sdk.hoyoverse.com/upload/ann/2026/11/13/a5a33f6867489f1c6884de8b00aeceb2_5415577862885860348_transformed.png)
 
 〓Event Duration〓
 
-Event Duration: <t class="t_lc" contenteditable="false">2026/12/23 10:00</t> - <t class="t_lc" contenteditable="false">2027/01/26 03:59</t>
-
-Disturbance Outbreak: <t class="t_lc" contenteditable="false">2026/12/23 10:00</t> - <t class="t_lc" contenteditable="false">2027/01/02 03:59</t>
+Event Details | Event Details | Start Time | End Time
+--- | --- | --- | ---
+Event Phases | Phase I | <t class="t_lc" contenteditable="false">2026/12/31 10:00</t> | <t class="t_lc" contenteditable="false">2027/01/18 03:59</t>
+^ | Phase II | <t class="t_lc" contenteditable="false">2027/01/02 04:00</t> | ^
+^ | Phase III | <t class="t_lc" contenteditable="false">2027/01/04 04:00</t> | ^
 
 〓Eligibility〓
 
 Adventure Rank 20 or above
 
-And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
 
-※Complete Archon Quest "Perilous Trail" first to get the best experience from this event.
+※ Complete the Archon Quest Chapter VII: Act VIII "The World She Loves" and the Hangout Event: Noelle "Chivalric Training" first to get the best experience from this event.
 
 〓Event Details〓
 
-● Challenge gameplay: You must select a difficulty first. After you enter a challenge, you must complete 3 phases, for a total of 3 time-limited battles. The challenge is considered complete once all opponents in all 3 battles are beaten.
+● During the event, three gameplay modes will be available: "Sky Racer," "Ultimate Witch Hunter," and "Power Rovers."
 
-● Difficulty: difficulty levels in ascending order are "Normal," "Advancing," "Hard," "Menacing," "Fearless," and "Dire."
+● In "Sky Racer," Travelers will take the wheel of a specially designed vehicle and pull off a variety of stunts to complete challenges and rack up higher scores.
 
-The higher the initial difficulty selected, the more restrictive the rules applied during the challenge, and the tougher enemies will be.
+● In "Ultimate Witch Hunter," four Travelers will take on the roles of one witch and three civilians, with no one knowing their own identity or anyone else's. As they carry out their assigned tasks across different scenarios, Travelers must observe one another and piece together the clues to figure out who the "witch" is based on whose tasks differ from the others, then identify them through a vote.
 
-From the "Hard" difficulty onward, you can only unlock the next difficulty by clearing the current one.
+● In "Power Rovers," Travelers must assemble two teams and whittle down the HP of Nemeses as much as possible to complete various challenge objectives. They can also lend a hand to other Travelers taking on these challenges via the friend support list or invitation codes.
 
-● "Exalted Ones": There can be a maximum of 16 "Exalted Ones" at any one time during the challenge.
-
-"Exalted Ones" will obtain buff effects; adding them to your party will help you complete the challenge.
-
-There can be a maximum of 16 "Exalted Ones" at any one time during the challenge, and their number is subject to change.
-
-Under the "Dire" difficulty, "Exalted Ones" no longer obtain buff effects.
-
-● Disturbance Outbreak: In the first 10 days from when the challenge is available, the Ley Line disturbance will be in an "Outbreak" state.
-
-During the Disturbance Outbreak, players with Adventure Rank 45 and above can challenge stages at "Hard" difficulty onwards, and upon completing them, can consume Resin to earn the rewards from their chosen Domains of Blessing, while also accumulating Dire Prestige.
-
-Accumulate a certain amount of Dire Prestige to receive extra Artifact rewards and Dust of Enlightenment.
-
-After the Disturbance Outbreak ends, players will not be able to consume Resins to claim rewards from their selected Domain of Blessing.
-
-● Completing a more difficult challenge will also let you obtain the rewards from the difficulties below that one.
-
-Rewards for "Fearless" and "Dire" difficulties can only be claimed upon completing the single-player challenge.
-
-● Co-Op Mode: All difficulty levels support Co-Op Mode of up to 4 players.
-
-"Normal," "Advancing," and "Hard" difficulties support matchmaking or Co-Op Mode within the same world.
-
-"Menacing," "Fearless," and "Dire" difficulties only support Co-Op challenges within the same world.
+● Complete the various challenge objectives to obtain "Festive Cheer." Accumulate "Festive Cheer" and reach the specified amounts to claim rewards including Blazing Lionfang (Claymore), Primogems, Crown of Insight, and event-exclusive Weapon Refinement Materials.
 
 -----
 
@@ -1002,6 +980,66 @@ Please refer to the official event page for the detailed event rules.
 
 -----
 
+# [Stygian Onslaught Event: Disturbance-affected Ley Line challenges](archive/21168.md)
+## Stygian Onslaught
+![Banner](https://sdk.hoyoverse.com/upload/ann/2025/10/23/40da7ab1ce17afd008e7a10c6ee6e67b_3372052251159312794_transformed.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2025/06/05/2b8eaa5bc75b36d842c22a91c3bb4fb4_2475835335613495492.png)
+
+〓Event Duration〓
+
+Event Duration: <t class="t_lc" contenteditable="false">2026/12/23 10:00</t> - <t class="t_lc" contenteditable="false">2027/01/26 03:59</t>
+
+Disturbance Outbreak: <t class="t_lc" contenteditable="false">2026/12/23 10:00</t> - <t class="t_lc" contenteditable="false">2027/01/02 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 20 or above
+
+And complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+※Complete Archon Quest "Perilous Trail" first to get the best experience from this event.
+
+〓Event Details〓
+
+● Challenge gameplay: You must select a difficulty first. After you enter a challenge, you must complete 3 phases, for a total of 3 time-limited battles. The challenge is considered complete once all opponents in all 3 battles are beaten.
+
+● Difficulty: difficulty levels in ascending order are "Normal," "Advancing," "Hard," "Menacing," "Fearless," and "Dire."
+
+The higher the initial difficulty selected, the more restrictive the rules applied during the challenge, and the tougher enemies will be.
+
+From the "Hard" difficulty onward, you can only unlock the next difficulty by clearing the current one.
+
+● "Exalted Ones": There can be a maximum of 16 "Exalted Ones" at any one time during the challenge.
+
+"Exalted Ones" will obtain buff effects; adding them to your party will help you complete the challenge.
+
+There can be a maximum of 16 "Exalted Ones" at any one time during the challenge, and their number is subject to change.
+
+Under the "Dire" difficulty, "Exalted Ones" no longer obtain buff effects.
+
+● Disturbance Outbreak: In the first 10 days from when the challenge is available, the Ley Line disturbance will be in an "Outbreak" state.
+
+During the Disturbance Outbreak, players with Adventure Rank 45 and above can challenge stages at "Hard" difficulty onwards, and upon completing them, can consume Resin to earn the rewards from their chosen Domains of Blessing, while also accumulating Dire Prestige.
+
+Accumulate a certain amount of Dire Prestige to receive extra Artifact rewards and Dust of Enlightenment.
+
+After the Disturbance Outbreak ends, players will not be able to consume Resins to claim rewards from their selected Domain of Blessing.
+
+● Completing a more difficult challenge will also let you obtain the rewards from the difficulties below that one.
+
+Rewards for "Fearless" and "Dire" difficulties can only be claimed upon completing the single-player challenge.
+
+● Co-Op Mode: All difficulty levels support Co-Op Mode of up to 4 players.
+
+"Normal," "Advancing," and "Hard" difficulties support matchmaking or Co-Op Mode within the same world.
+
+"Menacing," "Fearless," and "Dire" difficulties only support Co-Op challenges within the same world.
+
+-----
+
 # [Event Wish "Darkest Night Turns to Dawn" - Boosted Drop Rate for "Frostcrown Revival" Anastasya (Cryo)!](archive/22037.md)
 ## Event Wish "Darkest Night Turns to Dawn"
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/b6853f032fb09cb2b643964c18e80467_3774562794291537879_transformed.jpg)
@@ -1134,6 +1172,34 @@ Unlock "Meeting Point: Royal Railway Transport Bureau" and upgrade the Meeting P
 
 -----
 
+# [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
+## Genshin Impact · Memories of Teyvat Now Live!
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
+
+Teyvat in a Nutshell is a commemorative album filled with the stories and experiences the development team has gathered along the way. We also hope to keep preserving the moments that make up Teyvat together with every Traveler.
+
+[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261204album/index.html?game_biz=hk4e_global&hyl_presentation_style=fullscreen&hyl_auth_required=true&hyl_landscape=true&hyl_hide_status_bar=true&utm_source=ingame&utm_medium=notice)
+
+● The Memory Gallery is now open with the "Traveler" and "Paimon" chapters. More chapters will be added for free over time, so stay tuned.
+
+〓Event Duration〓
+
+Starting December 4, 2026
+
+〓Eligibility〓
+
+Travelers who have reached Adventure Rank 1 or above can participate in this event.
+
+〓Event Notes〓
+
+1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part.
+
+2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
+
+3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+
+-----
+
 # ["Adventurer's Booster Bundles" - Round 54 Available for a Limited Time](archive/22041.md)
 ## Adventurer's Booster Bundles
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/3e07db07365ed33c172f3dd505f6b92a_589675550910185674_transformed.jpg)
@@ -1164,31 +1230,21 @@ Bundle Price: Now 10% off for a limited time! The price after discount is 680 Ge
 
 -----
 
-# [Genshin Impact · Memories of Teyvat is now live. Come flip through the pages of Teyvat's little moments with us.](archive/22034.md)
-## Genshin Impact · Memories of Teyvat Now Live!
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/11/30/04e8d5c6bd9de1b0cf8f354b7971f47e_4173116993263531104_transformed.jpg)
+# [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
+## Daily Check-In Feature
+![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
 
-Teyvat in a Nutshell is a commemorative album filled with the stories and experiences the development team has gathered along the way. We also hope to keep preserving the moments that make up Teyvat together with every Traveler.
+Dear Travelers,
 
-[>> Click to Take Part in Event <<](https://act.hoyoverse.com/ys/event/e20261204album/index.html?game_biz=hk4e_global&hyl_presentation_style=fullscreen&hyl_auth_required=true&hyl_landscape=true&hyl_hide_status_bar=true&utm_source=ingame&utm_medium=notice)
+The HoYoLAB Community "Daily Check-In" feature is now available!
 
-● The Memory Gallery is now open with the "Traveler" and "Paimon" chapters. More chapters will be added for free over time, so stay tuned.
+Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
+
+You will receive 100 Primogems and 10,000 Mora for your first check-in!
 
 〓Event Duration〓
 
-Starting December 4, 2026
-
-〓Eligibility〓
-
-Travelers who have reached Adventure Rank 1 or above can participate in this event.
-
-〓Event Notes〓
-
-1. Please log in to the event using your HoYoverse Account and select your corresponding character in Genshin Impact to take part.
-
-2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
-
-3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
+Permanent
 
 -----
 
@@ -1217,24 +1273,6 @@ Adventure Rank 20 or above
 ● After unlocking Gnostic Hymn or Gnostic Chorus, you will unlock the Chronicle Boon effect, granting a discount when purchasing the corresponding Miliastra Pass in Miliastra Wonderland. Likewise, unlocking Chronicles of the Realms or Epic of the Realms will grant the Battle Pass Boon effect, offering a discount when purchasing the corresponding Battle Pass in Teyvat. You can check the Boon button on the Miliastra Pass or Battle Pass purchase screen for more details. The Boon effect can only be activated once during the current event period.
 
 ● The Battle Pass and Miliastra Pass share the same start and end dates each period. Please be sure to check the time and claim your rewards promptly.
-
------
-
-# [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
-## Daily Check-In Feature
-![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
-
-Dear Travelers,
-
-The HoYoLAB Community "Daily Check-In" feature is now available!
-
-Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
-
-You will receive 100 Primogems and 10,000 Mora for your first check-in!
-
-〓Event Duration〓
-
-Permanent
 
 -----
 
