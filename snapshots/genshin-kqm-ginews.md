@@ -626,32 +626,6 @@ Fixes an issue whereby, under certain circumstances, the Support Card "Overloade
 
 -----
 
-# [Winter Funfair Frolic: Complete Missions to Unlock Exclusive Winter Rewards](archive/22052.md)
-## Winter Funfair Frolic
-![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/96a11531293a9bd4890d91b4ef3d61cd_7789267191538152771_transformed.jpg)
-
-〓Event Duration〓
-
-Overall Event Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/15 03:59</t>
-
-Quest Completion Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/11 03:59</t>
-
-〓Event Rewards〓
-
-Geodes of Replication, Prismatic Crystals, Actions, and Expressions
-
-〓Eligibility〓
-
-After awakening your Miliastra Wonderland Manekin
-
-〓Event Details〓
-
-● During the event, Travelers can obtain corresponding "Expedition Insights" by completing missions. Rewards from these missions are subject to a weekly limit.
-
-● During the event, accumulate enough "Expedition Insights" to obtain rewards such as Geodes of Replication, Prismatic Crystals, actions, and expressions.
-
------
-
 # [Version Details - What's New ](archive/22095.md)
 ## Update Summary
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/16/0c4d0c742dde8334be30352fa3f5fb5b_4253178504281914403_transformed.jpg)
@@ -700,6 +674,32 @@ Travelers affected by the above issues can log out via the Paimon Menu by select
 
 -----
 
+# [Winter Funfair Frolic: Complete Missions to Unlock Exclusive Winter Rewards](archive/22052.md)
+## Winter Funfair Frolic
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/04/96a11531293a9bd4890d91b4ef3d61cd_7789267191538152771_transformed.jpg)
+
+〓Event Duration〓
+
+Overall Event Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/15 03:59</t>
+
+Quest Completion Period: <t class="t_lc" contenteditable="false">2026/12/28 12:00</t> – <t class="t_lc" contenteditable="false">2027/01/11 03:59</t>
+
+〓Event Rewards〓
+
+Geodes of Replication, Prismatic Crystals, Actions, and Expressions
+
+〓Eligibility〓
+
+After awakening your Miliastra Wonderland Manekin
+
+〓Event Details〓
+
+● During the event, Travelers can obtain corresponding "Expedition Insights" by completing missions. Rewards from these missions are subject to a weekly limit.
+
+● During the event, accumulate enough "Expedition Insights" to obtain rewards such as Geodes of Replication, Prismatic Crystals, actions, and expressions.
+
+-----
+
 # ["The Wind's Refrain, the Flower's Name" Event: Take Part to Obtain the Event-Exclusive Weapon "Blazing Lionfang" (Claymore)](archive/22045.md)
 ## The Wind's Refrain, the Flower's Name
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/8ade88efb017b5cdf1ed4ec78af4aba7_2833246068451216667_transformed.jpg)
@@ -735,6 +735,26 @@ Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
 ● In "Power Rovers," Travelers must assemble two teams and whittle down the HP of Nemeses as much as possible to complete various challenge objectives. They can also lend a hand to other Travelers taking on these challenges via the friend support list or invitation codes.
 
 ● Complete the various challenge objectives to obtain "Festive Cheer." Accumulate "Festive Cheer" and reach the specified amounts to claim rewards including Blazing Lionfang (Claymore), Primogems, Crown of Insight, and event-exclusive Weapon Refinement Materials.
+
+-----
+
+# [Genshin Impact "And the Snow Falls" EP Album Now Available](archive/22096.md)
+## "And the Snow Falls" EP Album Now Available
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/25/76b0857bc09248c03f5523600409f8b0_1488248193652490066_transformed.jpg)
+
+Dear Traveler,
+
+Genshin Impact's "And the Snow Falls" EP Album is now available. The album, produced by the HOYO-MiX music team, features polnalyubvi performing the track.
+
+Travelers can go to the following platforms to listen to "And the Snow Falls."
+
+Spotify:
+
+[Click here to listen to "And the Snow Falls"](https://open.spotify.com/album/6RNtjt4jirvcsqIbCe0wsK)
+
+Apple Music:
+
+[Click here to listen to "And the Snow Falls"](https://music.apple.com/us/album/6852013623)
 
 -----
 
