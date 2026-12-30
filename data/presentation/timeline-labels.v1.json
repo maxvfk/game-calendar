@@ -2417,6 +2417,12 @@
       "decision": "label",
       "timelineTitle": "Full-Scale Offensive: Four-Week Season",
       "reason": "Adds the announced four-week season qualifier from the summary for clearer identification."
+    },
+    {
+      "eventId": "endfield:sanity-supply:2026-12-30",
+      "fingerprint": "sha256:37f3397d8f1447071bd0d903fa2e04ea4d4d9e2aac62067eafbff0a5fbbd2327",
+      "rulesVersion": "v1",
+      "decision": "keep_original"
     }
   ]
 }
