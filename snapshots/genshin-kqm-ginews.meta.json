@@ -2,12 +2,12 @@
   "contentKind": "markdown",
   "sourceId": "genshin-kqm-ginews",
   "url": "https://api.github.com/repos/KQM-git/GINews/contents/readme.md",
-  "contentHash": "5c75db35449dde8c115c9bf0688745fabb624f26349eb2c30b983f30aec9e831",
-  "bytes": 90223,
-  "etag": "\"ac46743e5e29c669798c369bed6cb4af8de217fd\"",
-  "lastModified": "Wed, 30 Dec 2026 05:57:58 GMT",
-  "contentChangedAt": "2026-12-30T12:58:03.528Z",
-  "lastConfirmedAt": "2026-12-30T12:58:03.528Z",
+  "contentHash": "bbcabacda7b08192682ec954e34c2610d9cda319c141f5fb47468cef0aaae7c2",
+  "bytes": 88928,
+  "etag": "\"1d2de5e3b27a6aa285453a13cc5be496627a00f9\"",
+  "lastModified": "Wed, 30 Dec 2026 16:00:00 GMT",
+  "contentChangedAt": "2026-12-30T22:49:42.023Z",
+  "lastConfirmedAt": "2026-12-30T22:49:42.023Z",
   "eventCount": 4,
   "charset": "utf-8"
 }
