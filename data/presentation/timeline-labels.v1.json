@@ -2423,6 +2423,22 @@
       "fingerprint": "sha256:37f3397d8f1447071bd0d903fa2e04ea4d4d9e2aac62067eafbff0a5fbbd2327",
       "rulesVersion": "v1",
       "decision": "keep_original"
+    },
+    {
+      "eventId": "endfield:pallid-anomaly:2026-12-31",
+      "fingerprint": "sha256:c69b56742fdc78bfb950b68eb0a34ebc7f7bfc316c11db0154f9b1cd552f41b2",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Pallid Anomaly Sign-In",
+      "reason": "Adds the sign-in activity from the supplied summary so the login event is actionable at a glance."
+    },
+    {
+      "eventId": "nte:beyond-the-rails-mar-11:2027-03-11",
+      "fingerprint": "sha256:ec0fddef0268a00722c9ae9fe0f432224a1d02423c2d4c5df9183b14eb18d7b3",
+      "rulesVersion": "v1",
+      "decision": "label",
+      "timelineTitle": "Special Route: Beyond the Rails (Mar 11)",
+      "reason": "Adds the supplied Special Route mode prefix while preserving the cycle date."
     }
   ]
 }
