@@ -1,3 +1,87 @@
+# [Event Wish "Angel's Reverie" - Boosted Drop Rate for "Clamor Within" Nicole (Pyro)!](archive/22047.md)
+## Event Wish "Angel's Reverie"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/22/501ec2873bfc63395c4078bf750a7159_3486184585341043023_transformed.jpg)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2027/01/05 18:00</t> — <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | "Clamor Within" Nicole (Pyro) | "Childlike Dreams Cherished" Prune (Anemo)
+^ | ^ | "Protector From Afar" Thoma (Pyro)
+^ | ^ | "Chivalric Blossom" Noelle (Geo)
+
+● During this event wish, the event-exclusive 5-star character "Clamor Within" Nicole (Pyro) will receive a huge drop-rate boost!
+
+● During this event wish, the 4-star characters "Childlike Dreams Cherished" Prune (Anemo), "Protector From Afar" Thoma (Pyro), and "Chivalric Blossom" Noelle (Geo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers that complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "The Northerly Wind's Song of Triumph" - Boosted Drop Rate for "Knight of Boreas" Varka (Anemo)!](archive/22046.md)
+## Event Wish "The Northerly Wind's Song of Triumph"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/22/dd04f1d069b22f11a683ef796852a9ed_7210029098932377280_transformed.jpg)
+
+Travelers, stock up on weapons and characters in the event wish to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Character (5-Star) | Featured Characters (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2027/01/05 18:00</t> — <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | "Knight of Boreas" Varka (Anemo) | "Childlike Dreams Cherished" Prune (Anemo)
+^ | ^ | "Protector From Afar" Thoma (Pyro)
+^ | ^ | "Chivalric Blossom" Noelle (Geo)
+
+● During this event wish, the event-exclusive 5-star character "Knight of Boreas" Varka (Anemo) will receive a huge drop-rate boost!
+
+● During this event wish, the 4-star characters "Childlike Dreams Cherished" Prune (Anemo), "Protector From Afar" Thoma (Pyro), and "Chivalric Blossom" Noelle (Geo) will receive a huge drop-rate boost!
+
+※ Of the above characters, the event-exclusive character will not be available in the standard wish "Wanderlust Invocation."
+
+※ This is for "Character Event Wish-2." The wish guarantee count for "Character Event Wish" and "Character Event Wish-2" is shared, and is accumulated between both "Character Event Wish" and "Character Event Wish-2." This wish guarantee count is independent of the guarantee counts of other types of wishes.
+
+※ The "Test Run" trial event will be open during this event wish. Travelers may use fixed lineups containing the selected trial characters to enter specific stages and test them out. Travelers who complete the challenges will receive the corresponding rewards!
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
+# [Event Wish "Epitome Invocation" - Boosted Drop Rate for Angelos' Heptades (Catalyst) and Gest of the Mighty Wolf (Claymore)!](archive/22048.md)
+## Event Wish "Epitome Invocation"
+![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/22/2977028de62b1468a130607e364eb9fd_8936325215809275826_transformed.jpg)
+
+Travelers, stock up on weapons and characters in "Epitome Invocation" to make your party stronger in combat!
+
+〓Event Wish Details〓
+
+Event Wish Duration | Promotional Weapons (5-Star) | Featured Weapons (4-Star)
+--- | --- | ---
+<t class="t_lc" contenteditable="false">2027/01/05 18:00</t> — <t class="t_lc" contenteditable="false">2027/01/26 14:59</t> | Angelos' Heptades (Catalyst)  Gest of the Mighty Wolf (Claymore) | The Alley Flash (Sword)
+^ | ^ | Wine and Song (Catalyst)
+^ | ^ | Alley Hunter (Bow)
+^ | ^ | Favonius Greatsword (Claymore)
+^ | ^ | Dragon's Bane (Polearm)
+
+● During this event wish, the event-exclusive 5-star weapons Angelos' Heptades (Catalyst) and Gest of the Mighty Wolf (Claymore) will receive a huge drop-rate boost!
+
+● During this event wish, the event-exclusive 4-star weapons The Alley Flash (Sword), Wine and Song (Catalyst), and Alley Hunter (Bow) as well as the 4-star weapons Favonius Greatsword (Claymore) and Dragon's Bane (Polearm) will receive a huge drop-rate boost!
+
+● During this event wish, use Epitomized Path to chart a course towards a promotional 5-star weapon, such as Angelos' Heptades (Catalyst) or Gest of the Mighty Wolf (Claymore). For more information on Epitomized Path, go to the Wish screen and select Details in the bottom-left corner.
+
+※ Of the above weapons, the event-exclusive weapons will not be available in the standard wish "Wanderlust Invocation."
+
+※ For more information, go to the Wish screen and select Details in the bottom-left corner.
+
+-----
+
 # [Version 7.3 "The World She Loves" Update Details](archive/22090.md)
 ## Version 7.3 Update Details
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/08/c31233b6780c3a5a1b8a82450f122ef9_3013846325047207054_transformed.jpg)
@@ -626,6 +710,48 @@ Fixes an issue whereby, under certain circumstances, the Support Card "Overloade
 
 -----
 
+# ["Genius Invokation TCG" Heated Battle Mode: Automatic Artistry](archive/21368.md)
+## Genius Invokation TCG - Heated Battle Mode
+![Banner](https://sdk.hoyoverse.com/upload/ann/2025/10/10/a066dbf310d6c4a5e2c22b1f8324b732_1404755613436123246_transformed.jpg)
+
+〓Event Rewards〓
+
+![img](https://sdk.hoyoverse.com/upload/ann/2025/09/18/77bc8ce33030bc36a950e3ef25faf437_8514401496547702025_transformed.png)
+
+〓Special Rules〓
+
+● In Heated Battle Mode: Automatic Artistry, Travelers must randomly draw characters and powerful supporting forces to form lineups and do consecutive battles.
+
+● In Automatic Artistry, Character Cards have ATK stats. The higher the character's ATK is, the higher the DMG they deal.
+
+● In Automatic Artistry, Character Cards have both levels and ranks. You can increase your characters' levels by selecting duplicate characters from the available rewards. Leveling up a character increases their ATK and Max HP. When your characters reach certain levels, you can ascend their ranks. After ranking up, characters can gain rank rewards or enhance their skills.
+
+● Before each battle, Travelers can play Event Cards or Equipment Cards to further build the characters, or rearrange the order of the characters.
+
+● After the battle begins, characters from both sides will automatically take actions in order from left to right.
+
+● In Automatic Artistry, the effects of certain Elemental reactions and cards will be adjusted. A Special Entry for Elemental Mastery is included in Automatic Artistry, increasing it will significantly boost Elemental Reaction effects.
+
+● You can check out the special mechanics and rules of Automatic Artistry in the rulebook.
+
+〓Event Duration〓
+
+<t class="t_lc" contenteditable="false">2027/01/02 10:00</t> - <t class="t_lc" contenteditable="false">2027/01/18 03:59</t>
+
+〓Eligibility〓
+
+Adventure Rank 32 or above
+
+Complete Archon Quest Prologue: Act III "Song of the Dragon and Freedom"
+
+And complete the World Quest "Battlefield of Dice, Cats, and Cards"
+
+〓Event Details〓
+
+● After the event starts, Travelers can go to the Invitation Board of The Cat's Tail to participate in "Genius Invokation TCG" duels under the special rules of "Heated Battle Mode."
+
+-----
+
 # [Version Details - What's New ](archive/22095.md)
 ## Update Summary
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/16/0c4d0c742dde8334be30352fa3f5fb5b_4253178504281914403_transformed.jpg)
@@ -637,6 +763,10 @@ To ensure that all Travelers have the best-possible Genshin Impact experience, o
 〓Known Issues〓
 
 After the Version 7.3 update, certain vivo devices may display abnormal black borders while running the game. Travelers experiencing this issue can temporarily resolve it by swiping inward from the left edge of the screen to open the game sidebar, then navigating to Ultra Game Mode > Game tools > Game Super Resolution and selecting Original quality. (If the game sidebar is not enabled, go to the device's Settings and enable Ultra Game Mode, then turn on the "Swipe sideways to bring up" option.)
+
+〓<t class="t_gl" contenteditable="false">2026/12/31 11:15</t> Update Details〓
+
+Updates resources related to subsequent events.
 
 〓<t class="t_gl" contenteditable="false">2026/12/24 16:15</t> Update Details〓
 
