@@ -2439,6 +2439,27 @@
       "decision": "label",
       "timelineTitle": "Special Route: Beyond the Rails (Mar 11)",
       "reason": "Adds the supplied Special Route mode prefix while preserving the cycle date."
+    },
+    {
+      "eventId": "endfield:anniversary-monthly-pass:2026-12-27",
+      "fingerprint": "sha256:1b383a1520e6ceb55d26cac6b662c87b4883faebbc34be16f0e94bf853179d02",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity is already a recognizable Monthly Pass name."
+    },
+    {
+      "eventId": "genshin:angels-reverie:2027-01-05",
+      "fingerprint": "sha256:af188f2f8d90e47fba7328b67d96130e5e44edd02e905ed719c6f6e046a90f1f",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity already names the featured character."
+    },
+    {
+      "eventId": "genshin:the-northerly-winds-song-of-triumph:2027-01-05",
+      "fingerprint": "sha256:8fdb5934edc4153713b17595168d7377b22f18d51f3bc194819986767ca87290",
+      "rulesVersion": "v1",
+      "decision": "keep_original",
+      "reason": "Current identity already names the featured character."
     }
   ]
 }
