@@ -830,6 +830,24 @@ After awakening your Miliastra Wonderland Manekin
 
 -----
 
+# [HoYoLAB Community "Daily Check-In" Feature](archive/22067.md)
+## Daily Check-In Feature
+![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
+
+Dear Travelers,
+
+The HoYoLAB Community "Daily Check-In" feature is now available!
+
+Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
+
+You will receive 100 Primogems and 10,000 Mora for your first check-in!
+
+〓Event Duration〓
+
+Permanent
+
+-----
+
 # ["The Wind's Refrain, the Flower's Name" Event: Take Part to Obtain the Event-Exclusive Weapon "Blazing Lionfang" (Claymore)](archive/22045.md)
 ## The Wind's Refrain, the Flower's Name
 ![Banner](https://sdk.hoyoverse.com/upload/ann/2026/12/03/8ade88efb017b5cdf1ed4ec78af4aba7_2833246068451216667_transformed.jpg)
@@ -1303,24 +1321,6 @@ Travelers who have reached Adventure Rank 1 or above can participate in this eve
 2. The content and visuals shown on this site are materials from the development process and may differ from the final in-game content. Please refer to the content officially released in-game.
 
 3. All content on this site is copyrighted by HoYoverse. Unauthorized modification, adaptation, or use is prohibited.
-
------
-
-# [HoYoLAB Community "Daily Check-In" Feature](archive/22065.md)
-## Daily Check-In Feature
-![Banner](https://sdk.hoyoverse.com/upload/ann/2022/12/06/d15f6c61e1d3d62d5e269360aaef7285_3515093605882829658.png)
-
-Dear Travelers,
-
-The HoYoLAB Community "Daily Check-In" feature is now available!
-
-Go to HoYoLAB > Tools > Genshin Impact > Check-in, and check in daily to obtain Primogems, Mora, Hero's Wit, and other in-game rewards.
-
-You will receive 100 Primogems and 10,000 Mora for your first check-in!
-
-〓Event Duration〓
-
-Permanent
 
 -----
 
