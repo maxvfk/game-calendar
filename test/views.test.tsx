@@ -161,10 +161,12 @@ describe("NextUp", () => {
         onOpen={() => {}}
       />,
     );
+    const fmtUtc = (iso: string) =>
+      new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
     expect(html).toContain("end date only");
     expect(html).toContain("time unconfirmed");
-    expect(html).toContain("Aug 19");
-    expect(html).toContain("Aug 20 · date only");
+    expect(html).toContain(fmtUtc("2026-08-19T00:00:00.000Z"));
+    expect(html).toContain(`${fmtUtc("2026-08-20T00:00:00.000Z")} · date only`);
     expect(html).not.toContain("1d 15h");
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm } from "node:fs/promises";
 import { stageSnapshotFixtures } from "./helpers/snapshot-fixtures.ts";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -258,7 +258,7 @@ test("actual offline full feed preserves unrelated events/conflicts and every re
   const dir = await mkdtemp(join(tmpdir(), "zzz-feed-replay-"));
   try {
     await mkdir(join(dir, "data"));
-    for (const path of ["fixtures", "data/reviewed", "data/presentation"]) await symlink(join(root, path), join(dir, path));
+    for (const path of ["fixtures", "data/reviewed", "data/presentation"]) await cp(join(root, path), join(dir, path), { recursive: true });
     stageSnapshotFixtures(join(dir, "snapshots"));
     for (const suffix of ["xml", "meta.json", "state.json"]) await rm(join(dir, "snapshots", `${adapter.id}.${suffix}`), { force: true });
     const clock = join(dir, "clock.ts");

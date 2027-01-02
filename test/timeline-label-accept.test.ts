@@ -7,6 +7,7 @@ import { EventFeed } from "../src/shared/feed.ts";
 import { semanticFingerprint, TimelineRegistry, validateTimelineProposals, type TimelineDecision } from "../src/presentation/timeline-labels.ts";
 import { acceptTimelineProposals, labelGuard, registryBytes } from "../src/presentation/timeline-label-accept.ts";
 import { TimelineLabelPreferences } from "../src/presentation/timeline-label-agent-input.ts";
+import { resolvePosixTool } from "./helpers/posix-tools.ts";
 
 const AT = "2026-10-25T00:00:00.000Z";
 const vocabulary = TimelineLabelPreferences.parse(
@@ -256,7 +257,7 @@ describe("model runner script", () => {
       writeFileSync(join(dir, "in.json"), "{}");
       const githubOutput = join(dir, "github-output");
       writeFileSync(githubOutput, "");
-      const proc = Bun.spawnSync(["bash", "scripts/timeline-label-agent/run-model.sh", join(dir, "in.json"), join(dir, "out.json")], {
+      const proc = Bun.spawnSync([resolvePosixTool("bash"), "scripts/timeline-label-agent/run-model.sh", join(dir, "in.json"), join(dir, "out.json")], {
         env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}`, RAW_CLAUDE_TOKEN: rawToken, MODEL: "sonnet",
           GITHUB_OUTPUT: githubOutput },
       });

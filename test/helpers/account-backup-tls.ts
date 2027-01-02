@@ -1,13 +1,17 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolvePosixTool } from './posix-tools.ts';
 
 // Ephemeral test-only TLS identity. Never a production/age key or committed key.
 export function testCertificate(directory: string, hostname: string) {
   const key = join(directory, 'key.pem'), cert = join(directory, 'cert.pem');
-  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+  execFileSync(resolvePosixTool('openssl'), ['req', '-x509', '-newkey', 'rsa:2048', '-nodes',
     '-keyout', key, '-out', cert, '-days', '1', '-subj', `/CN=${hostname}`,
-    '-addext', `subjectAltName=DNS:${hostname}`], { stdio: 'ignore' });
+    '-addext', `subjectAltName=DNS:${hostname}`], {
+    stdio: 'ignore',
+    env: process.platform === 'win32' ? { ...process.env, MSYS_NO_PATHCONV: '1' } : undefined,
+  });
   return { key: readFileSync(key, 'utf8'), cert: readFileSync(cert, 'utf8') };
 }
 

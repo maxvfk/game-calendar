@@ -358,13 +358,18 @@ describe("writes land whole or not at all", () => {
       while (!stop) {
         const text = await Bun.file(store.bodyPath("genshin-game8-events")).text();
         seen.add(`${text.length}:${text.slice(-8)}`);
-        await Bun.sleep(0);
+        // On Windows, NTFS denies rename over a file while a handle is open without
+        // FILE_SHARE_DELETE; yield briefly between reads so writeAtomic can land.
+        await Bun.sleep(process.platform === "win32" ? 5 : 0);
       }
     })();
 
-    await save(second, T1);
-    stop = true;
-    await reader;
+    try {
+      await save(second, T1);
+    } finally {
+      stop = true;
+      await reader.catch(() => {});
+    }
 
     for (const observed of seen) {
       expect([

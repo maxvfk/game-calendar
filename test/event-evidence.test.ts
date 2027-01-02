@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { liveSnapshotTest } from "./helpers/live-snapshots.ts";
-import { mkdtempSync, mkdirSync, symlinkSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { parseWuwaKuroAtom } from "../src/ingest/parsers/wuwa-kuro-atom.ts";
@@ -226,7 +226,7 @@ test("offline builder uses same fixture/snapshot, creates only internal sidecar;
     for (const path of ["fixtures/wuwa", "snapshots", "data/reviewed", "data/presentation", "public/data"]) mkdirSync(join(dir, path), { recursive: true });
     await Bun.write(join(dir, "fixtures/wuwa/kuro-mirror-2026-10-21.xml"), raw);
     await Bun.write(join(dir, "data/presentation/timeline-labels.v1.json"), JSON.stringify({ schemaVersion: 1, decisions: [] }));
-    symlinkSync(join(root, "data/presentation/timeline-label-preferences.v1.json"), join(dir, "data/presentation/timeline-label-preferences.v1.json"));
+    copyFileSync(join(root, "data/presentation/timeline-label-preferences.v1.json"), join(dir, "data/presentation/timeline-label-preferences.v1.json"));
     const preload = join(dir, "clock.ts");
     await Bun.write(preload, `const Original = Date; globalThis.Date = class extends Original { constructor(v?: string | number) { super(v ?? ${JSON.stringify(ctx.now)}); } static now() { return Original.parse(${JSON.stringify(ctx.now)}); } } as DateConstructor;`);
     const build = () => Bun.spawnSync([process.execPath, "--preload", preload, join(root, "scripts/build-feed.ts")], {

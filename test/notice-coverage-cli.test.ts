@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve, dirname } from "node:path";
+import { join, resolve, dirname, sep } from "node:path";
 import { ARTICLE_SOURCE_GAMES, noticeContentHash } from "../src/editorial/article-evidence.ts";
 import { buildEvidenceSidecar } from "../src/editorial/event-evidence.ts";
 import { emptyBaseline, emptyIgnores } from "../src/editorial/coverage-state.ts";
@@ -62,18 +62,23 @@ for (const mode of ["create", "migrate"] as const) test(`B1/P2-D ${mode}: portab
       String.raw`folder/PuBlIc\baseline.json`, "C:/project/PUBLIC/baseline.json",
       "public/baseline.json", join(dir, "public", "absolute.json"), "Public/uppercase.json",
     ];
+    const dirPrefix = dir.endsWith(sep) ? dir : `${dir}${sep}`;
     for (const output of prohibited) {
       const target = resolve(dir, output);
-      mkdirSync(dirname(target), { recursive: true }); // An unguarded open would succeed.
+      const insideTempDir = target === dir || target.startsWith(dirPrefix);
+      if (insideTempDir) {
+        mkdirSync(dirname(target), { recursive: true }); // An unguarded open would succeed.
+      }
       const result = Bun.spawnSync(args(output), { cwd: dir });
       expect(result.exitCode).not.toBe(0);
       expect(result.stderr.toString()).toContain("Coverage state cannot be written under public/");
-      expect(existsSync(target)).toBe(false);
+      if (insideTempDir) expect(existsSync(target)).toBe(false);
     }
     // P2-D: real parent symlinks must not bypass the lexical guard.
+    const dirLinkType = process.platform === "win32" ? "junction" : "dir";
     const realPublic = join(dir, "public"), alias = join(dir, "alias");
     mkdirSync(join(realPublic, "nested"), { recursive: true });
-    symlinkSync(realPublic, alias, "dir");
+    symlinkSync(realPublic, alias, dirLinkType);
     for (const [output, realOutput] of [["alias/symlink.json", join(realPublic, "symlink.json")],
       ["alias/nested/nested.json", join(realPublic, "nested", "nested.json")]]) {
       const result = Bun.spawnSync(args(output!), { cwd: dir });
@@ -81,7 +86,7 @@ for (const mode of ["create", "migrate"] as const) test(`B1/P2-D ${mode}: portab
       expect(existsSync(realOutput!)).toBe(false);
     }
     const privateDir = join(dir, "private"); mkdirSync(privateDir);
-    symlinkSync(privateDir, join(dir, "internal-alias"), "dir");
+    symlinkSync(privateDir, join(dir, "internal-alias"), dirLinkType);
     for (const output of ["work/baseline.json", "publicity/baseline.json", "internal-alias/baseline.json"]) {
       const target = resolve(dir, output); mkdirSync(dirname(target), { recursive: true });
       const first = Bun.spawnSync(args(output), { cwd: dir });

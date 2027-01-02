@@ -4,6 +4,7 @@ import { buildTimelineQueue } from "../src/presentation/timeline-labels.ts";
 import { bundleTimelineLabelAgentInput } from "../src/presentation/timeline-label-agent-input.ts";
 import { GachaEvent } from "../src/shared/schema.ts";
 import { EventFeed } from "../src/shared/feed.ts";
+import { resolvePosixTool } from "./helpers/posix-tools.ts";
 
 const prompt = await Bun.file("scripts/timeline-label-agent/system-prompt.md").text();
 const schema = await Bun.file("scripts/timeline-label-agent/decisions.schema.json").json();
@@ -215,8 +216,11 @@ describe("GitHub Actions provider isolation", () => {
       { event: "schedule", ref: "main", target: "main",
         expected: "scripts/timeline-label-agent/run-deepseek.ts" },
     ]) {
-      const proc = Bun.spawnSync(["bash", "-c", selection], {
+      const proc = Bun.spawnSync([resolvePosixTool("bash"), "-c", selection], {
         env: {
+          ...(process.platform === "win32" && process.env.SYSTEMROOT
+            ? { SYSTEMROOT: process.env.SYSTEMROOT }
+            : {}),
           GITHUB_EVENT_NAME: scenario.event,
           GITHUB_REF_NAME: scenario.ref,
           TARGET_BRANCH: scenario.target,

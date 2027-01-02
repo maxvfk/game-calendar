@@ -205,7 +205,25 @@ async function writeAtomic(path: string, data: Uint8Array | string): Promise<voi
   const temp = `${path}.tmp-${process.pid.toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   try {
     await writeFile(temp, data);
-    await rename(temp, path);
+    if (process.platform !== "win32") {
+      await rename(temp, path);
+    } else {
+      // On Windows, replacing a file while a concurrent reader holds an open handle
+      // transiently raises EPERM/EACCES/EBUSY. Retry briefly before failing closed.
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          await rename(temp, path);
+          break;
+        } catch (err) {
+          const code = (err as NodeJS.ErrnoException)?.code;
+          if ((code === "EPERM" || code === "EACCES" || code === "EBUSY") && attempt < 10) {
+            await Bun.sleep(attempt * 5);
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
   } catch (error) {
     await rm(temp, { force: true });
     throw error;

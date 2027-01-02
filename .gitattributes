@@ -1,3 +1,8 @@
+# Keep tracked text files LF on every platform so Windows checkouts match
+# Linux CI byte-for-byte (SQL migration hashes, workflow regexes, canonical JSON,
+# fixture hashes, and shell scripts).
+* text=auto eol=lf
+
 # Snapshot bodies are stored exactly as served: `meta.contentHash` is the SHA-256
 # of those bytes, and the dead-man heartbeat (scripts/publication-liveness.ts)
 # refuses a snapshot whose body no longer hashes to it. Line-ending conversion

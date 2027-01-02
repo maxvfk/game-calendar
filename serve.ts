@@ -7,12 +7,13 @@
  *
  * Deliberately minimal — no framework, no dependencies beyond Bun.
  */
-import { resolve } from "node:path";
+import { resolve, sep } from "node:path";
 
 const PORT = Number(process.env.PORT ?? 3000);
 /** Overridable so tests can point at a fixture tree instead of the build. */
 const ROOT = process.env.PUBLIC_DIR ?? "public";
 const ROOT_DIR = resolve(ROOT);
+const ROOT_PREFIX = ROOT_DIR.endsWith(sep) ? ROOT_DIR : `${ROOT_DIR}${sep}`;
 
 /**
  * Types worth compressing, and the only ones that are.
@@ -116,7 +117,7 @@ const server = Bun.serve({
     // URL normalisation both change what the string looks like, and only the
     // resolved path tells the truth about which file would be opened.
     const resolved = resolve(ROOT_DIR, `.${path}`);
-    if (resolved !== ROOT_DIR && !resolved.startsWith(`${ROOT_DIR}/`)) {
+    if (resolved !== ROOT_DIR && !resolved.startsWith(ROOT_PREFIX)) {
       return new Response("Bad request", { status: 400 });
     }
 
