@@ -70,6 +70,13 @@ describe("NTE date and duplicate safety", () => {
     expect(parseNtePeriod("September 9 – September 30")).toBeNull();
     expect(parseNtePeriod("September 9 (after update)", 2026)?.end).toBeNull();
     expect(parseNtePeriod("December 29, 2026, 10:00 – January 3, 2027, 05:59 (UTC+8)")?.end?.at).toBe("2027-01-02T21:59:00.000Z");
+    // F10: "after Version X.Y update" with an adjacent clock stays day-precision (never exact).
+    expect(
+      parseNtePeriod("Dec 23, 2026 10:00 (after Version 1.6 update) – Jan 13, 2027, 05:59 (UTC+8)"),
+    ).toMatchObject({
+      start: { at: "2026-12-23T00:00:00.000Z", precision: "day", year: 2026 },
+      end: { at: "2027-01-12T21:59:00.000Z", precision: "exact", year: 2027 },
+    });
     expect(parseNtePeriod("December 29 – January 3", 2026)).toMatchObject({
       start: { at: "2026-12-29T00:00:00.000Z", precision: "day", year: 2026 },
       end: { at: "2027-01-03T00:00:00.000Z", precision: "day", year: 2027 },

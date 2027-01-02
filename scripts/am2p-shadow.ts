@@ -914,7 +914,10 @@ export async function runShadowHarness(
       priorCumulativePeakUsd + peakUsd + worstCaseUsd * 2 <= maxCumulativeUsd;
 
     const callId = `${runId}:${packetId}:${randomUUID().slice(0, 8)}`;
-    reservedPeakUsd += worstCaseUsd;
+    // F09: Reserve worst-case peak for ALL permitted attempts (2x when allowRetry is enabled)
+    // so a crash during the retry attempt cannot under-count committed budget on replay.
+    const maxCallPeakUsd = allowRetry ? worstCaseUsd * 2 : worstCaseUsd;
+    reservedPeakUsd += maxCallPeakUsd;
     examinedCount += 1;
 
     // M2: Append pre-call reservation to durable ledger BEFORE invoking network transport
@@ -925,7 +928,7 @@ export async function runShadowHarness(
         runId,
         packetId,
         noticeId: notice.noticeId,
-        reservedPeakUsd: Number(worstCaseUsd.toFixed(8)),
+        reservedPeakUsd: Number(maxCallPeakUsd.toFixed(8)),
         atUtc: new Date().toISOString(),
       });
     }
@@ -993,7 +996,7 @@ export async function runShadowHarness(
       noticeId: notice.noticeId,
       promptHash,
       attempts: outcome.attempts,
-      reservedPeakUsd: Number(worstCaseUsd.toFixed(8)),
+      reservedPeakUsd: Number(maxCallPeakUsd.toFixed(8)),
       actualUsd: Number(callActualUsd.toFixed(8)),
       peakUsd: Number(callPeakUsd.toFixed(8)),
       usageFallback,

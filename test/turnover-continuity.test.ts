@@ -4,12 +4,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   annotations,
+  outputs,
   parseArgs,
+  persistTurnoverReport,
   runRefresh,
   stepSummary,
   type RefreshOptions,
+  type RefreshSummary,
   type RobotsGate,
 } from "../scripts/refresh-sources.ts";
+import {
+  buildListBotCommentsArgs,
+  createGhTurnoverClient,
+  runTurnoverIssueCli,
+} from "../scripts/turnover-continuity-issue.ts";
 import { adapterById } from "../src/ingest/adapters/index.ts";
 import type { Adapter } from "../src/ingest/adapters/types.ts";
 import { SnapshotStore } from "../src/ingest/snapshots.ts";
@@ -1389,9 +1397,324 @@ describe("B1 — durable turnover continuity issue planner and workflow wiring",
     expect(step).toBeGreaterThan(0);
     expect(step).toBeLessThan(health);
     const block = workflow.slice(step, health);
+    expect(block).toContain("id: turnover_issue");
     expect(block).toContain("github.ref == 'refs/heads/main'");
     expect(block).toContain("inputs.dry_run != true");
     expect(block).toContain("continue-on-error: true");
     expect(block).toContain("bun scripts/turnover-continuity-issue.ts");
+    expect(block).toContain("Upload undelivered turnover report");
+    expect(block).toContain("steps.turnover_issue.outcome == 'failure'");
+    const healthBlock = workflow.slice(health);
+    expect(healthBlock).toContain("TURNOVER_REPORT_FAILED");
+    expect(healthBlock).toContain("TURNOVER_ISSUE_OUTCOME");
+  });
+
+  test("F05: persistTurnoverReport surfaces write failures in warnings, annotations, step summary, and outputs", async () => {
+    const summary: RefreshSummary = {
+      changed: 1,
+      attempted: 1,
+      confirmed: 1,
+      outcomes: [],
+      warnings: [],
+      broken: [],
+      newlyBroken: [],
+      hardFailure: null,
+      assumedRobots: [],
+      forced: [],
+      turnoverWinnerLosses: sampleReport().winnerLosses,
+      turnoverCoveredLosses: [],
+      turnoverChecks: sampleReport().checks,
+    };
+
+    const ok = await persistTurnoverReport(
+      "/nonexistent/turnover-continuity.v1.json",
+      summary,
+      "2026-12-27T15:00:00.000Z",
+      async () => {
+        throw new Error("ENOSPC: disk full");
+      },
+    );
+    expect(ok).toBe(false);
+    expect(summary.turnoverReportError).toContain("ENOSPC: disk full");
+    expect(summary.warnings.some((w) => w.includes("ENOSPC: disk full"))).toBe(true);
+    expect(
+      annotations(summary).some((a) =>
+        a.startsWith("::error title=Turnover continuity report write failed::"),
+      ),
+    ).toBe(true);
+    expect(stepSummary(summary)).toContain("Turnover report diagnostic error:");
+    expect(outputs(summary)).toContain("turnoverReportFailed=true");
+
+    const dir = await mkdtemp(join(tmpdir(), "turnover-persist-ok-"));
+    try {
+      const reportFile = join(dir, "report.json");
+      const recovered = await persistTurnoverReport(
+        reportFile,
+        summary,
+        "2026-12-27T15:05:00.000Z",
+      );
+      expect(recovered).toBe(true);
+      expect(summary.turnoverReportError).toBeNull();
+      expect(outputs(summary)).toContain("turnoverReportFailed=false");
+      const written = (await Bun.file(reportFile).json()) as TurnoverRunReport;
+      expect(written.schemaVersion).toBe(1);
+      expect(written.winnerLosses).toHaveLength(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("F05: runTurnoverIssueCli fails visibly on missing/corrupt report and GitHub API outage, and recovers on replay", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "turnover-cli-f05-"));
+    try {
+      // 1. Missing report MUST exit 1 (never silent exit 0)
+      const missingLogs: string[] = [];
+      const missingErrs: string[] = [];
+      const missingCode = await runTurnoverIssueCli({
+        reportPath: join(dir, "missing.json"),
+        isGitHubActions: true,
+        log: (l) => missingLogs.push(l),
+        error: (l) => missingErrs.push(l),
+      });
+      expect(missingCode).toBe(1);
+      expect(missingLogs.some((l) => l.includes("::error title=Turnover continuity report missing::"))).toBe(true);
+      expect(missingErrs.some((l) => l.includes("missing.json"))).toBe(true);
+
+      // 2. Corrupt JSON / invalid schema MUST exit 1
+      const badJson = join(dir, "corrupt.json");
+      await Bun.write(badJson, "{not json");
+      expect(
+        await runTurnoverIssueCli({
+          reportPath: badJson,
+          isGitHubActions: true,
+          log: () => {},
+          error: () => {},
+        }),
+      ).toBe(1);
+
+      const wrongSchema = join(dir, "wrong-schema.json");
+      await Bun.write(wrongSchema, JSON.stringify({ schemaVersion: 99 }));
+      expect(
+        await runTurnoverIssueCli({
+          reportPath: wrongSchema,
+          isGitHubActions: true,
+          log: () => {},
+          error: () => {},
+        }),
+      ).toBe(1);
+
+      // 2b. Nested malformed elements in checks / winnerLosses / coveredLosses / generatedAt MUST fail closed (exit 1)
+      const malformedPayloads: Array<[string, unknown]> = [
+        [
+          "skipped-check-missing-skipReason.json",
+          {
+            schemaVersion: 1,
+            generatedAt: "2026-12-27T15:00:00.000Z",
+            winnerLosses: [],
+            coveredLosses: [],
+            checks: [{ status: "skipped" }],
+          },
+        ],
+        [
+          "bad-generatedAt.json",
+          {
+            schemaVersion: 1,
+            generatedAt: "not-a-timestamp",
+            winnerLosses: [],
+            coveredLosses: [],
+            checks: [],
+          },
+        ],
+        [
+          "bad-winnerLoss.json",
+          {
+            schemaVersion: 1,
+            generatedAt: "2026-12-27T15:00:00.000Z",
+            winnerLosses: [{ id: "hsr:broken:2026-12-01" }],
+            coveredLosses: [],
+            checks: [],
+          },
+        ],
+        [
+          "bad-coveredLoss.json",
+          {
+            schemaVersion: 1,
+            generatedAt: "2026-12-27T15:00:00.000Z",
+            winnerLosses: [],
+            coveredLosses: [{ game: "hsr", sourceId: "hsr-kqm-hsrnews" }],
+            checks: [],
+          },
+        ],
+      ];
+      for (const [name, payload] of malformedPayloads) {
+        const p = join(dir, name);
+        await Bun.write(p, JSON.stringify(payload));
+        const errLogs: string[] = [];
+        const code = await runTurnoverIssueCli({
+          reportPath: p,
+          isGitHubActions: true,
+          log: (l) => errLogs.push(l),
+          error: () => {},
+        });
+        expect(code).toBe(1);
+        expect(
+          errLogs.some((l) => l.includes("::error title=Turnover continuity report invalid::")),
+        ).toBe(true);
+      }
+
+      // 3. GitHub Issues API outage exits 1, logs undelivered items, and preserved JSON replays cleanly later
+      const preserved = join(dir, "preserved-turnover.v1.json");
+      await Bun.write(preserved, JSON.stringify(sampleReport(), null, 2));
+
+      const outageLogs: string[] = [];
+      const outageErrs: string[] = [];
+      const outageCode = await runTurnoverIssueCli({
+        reportPath: preserved,
+        isGitHubActions: true,
+        runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/999",
+        findOpenIssue: () => {
+          throw new Error("HTTP 503 %Service\nUnavailable");
+        },
+        log: (l) => outageLogs.push(l),
+        error: (l) => outageErrs.push(l),
+      });
+      expect(outageCode).toBe(1);
+      expect(
+        outageLogs.some(
+          (l) =>
+            l.includes("::error title=Turnover continuity issue delivery failed::") &&
+            l.includes("%25Service") &&
+            !l.includes("\n"),
+        ),
+      ).toBe(true);
+      expect(outageErrs.some((l) => l.includes("hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02"))).toBe(true);
+
+      // 4. Replay the preserved report artifact after API recovers -> delivers the lost item cleanly
+      const delivered: string[] = [];
+      const replayCode = await runTurnoverIssueCli({
+        reportPath: preserved,
+        runUrl: "https://github.com/maxvfk/game-calendar/actions/runs/999",
+        findOpenIssue: () => null,
+        client: {
+          create(title, body) {
+            delivered.push(title);
+            delivered.push(body);
+            return "https://github.com/maxvfk/game-calendar/issues/77";
+          },
+          edit() {},
+          comment() {},
+        },
+        log: () => {},
+        error: () => {},
+      });
+      expect(replayCode).toBe(0);
+      expect(delivered[0]).toBe(TURNOVER_ISSUE_TITLE);
+      expect(delivered[1]).toContain("hsr:memory-of-chaos-survival-of-the-fittest:2026-11-02");
+
+      // 5. Partial API failure (comment succeeds, edit fails with 503) -> replay skips duplicate comment and finishes edit
+      const secondReport = sampleReport({
+        generatedAt: "2026-11-29T23:12:37.419Z",
+        winnerLosses: [
+          ...sampleReport().winnerLosses,
+          {
+            game: "genshin",
+            sourceId: "genshin-kqm-ginews",
+            id: "genshin:stress-block-smashing-project:2026-11-20",
+            title: "Stress Block Smashing Project",
+            sourceUrl: "https://github.com/KQM-git/GINews/blob/master/archive/21978.md",
+            endsAt: "2026-11-30T00:00:00.000Z",
+            endPrecision: "day",
+            regionEnds: null,
+            latestEndUtc: "2026-11-30T09:00:00.000Z",
+            reason: "day_window_open",
+            classification: "unexplained",
+            replacedById: null,
+            replacedByTitle: null,
+            replacedBySourceId: null,
+          },
+        ],
+      });
+      const partialPath = join(dir, "partial-replay.v1.json");
+      await Bun.write(partialPath, JSON.stringify(secondReport, null, 2));
+
+      let issueBody = delivered[1]!;
+      const botComments: string[] = [];
+      let failEdit = true;
+      const partialClient: TurnoverIssueClient = {
+        create() {
+          throw new Error("unexpected create");
+        },
+        comment(_num, body) {
+          botComments.push(body);
+        },
+        edit(_num, body) {
+          if (failEdit) throw new Error("HTTP 503 during edit");
+          issueBody = body;
+        },
+        listBotComments() {
+          return botComments;
+        },
+      };
+
+      const partialExit = await runTurnoverIssueCli({
+        reportPath: partialPath,
+        findOpenIssue: () => ({ number: 77, body: issueBody }),
+        client: partialClient,
+        log: () => {},
+        error: () => {},
+      });
+      expect(partialExit).toBe(1);
+      expect(botComments).toHaveLength(1);
+      expect(keysFromTurnoverBody(issueBody)).toHaveLength(1);
+
+      failEdit = false;
+      const replayLogs: string[] = [];
+      const replayAfterPartial = await runTurnoverIssueCli({
+        reportPath: partialPath,
+        findOpenIssue: () => ({ number: 77, body: issueBody }),
+        client: partialClient,
+        log: (l) => replayLogs.push(l),
+        error: () => {},
+      });
+      expect(replayAfterPartial).toBe(0);
+      expect(botComments).toHaveLength(1); // NO duplicate comment posted on replay!
+      expect(keysFromTurnoverBody(issueBody)).toHaveLength(2);
+      expect(replayLogs.some((l) => l.includes("skipped duplicate comment"))).toBe(true);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("F05: createGhTurnoverClient.listBotComments passes explicit --method GET and filters bot comments", () => {
+    const seenArgs: string[][] = [];
+    const ghClient = createGhTurnoverClient((args) => {
+      seenArgs.push(args);
+      return JSON.stringify([
+        [
+          { body: "human note", user: { login: "maxvfk" } },
+          { body: "<!-- turnover-continuity-comment-keys: [\"k1\"] -->\nbot page 1", user: { login: "github-actions[bot]" } },
+        ],
+        [
+          { body: "bot page 2", user: { login: "github-actions[bot]" } },
+        ],
+      ]);
+    });
+    const args = buildListBotCommentsArgs(42);
+    expect(args).toEqual([
+      "api",
+      "--method",
+      "GET",
+      "--paginate",
+      "--slurp",
+      "repos/{owner}/{repo}/issues/42/comments",
+      "-f",
+      "per_page=100",
+    ]);
+    const comments = ghClient.listBotComments!(42);
+    expect(seenArgs).toEqual([args]);
+    expect(comments).toEqual([
+      "<!-- turnover-continuity-comment-keys: [\"k1\"] -->\nbot page 1",
+      "bot page 2",
+    ]);
   });
 });

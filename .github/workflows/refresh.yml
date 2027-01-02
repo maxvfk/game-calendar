@@ -134,6 +134,7 @@ jobs:
       # and never auto-closed: an agent or the operator closes it after verifying
       # a fix, regional expiry, or withdrawal.
       - name: Turnover continuity issue
+        id: turnover_issue
         if: >-
           always() && steps.refresh.outputs.attempted != '' &&
           inputs.dry_run != true && github.ref == 'refs/heads/main'
@@ -143,16 +144,40 @@ jobs:
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: bun scripts/turnover-continuity-issue.ts "${RUNNER_TEMP}/turnover-continuity.v1.json"
 
+      # Preserve the JSON report for manual replay when GitHub Issues delivery fails,
+      # so a later refresh advancing the snapshot baseline cannot erase the delta.
+      - name: Upload undelivered turnover report
+        if: >-
+          always() && steps.turnover_issue.outcome == 'failure' &&
+          inputs.dry_run != true && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: turnover-continuity-undelivered-${{ github.run_id }}
+          path: ${{ runner.temp }}/turnover-continuity.v1.json
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Report source health
         if: always()
         env:
           BROKEN: ${{ steps.refresh.outputs.broken }}
           NEWLY_BROKEN: ${{ steps.refresh.outputs.newlyBroken }}
           REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+          TURNOVER_REPORT_FAILED: ${{ steps.refresh.outputs.turnoverReportFailed }}
+          TURNOVER_ISSUE_OUTCOME: ${{ steps.turnover_issue.outcome }}
         run: |
           if [ "$REFRESH_OUTCOME" != "success" ]; then exit 0; fi
           echo "$BROKEN source(s) currently broken; $NEWLY_BROKEN newly broken (see source annotations and summary)"
+          failed=0
           if [ -n "$NEWLY_BROKEN" ] && [ "$NEWLY_BROKEN" != "0" ]; then
             echo "::error::$NEWLY_BROKEN source(s) newly broken"
+            failed=1
+          fi
+          if [ "$TURNOVER_REPORT_FAILED" = "true" ] || [ "$TURNOVER_ISSUE_OUTCOME" = "failure" ]; then
+            echo "::error::Turnover continuity diagnostic delivery failed (reportFailed=$TURNOVER_REPORT_FAILED, issueOutcome=$TURNOVER_ISSUE_OUTCOME). Refresh completed. Verify CI dispatch and Pages deployment separately, and inspect logs or replay the uploaded turnover artifact."
+            failed=1
+          fi
+          if [ "$failed" != "0" ]; then
             exit 1
           fi

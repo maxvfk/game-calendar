@@ -60,11 +60,15 @@ test("current and next Dimensional Twilight windows enforce exact 18:00 UTC roll
     sourceUrl: "https://page.onstove.com/chaoszeronightmare/en/view/14690654",
   });
 
-  // No extrapolated post-Jan-10 Twilight windows.
-  const twilightAfterDec = reviewed.filter(
-    (e) => e.id.startsWith("czn:basin-of-hyperspace-dimensional-twilight:") && e.startsAt >= "2026-12-01",
+  // No extrapolated Twilight windows within the Dec 2026 – Jan 10, 2027 recovery range
+  // (upper-bounded so future officially announced cycles do not break this test).
+  const twilightInWindow = reviewed.filter(
+    (e) =>
+      e.id.startsWith("czn:basin-of-hyperspace-dimensional-twilight:") &&
+      e.startsAt >= "2026-12-01" &&
+      e.startsAt < next.endsAt!,
   );
-  expect(twilightAfterDec.map((e) => e.id)).toEqual([current.id, next.id]);
+  expect(twilightInWindow.map((e) => e.id)).toEqual([current.id, next.id]);
 
   for (const region of Region.options) {
     assertExactBoundary(current, region, "2026-12-27T18:00:00.000Z");
@@ -95,10 +99,15 @@ test("current and next Full-Scale Offensive seasons enforce exact 18:00 UTC hand
     sourceUrl: "https://page.onstove.com/chaoszeronightmare/en/view/14690654",
   });
 
-  const fsoAfterNov = reviewed.filter(
-    (e) => e.id.startsWith("czn:full-scale-offensive:") && e.startsAt >= "2026-11-01",
+  // No extrapolated Full-Scale Offensive windows before Jan 31, 2027
+  // (upper-bounded so future officially announced seasons do not break this test).
+  const fsoInWindow = reviewed.filter(
+    (e) =>
+      e.id.startsWith("czn:full-scale-offensive:") &&
+      e.startsAt >= "2026-11-01" &&
+      e.startsAt < next.endsAt!,
   );
-  expect(fsoAfterNov.map((e) => e.id)).toEqual([current.id, next.id]);
+  expect(fsoInWindow.map((e) => e.id)).toEqual([current.id, next.id]);
 
   for (const region of Region.options) {
     assertExactBoundary(current, region, "2027-01-03T18:00:00.000Z");
@@ -113,6 +122,7 @@ test("Special Tactical Training 200% ends exactly Dec 29 18:00 UTC while mainten
     startPrecision: "day",
     endsAt: "2026-12-29T18:00:00.000Z",
     endPrecision: "exact",
+    sourceUrl: "https://page.onstove.com/chaoszeronightmare/en/view/14690654",
   });
   for (const region of Region.options) {
     assertExactBoundary(training, region, "2026-12-29T18:00:00.000Z");
@@ -133,6 +143,7 @@ test("Special Tactical Training 200% ends exactly Dec 29 18:00 UTC while mainten
       startPrecision: "day",
       endsAt: expectedEnd,
       endPrecision: "day",
+      sourceUrl: "https://page.onstove.com/chaoszeronightmare/en/view/14690654",
     });
     expect(dayOnlyEnd(e)).toBe(true);
     for (const region of Region.options) {

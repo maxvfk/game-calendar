@@ -32,6 +32,7 @@ const MONTHS = ["January", "February", "March", "April", "May", "June",
 // Version 1.5 notes abbreviate the month ("Nov 11 – Dec 2"); earlier notes spell it out.
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sept", "Sep", "Oct", "Nov", "Dec"];
 const DATE = new RegExp(`^(${[...MONTHS, ...MONTH_ABBREVIATIONS].join("|")})\\.?\\s+(\\d{1,2})\\b(?:(?:\\s*,\\s*|\\s+)(20\\d{2})\\b)?`, "i");
+const AFTER_UPDATE = /after (?:the )?(?:Version \d+\.\d+ )?(?:update|maintenance)/i;
 // Strict positive grammar for any suffix after "Month Day[, Year]". Anything
 // else (malformed years like ", 2026x" or "(2026)", extra digits, etc.) fails closed.
 const VALID_REST = /^(?:(?:\s*,\s*(?:at\s+)?|\s+at\s+|\s+)(?:\d{1,2}:\d{2}))?(?:\s*\((?:after (?:the )?(?:Version \d+\.\d+ )?(?:update|maintenance)|UTC\s*\+\s*8|server time)\))*\s*\.?$/i;
@@ -54,7 +55,7 @@ function boundary(raw: string, year: number | undefined, utc8: boolean): Boundar
   const date = new Date(Date.UTC(y, month, day));
   if (date.getUTCMonth() !== month || date.getUTCDate() !== day) throw new Error(`Invalid NTE date: ${raw}`);
   const clock = /\b(\d{1,2}):(\d{2})\b/.exec(rest);
-  const exact = utc8 && clock !== null && !/after (?:the )?(?:update|maintenance)/i.test(raw);
+  const exact = utc8 && clock !== null && !AFTER_UPDATE.test(raw);
   if (clock && (Number(clock[1]) > 23 || Number(clock[2]) > 59)) throw new Error(`Invalid NTE time: ${raw}`);
   if (exact) date.setTime(date.getTime() + (Number(clock[1]) * 60 + Number(clock[2]) - 480) * 60_000);
   return { at: date.toISOString(), precision: exact ? "exact" : "day", month, year: y };
