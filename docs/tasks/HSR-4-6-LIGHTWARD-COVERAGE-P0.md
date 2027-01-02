@@ -1,6 +1,6 @@
 # HSR P0 — recover explicit Version 4.6 Treasures Lightward windows
 
-**State:** bounded implementation task, NOT YET IMPLEMENTED.
+**State:** Historical — resolved (initial HSR 4.6 recovery shipped in [#119](https://github.com/maxvfk/game-calendar/pull/119) `ece355d` and closed in [#120](https://github.com/maxvfk/game-calendar/pull/120) `8ec9ef2`; AM-0 [#215](https://github.com/maxvfk/game-calendar/pull/215) rescued the surviving 4.6 MoC and three 4.7 phases after rotation; AM-1a [#224](https://github.com/maxvfk/game-calendar/pull/224) added full-notice Lightward parsing and passed live on HSR 4.8). Preserved as dated historical context.
 **Urgency:** current Memory of Chaos expires 2026-11-02 03:59 **server time**.
 **Baseline when drafted:** current `main` 47873f6a5ac0 (2026-10-28).
 **Scope:** the four officially dated HSR 4.6 Memory of Chaos / Apocalyptic Shadow / Pure Fiction windows only, plus guard against this exact omission. Other HSR missing event families should be listed for follow-up but not implemented here.

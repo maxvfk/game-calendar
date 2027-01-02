@@ -1,6 +1,15 @@
-## AM-3B exception — Genshin 7.3 transition (2026-12-17; pending release)
+## AM-3B / AM-4 / AM-5 candidate — autonomous maintenance validation (2026-12-27)
+
+14-day live transition validation (**AM-3B**, Dec 14–27) and independent read-only readiness audit (**AM-4**, Codex `gpt-6.3-astra medium` at `main` `823d30b`) are complete: see [AM-3B results & AM-4 summary](evidence/am-3b-results.md) and final maintenance manual [MAINTENANCE.md](MAINTENANCE.md).
+
+- **Live validation shipped (6 PRs, all squash-merged & verified on Pages):** #227 (ZZZ v3.4 Deadly Assault), #228 (Genshin 7.3 parser + 8 reviewed), #230 (Endfield *Season of Wariness* Cycles I–II), #234 (Window 3 Genshin `21168` / HSR `1498` & `1491`), #233 (NTE 1.6 Dec→Jan–Mar rollover resolving liveness `#232`), #236 (CZN *Dimensional Twilight* & Season 6 non-banner recovery resolving P0 `#235` 3h before `18:00Z` reset).
+- **Tooling verified live:** **AM-1a** (HSR Lightward, #224) passed live on HSR 4.8 (Dec 23, 3/3 phases + 5 events, 0 conflicts); **AM-1b** (`turnover-continuity`, #221) 2/2 real catches (#226 Endfield rename, #229 WuWa 3.8 eviction); **AM-2P** (#222, advisory report-only, **AM-2B remains locked**) ran 4 live runs (41 settled calls, `\$0.072513` actual usage + `\$0.946476` conservative fallback on 2 sandbox-blocked attempts, 0 safety violations).
+- **AM-4 verdict:** `READY FOR AM-5 WITH BLOCKERS` (0 P0, 7 P1, 7 P2). Technical hardening (`F05`, `F09`, `F10`, `F11`) is prepared in [PR #237](https://github.com/maxvfk/game-calendar/pull/237) (`READY TO MERGE` from Codex, green Linux CI). Final routine maintenance declaration awaits operator merge GO and sign-off on **4** open operator items (`F02` ZZZ #227 IDs, `F03` ZZZ in-game timer, `F04` routine budget, and `F06` backup RPO / fresh-pair confirmation or exception).
+
+## AM-3B exception — Genshin 7.3 transition (2026-12-17; merged in #228 on 2026-12-20)
 
 [Evidence and recovery](evidence/am-3b-genshin-73-transition-2026-12-17.md).
+Merged in [PR #228](https://github.com/maxvfk/game-calendar/pull/228) (`e696c48`, anchored regex fix `b0165f0` after independent Codex review) and verified live on Pages (`2026-12-20T21:16:25Z`, `genshin-kqm-ginews=5`, all 8 reviewed winners live). Original Dec 17 diagnostic note preserved below:
 Pages at `2426129` had 1 parsed Genshin event, 345 total winners. The optional
 quoted title in 7.3 Update Details prevented date anchoring; AM-1B correctly
 reported no old active winner loss, despite the new-notice omission. The
@@ -9,9 +18,7 @@ include exact same-ID regional ends, BP, two continuing 7.2 reward windows
 and one dated Primogem web event. Fixed-clock local build: 353 winners, all
 345 prior event objects and two conflicts identical. Frozen install, typecheck,
 2,040 tests (19 skips), production build, 15 live snapshot checks and coverage
-report completed. No other game or AM-2P changes. Pending
-independent focused review, exact-head CI, operator merge GO and fresh Pages
-validation; handoff #225 tracks the residual scope decisions and Window 2.
+report completed. No other game or AM-2P changes.
 
 ## AM-1a — HSR Treasures Lightward in full Update Details (2026-12-14)
 
@@ -36,10 +43,11 @@ with the reviewed IDs and regional ends; it yielded 0 of 3 before.
   with reviewed data every public output is byte-identical (+3 parsed HSR rows);
   without the AM-0 rows the parser alone publishes all three phases. 18 of 18
   single-rule mutants are caught by `test/hsr-47-lightward*.test.ts`.
-- **Post-merge validation (open).** Confirm on the deployed feed that
-  `hsr-kqm-hsrnews` reports 10 events, merged winners are unchanged and no new
-  date conflicts appear. Check the 4.8 notice around Dec 23 under AM-3B. Keep
-  the AM-0 reviewed rows until their regional expiry (2027-01-25 08:59Z).
+- **Post-merge validation (PASSED 2026-12-14 & 2026-12-23):** Confirmed live on
+  deployed Pages on Dec 14 (`hsr-kqm-hsrnews` = 10 events, 0 new conflicts) and
+  passed live Version 4.7 → 4.8 release test on Dec 23 (all 3 Version 4.8
+  Lightward phases + 5 events auto-parsed, 0 conflicts). Keep the AM-0 reviewed
+  rows until their regional expiry (2027-01-25 08:59Z).
 - **Accepted limits.** A simultaneous change of intro and phase format, or a
   phase missing from the notice entirely, yields fewer phases silently; only
   `missingLightwardPhase` (review-only, 7 days ahead) and AM-3A/3B catch it.
@@ -100,7 +108,7 @@ No production code, parsers, workflows, or secrets were changed.
     (`13/16` Series 2 findings survived overall).
 - **Incidental live gaps:** Resolved separately in [#220](https://github.com/maxvfk/game-calendar/pull/220)
   (merged `2026-12-13T16:23Z`).
-- **AM-2P (report-only shadow validator, PR #222, in review):** High-risk
+- **AM-2P (report-only shadow validator, PR #222 merged `33d1f30`, F09 fix in PR #237):** High-risk
   offline/manual validation boundary and harness (`bun run am2p:shadow`, default
   `--dry-run`) implementing the deterministic safety gates identified in AM-2A
   without production writes; see [AM-2P-SHADOW-VALIDATOR.md](tasks/AM-2P-SHADOW-VALIDATOR.md).

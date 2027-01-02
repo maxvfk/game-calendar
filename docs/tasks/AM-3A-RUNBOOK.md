@@ -1,4 +1,6 @@
-# Minimum maintenance routine · draft
+# Minimum maintenance routine · historical pilot draft (superseded)
+
+> **Superseded (AM-5, 2026-12-27):** Use **[`docs/MAINTENANCE.md`](../MAINTENANCE.md)** for all active maintenance operations, expected-family checks, incident replay, and Sync/Daily Passes/v3 backup handoff. This file is preserved as the historical AM-3A/AM-3B pilot draft.
 
 Use the [baseline](../evidence/am-3a-baseline.md) for comparison. No standing
 agent session or new job. These are proposed checks for the assigned agent,

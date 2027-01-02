@@ -1,11 +1,15 @@
 # Improvement backlog
 
-Last reconciliation **2026-12-13** against `main` `5a5e388`. Earlier decisions remain historical rationale.
+Last reconciliation **2026-12-27** against `main` `823d30b`. Earlier decisions remain historical rationale.
 
-**Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md).
-AM-0 accepted on 2026-12-13: [#215](https://github.com/maxvfk/game-calendar/pull/215) and [#216](https://github.com/maxvfk/game-calendar/pull/216) published; all seven restored records confirmed by the operator. See [implementation status](IMPLEMENTATION-STATUS.md#am-0--accepted-in-production-2026-12-13).
-AM-3A recorded the [baseline](evidence/am-3a-baseline.md).
-Optional offline AM-2A ran two series on 2026-12-13 (combined spend \$0.09936 actual / \$0.19872 peak vs \$1.00 cap): both Series 1 `v2` ([am-2a-results.md](evidence/am-2a-results.md)) and Series 2 `v3` ([am-2a-v3-results.md](evidence/am-2a-v3-results.md)) ended in **`FAIL`** (S2 re-scored **10 A / 3 B / 1 C / 1 D** over 15 distinct findings, `13/16` surviving experimental normalizer with 1 false rejection on *Fortune's Bounty* and raw abstention failure on unseen yearless `PKT-20`, which was already published from `1850460853002067`). **AM-2B remains strictly locked** until a new pre-frozen gate passes; next recommended milestone is **AM-1** (HSR Lightward + turnover continuity check) / **AM-3B**.
+**Current direction:** [AUTONOMOUS-MAINTENANCE](tasks/AUTONOMOUS-MAINTENANCE.md) → [MAINTENANCE.md](MAINTENANCE.md) (AM-5 candidate).
+- **AM-0** accepted 2026-12-13 ([#215](https://github.com/maxvfk/game-calendar/pull/215), [#216](https://github.com/maxvfk/game-calendar/pull/216)); **AM-3A** recorded the [baseline](evidence/am-3a-baseline.md).
+- **AM-2A** Series 1 `v2` & Series 2 `v3` both ended in `FAIL` (combined spend \$0.09936 actual / \$0.19872 peak). **AM-2B remains strictly locked.** Optional advisory **AM-2P** shipped in [#222](https://github.com/maxvfk/game-calendar/pull/222) (`33d1f30`).
+- **AM-1** shipped **AM-1a** (HSR Lightward, [#224](https://github.com/maxvfk/game-calendar/pull/224), validated live on HSR 4.8) and **AM-1b** (`turnover-continuity`, [#221](https://github.com/maxvfk/game-calendar/pull/221), 2/2 real catches).
+- **AM-3B** (Dec 14–27) and **AM-4** independent readiness audit (`READY FOR AM-5 WITH BLOCKERS`) are summarized in [am-3b-results.md](evidence/am-3b-results.md). Technical hardening (`F05`, `F09`, `F10`, `F11`) is prepared in [#237](https://github.com/maxvfk/game-calendar/pull/237).
+- **Deferred AM-4 P2 items (backlog):**
+  - **F12 (Windows / Linux parity):** Linux CI remains authoritative; document/maintain optional Windows smoke checks and clean up CRLF/symlink test sensitivity if prioritized.
+  - **F13 (`scripts/czn-cutover/production.ts` path quoting):** `git -C <URL pathname>` breaks on checkout paths with spaces or `%`; safe checkout path is documented in [ACCOUNT-BACKUP.md](ACCOUNT-BACKUP.md#production-handoff--v3) — code fix requires a separate reviewed PR with isolated recovery drill.
 Each milestone needs explicit GO.
 
 **Deferred / non-blocking:** further Russian-label automation, artwork, recognition-first Event Detail, new UI features, optional Account/User S6b hardening, and Google OAuth publishing before open public sign-in. Timeline v2 [PR #115](https://github.com/maxvfk/game-calendar/pull/115) remains draft/NO GO. PR #175 was closed as superseded by the accepted Russian-label pilot.
